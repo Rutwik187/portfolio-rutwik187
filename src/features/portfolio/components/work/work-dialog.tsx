@@ -25,6 +25,7 @@ import { Tag } from "@/components/ui/tag"
 
 import { WORK } from "../../data/work"
 import type { Work } from "../../types/work"
+import { CaseProcess } from "./case-process"
 import { BrowserFrame, PhoneFrame } from "./device-frames"
 import { workDialogAtom } from "./work-state"
 
@@ -47,7 +48,13 @@ export function WorkDialog() {
         className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl"
       >
         {/* A new key per project resets the screenshot index. */}
-        {work && <WorkDetails key={work.id} work={work} />}
+        {work && (
+          <WorkDetails
+            key={`${work.id}-${state.shot ?? 0}`}
+            work={work}
+            initialShot={state.shot ?? 0}
+          />
+        )}
 
         <DialogClose
           render={
@@ -66,8 +73,14 @@ export function WorkDialog() {
   )
 }
 
-function WorkDetails({ work }: { work: Work }) {
-  const [index, setIndex] = useState(0)
+function WorkDetails({
+  work,
+  initialShot,
+}: {
+  work: Work
+  initialShot: number
+}) {
+  const [index, setIndex] = useState(initialShot)
   const swipeStartX = useRef<number | null>(null)
 
   const count = work.shots.length
@@ -103,7 +116,7 @@ function WorkDetails({ work }: { work: Work }) {
               src={shot.src}
               alt={shot.alt}
               sizes="(min-width: 56rem) 760px, 92vw"
-              className="w-[min(100%,calc((var(--stage-height)-4.75rem)*1.6))] animate-in duration-300 fade-in-0"
+              className="w-[min(100%,calc((var(--stage-height)-4.75rem)*1.6))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
             />
           ) : (
             <PhoneFrame
@@ -111,7 +124,7 @@ function WorkDetails({ work }: { work: Work }) {
               src={shot.src}
               alt={shot.alt}
               sizes="240px"
-              className="w-[min(70%,calc((var(--stage-height)-3rem)*0.44))] animate-in duration-300 fade-in-0"
+              className="w-[min(70%,calc((var(--stage-height)-3rem)*0.44))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
             />
           )}
 
@@ -183,7 +196,7 @@ function WorkDetails({ work }: { work: Work }) {
             <p className="text-sm text-muted-foreground">
               {work.client}, {work.year}
             </p>
-            <DialogTitle className="font-display text-display-s tracking-display lowercase">
+            <DialogTitle className="type-display text-display-s">
               {work.title}
             </DialogTitle>
           </div>
@@ -216,7 +229,7 @@ function WorkDetails({ work }: { work: Work }) {
                   key={link.href}
                   variant={linkIndex === 0 ? "brand" : "outline"}
                   size="pill"
-                  className="lowercase sm:justify-between"
+                  className="sm:justify-between"
                   nativeButton={false}
                   render={
                     <a
@@ -236,14 +249,12 @@ function WorkDetails({ work }: { work: Work }) {
           <dl className="space-y-5 text-sm">
             {work.role && (
               <div>
-                <dt className="text-sm text-muted-foreground lowercase">
-                  Role
-                </dt>
+                <dt className="type-label text-muted-foreground">Role</dt>
                 <dd className="mt-1">{work.role}</dd>
               </div>
             )}
             <div>
-              <dt className="text-sm text-muted-foreground lowercase">Stack</dt>
+              <dt className="type-label text-muted-foreground">Stack</dt>
               <dd className="mt-2">
                 <ul className="flex flex-wrap gap-1.5">
                   {work.stack.map((item) => (
@@ -271,46 +282,10 @@ function Process({ process }: { process: NonNullable<Work["process"]> }) {
       aria-labelledby={titleId}
       className="space-y-6 border-t border-rule pt-8 sm:col-span-2"
     >
-      <h3
-        id={titleId}
-        className="font-display text-title tracking-display lowercase"
-      >
+      <h3 id={titleId} className="type-display text-title">
         {process.title}
       </h3>
-
-      <div className="grid gap-8 sm:grid-cols-2">
-        {process.lanes.map((lane) => (
-          <div key={lane.title}>
-            <p className="text-sm text-muted-foreground lowercase">
-              {lane.title}
-            </p>
-            <ol className="mt-4">
-              {lane.steps.map((step, stepIndex) => (
-                <li
-                  key={step.title}
-                  className="relative grid grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 pb-4 last:pb-0"
-                >
-                  {stepIndex < lane.steps.length - 1 && (
-                    <span
-                      className="absolute top-7 bottom-1 left-3 w-px -translate-x-1/2 bg-border"
-                      aria-hidden
-                    />
-                  )}
-                  <span className="flex size-6 items-center justify-center rounded-full border border-rule-2 bg-background text-xs text-muted-foreground tabular-nums">
-                    {stepIndex + 1}
-                  </span>
-                  <div className="pt-0.5">
-                    <p className="text-sm font-medium">{step.title}</p>
-                    <p className="text-sm text-pretty text-muted-foreground">
-                      {step.detail}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
+      <CaseProcess process={process} />
     </section>
   )
 }

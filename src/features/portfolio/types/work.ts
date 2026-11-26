@@ -19,6 +19,19 @@ export type WorkStep = {
   detail: string
 }
 
+/** One screen on a case opener, with a phone capture to use below 768px. */
+export type EvidenceShot = {
+  src: StaticImageData
+  alt: string
+  device: Device
+  /** A phone capture of the same screen, shown on phones instead. */
+  phone?: StaticImageData
+  /** A build-time crop of this screen, readable at phone width. */
+  phoneCrop?: StaticImageData
+  /** Hidden on phones, where one screen per case is enough. */
+  hideOnPhone?: boolean
+}
+
 export type Work = {
   id: string
   title: string
@@ -32,17 +45,26 @@ export type Work = {
   /** A short paragraph for the details dialog. */
   description: string
   highlights: string[]
+  /** What the client brought, in a line or two: the request side. */
+  brief: string
+  /**
+   * The step between a person and the outcome. `label` is five words or
+   * fewer; `highlight` points at the sentence in `highlights` that proves it.
+   */
+  checkpoint: { label: string; highlight: number }
+  /** The screens a case opener shows, in order. */
+  evidence: EvidenceShot[]
+  /** One line under the evidence. */
+  evidenceCaption: string
   /** Optional step-by-step lanes, for example how a RAG pipeline runs. */
   process?: {
     title: string
     lanes: { title: string; steps: WorkStep[] }[]
+    /** The real screen of the checkpoint step, shown under it on phones. */
+    checkpointShot?: { src: StaticImageData; alt: string }
   }
   stack: string[]
   links: WorkLink[]
-  /** Two colours for the gradient behind the hover preview. */
-  accent: { from: string; to: string }
-  /** The hover preview: one desktop screenshot, or two phone screenshots. */
-  cover: { device: Device; images: StaticImageData[] }
   /** Every screenshot in the details dialog, in order. */
   shots: Shot[]
 }

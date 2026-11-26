@@ -13,8 +13,8 @@ export const SITE_INFO = {
 }
 
 export const META_THEME_COLORS = {
-  light: "#fdfcfb",
-  dark: "#0c0a09",
+  light: "#F9F7F2",
+  dark: "#161411",
 }
 
 /** Sections on the home page; the header links jump to them. */
@@ -24,12 +24,12 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#work",
   },
   {
-    title: "About",
-    href: "/#about",
-  },
-  {
     title: "Experience",
     href: "/#experience",
+  },
+  {
+    title: "About",
+    href: "/#about",
   },
   {
     title: "Play",

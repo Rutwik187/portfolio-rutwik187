@@ -6,8 +6,7 @@ import { AnimatePresence, motion } from "motion/react"
 import { cn } from "@/lib/utils"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
 
-import { DOCK_POSITION } from "./agent-chat-panel"
-import { AgentMark, SPRING } from "./agent-reply"
+import { AgentMark, DOCK_POSITION, SPRING } from "./agent-mark"
 import { answerWords, type AgentReply } from "./agent-state"
 
 /**
@@ -127,16 +126,19 @@ export function AgentLauncher({
       transition={SPRING}
       // Beside the scroll-to-top button. Phones open the chat from the
       // bottom bar instead.
-      className="fixed bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-3 z-50 flex h-11 items-center gap-2 rounded-full border border-rule-2 bg-popover pr-2 pl-4 text-sm font-medium text-foreground lowercase transition-colors hover:bg-accent max-sm:hidden sm:right-16 sm:bottom-4 sm:left-auto lg:right-20 lg:bottom-8"
+      className="fixed bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-3 z-50 flex h-11 items-center gap-2 rounded-full border border-rule-2 bg-popover pr-2 pl-4 text-sm font-medium text-foreground transition-colors hover:bg-accent max-lg:hidden lg:right-20 lg:bottom-8 lg:left-auto"
     >
       <span className="relative flex size-4 items-center justify-center">
         <SparklesIcon
-          className={cn("size-4 text-brand-strong", isBusy && "animate-pulse")}
+          className={cn(
+            "size-4 text-brand-strong",
+            isBusy && "motion-safe:animate-pulse"
+          )}
           aria-hidden
         />
         {isBusy && (
           <span
-            className="absolute -inset-1 animate-spin rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent"
+            className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin"
             aria-hidden
           />
         )}

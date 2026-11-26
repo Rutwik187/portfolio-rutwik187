@@ -7,16 +7,14 @@ import {
   ChevronDownIcon,
   CircleDashedIcon,
   LoaderCircleIcon,
-  SparklesIcon,
   SquareIcon,
 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
+import { AgentMark, SPRING } from "./agent-mark"
 import { answerWords, formatMs, type AgentReply } from "./agent-state"
-
-export const SPRING = { type: "spring", bounce: 0, duration: 0.4 } as const
 
 /** One reply from the agent: the answer, and what it did on the page. */
 export function AgentReplyView({
@@ -81,29 +79,6 @@ export function AgentReplyView({
 }
 
 /** The agent's small badge, which pulses while it works. */
-export function AgentMark({
-  isBusy,
-  className,
-}: {
-  isBusy?: boolean
-  className?: string
-}) {
-  return (
-    <span
-      className={cn(
-        "relative flex size-6 shrink-0 items-center justify-center rounded-full border border-rule-2 text-brand-strong",
-        className
-      )}
-      aria-hidden
-    >
-      <SparklesIcon className={cn("size-3.5", isBusy && "animate-pulse")} />
-      {isBusy && (
-        <span className="absolute -inset-0.5 animate-spin rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent" />
-      )}
-    </span>
-  )
-}
-
 export function Shimmer({ children }: { children: React.ReactNode }) {
   return (
     <p className="w-fit animate-shimmer bg-[linear-gradient(90deg,var(--color-muted-foreground)_40%,var(--color-foreground)_50%,var(--color-muted-foreground)_60%)] bg-size-[200%_100%] bg-clip-text text-sm text-transparent motion-reduce:animate-none">
@@ -141,7 +116,7 @@ function Trace({ reply }: { reply: AgentReply }) {
       >
         {isWorking ? (
           <LoaderCircleIcon
-            className="size-3.5 animate-spin text-brand-strong"
+            className="size-3.5 text-brand-strong motion-safe:animate-spin"
             aria-hidden
           />
         ) : doneCount < count ? (
@@ -194,7 +169,7 @@ function Trace({ reply }: { reply: AgentReply }) {
                     />
                   ) : step.status === "running" ? (
                     <LoaderCircleIcon
-                      className="size-3.5 shrink-0 animate-spin text-brand-strong"
+                      className="size-3.5 shrink-0 text-brand-strong motion-safe:animate-spin"
                       aria-hidden
                     />
                   ) : (

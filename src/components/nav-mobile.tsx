@@ -18,7 +18,7 @@ import {
 export function NavMobile({ items }: { items: NavItem<Route>[] }) {
   const [open, setOpen] = useState(false)
 
-  const isDesktop = useMediaQuery("(min-width: 40rem)") // sm breakpoint
+  const isDesktop = useMediaQuery("(min-width: 64rem)") // lg breakpoint
 
   const pathname = usePathname()
 
@@ -36,7 +36,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
       <PopoverTrigger render={<NavMobileTrigger />} />
 
       <PopoverContent
-        className="w-48 rounded-xl p-1"
+        className="w-56 rounded-xl p-1"
         side="top"
         align="center"
         sideOffset={8}
@@ -55,7 +55,7 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
                 key={link.href}
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
-                className="rounded-lg px-3 py-1.5 text-base aria-[current=page]:bg-accent"
+                className="flex min-h-11 items-center rounded-lg px-3 text-base aria-[current=page]:bg-accent"
                 onClick={() => handleOpenChange(false)}
               >
                 {link.title}
@@ -75,14 +75,16 @@ function NavMobileTrigger(
 ) {
   return (
     <Button
-      className="group relative flex touch-manipulation flex-col gap-1 border-none before:absolute before:-inset-x-2 before:-top-8 before:-bottom-1 active:scale-none aria-expanded:bg-accent"
+      className="group relative flex h-16 w-full touch-manipulation items-center justify-center gap-2 rounded-none border-none text-sm font-medium active:scale-none aria-expanded:bg-accent"
       variant="ghost"
-      size="icon-sm"
-      aria-label="Toggle Menu"
+      aria-label="Menu"
       {...props}
     >
-      <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:translate-y-0.75 group-data-popup-open:rotate-45" />
-      <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:-translate-y-0.75 group-data-popup-open:-rotate-45" />
+      <span className="flex flex-col gap-1" aria-hidden>
+        <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:translate-y-0.75 group-data-popup-open:rotate-45" />
+        <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:-translate-y-0.75 group-data-popup-open:-rotate-45" />
+      </span>
+      Menu
     </Button>
   )
 }

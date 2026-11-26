@@ -15,28 +15,24 @@ export function AgentAskCard() {
   const ask = useSetAtom(askAgentAtom)
 
   return (
-    <div className="mt-20 grid gap-y-6 border-t border-rule pt-10 lg:mt-28 lg:grid-cols-12 lg:items-center lg:gap-x-(--gap-columns)">
-      <div className="lg:col-span-4">
-        <h3 className="font-display text-title tracking-display lowercase">
-          Questions first?
-        </h3>
-        <p className="mt-2 text-[0.9375rem] text-pretty text-muted-foreground">
-          Ask my AI agent. It knows my work and answers in seconds.
-        </p>
-      </div>
+    <div className="mt-10">
+      <h3 className="type-display text-title">Questions first?</h3>
+      <p className="mt-1.5 text-[0.9375rem] text-pretty text-muted-foreground">
+        Ask my AI agent. It knows my work and answers in seconds.
+      </p>
 
-      <ul
-        className="flex flex-wrap gap-2 lg:col-span-8 lg:justify-end"
-        aria-label="Ask the agent"
-      >
+      <ul className="mt-4 flex flex-col gap-2" aria-label="Ask the agent">
         {QUESTIONS.map((question) => (
           <li key={question}>
             <button
               type="button"
               onClick={() => ask(question)}
-              className="flex h-11 items-center rounded-full border border-rule-2 px-5 text-[0.9375rem] text-ink-2 lowercase transition-colors duration-150 hover:bg-paper-2 hover:text-foreground"
+              className="flex min-h-11 w-full items-center justify-between gap-3 rounded-[8px] border border-rule-2 px-4 text-left text-[0.9375rem] text-ink-2 transition-colors duration-150 hover:border-ink hover:text-foreground"
             >
               {question}
+              <span className="text-brand-strong" aria-hidden>
+                →
+              </span>
             </button>
           </li>
         ))}

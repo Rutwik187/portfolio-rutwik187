@@ -2,7 +2,10 @@ import { atom } from "jotai"
 
 import type { FormId } from "./hero-field-shapes"
 
-/** A form's life: messy drift, coming together, holding, breaking up. */
+/**
+ * A form's life: the request drifts, the seam sweeps across and the form
+ * locks in behind it, the product holds, then it lets go for the next one.
+ */
 export type FieldPhase = "drift" | "assemble" | "hold" | "scatter"
 
 export const HERO_FORMS: { id: FormId; label: string }[] = [
@@ -13,10 +16,10 @@ export const HERO_FORMS: { id: FormId; label: string }[] = [
 
 /** Seconds for each phase of one form's life. */
 export const PHASE_SECONDS: Record<FieldPhase, number> = {
-  drift: 0.7,
-  assemble: 2.6,
-  hold: 4.4,
-  scatter: 1.5,
+  drift: 0.6,
+  assemble: 3.2,
+  hold: 4.2,
+  scatter: 1.4,
 }
 
 /** Seconds a form takes to come together and then hold, for the index bar. */

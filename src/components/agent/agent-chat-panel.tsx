@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 import { USER } from "@/features/portfolio/data/user"
 
-import { AgentReplyView, SPRING } from "./agent-reply"
+import { DOCK_POSITION, SPRING } from "./agent-mark"
+import { AgentReplyView } from "./agent-reply"
 import type { AgentMessage, AgentReply } from "./agent-state"
 
 const MAX_LENGTH = 200
@@ -37,10 +38,6 @@ const FALLBACK_FOLLOW_UPS = [
   "Does he know Python?",
   "Show me the code",
 ]
-
-/** Where the panel, the status card and the launcher sit on the screen. */
-export const DOCK_POSITION =
-  "fixed inset-x-2 bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] sm:inset-x-auto sm:right-4 sm:bottom-4 lg:right-8 lg:bottom-8"
 
 export function AgentChatPanel({
   messages,

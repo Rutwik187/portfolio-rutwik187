@@ -27,9 +27,9 @@ export function ExperiencePositionItem({
       disabled={!position.description}
     >
       <CollapsibleTrigger className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-disabled:cursor-default">
-        <h4 className="text-lg font-medium text-balance">{position.title}</h4>
+        <h4 className="text-lg font-semibold text-balance">{position.title}</h4>
 
-        <span className="flex items-center gap-3 text-muted-foreground">
+        <span className="flex items-center gap-3 type-label text-muted-foreground">
           <span className="tabular-nums">
             {start} to {end ?? "now"}
           </span>

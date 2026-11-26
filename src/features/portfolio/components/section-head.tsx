@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils"
 
 /**
- * A section's head block: a lowercase serif head on the left, its one line
- * on the right, baselines aligned. The words stay in sentence case in the
- * source, so screen readers and search see the real casing.
+ * A section's head block: the head in the display face on the left, its one
+ * line on the right, baselines aligned. Sentence case throughout.
  */
 export function SectionHead({
   id,
@@ -22,20 +21,20 @@ export function SectionHead({
   return (
     <header
       className={cn(
-        "mb-12 grid reveal gap-y-5 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-x-(--gap-columns)",
+        "mb-10 grid gap-y-4 md:grid-cols-8 md:gap-x-(--gap-columns) lg:mb-14 lg:grid-cols-12 lg:items-end",
         className
       )}
     >
       <h2
         id={id}
-        className="font-display text-display-s tracking-display lowercase lg:col-span-6"
+        className="type-display text-display text-balance md:col-span-8 lg:col-span-7"
       >
         <a href={href} className="underline-offset-[0.12em] hover:underline">
           {title}
         </a>
       </h2>
       {line && (
-        <p className="max-w-[44ch] text-lead text-muted-foreground lg:col-span-5 lg:col-start-8">
+        <p className="max-w-[44ch] text-lead text-pretty text-muted-foreground md:col-span-6 lg:col-span-4 lg:col-start-9">
           {line}
         </p>
       )}

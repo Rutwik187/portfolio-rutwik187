@@ -92,8 +92,14 @@ function ExternalLink({
   )
 }
 
+function scrollBehavior(): ScrollBehavior {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "instant"
+    : "smooth"
+}
+
 function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior() })
 }
 
 function puneTime() {
@@ -270,7 +276,7 @@ const COMMANDS: Record<string, Command> = {
       const target = (args[0] ?? "").replace(/\/$/, "")
 
       if (!target || target === "~" || target === "..") {
-        window.scrollTo({ top: 0, behavior: "smooth" })
+        window.scrollTo({ top: 0, behavior: scrollBehavior() })
         return <Muted>Back to the top.</Muted>
       }
 
@@ -447,6 +453,9 @@ const COMMANDS: Record<string, Command> = {
 const COMMAND_NAMES = Object.keys(COMMANDS)
 
 const INTRO_COMMAND = "whoami"
+
+/** Buttons above the shell; they run through the same handler as typing. */
+const QUICK_COMMANDS = ["help", "work", "chai"]
 
 export function HeroTerminal({ className }: { className?: string }) {
   const router = useRouter()
@@ -640,7 +649,7 @@ export function HeroTerminal({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-[10px] border border-rule bg-paper font-mono text-[0.8125rem]/relaxed text-ink-2",
+        "flex flex-col overflow-hidden rounded-[10px] border border-rule bg-paper font-mono text-seam/relaxed text-ink-2",
         className
       )}
       onClick={() => {
@@ -649,6 +658,29 @@ export function HeroTerminal({ className }: { className?: string }) {
         inputRef.current?.focus({ preventScroll: true })
       }}
     >
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule px-5 py-2.5">
+        <span className="font-sans text-sm font-medium text-foreground">
+          Type a command
+        </span>
+        <span className="flex gap-1.5" role="group" aria-label="Run a command">
+          {QUICK_COMMANDS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              disabled={isBooting}
+              onClick={(event) => {
+                event.stopPropagation()
+                runCommand(name)
+                setHistory((prev) => [...prev, name])
+              }}
+              className="extend-touch-target h-7 rounded-[6px] border border-rule-2 px-2.5 text-xs text-foreground transition-colors duration-150 hover:border-ink hover:bg-paper-2 disabled:opacity-50"
+            >
+              {name}
+            </button>
+          ))}
+        </span>
+      </div>
+
       <div
         ref={outputRef}
         className="no-scrollbar flex-1 space-y-1 overflow-y-auto overscroll-contain p-5"

@@ -72,8 +72,12 @@ uniform float uScatter;
 uniform float uOpacity;
 uniform float uChaosAlpha;
 uniform float uFormAlpha;
+uniform float uDustAlpha;
+uniform float uSeam;
+uniform float uSeamBand;
 uniform vec3 uInk;
 uniform vec3 uBrand;
+uniform vec3 uBallpoint;
 
 attribute vec3 aChaos;
 attribute vec4 aSeed;
@@ -95,12 +99,18 @@ vec3 rotateY(vec3 p, float angle) {
   return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
 }
 
+/** Screen x, from -1 to 1, of a point in the scene. */
+float screenX(vec3 p) {
+  vec4 clip = projectionMatrix * viewMatrix * vec4(p, 1.0);
+  return clip.x / clip.w;
+}
+
 void main() {
   bool roams = aSeed.z > 0.5;
   bool dust = aSeed.z > 1.5;
   float drift = uTime * 0.07;
 
-  // Messy: a slow cloud round the form, plus strays across the whole field.
+  // The request: a slow cloud round the form, plus strays across the field.
   vec3 chaos;
   if (roams) {
     chaos = aChaos * vec3(uHalf * 1.08, 2.4) + vec3(0.0, 0.0, -1.0);
@@ -115,25 +125,45 @@ void main() {
   );
   chaos += noise * uScale * (roams ? 0.45 : 0.3);
 
-  // Ordered: the current form, turned and placed.
+  // The seam holds the messy cloud back: whatever drifts past it folds
+  // onto the request side, so the shipped side stays clean.
+  if (!roams) {
+    float depth = ${CAMERA_Z.toFixed(1)} - chaos.z;
+    float seamX = uSeam * depth / projectionMatrix[0][0];
+    float past = seamX - chaos.x;
+    if (past > 0.0) chaos.x = seamX + past * 0.6 + uScale * 0.02;
+  }
+
+  // The shipped product: the current form, turned and placed.
   vec3 local = aFormA * uWeights.x + aFormB * uWeights.y + aFormC * uWeights.z;
   vec3 target = uCenter + uRotation * (local * uScale);
   target += noise * uScale * 0.004;
 
-  // Each particle sets off at its own moment and swoops in on a curve.
+  // A particle locks into the form once the seam has passed its place.
+  // Near the seam it is still on its way, so the edge stays ragged.
+  float side = (uSeam - screenX(target)) / uSeamBand + 0.5;
+  side = clamp(side + (aSeed.y - 0.5) * 0.7, 0.0, 1.0);
+
+  // The whole form dissolves when the next request comes in.
   float delay = aSeed.x * 0.45;
-  float p = clamp((uAssemble - delay) / 0.55, 0.0, 1.0);
+  float whole = clamp((uAssemble - delay) / 0.55, 0.0, 1.0);
+
+  float p = min(side, whole);
   p = p < 0.5 ? 4.0 * p * p * p : 1.0 - pow(-2.0 * p + 2.0, 3.0) / 2.0;
   p *= 1.0 - uScatter;
   if (dust) p = 0.0;
 
   vec3 position = mix(chaos, target, p);
-  position += noise * sin(p * PI) * uScale * 0.4;
+  float transit = sin(p * PI);
+  position += noise * transit * uScale * 0.4;
 
+  // Saffron marks the parts that matter; the reviewer's blue touches each
+  // particle as it crosses the seam.
   float accent = mix(aSeed.w, dot(aAccent, uWeights), p);
-  vColor = mix(uInk, uBrand, accent);
+  vec3 color = mix(uInk, uBrand, accent);
+  vColor = mix(color, uBallpoint, transit * 0.55 * (1.0 - accent));
 
-  float chaosAlpha = uChaosAlpha * (dust ? 0.4 : roams ? 0.55 : 1.0);
+  float chaosAlpha = dust ? uDustAlpha : uChaosAlpha * (roams ? 0.55 : 1.0);
   vAlpha = mix(chaosAlpha, uFormAlpha, p) * mix(1.0, 1.35, accent * p) * uOpacity;
 
   // The pointer parts the particles near it.
@@ -141,8 +171,8 @@ void main() {
   vec4 clip = projectionMatrix * view;
   vec2 offset = (clip.xy / clip.w - uPointer) * vec2(uAspect, 1.0);
   float dist = length(offset);
-  float push = uPointerStrength * (1.0 - smoothstep(0.0, 0.17, dist));
-  view.xy += (offset / max(dist, 0.0001)) * push * push * uScale * 0.16;
+  float push = uPointerStrength * (1.0 - smoothstep(0.0, 0.12, dist));
+  view.xy += (offset / max(dist, 0.0001)) * push * push * uScale * 0.1;
 
   gl_Position = projectionMatrix * view;
 

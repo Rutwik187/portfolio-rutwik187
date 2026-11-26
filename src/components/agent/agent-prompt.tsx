@@ -1,203 +1,130 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useSetAtom } from "jotai"
-import {
-  ArrowUpIcon,
-  CodeXmlIcon,
-  HandshakeIcon,
-  SmartphoneIcon,
-  SparklesIcon,
-} from "lucide-react"
+import { ArrowUpIcon, ChevronDownIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Kbd, KbdGroup } from "@/components/ui/kbd"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
-import { AgentMark } from "./agent-reply"
+import { AgentMark } from "./agent-mark"
 import { askAgentAtom } from "./agent-state"
 
-const SUGGESTIONS = [
-  { icon: SparklesIcon, label: "His AI work", question: "Show me his AI work" },
-  {
-    icon: SmartphoneIcon,
-    label: "Mobile apps",
-    question: "Can he build a mobile app?",
-  },
-  {
-    icon: HandshakeIcon,
-    label: "Available?",
-    question: "Is he available for a project?",
-  },
-  {
-    icon: CodeXmlIcon,
-    label: "Show the code",
-    question: "How is this site built?",
-  },
+/** One example stays in view; the rest wait behind "More questions". */
+const EXAMPLE = "Has he built anything with payments?"
+
+const MORE_QUESTIONS = [
+  "Show me his AI work",
+  "Can he build a mobile app?",
+  "Is he available for a project?",
+  "How is this site built?",
 ]
 
-/** Typed out in the empty box, to show what the agent can do. */
-const EXAMPLES = [
-  "Can he build a mobile app for my restaurant?",
-  "Show me the AI assistant he built in the UK",
-  "Has he shipped online payments?",
-  "Is he free for a contract?",
-  "Does he know Python?",
-]
-
-/** The hero's question box: ask, and the agent shows you around the page. */
-export function AgentPrompt() {
+/**
+ * The hero's question box: a real field. Ask, and the agent answers, then
+ * shows you around the page. Laptops and up; phones and tablets reach the
+ * same agent from the Ask button in the dock.
+ */
+export function AgentPrompt({ className }: { className?: string }) {
   const ask = useSetAtom(askAgentAtom)
   const [value, setValue] = useState("")
-  const [isFocused, setIsFocused] = useState(false)
-  const example = useTypewriter(EXAMPLES, !value && !isFocused)
+  const [isMoreOpen, setIsMoreOpen] = useState(false)
   const canSend = value.trim().length > 0
 
   return (
     <form
       data-agent="prompt"
-      className="w-full"
+      className={cn("w-full", className)}
       onSubmit={(event) => {
         event.preventDefault()
         if (!canSend) return
         ask(value.trim())
         setValue("")
-        // The chat takes over from here. On phones this also closes the
-        // keyboard, so it does not cover the page while the agent works.
         event.currentTarget.querySelector("input")?.blur()
       }}
     >
-      <div className="rounded-[10px] border border-rule bg-paper-2">
-        <div className="flex items-center justify-between gap-4 border-b border-rule px-4 py-2.5 text-sm text-muted-foreground">
-          <label htmlFor="agent-question" className="lowercase">
-            Ask my agent. It answers, then shows you around.
-          </label>
-          <KbdGroup className="hidden gap-0.5 sm:in-[.os-macos_&]:flex">
-            <Kbd className="size-5 min-w-auto text-xs">⌘</Kbd>
-            <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
-          </KbdGroup>
-          <KbdGroup className="hidden gap-0.5 sm:not-[.os-macos_&]:flex">
-            <Kbd className="h-5 text-xs">Ctrl</Kbd>
-            <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
-          </KbdGroup>
-        </div>
-
-        <div className="p-3">
-          <div className="flex h-14 items-center gap-3 rounded-full border border-input bg-background pr-1.5 pl-2.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
-            <AgentMark className="size-8" />
-
-            <div className="relative min-w-0 flex-1">
-              <input
-                id="agent-question"
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                maxLength={200}
-                autoComplete="off"
-                className="h-12 w-full bg-transparent text-[1.0625rem] text-foreground outline-none"
-              />
-              {!value && (
-                <span
-                  className="pointer-events-none absolute inset-y-0 left-0 flex max-w-full items-center truncate text-[1.0625rem] text-muted-foreground"
-                  aria-hidden
-                >
-                  {isFocused ? (
-                    "Ask anything about his work…"
-                  ) : (
-                    <>
-                      <span className="truncate">{example}</span>
-                      <span className="ml-px inline-block h-5 w-px shrink-0 bg-brand" />
-                    </>
-                  )}
-                </span>
-              )}
-            </div>
-
-            <button
-              type="submit"
-              aria-label="Ask"
-              aria-disabled={!canSend}
-              className={cn(
-                "flex size-11 shrink-0 items-center justify-center rounded-full transition-[background-color,color,scale] duration-150 ease-out active:scale-95 aria-disabled:cursor-not-allowed",
-                canSend
-                  ? "bg-brand text-brand-foreground"
-                  : "bg-paper-3 text-muted-foreground"
-              )}
-            >
-              <ArrowUpIcon className="size-4.5" aria-hidden />
-            </button>
-          </div>
-        </div>
-
-        <ul
-          className="flex flex-wrap gap-2 px-3 pb-3"
-          aria-label="Example questions"
+      <div className="flex items-baseline justify-between gap-4">
+        <label
+          htmlFor="agent-question"
+          className="type-label text-muted-foreground"
         >
-          {SUGGESTIONS.map(({ icon: Icon, label, question }, index) => (
-            <li
-              key={label}
-              className={cn(
-                "shrink-0",
-                // In the hero's narrow column on laptops, four chips wrap to
-                // a second row. The last one, the code, is also in the header.
-                index === SUGGESTIONS.length - 1 && "lg:max-[90rem]:hidden"
-              )}
-            >
+          Ask my agent. It answers, then shows you around.
+        </label>
+        <KbdGroup className="hidden gap-0.5 in-[.os-macos_&]:flex">
+          <Kbd className="size-5 min-w-auto text-xs">⌘</Kbd>
+          <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
+        </KbdGroup>
+        <KbdGroup className="hidden gap-0.5 not-[.os-macos_&]:flex">
+          <Kbd className="h-5 text-xs">Ctrl</Kbd>
+          <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
+        </KbdGroup>
+      </div>
+
+      <div className="mt-2.5 flex h-13 items-center gap-2.5 rounded-[10px] border border-input bg-card pr-1.5 pl-2.5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
+        <AgentMark className="size-8" />
+        <input
+          id="agent-question"
+          value={value}
+          onChange={(event) => setValue(event.target.value)}
+          maxLength={200}
+          autoComplete="off"
+          placeholder="Ask about Rutwik’s work…"
+          className="h-11 min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        <button
+          type="submit"
+          aria-label="Ask"
+          aria-disabled={!canSend}
+          className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-[8px] transition-[background-color,color,scale] duration-150 ease-out active:scale-95 aria-disabled:cursor-not-allowed",
+            canSend
+              ? "bg-brand text-brand-foreground"
+              : "bg-paper-3 text-muted-foreground"
+          )}
+        >
+          <ArrowUpIcon className="size-4.5" aria-hidden />
+        </button>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+        <span>e.g.</span>
+        <button
+          type="button"
+          onClick={() => ask(EXAMPLE)}
+          className="min-h-9 text-left text-ink-2 underline decoration-rule-2 underline-offset-4 hover:text-foreground hover:decoration-brand-2"
+        >
+          {EXAMPLE}
+        </button>
+        <Popover open={isMoreOpen} onOpenChange={setIsMoreOpen}>
+          <PopoverTrigger
+            className="flex min-h-9 items-center gap-1 hover:text-foreground"
+            type="button"
+          >
+            More questions
+            <ChevronDownIcon className="size-3.5" aria-hidden />
+          </PopoverTrigger>
+          <PopoverContent align="start" className="w-64 gap-0 p-1">
+            {MORE_QUESTIONS.map((question) => (
               <button
+                key={question}
                 type="button"
-                onClick={() => ask(question)}
-                className="group flex h-8 items-center gap-1.5 rounded-full border border-rule-2 px-2.5 text-sm whitespace-nowrap text-muted-foreground lowercase transition-colors duration-150 hover:bg-paper-3 hover:text-foreground"
+                onClick={() => {
+                  setIsMoreOpen(false)
+                  ask(question)
+                }}
+                className="rounded-md px-3 py-2 text-left text-sm hover:bg-paper-2"
               >
-                <Icon className="size-3.5" aria-hidden />
-                {label}
+                {question}
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </PopoverContent>
+        </Popover>
       </div>
     </form>
   )
-}
-
-/**
- * Types each phrase out, waits, deletes it, and moves to the next. Holds
- * still while paused, or when the visitor prefers less motion.
- */
-function useTypewriter(phrases: string[], isRunning: boolean) {
-  // Start with the first phrase in full, so the first paint has a complete
-  // example and the server and browser render the same text.
-  const [state, setState] = useState({
-    index: 0,
-    length: phrases[0].length,
-    deleting: false,
-  })
-
-  useEffect(() => {
-    if (!isRunning) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-
-    const phrase = phrases[state.index]
-    const isTyped = state.length === phrase.length
-    const delay = state.deleting ? 18 : isTyped ? 2200 : 34 + Math.random() * 40
-
-    const timer = setTimeout(() => {
-      setState((current) => {
-        if (current.deleting) {
-          return current.length > 0
-            ? { ...current, length: current.length - 1 }
-            : {
-                index: (current.index + 1) % phrases.length,
-                length: 0,
-                deleting: false,
-              }
-        }
-        return current.length < phrase.length
-          ? { ...current, length: current.length + 1 }
-          : { ...current, deleting: true }
-      })
-    }, delay)
-    return () => clearTimeout(timer)
-  }, [isRunning, phrases, state])
-
-  return phrases[state.index].slice(0, state.length)
 }

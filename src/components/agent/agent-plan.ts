@@ -25,6 +25,8 @@ export type AgentStep =
   | { kind: "scroll"; target: string; label: string }
   | { kind: "point"; target: string; label: string }
   | { kind: "click"; target: string; label: string }
+  /** Puts the cursor in a form field, such as the brief's first field. */
+  | { kind: "focus"; target: string; label: string }
   | { kind: "xray"; label: string }
   | { kind: "theme"; label: string }
   | { kind: "navigate"; href: "/play"; label: string }
@@ -240,13 +242,13 @@ function startBrief(): AgentPlan {
     steps: [
       scrollTo("contact", "Let's work together"),
       {
-        kind: "click",
+        kind: "focus",
         target: AGENT_TARGET.hire,
-        label: "Open the project brief",
+        label: "Start the project brief",
       },
     ],
     answer:
-      "He is open to freelance projects, contracts and full-time roles. I opened the project brief: your name, your email and a few lines, and it goes straight to his inbox.",
+      "He is open to freelance projects, contracts and full-time roles. The project brief is ready below, with your cursor in the first field: your name, your email and a few lines, and it goes straight to his inbox.",
   }
 }
 

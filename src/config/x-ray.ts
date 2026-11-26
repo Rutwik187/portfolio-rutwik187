@@ -5,12 +5,12 @@
  */
 export const X_RAY_SECTIONS = {
   hero: {
-    component: "ProfileHeader",
-    file: "src/features/portfolio/components/profile-header.tsx",
+    component: "ReviewSeam",
+    file: "src/features/portfolio/components/review-line/review-seam.tsx",
   },
   work: {
-    component: "WorkList",
-    file: "src/features/portfolio/components/work/work-list.tsx",
+    component: "CaseOpener",
+    file: "src/features/portfolio/components/work/case-opener.tsx",
   },
   about: {
     component: "Hello",

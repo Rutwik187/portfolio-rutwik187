@@ -25,7 +25,7 @@ export function HeroFieldIndex({ className }: { className?: string }) {
       role="group"
       aria-label="What I build"
       className={cn(
-        "flex flex-wrap gap-x-6 gap-y-2 font-mono text-[0.8125rem] lowercase",
+        "flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.8125rem] lowercase sm:gap-x-6",
         className
       )}
     >

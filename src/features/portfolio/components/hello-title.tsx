@@ -7,6 +7,10 @@ import { InlineScript } from "@/components/inline-script"
 const ID = "about"
 const SSR_TEXT = "Hello there"
 
+/**
+ * नमस्कार in reviewer's ink, then the visitor's local greeting in the
+ * display face. The section's real heading is the h2 beside it.
+ */
 export function HelloTitle() {
   // Server renders a neutral greeting; the client snapshot resolves the viewer's local
   // greeting, which also covers client-side navigation (no inline script).
@@ -18,15 +22,20 @@ export function HelloTitle() {
 
   return (
     <>
-      <p
-        className="font-display text-display-s tracking-display lowercase"
-        aria-hidden
-      >
-        <span lang="mr">नमस्कार</span>,{" "}
-        <span id={`${ID}-greeting`} suppressHydrationWarning>
-          {greeting}
-        </span>
-      </p>
+      <div aria-hidden>
+        <p
+          lang="mr"
+          className="-ml-1 -rotate-2 ink text-[clamp(2.25rem,1.8rem+1.6vw,3.25rem)] leading-[1.35]"
+        >
+          नमस्कार
+        </p>
+        <p className="mt-1 type-display text-display">
+          <span id={`${ID}-greeting`} suppressHydrationWarning>
+            {greeting}
+          </span>
+          .
+        </p>
+      </div>
 
       <InlineScript html={getInlineScript(`${ID}-greeting`)} />
     </>

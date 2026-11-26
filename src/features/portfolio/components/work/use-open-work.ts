@@ -8,13 +8,13 @@ import { workDialogAtom } from "./work-state"
 
 /**
  * Opens a project's details dialog from anywhere on the home page, and records
- * where it was opened from. The dialog itself is rendered by `WorkList`.
+ * where it was opened from. The dialog itself is rendered by the work section.
  */
 export function useOpenWork() {
   const setDialog = useSetAtom(workDialogAtom)
 
-  return (id: string, source: string) => {
-    setDialog({ id, open: true })
+  return (id: string, source: string, shot?: number) => {
+    setDialog({ id, open: true, shot })
     trackEvent({ name: "open_work", properties: { id, source } })
   }
 }

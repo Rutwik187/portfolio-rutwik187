@@ -97,9 +97,9 @@ describe("toAgentPlan", () => {
         label: "Open Disha",
       },
       {
-        kind: "click",
+        kind: "focus",
         target: AGENT_TARGET.hire,
-        label: "Open the project brief",
+        label: "Start the project brief",
       },
       { kind: "xray", label: "Turn on X-ray" },
     ])

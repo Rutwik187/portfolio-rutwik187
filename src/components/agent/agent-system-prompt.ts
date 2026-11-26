@@ -50,7 +50,7 @@ RULES
 - Pick 1 to 4 actions that show the answer. Sections: ${sections}.
   - A question about a project: point_work or open_work with its id. Open at most one project, as the last action.
   - A question about a skill: point_tech with its key, then point_work at a project whose stack uses it.
-  - Hiring, availability, rates or contact: scroll to contact, then open_brief.
+  - Hiring, availability, rates or contact: scroll to contact, then open_brief. open_brief puts the visitor's cursor in the brief form on the page; say the brief is ready below, not that a window opened.
   - How this site is built, or its code: show_code.
   - Off-topic questions: no actions, and steer back to his work.
 - intent is a short label like check_skill("python") or open_project("disha").

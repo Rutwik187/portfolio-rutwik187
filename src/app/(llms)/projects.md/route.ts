@@ -24,6 +24,9 @@ const featured = WORK.map((item) => {
   return `### ${item.title} (${item.client}, ${item.year})
 
 ${item.description}
+
+Brief: ${item.brief}
+Checkpoint: ${item.checkpoint.label}. ${item.highlights[item.checkpoint.highlight]}
 ${role}
 Links: ${links}
 

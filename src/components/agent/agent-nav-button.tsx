@@ -33,16 +33,19 @@ export function AgentNavButton() {
         trackEvent({ name: "open_agent_chat", properties: { method: "nav" } })
         if (pathname !== "/") router.push("/")
       }}
-      className="flex h-8 items-center gap-1.5 pr-0.5 text-sm font-medium text-foreground"
+      className="flex h-16 w-full items-center justify-center gap-1.5 text-sm font-medium text-foreground"
     >
       <span className="relative flex size-4 items-center justify-center">
         <SparklesIcon
-          className={cn("size-4 text-brand-strong", isBusy && "animate-pulse")}
+          className={cn(
+            "size-4 text-brand-strong",
+            isBusy && "motion-safe:animate-pulse"
+          )}
           aria-hidden
         />
         {isBusy && (
           <span
-            className="absolute -inset-1 animate-spin rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent"
+            className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin"
             aria-hidden
           />
         )}

@@ -12,39 +12,40 @@ const BUILD_YEAR = new Date(
   process.env.BUILD_TIMESTAMP ?? Date.now()
 ).getFullYear()
 
+const LINK =
+  "underline decoration-rule-2 underline-offset-4 hover:decoration-brand-2"
+
+/** The colophon. A plain rule above it; no seam, nothing to check here. */
 export function SiteFooter() {
   return (
-    <footer className="mt-24 max-w-screen overflow-x-clip border-t border-rule bg-paper-2 pb-[calc(var(--fade-bottom-height)+env(safe-area-inset-bottom,0))] sm:pb-12 lg:mt-36 lg:pb-16">
-      <div className="page-container grid gap-y-10 pt-14 lg:grid-cols-12 lg:gap-x-(--gap-columns) lg:pt-20">
-        <div className="flex items-center gap-3 lg:col-span-4">
-          <RutwikMark className="size-8" />
-          <p className="font-display text-title tracking-display lowercase">
-            {USER.displayName}
-          </p>
+    <footer className="mt-24 max-w-screen overflow-x-clip border-t border-rule pb-[calc(5rem+env(safe-area-inset-bottom,0))] lg:mt-36 lg:pb-14">
+      <div className="page-container grid gap-y-8 pt-12 md:grid-cols-8 md:gap-x-(--gap-columns) lg:grid-cols-12 lg:pt-16">
+        <div className="flex items-start gap-3 md:col-span-8 lg:col-span-5">
+          <RutwikMark className="size-8 shrink-0" />
+          <div>
+            <p className="type-display text-title">{USER.displayName}</p>
+            <p className="mt-1 max-w-[44ch] text-[0.9375rem] text-pretty text-muted-foreground">
+              Designed and built in Pune, on cutting chai. © {BUILD_YEAR}.
+              Started from{" "}
+              <a
+                className={`text-foreground ${LINK}`}
+                href={TEMPLATE_CREDIT.url}
+                target="_blank"
+                rel="noopener"
+              >
+                {TEMPLATE_CREDIT.name}
+              </a>{" "}
+              (MIT).
+            </p>
+          </div>
         </div>
 
-        <p className="max-w-[52ch] text-[0.9375rem] text-pretty text-muted-foreground lg:col-span-5">
-          Designed and built in Pune, India. Fuelled by cutting chai and the
-          occasional{" "}
-          <code className="font-mono text-foreground">git push --force</code>. ©{" "}
-          {BUILD_YEAR} {USER.displayName}. Started from{" "}
-          <a
-            className="text-foreground underline decoration-rule-2 underline-offset-4 hover:decoration-brand"
-            href={TEMPLATE_CREDIT.url}
-            target="_blank"
-            rel="noopener"
-          >
-            {TEMPLATE_CREDIT.name}
-          </a>{" "}
-          (MIT).
-        </p>
-
-        <nav aria-label="Footer" className="lg:col-span-3">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] lg:justify-end">
+        <nav aria-label="Footer" className="md:col-span-8 lg:col-span-7">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-[0.9375rem] lg:justify-end">
             {SOCIAL_LINKS.map((link) => (
               <li key={link.name}>
                 <a
-                  className="underline decoration-rule-2 underline-offset-4 hover:decoration-brand"
+                  className={LINK}
                   href={link.href}
                   target="_blank"
                   rel="noopener"
@@ -54,27 +55,21 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <Link
-                className="underline decoration-rule-2 underline-offset-4 hover:decoration-brand"
-                href="/play"
-              >
+              <Link className={LINK} href="/play">
                 Snake
               </Link>
             </li>
             <li>
-              <a
-                className="underline decoration-rule-2 underline-offset-4 hover:decoration-brand"
-                href="/llms.txt"
-                target="_blank"
-              >
-                llms.txt
+              <a className={LINK} href="/llms.txt" target="_blank">
+                <span className="text-muted-foreground">For agents: </span>
+                /llms.txt
               </a>
             </li>
           </ul>
         </nav>
 
         <p
-          className="flex items-center gap-1 text-sm text-muted-foreground lg:col-span-12"
+          className="flex flex-wrap items-center gap-1 border-t border-rule pt-6 type-label text-muted-foreground md:col-span-8 lg:col-span-12"
           title="Try it on a keyboard"
           aria-label="Hint: type the Konami code"
         >

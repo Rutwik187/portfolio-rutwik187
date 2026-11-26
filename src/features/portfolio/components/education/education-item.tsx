@@ -15,22 +15,20 @@ export function EducationItem({ item }: { item: Education }) {
   const { start, end } = item.period
 
   return (
-    <>
-      <h4 className="font-display text-title tracking-display lowercase lg:col-span-4">
-        {item.school}
-      </h4>
+    <div>
+      <h4 className="type-display text-title">{item.school}</h4>
 
       <Collapsible
-        className="lg:col-span-8"
+        className="mt-6"
         defaultOpen={item.isExpanded}
         disabled={!item.description}
       >
         <CollapsibleTrigger className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-disabled:cursor-default">
-          <span className="text-lg font-medium text-balance">
+          <span className="text-lg font-semibold text-balance">
             {item.degree ?? item.fieldOfStudy}
           </span>
 
-          <span className="flex items-center gap-3 text-muted-foreground">
+          <span className="flex items-center gap-3 type-label text-muted-foreground">
             <span className="tabular-nums">
               {start} to {end ?? "now"}
             </span>
@@ -64,6 +62,6 @@ export function EducationItem({ item }: { item: Education }) {
           </ul>
         )}
       </Collapsible>
-    </>
+    </div>
   )
 }

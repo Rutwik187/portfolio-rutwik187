@@ -1,26 +1,7 @@
-/* Hallmark · shape: Marquee Hero (draw d6f95a) · genre: atmospheric · theme: Lumen (deal 1/3, seed freelance-full-stack-developer-4365·41bd5e7a·2026-11-12·r0) · redesign: full · job: hire · modes: light+dark (lumen: night, and the day drop with saffron for indigo)
- * hero: split, the words left and the live field with the agent right (/) · nav: a sticky bar, with the availability line as a strip under the hero · footer: colophon block · imagery: the product (real captures of the six client products) · signature: the live agent and the particle field in the hero, each form one thing Rutwik builds
- * axes: dark/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · hero-review: none run, settled in build · finish-review: subagent · fix · 8 findings · 8 resolved · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a type-led hero could front any developer; the agent answering from this portfolio and the hub's real pipeline are what only this page has */
-/* Hallmark · waive 44a · the hero's words rest at the base of the left column on purpose, level with the agent prompt at the foot of the right column */
-/* Hallmark · waive 82 · the GitHub graph's squares take five colours by daily count · it is a chart of a real year of commits, each mark a value, not a tally */
-/* Hallmark · dismissed F18 · the "slots" it measured are shadcn's data-slot attributes on a dialog header and a separator, not Hallmark picture slots */
-/* Hallmark · dismissed 77 · the page has eight sections (hero, work, stack, roles, about, projects, contact, footer); each sits inside an X-ray wrapper, so the count saw two */
-/* Hallmark · answered F20 · the frontend row wraps React to Redux five and one at 1440, a list of tools that keeps its true count */
-/* Hallmark · waive 49b · the head "the tools behind the work" wraps to two lines at 320px only · it is the section's display head, linked to its own anchor, not a nav or footer link */
-/* Hallmark · waive 39b · the 32px chips sit inside the agent panel beside a 48px input · they are app controls for the agent, not marketing actions */
-/* Hallmark · dropped the Kalam handwriting face · the नमस्कार greeting is now the about band's head in the display face, its Devanagari in the system serif */
-/* Hallmark · dropped the hero's flip sentences, the PNQ badge and the presence dot on the avatar · 58 caps the hero at a head, one sentence and its actions; 63 names the decorative dot */
-/* Hallmark · dropped the availability pill with its pulsing dot · the same words now run once, as a linked strip under the hero */
-/* Hallmark · dropped {SOCIAL.linkedin.href}, the hero's GitHub and LinkedIn icons · every profile is linked, with UTM tags, from the contact section's Elsewhere row, and again in the footer */
-/* Hallmark · dropped #clients, the "Shipped for" strip · every client name now sits in the client column of the work index, one click from its project */
-/* Hallmark · dropped onPointerEnter, onPointerLeave, onPointerMove · the handlers drove a cursor-following preview, which craft.md refuses; the cover now holds still in a pane beside the index */
-/* Hallmark · dropped the terminal's drawn title bar (traffic lights, "rutwik@pune: ~", "zsh") and the phone frames' drawn status bar ("9:41") · 47a names drawn OS chrome; the shell and the captures stay */
-/* Hallmark · dropped the brief preview's till-receipt dress (torn edge, rotation, "thank you, come again") · 47c names a physical object faked in CSS; every field of the brief stays */
-/* Hallmark · reworded "I build web apps, mobile apps and AI agents that people actually use." to "messy ideas in. shipped products out." · 58 names the hero; the new head is the about line "I turn messy ideas into products people actually use" */
-/* Hallmark · reworded "Rutwik Shinde" as the h1 to a byline beside the portrait · the head of a Marquee hero is the statement */
-/* Hallmark · reworded "Experience" to "Roles since 2022" and "Stack" to "The tools behind the work" · craft.md § 6: a head says what the visitor will see, never a category label */
-/* Hallmark · reworded "Selected work (6)" to "Six products for six clients", "More projects (9)" to "9 more builds", "Education" to "A CGPA above 9 at RSCOE" and "Let's work together" to "Have a product to build, or a role to fill?" · craft.md § 6 swap test, from facts already on the page */
+/* Hallmark · concept: "The checkpoint" (.design-debate/final-opus.md, rulings in DECISION.md) · redesign: full · job: hire · modes: light+dark (warm paper; dark is the same notebook under a desk lamp)
+ * hero: name first, then the Knowledge Hub review line: a saffron seam crosses one real anonymised sentence, with the cited answer beside it · work: six case openers, each with request, checkpoint seam and shipped evidence · footer: colophon
+ * type: Archivo (variable, width axis) for display, Geist for body, Geist Mono for labels, Kalam only as reviewer's ink · accent: saffron for fills, a deeper saffron line for the seam, ballpoint blue for the human hand
+ * the seam marks a real checkpoint only: the hero, the six cases, the pipeline's human review step, and the contact form. Everything else uses a plain 1px rule. */
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 @import "tw-animate-css";
@@ -31,6 +12,12 @@
 @plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant pointer-fine {
+  @media (pointer: fine) {
+    @slot;
+  }
+}
 
 @custom-variant supports-timeline-scroll {
   @supports (animation-timeline: scroll()) {
@@ -94,6 +81,9 @@
   --color-ink-2: var(--ink-2);
   --color-rule: var(--rule);
   --color-rule-2: var(--rule-2);
+  --color-muted-ink: var(--muted-ink);
+  --color-ballpoint: var(--ballpoint);
+  --color-ruled: var(--ruled);
 
   --font-mono--font-feature-settings: "ss01", "zero";
 
@@ -182,22 +172,35 @@
 }
 
 @theme {
-  /* Type roles at 1440: marquee 144, display 84, display-s 60, title 25, lead 21. */
-  --text-marquee: clamp(3.5rem, 9vw + 0.5rem, 9rem);
-  --text-marquee--line-height: 0.92;
-  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  /* Wide desktops: the grid moves to 16 columns. */
+  --breakpoint-3xl: 120rem;
+
+  /*
+   * Type roles at 360 / 768 / 1440 / 1920: marquee (the name) 50/66/93/112,
+   * display (h2) 32/41/56/66, display-s (h3) 24/28/36/40.
+   */
+  --text-marquee: clamp(3rem, 2.2rem + 4vw, 7.5rem);
+  --text-marquee--line-height: 0.9;
+  --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
   --text-display--line-height: 0.98;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
-  --text-display-s--line-height: 1;
+  --text-display-s: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
+  --text-display-s--line-height: 1.05;
   --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
   --text-title--line-height: 1.2;
   --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --text-lead--line-height: 1.45;
+  --text-figure: clamp(4rem, 3rem + 5vw, 9rem);
+  --text-figure--line-height: 0.85;
+  --text-hand: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-hand--line-height: 1.15;
+  --text-seam: 0.8125rem;
+  --text-seam--line-height: 1.3;
 
-  --tracking-display: -0.015em;
+  --tracking-display: -0.025em;
+  --tracking-marquee: -0.035em;
 
   /* One lifted surface: the floating chat and dialogs, never a glow. */
-  --shadow-card: 0 28px 64px -30px oklch(0.04 0.02 290 / 0.55);
+  --shadow-card: 0 28px 64px -30px oklch(0.1 0.02 60 / 0.45);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -265,6 +268,136 @@
 }
 
 /*
+ * Display type. Archivo's width axis follows the screen: condensed on phones,
+ * normal on laptops, a little wide on big desktops, so a two-word name fills
+ * each frame without changing its size scale.
+ */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 760;
+  letter-spacing: var(--tracking-display);
+  font-stretch: 78%;
+  font-optical-sizing: auto;
+
+  @media (min-width: 40rem) {
+    font-stretch: 90%;
+  }
+  @media (min-width: 64rem) {
+    font-stretch: 100%;
+  }
+  @media (min-width: 120rem) {
+    font-stretch: 112%;
+  }
+}
+
+@utility type-marquee {
+  font-family: var(--font-display);
+  font-size: var(--text-marquee);
+  line-height: var(--text-marquee--line-height);
+  font-weight: 820;
+  letter-spacing: var(--tracking-marquee);
+  font-stretch: 78%;
+
+  @media (min-width: 40rem) {
+    font-stretch: 90%;
+  }
+  @media (min-width: 64rem) {
+    font-stretch: 100%;
+  }
+  @media (min-width: 120rem) {
+    font-stretch: 112%;
+  }
+}
+
+/* Small mono labels: seam tabs, proof captions, metadata. */
+@utility type-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-seam);
+  line-height: var(--text-seam--line-height);
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+
+/*
+ * Ruled paper, for the request side only: what a person brings. Text set on
+ * it uses the same 28px line height, so it sits on the lines.
+ */
+@utility ruled {
+  background-color: var(--paper-2);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--ruled-pitch) - 1px),
+    var(--ruled) calc(var(--ruled-pitch) - 1px),
+    var(--ruled) var(--ruled-pitch)
+  );
+  background-position: 0 var(--ruled-offset, 0px);
+}
+
+/* Reviewer's ink: the human hand in the loop. Never under 20px. */
+@utility ink {
+  font-family: var(--font-handwritten);
+  font-size: var(--text-hand);
+  line-height: var(--text-hand--line-height);
+  color: var(--ballpoint);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/*
+ * A thin line drawn on when it scrolls into view. Content beside it is never
+ * hidden; without scroll timelines, or with less motion, it is drawn at once.
+ */
+@utility draw-y {
+  transform-origin: top;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: draw-y both linear;
+      animation-timeline: view();
+      animation-range: entry 10% entry 60%;
+    }
+  }
+}
+
+/* In forced colours, the seam and its tabs keep a visible system colour. */
+@media (forced-colors: active) {
+  .bg-brand-2,
+  .bg-brand {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}
+
+/* Doodles draw themselves once, as they scroll into view. */
+.doodle > * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .doodle > * {
+      animation: draw-stroke both linear;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/*
  * X-ray mode: a section's source code shows only inside a circle. The
  * controller sets the radius on <html> and the centre on each overlay.
  */
@@ -323,20 +456,22 @@
 
 :root {
   /*
-   * Lumen, day. Bone paper with a cool violet tint, violet-black ink, and
-   * saffron (the flag's #FF9933) as the one signal. Every neutral carries a
-   * little of the 290 hue, so nothing on the page is a stock grey.
+   * Day: warm paper and graphite ink, like a printed proof. Saffron (the
+   * flag's #FF9933) fills the actions; a deeper saffron draws the seam;
+   * ballpoint blue is the reviewer's hand. Neutrals sit at hue 60 to 85.
    */
-  --paper: oklch(0.97 0.008 290);
-  --paper-2: oklch(0.945 0.01 290);
-  --paper-3: oklch(0.92 0.012 290);
-  --ink: oklch(0.19 0.02 290);
-  --ink-2: oklch(0.34 0.02 290);
-  --muted-ink: oklch(0.47 0.02 290);
-  --rule: oklch(0.885 0.012 290);
-  --rule-2: oklch(0.8 0.016 290);
+  --paper: oklch(0.975 0.006 85);
+  --paper-2: oklch(0.952 0.009 85);
+  --paper-3: oklch(0.92 0.012 85);
+  --ink: oklch(0.2 0.01 60);
+  --ink-2: oklch(0.36 0.01 60);
+  --muted-ink: oklch(0.47 0.012 65);
+  --rule: oklch(0.885 0.01 80);
+  --rule-2: oklch(0.8 0.014 75);
   --saffron: oklch(0.774 0.163 60.3);
   --saffron-ink: oklch(0.5 0.13 50);
+  --ballpoint: oklch(0.45 0.17 262);
+  --ruled: oklch(0.88 0.035 235);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -346,9 +481,9 @@
   --secondary-foreground: var(--ink);
   --muted: var(--paper-2);
   --muted-foreground: var(--muted-ink);
-  --card: oklch(0.985 0.004 290);
+  --card: oklch(0.988 0.004 85);
   --card-foreground: var(--ink);
-  --popover: oklch(0.985 0.004 290);
+  --popover: oklch(0.988 0.004 85);
   --popover-foreground: var(--ink);
   --accent: var(--paper-2);
   --accent-muted: color-mix(in oklab, var(--paper-2) 60%, transparent);
@@ -356,8 +491,8 @@
   --border: var(--rule);
   --line: var(--rule);
   /* Field edges stay at 3:1 against the paper. */
-  --input: oklch(0.62 0.02 290);
-  --ring: oklch(0.58 0.15 55);
+  --input: oklch(0.62 0.015 70);
+  --ring: oklch(0.5 0.13 50);
   --info: oklch(0.52 0.12 250);
   --success: oklch(0.52 0.13 155);
   --destructive: oklch(0.55 0.19 27);
@@ -366,17 +501,18 @@
   --brand: var(--saffron);
   --brand-strong: var(--saffron-ink);
   --brand-foreground: var(--ink);
-  --brand-2: oklch(0.68 0.15 45);
+  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
+  --brand-2: oklch(0.62 0.17 50);
 
   --surface: var(--paper-2);
   --surface-foreground: var(--ink);
 
   --code: var(--background);
   --code-foreground: var(--foreground);
-  --code-number: oklch(0.24 0.012 290 / 0.35);
+  --code-number: oklch(0.24 0.01 60 / 0.35);
   --code-highlight: oklch(0.774 0.163 60.3 / 0.1);
 
-  --selection: oklch(0.774 0.163 60.3 / 0.3);
+  --selection: oklch(0.774 0.163 60.3 / 0.28);
   --selection-foreground: var(--ink);
 
   --sidebar: var(--paper);
@@ -407,11 +543,11 @@
     1 100%
   );
 
-  --chart-1: oklch(0.32 0.012 290);
-  --chart-2: oklch(0.41 0.012 290);
-  --chart-3: oklch(0.54 0.012 290);
-  --chart-4: oklch(0.71 0.01 290);
-  --chart-5: oklch(0.89 0.008 290);
+  --chart-1: oklch(0.32 0.008 70);
+  --chart-2: oklch(0.41 0.008 70);
+  --chart-3: oklch(0.54 0.008 70);
+  --chart-4: oklch(0.71 0.008 70);
+  --chart-5: oklch(0.89 0.008 70);
   --chart-background: var(--card);
   --chart-foreground: var(--ink);
   --chart-foreground-muted: var(--muted-ink);
@@ -425,35 +561,38 @@
   --chart-marker-background: var(--paper-2);
   --chart-marker-border: var(--rule-2);
   --chart-marker-foreground: var(--ink-2);
-  --chart-ring-background: oklch(0.9 0.01 290 / 0.25);
+  --chart-ring-background: oklch(0.9 0.01 80 / 0.25);
   --chart-label: var(--muted-ink);
 
-  /* Lumen, night. The .dark block below points its roles at these. */
-  --night-paper: oklch(0.135 0.022 290);
-  --night-paper-2: oklch(0.165 0.024 290);
-  --night-paper-3: oklch(0.2 0.026 290);
-  --night-ink: oklch(0.96 0.008 300);
-  --night-ink-2: oklch(0.85 0.014 298);
-  --night-muted-ink: oklch(0.7 0.022 295);
-  --night-rule: oklch(0.27 0.026 290);
-  --night-rule-2: oklch(0.36 0.03 292);
-  --night-saffron: oklch(0.8 0.15 62);
+  /* Night: the same notebook under a desk lamp. The .dark block uses these. */
+  --night-paper: oklch(0.17 0.008 70);
+  --night-paper-2: oklch(0.205 0.009 70);
+  --night-paper-3: oklch(0.245 0.01 70);
+  --night-ink: oklch(0.95 0.008 85);
+  --night-ink-2: oklch(0.84 0.01 85);
+  --night-muted-ink: oklch(0.72 0.012 80);
+  --night-rule: oklch(0.29 0.009 70);
+  --night-rule-2: oklch(0.37 0.012 70);
+  --night-saffron: oklch(0.78 0.16 62);
   --night-saffron-ink: oklch(0.8 0.15 62);
-  --night-input: oklch(0.5 0.03 292);
+  --night-ballpoint: oklch(0.76 0.11 255);
+  --night-ruled: oklch(0.27 0.025 245);
+  --night-input: oklch(0.5 0.015 70);
+  --night-ring: oklch(0.86 0.11 75);
   --night-info: oklch(0.74 0.11 250);
   --night-success: oklch(0.8 0.13 155);
   --night-destructive: oklch(0.7 0.16 27);
-  --night-brand-foreground: oklch(0.15 0.025 290);
-  --night-brand-2: oklch(0.72 0.14 50);
-  --night-code-number: oklch(0.5 0.02 290);
-  --night-code-highlight: oklch(0.8 0.15 62 / 0.08);
-  --night-selection: oklch(0.8 0.15 62 / 0.3);
-  --night-chart-1: oklch(0.96 0.008 300);
-  --night-chart-2: oklch(0.73 0.016 295);
-  --night-chart-3: oklch(0.51 0.02 292);
-  --night-chart-4: oklch(0.39 0.024 290);
-  --night-chart-5: oklch(0.32 0.024 290);
-  --night-chart-ring-background: oklch(0.35 0.02 290 / 0.25);
+  --night-brand-foreground: oklch(0.17 0.02 60);
+  --night-brand-2: oklch(0.78 0.16 62);
+  --night-code-number: oklch(0.5 0.012 70);
+  --night-code-highlight: oklch(0.78 0.16 62 / 0.08);
+  --night-selection: oklch(0.78 0.16 62 / 0.3);
+  --night-chart-1: oklch(0.95 0.01 75);
+  --night-chart-2: oklch(0.73 0.01 75);
+  --night-chart-3: oklch(0.51 0.01 75);
+  --night-chart-4: oklch(0.39 0.01 75);
+  --night-chart-5: oklch(0.32 0.01 75);
+  --night-chart-ring-background: oklch(0.35 0.01 70 / 0.25);
 
   /* The highlighter behind a marked phrase in long text. */
   --highlight: oklch(0.86 0.17 95);
@@ -466,26 +605,58 @@
   --gutter: 64px;
   --gap-columns: 32px;
 
+  /* Ruled paper: the line pitch, so text set on it sits on the lines. */
+  --ruled-pitch: 28px;
+
   /* Layout */
-  --header-height: --spacing(16);
+  --header-height: --spacing(14);
   --fade-bottom-height: --spacing(24);
 }
 
-@media (max-width: 60rem) {
+@media (max-width: 79.99rem) {
   :root {
-    --gutter: 24px;
+    --gutter: 48px;
   }
 }
 
-@media (max-width: 40rem) {
+@media (max-width: 63.99rem) {
+  :root {
+    --gutter: 24px;
+    --gap-columns: 24px;
+  }
+}
+
+@media (max-width: 39.99rem) {
   :root {
     --gutter: 16px;
     --gap-columns: 16px;
   }
 }
 
+@media (min-width: 120rem) {
+  :root {
+    --container: 1808px;
+    --gutter: 64px;
+    --gap-columns: 40px;
+  }
+}
+
+/*
+ * Very wide monitors (2560px and up) read from further away: the whole rem
+ * scale steps up by an eighth and the frame widens, so the page fills the
+ * screen at the same proportions instead of floating in a band of paper.
+ */
+@media (min-width: 160rem) {
+  :root {
+    font-size: 112.5%;
+    --container: 2240px;
+    --gutter: 96px;
+    --gap-columns: 48px;
+  }
+}
+
 .dark {
-  /* Lumen, night: violet-black ground, near-white ink, the same saffron. */
+  /* Night: graphite paper, faint blue rules, gel-pen blue ink. */
   --paper: var(--night-paper);
   --paper-2: var(--night-paper-2);
   --paper-3: var(--night-paper-3);
@@ -496,6 +667,8 @@
   --rule-2: var(--night-rule-2);
   --saffron: var(--night-saffron);
   --saffron-ink: var(--night-saffron-ink);
+  --ballpoint: var(--night-ballpoint);
+  --ruled: var(--night-ruled);
 
   --card: var(--paper-2);
   --popover: var(--paper-2);
@@ -503,7 +676,7 @@
   --accent: var(--paper-3);
   --accent-muted: color-mix(in oklab, var(--paper-3) 50%, transparent);
   --input: var(--night-input);
-  --ring: var(--saffron);
+  --ring: var(--night-ring);
   --info: var(--night-info);
   --success: var(--night-success);
   --destructive: var(--night-destructive);
@@ -532,6 +705,12 @@
     @apply border-border outline-ring/50;
   }
 
+  @media (min-width: 64rem) {
+    body {
+      font-size: 1.0625rem;
+    }
+  }
+
   ::selection {
     @apply bg-selection text-selection-foreground;
   }
@@ -543,6 +722,8 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     caret-color: var(--brand);
@@ -666,6 +847,149 @@
     width: var(--fade-width, 5rem);
     height: var(--fade-height, 2.25rem);
     background: var(--fade-background, var(--fade-linear-gradient));
+  }
+
+  /*
+   * The review line's tokens. See review-token.tsx. The circle and the tick
+   * are drawn with stroke-dashoffset, so they look written, not stamped. Both
+   * sit on the word itself, so the ink never runs into the next word.
+   */
+  .review-token {
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .review-raw,
+  .review-reviewed,
+  .review-word {
+    position: relative;
+  }
+
+  .review-circle {
+    position: absolute;
+    top: -0.24em;
+    left: -0.4em;
+    width: calc(100% + 0.78em);
+    height: calc(100% + 0.42em);
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--ballpoint);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .review-circle path,
+  .review-tick path {
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* A small tick at the word's top right, clear of the line above. */
+  .review-tick {
+    position: absolute;
+    top: -0.18em;
+    right: -0.6em;
+    width: 0.52em;
+    height: 0.52em;
+    overflow: visible;
+    fill: none;
+    stroke: var(--ballpoint);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  /*
+   * Seam: both values in one cell, so the slot keeps the width of the longer
+   * one. Each value hugs its own text, so the marks fit the word, and a
+   * reviewed word gets a faint wash of ink under it, not the whole slot.
+   */
+  [data-review-mode="seam"] .review-token {
+    display: inline-grid;
+    vertical-align: bottom;
+  }
+  [data-review-mode="seam"] .review-gap {
+    display: none;
+  }
+  [data-review-mode="seam"] .review-raw,
+  [data-review-mode="seam"] .review-reviewed {
+    grid-area: 1 / 1;
+    justify-self: start;
+  }
+  [data-review-mode="seam"] .review-reviewed .review-word::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0.12em -0.12em 0.02em;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--ballpoint) 11%, transparent);
+    border-bottom: 1.5px solid
+      color-mix(in oklab, var(--ballpoint) 55%, transparent);
+  }
+  [data-review-mode="seam"] [data-state="raw"] .review-reviewed,
+  [data-review-mode="seam"] [data-state="reviewed"] .review-raw {
+    visibility: hidden;
+    opacity: 0;
+  }
+  [data-review-mode="seam"] [data-state="raw"] .review-tick path,
+  [data-review-mode="seam"] [data-state="reviewed"] .review-circle path {
+    stroke-dashoffset: 1;
+  }
+
+  /* Outside the seam, the tick follows the reviewed word only. */
+  [data-review-mode="proof"] .review-tick,
+  [data-review-mode="raw"] .review-tick,
+  [data-review-mode="reviewed"] .review-tick {
+    display: none;
+  }
+
+  /* Proof: the raw words struck through in ink, the reviewed words beside. */
+  [data-review-mode="proof"] .review-token {
+    white-space: normal;
+  }
+  [data-review-mode="proof"] .review-raw {
+    color: var(--muted-ink);
+    text-decoration-line: line-through;
+    text-decoration-color: var(--ballpoint);
+    text-decoration-thickness: 2px;
+  }
+  [data-review-mode="proof"] .review-raw .review-trail,
+  [data-review-mode="proof"] .review-circle {
+    display: none;
+  }
+  [data-review-mode="proof"] .review-reviewed .review-word {
+    box-shadow: inset 0 -0.42em 0
+      color-mix(in oklab, var(--ballpoint) 14%, transparent);
+  }
+
+  /* Raw only: what the uploaded document said, every detail circled. */
+  [data-review-mode="raw"] .review-reviewed,
+  [data-review-mode="raw"] .review-gap,
+  [data-review-mode="reviewed"] .review-gap {
+    display: none;
+  }
+  /* Reviewed only: the clean text that gets indexed. */
+  [data-review-mode="reviewed"] .review-raw {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-review-mode="seam"] .review-raw,
+    [data-review-mode="seam"] .review-reviewed {
+      transition:
+        opacity 140ms var(--ease-out),
+        visibility 140ms;
+    }
+    .review-circle path,
+    .review-tick path {
+      transition: stroke-dashoffset 200ms var(--ease-out);
+    }
+    [data-review-mode="proof"] .review-raw {
+      transition: text-decoration-color 220ms;
+    }
   }
 
   .twemoji {

@@ -1,8 +1,8 @@
 "use client"
 
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useAtom, useSetAtom } from "jotai"
-import { ScanEyeIcon, XIcon } from "lucide-react"
+import { RotateCwIcon, ScanEyeIcon, XIcon } from "lucide-react"
 import { animate } from "motion/react"
 import { useHotkeys } from "react-hotkeys-hook"
 
@@ -37,6 +37,11 @@ export function XRayController() {
   const [view, setView] = useAtom(xRayViewAtom)
   const [data, setData] = useAtom(xRayDataAtom)
   const toggle = useXRayToggle()
+  // Each try to load the source has a number; a failure records its number,
+  // so a retry or a fresh opening starts without the old error.
+  const [attempt, setAttempt] = useState(0)
+  const [failedAttempt, setFailedAttempt] = useState<number | null>(null)
+  const loadError = failedAttempt === attempt
 
   const canUseLens = useMediaQuery("(hover: hover) and (pointer: fine)")
   const ringRef = useRef<HTMLDivElement>(null)
@@ -49,27 +54,44 @@ export function XRayController() {
   const isLens = view === "lens" && canUseLens
 
   useHotkeys("x", () => toggle("keyboard"))
-  useHotkeys("escape", () => setPhase("closing"), {
-    enabled: phase === "on",
-  })
+  useHotkeys(
+    "escape",
+    () => {
+      setAttempt((value) => value + 1)
+      setPhase("closing")
+    },
+    {
+      enabled: phase === "on",
+    }
+  )
   useHotkeys(
     "f",
     () => setView((current) => (current === "lens" ? "full" : "lens")),
     { enabled: phase === "on" && canUseLens }
   )
 
-  // Load the source the first time X-ray mode turns on.
+  // Load the source the first time X-ray mode turns on. A failed or malformed
+  // response leaves the page as it was and offers a retry in the status bar.
   useEffect(() => {
     if (phase !== "on" || data) return
     const controller = new AbortController()
     fetch("/x-ray.json", { signal: controller.signal })
-      .then((response) => response.json() as Promise<XRayData>)
-      .then(setData)
+      .then(async (response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const body: unknown = await response.json()
+        if (!isXRayData(body)) throw new Error("Unexpected X-ray data")
+        setData(body)
+      })
       .catch(() => {
-        if (!controller.signal.aborted) setPhase("off")
+        if (!controller.signal.aborted) setFailedAttempt(attempt)
       })
     return () => controller.abort()
-  }, [phase, data, setData, setPhase])
+  }, [phase, data, attempt, setData])
+
+  // With no source loaded there is no lens to shrink, so closing is instant.
+  useEffect(() => {
+    if (phase === "closing" && !data) setPhase("off")
+  }, [phase, data, setPhase])
 
   /** Moves the lens: reads every section's box first, then writes. */
   const sync = useCallback(() => {
@@ -239,12 +261,17 @@ export function XRayController() {
 
       <XRayStatusBar
         data={data}
+        loadError={loadError}
+        onRetry={() => setAttempt((value) => value + 1)}
         view={view}
         canUseLens={canUseLens}
         onToggleView={() =>
           setView((current) => (current === "lens" ? "full" : "lens"))
         }
-        onClose={() => toggle("status_bar")}
+        onClose={() => {
+          setAttempt((value) => value + 1)
+          toggle("status_bar")
+        }}
       />
     </>
   )
@@ -252,24 +279,30 @@ export function XRayController() {
 
 function XRayStatusBar({
   data,
+  loadError,
+  onRetry,
   view,
   canUseLens,
   onToggleView,
   onClose,
 }: {
   data: XRayData | null
+  loadError: boolean
+  onRetry: () => void
   view: "lens" | "full"
   canUseLens: boolean
   onToggleView: () => void
   onClose: () => void
 }) {
-  const builtOn = data
-    ? new Intl.DateTimeFormat("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }).format(new Date(data.builtAt))
-    : null
+  const builtAt = data ? new Date(data.builtAt) : null
+  const builtOn =
+    builtAt && !Number.isNaN(builtAt.getTime())
+      ? new Intl.DateTimeFormat("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }).format(builtAt)
+      : null
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(18)+env(safe-area-inset-bottom,0))] z-50 flex justify-center px-3 sm:bottom-6">
@@ -288,7 +321,7 @@ function XRayStatusBar({
               {Object.keys(data.sections).length} components,{" "}
               {data.totalLines.toLocaleString("en-IN")} lines of TSX
               <span className="max-md:hidden">
-                , built on {builtOn}
+                {builtOn && <>, built on {builtOn}</>}
                 {data.commit && (
                   <>
                     {" "}
@@ -297,10 +330,23 @@ function XRayStatusBar({
                 )}
               </span>
             </>
+          ) : loadError ? (
+            "Couldn’t load the source."
           ) : (
             "reading the source…"
           )}
         </span>
+
+        {loadError && !data && (
+          <button
+            type="button"
+            className="flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 transition-colors hover:bg-accent"
+            onClick={onRetry}
+          >
+            <RotateCwIcon className="size-3.5" aria-hidden />
+            Retry
+          </button>
+        )}
 
         {canUseLens && data && (
           <button
@@ -338,5 +384,23 @@ export function useXRayToggle() {
       trackEvent({ name: "toggle_x_ray", properties: { source } })
     },
     [toggle]
+  )
+}
+
+/** True if a fetched body has the shape X-ray mode reads. */
+function isXRayData(value: unknown): value is XRayData {
+  if (typeof value !== "object" || value === null) return false
+  const data = value as Partial<XRayData>
+  if (typeof data.totalLines !== "number") return false
+  if (typeof data.builtAt !== "string") return false
+  if (typeof data.sections !== "object" || data.sections === null) return false
+  return Object.values(data.sections).every(
+    (source) =>
+      typeof source === "object" &&
+      source !== null &&
+      typeof source.code === "string" &&
+      typeof source.component === "string" &&
+      typeof source.file === "string" &&
+      typeof source.startLine === "number"
   )
 }

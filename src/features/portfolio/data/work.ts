@@ -34,6 +34,8 @@ import hoHeroPhone from "@/assets/work/high-octane/hero-phone.webp"
 import hoHero from "@/assets/work/high-octane/hero.webp"
 import qkhAnonymised from "@/assets/work/knowledge-hub/anonymised.webp"
 import qkhChat from "@/assets/work/knowledge-hub/chat.webp"
+import qkhLibraryPhone from "@/assets/work/knowledge-hub/crops/library-phone.webp"
+import qkhReviewCrop from "@/assets/work/knowledge-hub/crops/review.webp"
 import qkhDocuments from "@/assets/work/knowledge-hub/documents.webp"
 import qkhFilters from "@/assets/work/knowledge-hub/filters.webp"
 import qkhHome from "@/assets/work/knowledge-hub/home.webp"
@@ -97,6 +99,10 @@ const KNOWLEDGE_HUB: Work = {
   // are not streamed, so neither appears here.
   process: {
     title: "How the RAG pipeline works",
+    checkpointShot: {
+      src: qkhReviewCrop,
+      alt: "The review screen: anonymised text with client names replaced, ready for a person to check",
+    },
     lanes: [
       {
         title: "Ingest a document",
@@ -165,6 +171,25 @@ const KNOWLEDGE_HUB: Work = {
       },
     ],
   },
+  brief:
+    "Years of research decks, full of client names. Make them searchable without leaking one.",
+  checkpoint: { label: "Human review", highlight: 1 },
+  evidence: [
+    {
+      src: qkhDocuments,
+      alt: "Document management dashboard with breakdowns and a table",
+      device: "desktop",
+      phoneCrop: qkhLibraryPhone,
+    },
+    {
+      src: qkhFilters,
+      alt: "Filter documents dialog with segments and regions selected",
+      device: "desktop",
+      hideOnPhone: true,
+    },
+  ],
+  evidenceCaption:
+    "The library at a glance, and the filters that narrow a question to the studies that matter.",
   stack: [
     "Next.js 15",
     "FastAPI",
@@ -180,8 +205,6 @@ const KNOWLEDGE_HUB: Work = {
   links: [
     { label: "Visit the hub", href: "https://knowledgehub.quantumcs.com" },
   ],
-  accent: { from: "#e0e7ff", to: "#a5b4fc" },
-  cover: { device: "desktop", images: [qkhChat] },
   shots: [
     {
       src: qkhChat,
@@ -260,6 +283,23 @@ const GOVATS: Work = {
     "Works on a weak network: cached content, 8-second scan timeouts, and safe retries, because the server marks each coupon once.",
     "A web admin for the office: Excel import, printable slips and ID cards, a walk-in counter and meal reports.",
   ],
+  brief:
+    "Thousands of devotees fed each day. Every meal pass must work once, at the right counter, on a weak network.",
+  checkpoint: { label: "Each coupon marked once", highlight: 2 },
+  evidence: [
+    {
+      src: govatsMealPass,
+      alt: "A devotee's meal pass with a QR code and its valid days",
+      device: "phone",
+    },
+    {
+      src: govatsScanResult,
+      alt: "The volunteer scanner showing a green Serve the meal result",
+      device: "phone",
+    },
+  ],
+  evidenceCaption:
+    "The devotee's pass, and the scanner's answer at the meal counter.",
   stack: [
     "Expo SDK 54",
     "React Native",
@@ -277,8 +317,6 @@ const GOVATS: Work = {
       href: "https://devotee-app-main.vercel.app",
     },
   ],
-  accent: { from: "#7c2d12", to: "#f59e0b" },
-  cover: { device: "phone", images: [govatsMealPass, govatsScanResult] },
   shots: [
     {
       src: govatsWelcome,
@@ -414,6 +452,19 @@ const PRATHAMESH: Work = {
     "GST invoices and credit notes for each resort's company, numbered per financial year with no gaps.",
     "Roles are data: one permission check guards every server action, and an audit log keeps the values before and after.",
   ],
+  brief:
+    "Four resort sites and a front desk taking phone, walk-in and WhatsApp bookings. Never sell one night twice.",
+  checkpoint: { label: "One row per room-night", highlight: 0 },
+  evidence: [
+    {
+      src: prBooking,
+      phone: prBookingPhone,
+      alt: "Booking two rooms at Riverside Glass House, with the stay summary and estimate",
+      device: "desktop",
+    },
+  ],
+  evidenceCaption:
+    "A guest books two rooms. The front desk sells from the same rows.",
   stack: [
     "Turborepo",
     "Next.js 16",
@@ -430,8 +481,6 @@ const PRATHAMESH: Work = {
     { label: "Visit a resort", href: "https://prathameshresorts.vercel.app" },
     { label: "Code", href: "https://github.com/Rutwik187/Resort-Management" },
   ],
-  accent: { from: "#14532d", to: "#a3e635" },
-  cover: { device: "desktop", images: [prSiteKhed] },
   shots: [
     {
       src: prSiteKhed,
@@ -569,6 +618,19 @@ const DISHA: Work = {
     "A staged pipeline: triage, classify, select, reply, verify. Each step has its own model setting.",
     "It fails closed: if a model or provider fails, the student still gets a safe route.",
   ],
+  brief:
+    "International students in the UK, asking urgent questions in their own words. Some of them are being scammed.",
+  checkpoint: { label: "Safety rules before the model", highlight: 0 },
+  evidence: [
+    {
+      src: dishaScams,
+      phone: dishaScamsPhone,
+      alt: "Disha's page on scams that look real, with a fake visa fee message",
+      device: "desktop",
+    },
+  ],
+  evidenceCaption:
+    "Scams that look real: Disha says what to do first, and who to call.",
   stack: [
     "Next.js 16",
     "React 19",
@@ -580,8 +642,6 @@ const DISHA: Work = {
     "Better Auth",
   ],
   links: [{ label: "Visit Disha", href: "https://disha-preview.vercel.app" }],
-  accent: { from: "#c7d2fe", to: "#fed7aa" },
-  cover: { device: "desktop", images: [dishaHero] },
   shots: [
     {
       src: dishaHero,
@@ -648,6 +708,24 @@ const PRIYAM: Work = {
     "The app sends quantities only. The server prices every order, so a changed app can't set its own price.",
     "Ready for the Play Store: Android API 36 builds, plus the privacy and account-deletion pages Google requires.",
   ],
+  brief:
+    "Businesses ordering printers and labels from their phones, each at its own negotiated price.",
+  checkpoint: { label: "The server sets the price", highlight: 2 },
+  evidence: [
+    {
+      src: priyamProduct,
+      alt: "A product page showing the customer's own price and saving",
+      device: "phone",
+    },
+    {
+      src: priyamAdminPricing,
+      alt: "Admin: custom product pricing for one business customer",
+      device: "desktop",
+      hideOnPhone: true,
+    },
+  ],
+  evidenceCaption:
+    "The customer sees their own price. Staff set it in the admin.",
   stack: [
     "Expo SDK 53",
     "React Native",
@@ -670,8 +748,6 @@ const PRIYAM: Work = {
       href: "https://github.com/Rutwik187/expo-ecommerce-app/tree/release/v1.0.1",
     },
   ],
-  accent: { from: "#1e3a8a", to: "#3b82f6" },
-  cover: { device: "phone", images: [priyamHome, priyamProduct] },
   shots: [
     {
       src: priyamHome,
@@ -783,6 +859,18 @@ const HIGH_OCTANE: Work = {
     "Gift passes in six tiers with bonus credit, redeemed at checkout.",
     "An admin for bookings, prices and coupons, with reports and a QR scanner for check-in.",
   ],
+  brief:
+    "An arcade and adventure park that wants every booking paid online, before the guests arrive.",
+  checkpoint: { label: "Payment verified first", highlight: 0 },
+  evidence: [
+    {
+      src: hoBooking,
+      phone: hoBookingPhone,
+      alt: "Go-karting page with a booking panel: date, package, players and total",
+      device: "desktop",
+    },
+  ],
+  evidenceCaption: "Booking: date, package, players, total. Then Razorpay.",
   stack: [
     "Next.js 16",
     "TypeScript",
@@ -797,8 +885,6 @@ const HIGH_OCTANE: Work = {
     { label: "Visit site", href: "https://highoctane.in" },
     { label: "Code", href: "https://github.com/Rutwik187/Game-Arcade" },
   ],
-  accent: { from: "#020617", to: "#0284c7" },
-  cover: { device: "desktop", images: [hoHero] },
   shots: [
     {
       src: hoHero,

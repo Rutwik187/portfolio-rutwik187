@@ -1,32 +1,35 @@
 import dynamic from "next/dynamic"
 
 import { MOBILE_NAV } from "@/config/site"
-import { cn } from "@/lib/utils"
-import { Separator } from "@/components/ui/separator"
 import { AgentNavButton } from "@/components/agent/agent-nav-button"
+import { HireButton } from "@/features/portfolio/components/hire/hire-button"
 
 const CommandMenu = dynamic(() => import("@/components/command-menu"))
 const NavMobile = dynamic(() => import("@/components/nav-mobile"))
 
+/**
+ * The thumb dock, below 1024px: Ask, Search, Menu and Hire, in reach of a
+ * thumb. Opaque, full width, and clear of the home indicator.
+ */
 export function SiteBottomNav() {
   return (
-    <div
-      className={cn(
-        "fixed! bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-1/2 z-50 flex w-fit -translate-x-1/2 items-center rounded-xl bg-popover py-1 pr-1 pl-2.5 shadow-md ring ring-foreground/10 sm:hidden dark:ring-foreground/20",
-        "*:data-[slot=command-menu-trigger]:min-w-20 *:data-[slot=command-menu-trigger]:gap-2 *:data-[slot=command-menu-trigger]:rounded-none *:data-[slot=command-menu-trigger]:border-none *:data-[slot=command-menu-trigger]:bg-transparent *:data-[slot=command-menu-trigger]:px-0 *:data-[slot=command-menu-trigger]:hover:bg-transparent *:data-[slot=command-menu-trigger]:active:scale-none"
-      )}
+    <nav
+      aria-label="Dock"
+      className="fixed! inset-x-0 bottom-0 z-50 border-t border-rule bg-background pb-[env(safe-area-inset-bottom,0)] lg:hidden"
     >
-      <AgentNavButton />
-      <Separator
-        orientation="vertical"
-        className="mx-2.5 data-vertical:h-6 data-vertical:self-center"
-      />
-      <CommandMenu />
-      <Separator
-        orientation="vertical"
-        className="mr-1 ml-2.5 data-vertical:h-6 data-vertical:self-center"
-      />
-      <NavMobile items={MOBILE_NAV} />
-    </div>
+      <div className="mx-auto grid h-16 max-w-xl grid-cols-4 items-center px-2 *:data-[slot=command-menu-trigger]:h-16 *:data-[slot=command-menu-trigger]:w-full *:data-[slot=command-menu-trigger]:justify-center *:data-[slot=command-menu-trigger]:rounded-none *:data-[slot=command-menu-trigger]:text-foreground *:data-[slot=command-menu-trigger]:active:scale-none">
+        <AgentNavButton />
+        <CommandMenu />
+        <NavMobile items={MOBILE_NAV} />
+        <HireButton
+          source="dock"
+          variant="brand"
+          size="sm"
+          className="mx-1 h-11 rounded-full border-[1.5px] border-ink text-[0.9375rem]"
+        >
+          Hire
+        </HireButton>
+      </div>
+    </nav>
   )
 }

@@ -8,6 +8,7 @@ import { useTiks } from "@rexa-developer/tiks/react"
 import { useSetAtom } from "jotai"
 import {
   BriefcaseBusinessIcon,
+  CodeXmlIcon,
   CoffeeIcon,
   CopyIcon,
   CornerDownLeftIcon,
@@ -21,6 +22,8 @@ import {
   MonitorIcon,
   MoonStarIcon,
   PartyPopperIcon,
+  RotateCcwIcon,
+  ScanTextIcon,
   SendIcon,
   SparklesIcon,
   SunMediumIcon,
@@ -43,6 +46,7 @@ import {
   CommandShortcut,
 } from "@/components/ui/command"
 import { toast } from "@/components/ui/toast"
+import { toggleXRayAtom } from "@/components/x-ray/x-ray-state"
 import { hireDialogOpenAtom } from "@/features/portfolio/components/hire/hire-state"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
@@ -178,6 +182,7 @@ export function CommandMenu({
   const { success: tiksSuccess } = useTiks()
 
   const setHireOpen = useSetAtom(hireDialogOpenAtom)
+  const toggleXRay = useSetAtom(toggleXRayAtom)
 
   useHotkeys(
     "mod+k, slash",
@@ -262,6 +267,25 @@ export function CommandMenu({
     setHireOpen(true)
   }, [setHireOpen])
 
+  const handleReplayTest = useCallback(() => {
+    setOpen(false)
+    trackEvent({
+      name: "command_menu_action",
+      properties: { action: "replay_last_room_test" },
+    })
+    router.push("/#case-prathamesh" as Parameters<typeof router.push>[0])
+    // Wait for the jump, then run the figure's own replay.
+    setTimeout(() => {
+      document.querySelector<HTMLButtonElement>("[data-replay-test]")?.click()
+    }, 700)
+  }, [router])
+
+  const handleShowSource = useCallback(() => {
+    setOpen(false)
+    trackEvent({ name: "toggle_x_ray", properties: { source: "command_menu" } })
+    toggleXRay()
+  }, [toggleXRay])
+
   const handleBrewChai = useCallback(() => {
     setOpen(false)
     trackEvent({
@@ -326,6 +350,39 @@ export function CommandMenu({
               onLinkSelect={handleOpenLink}
             />
 
+            <CommandGroup heading="On this page">
+              <CommandMenuItem
+                keywords={[
+                  "knowledge hub",
+                  "review",
+                  "seam",
+                  "anonymise",
+                  "rag",
+                ]}
+                onHighlight={handleCommandHighlight}
+                onSelect={() => handleOpenLink("/#review-line")}
+              >
+                <ScanTextIcon />
+                Open the Knowledge Hub review
+              </CommandMenuItem>
+              <CommandMenuItem
+                keywords={["prathamesh", "booking", "concurrency", "test"]}
+                onHighlight={handleCommandHighlight}
+                onSelect={handleReplayTest}
+              >
+                <RotateCcwIcon />
+                Replay the last-room test
+              </CommandMenuItem>
+              <CommandMenuItem
+                keywords={["x-ray", "xray", "code", "source"]}
+                onHighlight={handleCommandHighlight}
+                onSelect={handleShowSource}
+              >
+                <CodeXmlIcon />
+                Show source (X-ray)
+              </CommandMenuItem>
+            </CommandGroup>
+
             <CommandGroup heading="Contact">
               <CommandMenuItem
                 keywords={["hire", "freelance", "project", "brief", "job"]}
@@ -333,7 +390,7 @@ export function CommandMenu({
                 onSelect={handleStartBrief}
               >
                 <SendIcon />
-                Start a project brief
+                Hire Rutwik: start a project brief
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["mail", "hire"]}
@@ -426,9 +483,7 @@ function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
     >
       <SearchIcon />
 
-      <span className="font-sans text-sm/4 font-medium sm:sr-only">
-        Search…
-      </span>
+      <span className="font-sans text-sm/4 font-medium lg:sr-only">Search</span>
 
       {/* Tablets rarely have a keyboard, and the header has no room for the
       hint until md. */}

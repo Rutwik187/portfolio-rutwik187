@@ -112,9 +112,9 @@ export function toAgentPlan(
       case "open_brief":
         return [
           {
-            kind: "click",
+            kind: "focus",
             target: AGENT_TARGET.hire,
-            label: "Open the project brief",
+            label: "Start the project brief",
           },
         ]
       case "show_code":

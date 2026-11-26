@@ -8,6 +8,7 @@ import {
   useState,
   type RefObject,
 } from "react"
+import dynamic from "next/dynamic"
 import { useRouter } from "@bprogress/next/app"
 import { useAtom, useAtomValue, useSetAtom, useStore } from "jotai"
 import {
@@ -22,7 +23,6 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { trackEvent } from "@/lib/events"
 import { xRayPhaseAtom, xRayViewAtom } from "@/components/x-ray/x-ray-state"
 
-import { AgentChatPanel } from "./agent-chat-panel"
 import { AgentCursor, AgentHighlight } from "./agent-cursor"
 import {
   planFor,
@@ -42,6 +42,11 @@ import {
   type AgentStepState,
 } from "./agent-state"
 import { AgentLauncher, AgentStatusCard } from "./agent-status"
+
+// The chat panel loads on first open; the page never pays for it otherwise.
+const AgentChatPanel = dynamic(() =>
+  import("./agent-chat-panel").then((mod) => mod.AgentChatPanel)
+)
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -74,6 +79,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const runIdRef = useRef(0)
   const abortRef = useRef<AbortController | null>(null)
   const sentinelRef = useRef<HTMLSpanElement>(null)
+  /** Whatever had focus when the chat opened: the dock, the prompt, a key. */
+  const openerRef = useRef<HTMLElement | null>(null)
 
   const isPageInert = useIsPageInert(sentinelRef)
   const isPromptVisible = useIsHeroPromptVisible()
@@ -108,12 +115,27 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
     [focusComposer, setIsOpen]
   )
 
+  // Remember the opener, whichever control opened the chat.
+  useEffect(() => {
+    if (!isOpen) return
+    const active = document.activeElement
+    if (active instanceof HTMLElement && active !== document.body) {
+      openerRef.current = active
+    }
+  }, [isOpen])
+
   const close = useCallback(() => {
     setIsOpen(false)
-    // Give focus back to the launcher once it is on screen.
-    requestAnimationFrame(() =>
+    // Give focus back to the opener, or to the launcher once it is on screen.
+    requestAnimationFrame(() => {
+      const opener = openerRef.current
+      openerRef.current = null
+      if (opener?.isConnected && opener.checkVisibility?.() !== false) {
+        opener.focus({ preventScroll: true })
+        return
+      }
       document.querySelector<HTMLElement>("[data-agent=launcher]")?.focus()
-    )
+    })
   }, [setIsOpen])
 
   useHotkeys(
@@ -158,7 +180,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const revisit = useCallback(async (target: string) => {
     const element = document.querySelector<HTMLElement>(target)
     if (!element) return
-    if (element.matches('[data-agent^="work-"], [data-agent="hire"]')) {
+    if (element.matches('[data-agent^="work-"]')) {
       element.click()
       return
     }
@@ -170,6 +192,10 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
       block: "center",
     })
     await waitForScrollEnd()
+    if (element.matches('[data-agent="hire"]')) {
+      element.focus({ preventScroll: true })
+      return
+    }
     setHighlight(element.getBoundingClientRect())
     setTimeout(() => setHighlight(null), 1600)
   }, [])
@@ -265,7 +291,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
         setHighlight(element.getBoundingClientRect())
       }
 
-      const perform = async (step: AgentStep) => {
+      /** Runs one step. False means it could not act on the page. */
+      const perform = async (step: AgentStep): Promise<boolean | void> => {
         switch (step.kind) {
           case "scroll": {
             document.querySelector(step.target)?.scrollIntoView({
@@ -279,7 +306,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
           case "point":
           case "click": {
             const element = document.querySelector<HTMLElement>(step.target)
-            if (!element) return
+            if (!element) return false
             if (!isInView(element)) {
               element.scrollIntoView({
                 behavior: reduceMotion ? "auto" : "smooth",
@@ -296,6 +323,24 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
               setHighlight(null)
             }
             return
+          }
+          case "focus": {
+            const element = document.querySelector<HTMLElement>(step.target)
+            if (!element) return false
+            if (!isInView(element)) {
+              element.scrollIntoView({
+                behavior: reduceMotion ? "auto" : "smooth",
+                block: "center",
+              })
+              await waitForScrollEnd()
+            }
+            await moveTo(element)
+            await wait(250)
+            if (!isCurrent()) return false
+            element.focus({ preventScroll: true })
+            setHighlight(null)
+            // Done only if the field really took focus.
+            return document.activeElement === element
           }
           case "xray": {
             setXRayView("full")
@@ -337,8 +382,14 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
           if (!isCurrent()) return
           const stepStarted = performance.now()
           updateStep(index, { status: "running" })
-          await perform(step)
+          const didAct = await perform(step)
           if (!isCurrent()) return
+          if (didAct === false) {
+            // The step's target was missing or did not respond: stop here, so
+            // the trace never claims an action that did not happen.
+            updateStep(index, { status: "pending" })
+            break
+          }
           updateStep(index, {
             status: "done",
             ms: performance.now() - stepStarted,
