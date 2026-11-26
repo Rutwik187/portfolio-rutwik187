@@ -124,9 +124,6 @@ export function AgentChatPanel({
           <h2 className="text-sm/5 font-medium text-foreground">
             {USER.firstName}&apos;s agent
           </h2>
-          <p className="truncate text-xs text-muted-foreground">
-            Answers, then shows you on the page
-          </p>
         </div>
         <div className="ml-auto flex items-center gap-0.5">
           {messages.length > 0 && (
@@ -230,8 +227,8 @@ function Welcome({ onAsk }: { onAsk: (question: string) => void }) {
           <SparklesIcon className="size-3.5" aria-hidden />
         </span>
         <p className="text-sm/relaxed text-pretty text-foreground">
-          Hi! Ask me anything about {USER.firstName}&apos;s work, skills or
-          availability. I&apos;ll answer, then show you on the page.
+          Ask about {USER.firstName}&apos;s work, skills or availability. I can
+          also take you to the relevant part of the site.
         </p>
       </div>
 

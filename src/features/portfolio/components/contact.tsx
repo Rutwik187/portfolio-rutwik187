@@ -39,9 +39,9 @@ export function Contact() {
 
       <div className="grid gap-y-12 md:grid-cols-8 md:gap-x-(--gap-columns) lg:grid-cols-12">
         <div className="-mx-(--gutter) border-y border-rule bg-paper-2 px-(--gutter) py-6 sm:mx-0 sm:rounded-[6px] sm:border sm:px-6 md:col-span-8 md:p-8 lg:col-span-7">
-          <p className="mb-6 type-label text-muted-foreground">
+          <h3 className="mb-5 type-display text-title">
             Start a project brief
-          </p>
+          </h3>
           <BriefInline />
         </div>
 
@@ -51,7 +51,7 @@ export function Contact() {
               <EmailButton
                 variant="link"
                 showAddress
-                className="h-auto px-0 text-[0.9375rem] font-normal underline decoration-rule-2 underline-offset-4 hover:decoration-brand-2"
+                className="h-auto max-w-full px-0 text-[0.9375rem] font-normal wrap-anywhere whitespace-normal underline decoration-rule-2 underline-offset-4 hover:decoration-brand-2"
               />
             </ContactRow>
             <ContactRow term="Based in">{USER.address}</ContactRow>
@@ -90,7 +90,7 @@ function ContactRow({
   children: React.ReactNode
 }) {
   return (
-    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] items-baseline gap-x-4 border-t border-rule py-3.5 last:border-b">
+    <div className="grid grid-cols-[5rem_minmax(0,1fr)] items-baseline gap-x-4 border-t border-rule py-3.5 last:border-b sm:grid-cols-[6.5rem_minmax(0,1fr)]">
       <dt className="type-label text-muted-foreground">{term}</dt>
       <dd className="min-w-0 wrap-break-word">{children}</dd>
     </div>

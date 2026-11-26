@@ -1,7 +1,7 @@
 /* Hallmark · concept: "The checkpoint" (.design-debate/final-opus.md, rulings in DECISION.md) · redesign: full · job: hire · modes: light+dark (warm paper; dark is the same notebook under a desk lamp)
- * hero: name first, then the Knowledge Hub review line: a saffron seam crosses one real anonymised sentence, with the cited answer beside it · work: six case openers, each with request, checkpoint seam and shipped evidence · footer: colophon
+ * hero: name first, saffron details on assembling forms · work: six compact case openers, each with the brief, a checkpoint seam, the proof and one screen · footer: colophon
  * type: Archivo (variable, width axis) for display, Geist for body, Geist Mono for labels, Kalam only as reviewer's ink · accent: saffron for fills, a deeper saffron line for the seam, ballpoint blue for the human hand
- * the seam marks a real checkpoint only: the hero, the six cases, the pipeline's human review step, and the contact form. Everything else uses a plain 1px rule. */
+ * the seam marks a real checkpoint only: the six cases, the pipeline's human review step, and the contact form. Everything else uses a plain 1px rule. */
 @import "tailwindcss";
 @import "shadcn/tailwind.css";
 @import "tw-animate-css";
@@ -67,6 +67,7 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-2: var(--brand-2);
+  --color-brand-deep: var(--brand-deep);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -290,22 +291,84 @@
   }
 }
 
+/*
+ * The name. Both words are six letters and almost the same width, so they
+ * set as one flush block that fills its column: the font size is the
+ * column's width divided by the word's measured width per em (a container
+ * query unit), so the box is known before the font loads and never shifts.
+ * Each width band picks its own stretch: tall and narrow on phones, wide on
+ * big screens. A cap stops it from turning into a billboard at 2560px.
+ */
 @utility type-marquee {
+  --name-stretch: 90%;
+  --name-ratio: 3.06;
   font-family: var(--font-display);
-  font-size: var(--text-marquee);
-  line-height: var(--text-marquee--line-height);
-  font-weight: 820;
+  font-size: min(calc(100cqi / var(--name-ratio) * 0.97), 13rem);
+  line-height: 0.84;
+  font-weight: 840;
   letter-spacing: var(--tracking-marquee);
-  font-stretch: 78%;
+  font-stretch: var(--name-stretch);
 
-  @media (min-width: 40rem) {
-    font-stretch: 90%;
+  @media (min-width: 48rem) {
+    --name-stretch: 100%;
+    --name-ratio: 3.355;
   }
   @media (min-width: 64rem) {
-    font-stretch: 100%;
+    --name-stretch: 112%;
+    --name-ratio: 3.732;
   }
   @media (min-width: 120rem) {
-    font-stretch: 112%;
+    --name-stretch: 125%;
+    --name-ratio: 4.14;
+  }
+}
+
+/*
+ * The name forms out of ash. A mask uncovers it from left to right as the
+ * page paints, and the hero's ash script sends grains to the edge it is
+ * uncovering. On a mouse, a soft hole follows the pointer; the letters under
+ * it break into ash and close again when the pointer rests. Both are masks,
+ * so they never move layout. No mask under reduced motion or forced colours.
+ */
+@property --name-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 120%;
+}
+
+@utility name-ash {
+  --name-hole-x: 50%;
+  --name-hole-y: 50%;
+  --name-hole-r: 0px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    mask-image:
+      linear-gradient(
+        to right,
+        #000 calc(var(--name-reveal) - 8%),
+        transparent var(--name-reveal)
+      ),
+      radial-gradient(
+        circle max(var(--name-hole-r), 1px) at var(--name-hole-x)
+          var(--name-hole-y),
+        transparent 35%,
+        #000 100%
+      );
+    mask-composite: intersect;
+    animation: name-reveal 1.25s cubic-bezier(0.55, 0, 0.25, 1) 0.1s both;
+  }
+
+  @media (forced-colors: active) {
+    mask-image: none;
+  }
+}
+
+@keyframes name-reveal {
+  from {
+    --name-reveal: 0%;
+  }
+  to {
+    --name-reveal: 120%;
   }
 }
 
@@ -356,6 +419,135 @@
       animation-timeline: view();
       animation-range: entry 10% entry 60%;
     }
+  }
+}
+
+/*
+ * Pass 5 effects. A small set, each with one job, each still under reduced
+ * motion. Inspired by React Bits, Magic UI and Aceternity; written here.
+ */
+
+/*
+ * The action gradient: saffron into deep amber. Buttons that act (hire,
+ * send) wear it; labels and tags stay flat saffron.
+ */
+@utility bg-brand-gradient {
+  background-color: var(--saffron);
+  background-image: linear-gradient(
+    135deg,
+    var(--saffron) 15%,
+    var(--brand-deep) 100%
+  );
+}
+
+/*
+ * A sheen crosses a button once when the pointer arrives (after Magic UI's
+ * Shiny Button). Pointer devices only; still under reduced motion.
+ */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      oklch(1 0 0 / 0.45) 50%,
+      transparent 70%
+    );
+    translate: -110% 0;
+    pointer-events: none;
+  }
+
+  @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover::after {
+      translate: 110% 0;
+      transition: translate 0.7s var(--ease-out);
+    }
+  }
+}
+
+/*
+ * The lamp behind the hero field (after React Bits' Aurora and Aceternity's
+ * Spotlight): two soft pools of colour that fade up once, then drift very
+ * slowly. Plain gradients on their own layer: no blur filter, no paint per
+ * frame, and it never sits behind the name.
+ */
+@utility hero-aurora {
+  background:
+    radial-gradient(46% 52% at 42% 46%, var(--aurora-saffron), transparent 72%),
+    radial-gradient(
+      38% 46% at 70% 62%,
+      var(--aurora-ballpoint),
+      transparent 72%
+    );
+  will-change: transform;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      aurora-in 1.8s var(--ease-out) 0.2s both,
+      aurora-drift 22s ease-in-out 2s infinite alternate;
+  }
+}
+
+@keyframes aurora-in {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+@keyframes aurora-drift {
+  to {
+    translate: 4% -3%;
+    scale: 1.06;
+    rotate: 4deg;
+  }
+}
+
+/*
+ * A highlighter stroke, drawn left to right behind marked text (after
+ * Rough Notation's highlight). Set `data-drawn` to draw it.
+ */
+@utility highlighter {
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in oklab, var(--saffron) 30%, transparent) 0%,
+    color-mix(in oklab, var(--saffron) 42%, transparent) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 58%;
+  background-position: 0 88%;
+  box-decoration-break: clone;
+
+  &[data-drawn] {
+    background-size: 100% 58%;
+  }
+
+  /*
+   * Under the desk lamp a see-through marker turns brown, so the stroke
+   * sinks to a low underline and the text itself takes the saffron.
+   */
+  &:where(.dark *) {
+    background-image: linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--saffron) 34%, transparent),
+      color-mix(in oklab, var(--saffron) 46%, transparent)
+    );
+    background-position: 0 100%;
+  }
+
+  &:where(.dark *)[data-drawn] {
+    background-size: 100% 22%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-size 0.5s var(--ease-out);
   }
 }
 
@@ -503,6 +695,18 @@
   --brand-foreground: var(--ink);
   /* The seam line: about 3.3:1 on paper, the non-text minimum. */
   --brand-2: oklch(0.62 0.17 50);
+  /*
+   * Deep amber, the far end of the action gradient. Ink on it is still
+   * above 5:1, so the gradient never costs a button its contrast.
+   */
+  --brand-deep: oklch(0.7 0.17 48);
+  /* The lights that cross the name: deeper on paper, so they still read. */
+  --name-light: oklch(0.68 0.17 55);
+  --name-light-2: oklch(0.6 0.16 45);
+
+  /* The light behind the field: a lamp of saffron, a wash of ballpoint. */
+  --aurora-saffron: oklch(0.86 0.13 68 / 0.42);
+  --aurora-ballpoint: oklch(0.74 0.11 262 / 0.2);
 
   --surface: var(--paper-2);
   --surface-foreground: var(--ink);
@@ -584,6 +788,9 @@
   --night-destructive: oklch(0.7 0.16 27);
   --night-brand-foreground: oklch(0.17 0.02 60);
   --night-brand-2: oklch(0.78 0.16 62);
+  --night-brand-deep: oklch(0.7 0.17 46);
+  --night-aurora-saffron: oklch(0.62 0.15 55 / 0.2);
+  --night-aurora-ballpoint: oklch(0.55 0.15 262 / 0.2);
   --night-code-number: oklch(0.5 0.012 70);
   --night-code-highlight: oklch(0.78 0.16 62 / 0.08);
   --night-selection: oklch(0.78 0.16 62 / 0.3);
@@ -683,6 +890,11 @@
 
   --brand-foreground: var(--night-brand-foreground);
   --brand-2: var(--night-brand-2);
+  --brand-deep: var(--night-brand-deep);
+  --name-light: var(--night-saffron);
+  --name-light-2: oklch(0.7 0.17 48);
+  --aurora-saffron: var(--night-aurora-saffron);
+  --aurora-ballpoint: var(--night-aurora-ballpoint);
 
   --code-number: var(--night-code-number);
   --code-highlight: var(--night-code-highlight);
@@ -847,149 +1059,6 @@
     width: var(--fade-width, 5rem);
     height: var(--fade-height, 2.25rem);
     background: var(--fade-background, var(--fade-linear-gradient));
-  }
-
-  /*
-   * The review line's tokens. See review-token.tsx. The circle and the tick
-   * are drawn with stroke-dashoffset, so they look written, not stamped. Both
-   * sit on the word itself, so the ink never runs into the next word.
-   */
-  .review-token {
-    position: relative;
-    white-space: nowrap;
-  }
-
-  .review-raw,
-  .review-reviewed,
-  .review-word {
-    position: relative;
-  }
-
-  .review-circle {
-    position: absolute;
-    top: -0.24em;
-    left: -0.4em;
-    width: calc(100% + 0.78em);
-    height: calc(100% + 0.42em);
-    overflow: visible;
-    pointer-events: none;
-    fill: none;
-    stroke: var(--ballpoint);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-  }
-
-  .review-circle path,
-  .review-tick path {
-    vector-effect: non-scaling-stroke;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-  }
-
-  /* A small tick at the word's top right, clear of the line above. */
-  .review-tick {
-    position: absolute;
-    top: -0.18em;
-    right: -0.6em;
-    width: 0.52em;
-    height: 0.52em;
-    overflow: visible;
-    fill: none;
-    stroke: var(--ballpoint);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    pointer-events: none;
-  }
-
-  /*
-   * Seam: both values in one cell, so the slot keeps the width of the longer
-   * one. Each value hugs its own text, so the marks fit the word, and a
-   * reviewed word gets a faint wash of ink under it, not the whole slot.
-   */
-  [data-review-mode="seam"] .review-token {
-    display: inline-grid;
-    vertical-align: bottom;
-  }
-  [data-review-mode="seam"] .review-gap {
-    display: none;
-  }
-  [data-review-mode="seam"] .review-raw,
-  [data-review-mode="seam"] .review-reviewed {
-    grid-area: 1 / 1;
-    justify-self: start;
-  }
-  [data-review-mode="seam"] .review-reviewed .review-word::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 0.12em -0.12em 0.02em;
-    border-radius: 3px;
-    background: color-mix(in oklab, var(--ballpoint) 11%, transparent);
-    border-bottom: 1.5px solid
-      color-mix(in oklab, var(--ballpoint) 55%, transparent);
-  }
-  [data-review-mode="seam"] [data-state="raw"] .review-reviewed,
-  [data-review-mode="seam"] [data-state="reviewed"] .review-raw {
-    visibility: hidden;
-    opacity: 0;
-  }
-  [data-review-mode="seam"] [data-state="raw"] .review-tick path,
-  [data-review-mode="seam"] [data-state="reviewed"] .review-circle path {
-    stroke-dashoffset: 1;
-  }
-
-  /* Outside the seam, the tick follows the reviewed word only. */
-  [data-review-mode="proof"] .review-tick,
-  [data-review-mode="raw"] .review-tick,
-  [data-review-mode="reviewed"] .review-tick {
-    display: none;
-  }
-
-  /* Proof: the raw words struck through in ink, the reviewed words beside. */
-  [data-review-mode="proof"] .review-token {
-    white-space: normal;
-  }
-  [data-review-mode="proof"] .review-raw {
-    color: var(--muted-ink);
-    text-decoration-line: line-through;
-    text-decoration-color: var(--ballpoint);
-    text-decoration-thickness: 2px;
-  }
-  [data-review-mode="proof"] .review-raw .review-trail,
-  [data-review-mode="proof"] .review-circle {
-    display: none;
-  }
-  [data-review-mode="proof"] .review-reviewed .review-word {
-    box-shadow: inset 0 -0.42em 0
-      color-mix(in oklab, var(--ballpoint) 14%, transparent);
-  }
-
-  /* Raw only: what the uploaded document said, every detail circled. */
-  [data-review-mode="raw"] .review-reviewed,
-  [data-review-mode="raw"] .review-gap,
-  [data-review-mode="reviewed"] .review-gap {
-    display: none;
-  }
-  /* Reviewed only: the clean text that gets indexed. */
-  [data-review-mode="reviewed"] .review-raw {
-    display: none;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-review-mode="seam"] .review-raw,
-    [data-review-mode="seam"] .review-reviewed {
-      transition:
-        opacity 140ms var(--ease-out),
-        visibility 140ms;
-    }
-    .review-circle path,
-    .review-tick path {
-      transition: stroke-dashoffset 200ms var(--ease-out);
-    }
-    [data-review-mode="proof"] .review-raw {
-      transition: text-decoration-color 220ms;
-    }
   }
 
   .twemoji {

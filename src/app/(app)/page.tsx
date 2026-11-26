@@ -34,27 +34,27 @@ export default function HomePage() {
           <ProfileHeader />
         </XRaySection>
 
-        <SectionGap size="s" />
+        <div className="h-8 sm:h-10 md:h-14 3xl:h-20" aria-hidden />
         <XRaySection id="work">
           <Work />
         </XRaySection>
 
-        <SectionGap size="l" />
+        <SectionGap />
         <XRaySection id="stack">
           <TechStack />
         </XRaySection>
 
-        <SectionGap size="m" />
+        <SectionGap />
         <XRaySection id="experience">
           <Experiences />
         </XRaySection>
 
-        <SectionGap size="m" />
+        <SectionGap />
         <XRaySection id="about">
           <Hello />
         </XRaySection>
 
-        <SectionGap size="l" />
+        <SectionGap />
         <XRaySection id="contact">
           <Contact />
         </XRaySection>
@@ -76,21 +76,7 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
   }
 }
 
-/**
- * Space between sections, in three steps (120, 144 and 176px at desktop
- * sizes), mixed so the seams do not all read the same.
- */
-function SectionGap({ size }: { size: "s" | "m" | "l" }) {
-  return (
-    <div
-      className={
-        size === "s"
-          ? "h-16 lg:h-30"
-          : size === "m"
-            ? "h-20 lg:h-36"
-            : "h-24 lg:h-44"
-      }
-      aria-hidden
-    />
-  )
+/** The one space between sections, so every seam reads the same. */
+function SectionGap() {
+  return <div className="h-18 md:h-24 lg:h-28 3xl:h-32" aria-hidden />
 }

@@ -26,7 +26,7 @@ export function ExperiencePositionItem({
       defaultOpen={position.isExpanded}
       disabled={!position.description}
     >
-      <CollapsibleTrigger className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-disabled:cursor-default">
+      <CollapsibleTrigger className="group grid w-full items-baseline gap-x-6 gap-y-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:grid-cols-[minmax(0,1fr)_auto] data-disabled:cursor-default">
         <h4 className="text-lg font-semibold text-balance">{position.title}</h4>
 
         <span className="flex items-center gap-3 type-label text-muted-foreground">
@@ -38,7 +38,7 @@ export function ExperiencePositionItem({
           </span>
         </span>
 
-        <dl className="col-span-2 flex flex-wrap gap-x-4 text-sm text-muted-foreground">
+        <dl className="flex flex-wrap gap-x-4 text-sm text-muted-foreground sm:col-span-2">
           {position.employmentType && (
             <div>
               <dt className="sr-only">Employment type</dt>

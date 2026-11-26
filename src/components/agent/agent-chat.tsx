@@ -83,7 +83,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const openerRef = useRef<HTMLElement | null>(null)
 
   const isPageInert = useIsPageInert(sentinelRef)
-  const isPromptVisible = useIsHeroPromptVisible()
+  const isAskBarVisible = useIsAskBarVisible()
 
   const latest = messages.findLast(
     (message): message is AgentReply => message.role === "agent"
@@ -370,7 +370,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
 
       const runSteps = async () => {
         if (plan.steps.length === 0) return
-        // The cursor takes off from the chat, or from the hero's prompt.
+        // The cursor takes off from the chat, or from the hero's ask bar.
         const origin = document
           .querySelector("[data-agent=chat], [data-agent=prompt]")
           ?.getBoundingClientRect()
@@ -430,8 +430,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   // Hidden while a dialog is open: the page behind it cannot take input.
   const isPanelShown = isOpen && !isPageInert && !isActing
   const isStatusShown = isOpen && !isPageInert && isActing && latest
-  const isLauncherShown =
-    !isOpen && !isPageInert && (!isPromptVisible || messages.length > 0)
+  // The hero's ask bar does the launcher's job while it is on screen.
+  const isLauncherShown = !isOpen && !isPageInert && !isAskBarVisible
 
   return (
     <MotionConfig reducedMotion="user">
@@ -518,17 +518,22 @@ function useIsPageInert(ref: RefObject<HTMLElement | null>) {
   return isInert
 }
 
-/** The launcher waits until the hero's own prompt scrolls out of view. */
-function useIsHeroPromptVisible() {
+/**
+ * True while the hero's ask bar is on screen. It starts true, so the
+ * launcher never flashes up on a load at the top of the page; the observer
+ * corrects it within a frame. The chat only renders on the home page, where
+ * the ask bar always is.
+ */
+function useIsAskBarVisible() {
   const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
-    const prompt = document.querySelector("[data-agent=prompt]")
-    if (!prompt) return
+    const askBar = document.querySelector("[data-agent=prompt]")
+    if (!askBar) return
     const observer = new IntersectionObserver(([entry]) =>
       setIsVisible(entry.isIntersecting)
     )
-    observer.observe(prompt)
+    observer.observe(askBar)
     return () => observer.disconnect()
   }, [])
 

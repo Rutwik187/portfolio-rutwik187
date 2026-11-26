@@ -5,8 +5,8 @@
  */
 export const X_RAY_SECTIONS = {
   hero: {
-    component: "ReviewSeam",
-    file: "src/features/portfolio/components/review-line/review-seam.tsx",
+    component: "HeroFieldCanvas",
+    file: "src/features/portfolio/components/hero-field/hero-field-canvas.tsx",
   },
   work: {
     component: "CaseOpener",

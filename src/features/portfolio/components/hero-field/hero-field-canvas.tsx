@@ -22,8 +22,7 @@ function particleCount(width: number) {
 
 /**
  * The hero's particle field, full-bleed behind the hero. It finds the
- * `[data-hero-field]` box in its section and builds each form there, and
- * moves that box's `[data-hero-field-seam]` with the seam it draws.
+ * `[data-hero-field]` box in its section and builds each form there.
  *
  * three.js loads only once the page has loaded and the browser is idle, so
  * the field never competes with the name for the first paint. It draws only
@@ -45,23 +44,10 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
     const box = section?.querySelector<HTMLElement>("[data-hero-field]")
     if (!glCanvas || !posterCanvas || !section || !box) return
 
-    const seamElement = box.querySelector<HTMLElement>("[data-hero-field-seam]")
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 
     let disposed = false
     const teardown: Array<() => void> = []
-
-    let seamOffset = 0
-    let boxWidth = 0
-    const placeSeam = (x: number) => {
-      if (!seamElement) return
-      const local = x - seamOffset
-      seamElement.style.transform = `translate3d(${local}px, 0, 0)`
-      // Near an edge of the box, the labels turn inwards.
-      const edge =
-        local > boxWidth - 104 ? "end" : local < 104 ? "start" : "middle"
-      if (seamElement.dataset.edge !== edge) seamElement.dataset.edge = edge
-    }
 
     /** The canvas size and where the form sits, in canvas pixels. */
     const measure = () => {
@@ -72,39 +58,31 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
       const stage = {
         x: left + stageBox.width / 2,
         y: stageBox.top - canvasBox.top + stageBox.height / 2,
-        // The widest form is 1.5 units across and turns, and the seam needs
-        // room either side of it, so leave it that much.
+        // The widest form is 1.5 units across and needs room to turn.
         size: Math.min(stageBox.height * 0.8, stageBox.width / 2),
-        left,
-        right: left + stageBox.width,
       }
-      boxWidth = stageBox.width
-      return { viewport, stage, offset: stageBox.left - canvasBox.left }
-    }
-
-    const markReady = () => {
-      box.dataset.ready = ""
+      return { viewport, stage }
     }
 
     // The still picture: reduced motion, or no WebGL.
     const startPoster = () => {
       let form = 0
       const draw = () => {
-        const { viewport, stage, offset } = measure()
-        seamOffset = offset
-        const seam = drawFieldPoster(posterCanvas, {
+        const { viewport, stage } = measure()
+        drawFieldPoster(posterCanvas, {
           viewport,
           stage,
           form,
           colors: readFieldColors(),
-          pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+          pixelRatio: Math.min(
+            window.devicePixelRatio || 1,
+            maxPixelRatio(viewport.width)
+          ),
           count: viewport.width < 640 ? 4500 : 7500,
         })
-        if (seam !== null) placeSeam(seam)
       }
       draw()
       posterCanvas.dataset.ready = ""
-      markReady()
       setField({ form, phase: "hold", cycle: 0, live: true })
       posterFormRef.current = (next) => {
         form = next
@@ -142,14 +120,12 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
             cycle: phase === "assemble" ? field.cycle + 1 : field.cycle,
             live: true,
           })),
-        onSeam: placeSeam,
       })
       if (!scene) return startPoster()
       sceneRef.current = scene
 
       const layout = () => {
-        const { viewport, stage, offset } = measure()
-        seamOffset = offset
+        const { viewport, stage } = measure()
         scene.resize(viewport.width, viewport.height)
         scene.setStage(stage)
       }
@@ -169,7 +145,6 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
       })
       intersectionObserver.observe(glCanvas)
 
-      // A mouse over the field takes the seam: the visitor is the checkpoint.
       const handlePointer = (event: PointerEvent) => {
         if (event.pointerType !== "mouse") return
         const canvasBox = glCanvas.getBoundingClientRect()
@@ -178,19 +153,8 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
         const inside =
           x >= 0 && y >= 0 && x <= canvasBox.width && y <= canvasBox.height
         scene.setPointer(inside ? { x, y } : null)
-
-        const stageBox = box.getBoundingClientRect()
-        const onStage =
-          event.clientX >= stageBox.left &&
-          event.clientX <= stageBox.right &&
-          event.clientY >= stageBox.top &&
-          event.clientY <= stageBox.bottom
-        scene.holdSeam(onStage ? x : null)
       }
-      const handleLeave = () => {
-        scene.setPointer(null)
-        scene.holdSeam(null)
-      }
+      const handleLeave = () => scene.setPointer(null)
 
       const handleScroll = () => {
         const sectionBox = section.getBoundingClientRect()
@@ -210,7 +174,6 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
       document.addEventListener("visibilitychange", updateRunning)
 
       glCanvas.dataset.ready = ""
-      markReady()
 
       teardown.push(() => {
         resizeObserver.disconnect()
@@ -256,7 +219,6 @@ export function HeroFieldCanvas({ className }: { className?: string }) {
     return () => {
       disposed = true
       teardown.forEach((fn) => fn())
-      delete box.dataset.ready
     }
   }, [setField])
 

@@ -19,18 +19,31 @@ export type WorkStep = {
   detail: string
 }
 
-/** One screen on a case opener, with a phone capture to use below 768px. */
-export type EvidenceShot = {
+/** The one screen on a case opener, with a phone capture to use below 768px. */
+export type CoverShot = {
   src: StaticImageData
   alt: string
   device: Device
   /** A phone capture of the same screen, shown on phones instead. */
   phone?: StaticImageData
-  /** A build-time crop of this screen, readable at phone width. */
-  phoneCrop?: StaticImageData
-  /** Hidden on phones, where one screen per case is enough. */
-  hideOnPhone?: boolean
 }
+
+export type ReviewPart = string | { before: string; after: string }
+
+export type VignetteStep = {
+  input: string
+  result: string
+  tone: "accent" | "pass" | "blocked"
+}
+
+export type CaseVignetteData = {
+  title: string
+  description: string
+} & (
+  | { kind: "review"; passage: ReviewPart[] }
+  | { kind: "race"; requests: number; rooms: number; bookings: number }
+  | { kind: "scan" | "safety" | "pricing" | "payment"; steps: VignetteStep[] }
+)
 
 export type Work = {
   id: string
@@ -52,10 +65,9 @@ export type Work = {
    * fewer; `highlight` points at the sentence in `highlights` that proves it.
    */
   checkpoint: { label: string; highlight: number }
-  /** The screens a case opener shows, in order. */
-  evidence: EvidenceShot[]
-  /** One line under the evidence. */
-  evidenceCaption: string
+  /** The screenshot and checkpoint demonstration on the case opener. */
+  cover: CoverShot
+  vignette: CaseVignetteData
   /** Optional step-by-step lanes, for example how a RAG pipeline runs. */
   process?: {
     title: string

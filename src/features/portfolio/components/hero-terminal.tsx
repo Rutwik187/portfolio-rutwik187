@@ -471,6 +471,10 @@ export function HeroTerminal({ className }: { className?: string }) {
   const [isBooting, setIsBooting] = useState(true)
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
+  /** True for a moment after each key, so the cursor holds still. */
+  const [isTyping, setIsTyping] = useState(false)
+  const [isFocused, setIsFocused] = useState(false)
+  const typingTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const nextId = useRef(0)
   const outputRef = useRef<HTMLDivElement>(null)
@@ -599,7 +603,16 @@ export function HeroTerminal({ className }: { className?: string }) {
     if (el) el.scrollTop = el.scrollHeight
   }, [lines, input])
 
+  useEffect(() => () => clearTimeout(typingTimer.current), [])
+
+  const markTyping = () => {
+    setIsTyping(true)
+    clearTimeout(typingTimer.current)
+    typingTimer.current = setTimeout(() => setIsTyping(false), 600)
+  }
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    markTyping()
     if (isBooting) {
       e.preventDefault()
       return
@@ -649,7 +662,7 @@ export function HeroTerminal({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-[10px] border border-rule bg-paper font-mono text-seam/relaxed text-ink-2",
+        "flex cursor-text flex-col overflow-hidden rounded-[10px] border border-rule bg-paper font-mono text-seam/relaxed text-ink-2",
         className
       )}
       onClick={() => {
@@ -659,8 +672,16 @@ export function HeroTerminal({ className }: { className?: string }) {
       }}
     >
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule px-5 py-2.5">
-        <span className="font-sans text-sm font-medium text-foreground">
-          Type a command
+        <span className="flex items-center gap-3">
+          {/* Window dots, like the browser the hero field draws. */}
+          <span className="flex gap-1.5" aria-hidden>
+            <span className="size-2.5 rounded-full border-[1.5px] border-brand-2 bg-brand" />
+            <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
+            <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
+          </span>
+          <span className="font-sans text-sm font-medium text-foreground">
+            Type a command
+          </span>
         </span>
         <span className="flex gap-1.5" role="group" aria-label="Run a command">
           {QUICK_COMMANDS.map((name) => (
@@ -703,7 +724,12 @@ export function HeroTerminal({ className }: { className?: string }) {
         </div>
       </div>
 
-      <label className="flex shrink-0 items-center gap-2 border-t border-input px-5 py-3">
+      <label
+        className={cn(
+          "flex shrink-0 items-center gap-2 border-t border-input px-5 py-3 transition-colors",
+          isFocused && "bg-brand/6"
+        )}
+      >
         <span className="shrink-0 text-brand-strong" aria-hidden>
           {PROMPT}
         </span>
@@ -713,9 +739,13 @@ export function HeroTerminal({ className }: { className?: string }) {
             ref={inputRef}
             value={input}
             onChange={(e) => {
-              if (!isBooting) setInput(e.target.value)
+              if (isBooting) return
+              setInput(e.target.value)
+              markTyping()
             }}
             onKeyDown={handleKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
             className="peer w-full min-w-0 bg-transparent text-foreground caret-transparent outline-none"
             autoComplete="off"
             autoCapitalize="off"
@@ -724,13 +754,24 @@ export function HeroTerminal({ className }: { className?: string }) {
             enterKeyHint="send"
             readOnly={isBooting}
           />
-          {/* A block cursor that follows the typed text. */}
+          {/*
+           * A block cursor that follows the typed text. It blinks while the
+           * prompt waits, holds still while keys are pressed (and while the
+           * boot types), and never blinks under reduced motion. With focus
+           * it brightens, and the prompt line takes a faint wash.
+           */}
           <span
-            className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-pre opacity-0 peer-focus:opacity-100"
+            className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-pre"
             aria-hidden
           >
             <span className="invisible">{input}</span>
-            <span className="h-[1.1em] w-[0.6em] bg-brand" />
+            <span
+              className={cn(
+                "h-[1.15em] w-[0.62em] transition-colors",
+                isFocused ? "bg-brand" : "bg-brand/70",
+                !isBooting && !isTyping && "motion-safe:animate-cursor-blink"
+              )}
+            />
           </span>
         </span>
       </label>

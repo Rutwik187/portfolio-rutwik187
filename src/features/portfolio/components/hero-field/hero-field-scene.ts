@@ -19,15 +19,7 @@ import { CAMERA_Z, FRAGMENT_SHADER, VERTEX_SHADER } from "./hero-field-shaders"
 import { buildChaos, buildForm, FORM_IDS } from "./hero-field-shapes"
 import { PHASE_SECONDS, type FieldPhase } from "./hero-field-state"
 import { readFieldColors } from "./hero-field-theme"
-import {
-  easeInOut,
-  formAngles,
-  formExtent,
-  FOV,
-  seamStops,
-  unitsPerPixel,
-  type Stage,
-} from "./hero-field-view"
+import { formAngles, FOV, unitsPerPixel, type Stage } from "./hero-field-view"
 
 const TIMING = PHASE_SECONDS
 
@@ -36,8 +28,6 @@ export type HeroFieldScene = {
   setStage(stage: Stage): void
   /** The pointer in canvas pixels, or null when it is outside. */
   setPointer(pointer: { x: number; y: number } | null): void
-  /** The visitor's hand on the seam, in canvas pixels, or null to let go. */
-  holdSeam(x: number | null): void
   /** How far the hero has scrolled away, from 0 to 1. */
   setScroll(progress: number): void
   /** Breaks up the current form and builds the one asked for. */
@@ -49,10 +39,8 @@ export type HeroFieldScene = {
 }
 
 /**
- * The hero's particle field. The particles are the messy request; the form
- * they lock into is the shipped product. A saffron seam, the checkpoint,
- * sweeps across: behind it every particle sits in the crisp sketch, ahead of
- * it the request still drifts. Then the form lets go and the next one comes.
+ * The hero's particles converge into one product, hold, and drift apart
+ * before forming the next one.
  */
 export function createHeroFieldScene(
   canvas: HTMLCanvasElement,
@@ -60,8 +48,6 @@ export function createHeroFieldScene(
     count: number
     maxPixelRatio: number
     onChange: (state: { form: number; phase: FieldPhase }) => void
-    /** The seam's x on the canvas, in CSS pixels, each time it moves. */
-    onSeam: (x: number) => void
   }
 ): HeroFieldScene | null {
   let renderer: WebGLRenderer
@@ -124,8 +110,6 @@ export function createHeroFieldScene(
     uFormAlpha: { value: 0.8 },
     uDustAlpha: { value: 0.2 },
     uSoftness: { value: 0.4 },
-    uSeam: { value: -2 },
-    uSeamBand: { value: 0.1 },
     uInk: { value: new Vector3(1, 1, 1) },
     uBrand: { value: new Vector3(1, 0.6, 0.2) },
     uBallpoint: { value: new Vector3(0.4, 0.5, 1) },
@@ -145,8 +129,7 @@ export function createHeroFieldScene(
   scene.add(points)
 
   const size = { width: 1, height: 1 }
-  const stage: Stage = { x: 0.5, y: 0.5, size: 100, left: 0, right: 1 }
-  let stops = { band: 10, start: 0, rest: 0, end: 0 }
+  const stage: Stage = { x: 0.5, y: 0.5, size: 100 }
 
   const pointer = new Vector2(9, 9)
   const pointerTarget = new Vector2(9, 9)
@@ -154,21 +137,12 @@ export function createHeroFieldScene(
   let pointerInside = false
   let scroll = 0
 
-  // The seam: where the loop puts it, where the visitor's hand puts it, and
-  // how much the hand has taken over.
-  let seamHand: number | null = null
-  let seamHandX = 0
-  let handWeight = 0
-  let seamX = 0
-  let reportedSeam = -Infinity
-
   let form = 0
   let pendingForm: number | null = null
-  // The first form is already half built when the field fades in, so the
-  // first look is the checkpoint mid-way, never a bare cloud.
+  // Start with a mostly formed sketch so the first frame reads as a product.
   let phase: FieldPhase = "assemble"
-  let phaseTime = TIMING.assemble * 0.5
-  let assemble = 1
+  let assemble = 0.78
+  let phaseTime = TIMING.assemble * assemble
   let scatterSpeed = 1
   let time = 0
   let running = false
@@ -196,49 +170,15 @@ export function createHeroFieldScene(
     )
   }
 
-  /** Measures the current form at rest, to place the seam's stops. */
-  function measureStops() {
-    const extent = formExtent(
-      forms[form].positions,
-      formAngles(form),
-      stage,
-      size
-    )
-    stops = seamStops(extent, stage)
-  }
-
-  /** The seam's place in the loop, before the visitor's hand. */
-  function loopSeam() {
-    switch (phase) {
-      case "drift":
-        return stops.start
-      case "assemble":
-        return (
-          stops.start +
-          (stops.end - stops.start) *
-            easeInOut(Math.min(phaseTime / TIMING.assemble, 1))
-        )
-      case "hold":
-        return stops.end
-      case "scatter":
-        return (
-          stops.end +
-          (stops.start - stops.end) *
-            easeInOut(Math.min((phaseTime * scatterSpeed) / TIMING.scatter, 1))
-        )
-    }
-  }
-
   function step(dt: number) {
     time += dt
-    // While the visitor holds the seam, the shipped form waits for them.
-    const isHeld = seamHand !== null
-    if (!(isHeld && phase === "hold")) phaseTime += dt
+    phaseTime += dt
 
     if (phase === "drift" && phaseTime >= TIMING.drift) {
       setPhase("assemble")
-    } else if (phase === "assemble" && phaseTime >= TIMING.assemble) {
-      setPhase("hold")
+    } else if (phase === "assemble") {
+      assemble = Math.min(phaseTime / TIMING.assemble, 1)
+      if (assemble === 1) setPhase("hold")
     } else if (phase === "hold" && phaseTime >= TIMING.hold) {
       scatterSpeed = 1
       setPhase("scatter")
@@ -248,21 +188,11 @@ export function createHeroFieldScene(
         form = pendingForm ?? (form + 1) % FORM_IDS.length
         pendingForm = null
         setWeights()
-        measureStops()
-        // The seam is back at the start, so nothing has locked yet.
-        assemble = 1
         setPhase("drift")
         // A form the visitor picked starts sooner than the next in turn.
         if (scatterSpeed > 1) phaseTime = TIMING.drift * 0.6
       }
     }
-
-    // The visitor's hand takes the seam over smoothly, and gives it back.
-    handWeight += ((isHeld ? 1 : 0) - handWeight) * (1 - Math.exp(-dt * 6))
-    if (seamHand !== null) {
-      seamHandX += (seamHand - seamHandX) * (1 - Math.exp(-dt * 14))
-    }
-    seamX = loopSeam() + (seamHandX - loopSeam()) * handWeight
 
     // The pointer eases in and out, and tilts the form towards itself.
     pointer.lerp(pointerTarget, 1 - Math.exp(-dt * 10))
@@ -286,13 +216,6 @@ export function createHeroFieldScene(
     uniforms.uPointer.value.copy(pointer)
     uniforms.uScatter.value = Math.pow(scroll, 1.3) * 0.9
     uniforms.uOpacity.value = 1 - scroll * 0.65
-    uniforms.uSeam.value = (seamX / size.width) * 2 - 1
-    uniforms.uSeamBand.value = (stops.band / size.width) * 2
-
-    if (Math.abs(seamX - reportedSeam) > 0.25) {
-      reportedSeam = seamX
-      options.onSeam(seamX)
-    }
   }
 
   function render() {
@@ -333,8 +256,6 @@ export function createHeroFieldScene(
       0
     )
     uniforms.uScale.value = stage.size * u
-    measureStops()
-    seamX = loopSeam() + (seamHandX - loopSeam()) * handWeight
   }
 
   setWeights()
@@ -358,14 +279,6 @@ export function createHeroFieldScene(
         if (pointer.x > 2) pointer.copy(pointerTarget)
       }
     },
-    holdSeam(x) {
-      if (x !== null && seamHand === null) seamHandX = seamX
-      seamHand = x
-      // Taking the seam mid-build finishes the build first.
-      if (x !== null && (phase === "drift" || phase === "assemble")) {
-        setPhase("hold")
-      }
-    },
     setScroll(progress) {
       scroll = Math.min(1, Math.max(0, progress))
     },
@@ -374,7 +287,6 @@ export function createHeroFieldScene(
       if (phase === "drift") {
         form = index
         setWeights()
-        measureStops()
         emit()
         return
       }

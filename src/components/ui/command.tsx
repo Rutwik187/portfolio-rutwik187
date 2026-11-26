@@ -41,21 +41,18 @@ function CommandDialog({
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle render={<span />}>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
-
       <DialogContent
         data-slot="command-dialog-content"
-        className="rounded-2xl bg-surface p-0 outline-none max-sm:top-16 max-sm:translate-y-0 sm:max-w-lg"
-        showCloseButton={false}
-        showOverlay={false}
+        className="top-[min(16dvh,8rem)] translate-y-0 rounded-2xl bg-surface p-0 outline-none *:data-[slot=dialog-close]:top-2 *:data-[slot=dialog-close]:right-2 sm:max-w-lg"
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle render={<span />}>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         <Command
           className={cn(
             "px-1 outline-none",
-            "**:data-[slot=command-input-wrapper]:h-12 [&_[cmdk-input-wrapper]_svg]:size-5 **:[[cmdk-input]]:h-10",
+            "**:data-[slot=command-input-wrapper]:h-12 **:data-[slot=command-input-wrapper]:pr-10 [&_[cmdk-input-wrapper]_svg]:size-5 **:[[cmdk-input]]:h-10",
             "**:[[cmdk-group]]:px-1",
             "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
             "[&_[cmdk-item]_svg]:size-5 **:[[cmdk-item]]:p-2"

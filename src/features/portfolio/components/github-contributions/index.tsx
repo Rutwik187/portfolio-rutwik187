@@ -8,12 +8,8 @@ export function GitHubContributions() {
   const contributions = getGitHubContributions()
 
   return (
-    <div>
-      <h3 className="sr-only">GitHub contributions</h3>
-
-      <Suspense fallback={<GitHubContributionFallback />}>
-        <GitHubContributionGraph contributions={contributions} />
-      </Suspense>
-    </div>
+    <Suspense fallback={<GitHubContributionFallback />}>
+      <GitHubContributionGraph contributions={contributions} />
+    </Suspense>
   )
 }

@@ -18,7 +18,7 @@ export function Hello() {
     <section
       id={ID}
       aria-labelledby={`${ID}-title`}
-      className="border-y border-rule bg-paper-2 py-16 md:py-20 lg:py-28"
+      className="border-y border-rule bg-paper-2 py-14 md:py-18 lg:py-24"
     >
       <div className="page-container grid gap-y-12 md:grid-cols-8 md:gap-x-(--gap-columns) lg:grid-cols-12">
         <div className="min-w-0 md:col-span-8 lg:col-span-6">
@@ -35,9 +35,10 @@ export function Hello() {
         </div>
 
         <div className="min-w-0 md:col-span-8 lg:col-span-5 lg:col-start-8 lg:self-end">
-          <HeroTerminal className="h-96 bg-card" />
+          <HeroTerminal className="h-80 bg-card md:h-96" />
           <p className="mt-3 text-sm text-muted-foreground">
-            A real shell, with history and a few surprises.
+            Run <code className="font-mono text-foreground">help</code> to list
+            the commands.
           </p>
         </div>
 

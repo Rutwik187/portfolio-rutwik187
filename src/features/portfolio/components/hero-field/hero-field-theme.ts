@@ -6,7 +6,7 @@ export type FieldColors = {
   ink: Rgb
   /** The highlights. A deeper saffron by day, so it holds on paper. */
   brand: Rgb
-  /** The reviewer's hand, on particles crossing the seam. */
+  /** Blue for particles in transit. */
   ballpoint: Rgb
 }
 

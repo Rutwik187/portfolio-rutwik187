@@ -14,7 +14,7 @@ const CHECKPOINT_STEP = "Human review"
  * stands between "Anonymise" and "Human review": the one step a person does.
  *
  * Narrow containers stack each lane; from 48rem the stations run left to
- * right. Used by the case opener and by the case dialog.
+ * right. Used by the case dialog.
  */
 export function CaseProcess({
   process,

@@ -333,7 +333,7 @@ export function CommandMenu({
         <CommandInput placeholder="Type a command or search…" />
 
         <div className="rounded-xl bg-background ring-1 ring-border">
-          <CommandList className="min-h-80 scroll-fade">
+          <CommandList className="max-h-[min(20rem,calc(100dvh-12rem))] scroll-fade">
             <CommandEmpty>No results. Maybe try “chai”?</CommandEmpty>
 
             <CommandLinkGroup
@@ -360,10 +360,10 @@ export function CommandMenu({
                   "rag",
                 ]}
                 onHighlight={handleCommandHighlight}
-                onSelect={() => handleOpenLink("/#review-line")}
+                onSelect={() => handleOpenLink("/#case-knowledge-hub")}
               >
                 <ScanTextIcon />
-                Open the Knowledge Hub review
+                Go to the Knowledge Hub review
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["prathamesh", "booking", "concurrency", "test"]}
@@ -485,14 +485,12 @@ function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
 
       <span className="font-sans text-sm/4 font-medium lg:sr-only">Search</span>
 
-      {/* Tablets rarely have a keyboard, and the header has no room for the
-      hint until md. */}
-      <KbdGroup className="hidden gap-0.75 md:in-[.os-macos_&]:flex">
+      <KbdGroup className="hidden gap-0.75 lg:in-[.os-macos_&]:flex">
         <Kbd className="w-5 min-w-auto">⌘</Kbd>
         <Kbd className="w-5 min-w-auto">K</Kbd>
       </KbdGroup>
 
-      <KbdGroup className="hidden gap-0.75 md:not-[.os-macos_&]:flex">
+      <KbdGroup className="hidden gap-0.75 lg:not-[.os-macos_&]:flex">
         <Kbd>Ctrl</Kbd>
         <Kbd className="w-5 min-w-auto">K</Kbd>
       </KbdGroup>

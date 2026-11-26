@@ -3,7 +3,7 @@
 import { use, useId, useMemo, useState } from "react"
 import dynamic from "next/dynamic"
 import { formatNumber } from "@/utils/format"
-import { format, parseISO } from "date-fns"
+import { format, getDay, parseISO } from "date-fns"
 import { LoaderIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -26,8 +26,19 @@ const ContributionSkyline = dynamic(
 
 type GraphView = "3d" | "flat"
 
-/** Phones get the year in four bands of whole weeks, so nothing scrolls. */
-const BANDS = 4
+/** Split at the start of a calendar week so every band uses the same rows. */
+function splitCalendar(data: Activity[], bandCount: number) {
+  if (data.length === 0) return []
+  const startDay = getDay(parseISO(data[0].date))
+  const weeks = Math.ceil((startDay + data.length) / 7)
+  const bandLength = Math.ceil(weeks / bandCount) * 7
+  return Array.from({ length: bandCount }, (_, index) =>
+    data.slice(
+      Math.max(0, index * bandLength - startDay),
+      (index + 1) * bandLength - startDay
+    )
+  ).filter((band) => band.length > 0)
+}
 
 export function GitHubContributionGraph({
   contributions,
@@ -38,18 +49,14 @@ export function GitHubContributionGraph({
   const [view, setView] = useState<GraphView>("flat")
   // One selected day, the same in both layouts: the latest by default.
   const [selected, setSelected] = useState(Math.max(data.length - 1, 0))
+  const headingId = useId()
   const dayLineId = useId()
   const indexByDate = useMemo(
     () => new Map(data.map((activity, index) => [activity.date, index])),
     [data]
   )
-  const bands = useMemo(() => {
-    const weeks = Math.ceil(data.length / 7)
-    const perBand = Math.ceil(weeks / BANDS) * 7
-    return Array.from({ length: BANDS }, (_, index) =>
-      data.slice(index * perBand, (index + 1) * perBand)
-    ).filter((band) => band.length > 0)
-  }, [data])
+  const phoneBands = useMemo(() => splitCalendar(data, 4), [data])
+  const tabletBands = useMemo(() => splitCalendar(data, 2), [data])
 
   if (data.length === 0) {
     return null
@@ -100,8 +107,28 @@ export function GitHubContributionGraph({
     />
   )
 
+  const renderBand = (band: Activity[]) => (
+    <ContributionGraph
+      key={band[0].date}
+      data={band}
+      blockSize={16}
+      blockMargin={4}
+      blockRadius={3}
+    >
+      <ContributionGraphCalendar className="*:h-auto *:max-w-full **:data-[slot=month-labels]:text-muted-foreground">
+        {block}
+      </ContributionGraphCalendar>
+    </ContributionGraph>
+  )
+
   return (
-    <figure>
+    <figure aria-labelledby={headingId} className="border-t border-rule pt-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <h3 id={headingId} className="type-display text-xl sm:text-title">
+          GitHub contributions
+        </h3>
+        <ViewSwitch view={view} onChange={setView} />
+      </div>
       <ContributionGraph
         className="w-full gap-4"
         data={data}
@@ -124,7 +151,7 @@ export function GitHubContributionGraph({
             className="rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <ContributionGraphCalendar
-              className="**:data-[slot=month-labels]:text-muted-foreground max-sm:hidden"
+              className="*:h-auto *:w-full **:data-[slot=month-labels]:text-muted-foreground max-lg:hidden"
               title="GitHub Contributions"
               aria-hidden
             >
@@ -132,19 +159,10 @@ export function GitHubContributionGraph({
             </ContributionGraphCalendar>
 
             <div className="space-y-3 sm:hidden" aria-hidden>
-              {bands.map((band) => (
-                <ContributionGraph
-                  key={band[0].date}
-                  data={band}
-                  blockSize={16}
-                  blockMargin={4}
-                  blockRadius={3}
-                >
-                  <ContributionGraphCalendar className="**:data-[slot=month-labels]:text-muted-foreground">
-                    {block}
-                  </ContributionGraphCalendar>
-                </ContributionGraph>
-              ))}
+              {phoneBands.map(renderBand)}
+            </div>
+            <div className="hidden space-y-4 sm:block lg:hidden" aria-hidden>
+              {tabletBands.map(renderBand)}
             </div>
           </div>
         )}
@@ -152,8 +170,8 @@ export function GitHubContributionGraph({
         {view === "flat" && (
           <p
             id={dayLineId}
+            role="status"
             className="type-label text-foreground tabular-nums"
-            aria-live="polite"
           >
             {day.count} contribution{day.count === 1 ? "" : "s"} on{" "}
             {format(parseISO(day.date), "EEE d MMM yyyy")}
@@ -163,7 +181,7 @@ export function GitHubContributionGraph({
         <ContributionGraphFooter className="items-center gap-y-3 text-sm text-muted-foreground">
           <ContributionGraphTotalCount>
             {({ totalCount }) => (
-              <figcaption className="text-pretty tabular-nums">
+              <p className="text-pretty tabular-nums">
                 {formatNumber(totalCount)} contributions,{" "}
                 {format(parseISO(data[0].date), "d MMM yyyy")} to{" "}
                 {format(parseISO(data[data.length - 1].date), "d MMM yyyy")}.
@@ -177,12 +195,11 @@ export function GitHubContributionGraph({
                   GitHub
                 </a>
                 .
-              </figcaption>
+              </p>
             )}
           </ContributionGraphTotalCount>
 
           <ContributionGraphLegend aria-hidden />
-          <ViewSwitch view={view} onChange={setView} />
         </ContributionGraphFooter>
       </ContributionGraph>
     </figure>
@@ -209,7 +226,7 @@ function ViewSwitch({
           type="button"
           aria-pressed={view === option}
           className={cn(
-            "extend-touch-target cursor-pointer rounded-full px-2.5 py-1 lowercase transition-colors",
+            "extend-touch-target cursor-pointer rounded-full px-2.5 py-1 transition-colors",
             view === option
               ? "bg-paper-3 text-foreground"
               : "text-muted-foreground hover:text-foreground"

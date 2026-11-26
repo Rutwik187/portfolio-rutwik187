@@ -3,8 +3,7 @@ import { atom } from "jotai"
 import type { FormId } from "./hero-field-shapes"
 
 /**
- * A form's life: the request drifts, the seam sweeps across and the form
- * locks in behind it, the product holds, then it lets go for the next one.
+ * Particles drift, assemble into a product, hold, and scatter.
  */
 export type FieldPhase = "drift" | "assemble" | "hold" | "scatter"
 

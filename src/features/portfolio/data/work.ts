@@ -34,7 +34,6 @@ import hoHeroPhone from "@/assets/work/high-octane/hero-phone.webp"
 import hoHero from "@/assets/work/high-octane/hero.webp"
 import qkhAnonymised from "@/assets/work/knowledge-hub/anonymised.webp"
 import qkhChat from "@/assets/work/knowledge-hub/chat.webp"
-import qkhLibraryPhone from "@/assets/work/knowledge-hub/crops/library-phone.webp"
 import qkhReviewCrop from "@/assets/work/knowledge-hub/crops/review.webp"
 import qkhDocuments from "@/assets/work/knowledge-hub/documents.webp"
 import qkhFilters from "@/assets/work/knowledge-hub/filters.webp"
@@ -77,7 +76,24 @@ import priyamProducts from "@/assets/work/priyam/products.webp"
 import priyamSuccess from "@/assets/work/priyam/success.webp"
 import priyamVerification from "@/assets/work/priyam/verification.webp"
 
-import type { Work } from "../types/work"
+import type { ReviewPart, Work } from "../types/work"
+
+// An excerpt of the demo slide in the Knowledge Hub review screen.
+export const REVIEW_PASSAGE: ReviewPart[] = [
+  "Prepared for ",
+  { before: "Veloro Motors", after: "Automotive" },
+  ". Lead researcher: ",
+  { before: "Ananya Joshi", after: "Senior Researcher A" },
+  ", ",
+  { before: "+91 98200 11234", after: "+XX XXX XXX XXXX" },
+  ".",
+]
+
+export function reviewText(passage: ReviewPart[], side: "before" | "after") {
+  return passage
+    .map((part) => (typeof part === "string" ? part : part[side]))
+    .join("")
+}
 
 const KNOWLEDGE_HUB: Work = {
   id: "knowledge-hub",
@@ -174,22 +190,17 @@ const KNOWLEDGE_HUB: Work = {
   brief:
     "Years of research decks, full of client names. Make them searchable without leaking one.",
   checkpoint: { label: "Human review", highlight: 1 },
-  evidence: [
-    {
-      src: qkhDocuments,
-      alt: "Document management dashboard with breakdowns and a table",
-      device: "desktop",
-      phoneCrop: qkhLibraryPhone,
-    },
-    {
-      src: qkhFilters,
-      alt: "Filter documents dialog with segments and regions selected",
-      device: "desktop",
-      hideOnPhone: true,
-    },
-  ],
-  evidenceCaption:
-    "The library at a glance, and the filters that narrow a question to the studies that matter.",
+  cover: {
+    src: qkhChat,
+    alt: "Knowledge Hub chat with a research answer and source slides",
+    device: "desktop",
+  },
+  vignette: {
+    kind: "review",
+    title: "Demo deck · slide 14",
+    description: `A researcher checks three anonymised details before the slide becomes searchable. Before review: ${reviewText(REVIEW_PASSAGE, "before")} After review: ${reviewText(REVIEW_PASSAGE, "after")}`,
+    passage: REVIEW_PASSAGE,
+  },
   stack: [
     "Next.js 15",
     "FastAPI",
@@ -286,20 +297,21 @@ const GOVATS: Work = {
   brief:
     "Thousands of devotees fed each day. Every meal pass must work once, at the right counter, on a weak network.",
   checkpoint: { label: "Each coupon marked once", highlight: 2 },
-  evidence: [
-    {
-      src: govatsMealPass,
-      alt: "A devotee's meal pass with a QR code and its valid days",
-      device: "phone",
-    },
-    {
-      src: govatsScanResult,
-      alt: "The volunteer scanner showing a green Serve the meal result",
-      device: "phone",
-    },
-  ],
-  evidenceCaption:
-    "The devotee's pass, and the scanner's answer at the meal counter.",
+  vignette: {
+    kind: "scan",
+    title: "Same QR meal coupon",
+    description:
+      "The first scan serves the meal. A second scan of the same coupon is blocked.",
+    steps: [
+      { input: "First scan", result: "Serve the meal", tone: "pass" },
+      { input: "Second scan", result: "Already served", tone: "blocked" },
+    ],
+  },
+  cover: {
+    src: govatsScanResult,
+    alt: "The volunteer scanner showing a green Serve the meal result",
+    device: "phone",
+  },
   stack: [
     "Expo SDK 54",
     "React Native",
@@ -455,16 +467,21 @@ const PRATHAMESH: Work = {
   brief:
     "Four resort sites and a front desk taking phone, walk-in and WhatsApp bookings. Never sell one night twice.",
   checkpoint: { label: "One row per room-night", highlight: 0 },
-  evidence: [
-    {
-      src: prBooking,
-      phone: prBookingPhone,
-      alt: "Booking two rooms at Riverside Glass House, with the stay summary and estimate",
-      device: "desktop",
-    },
-  ],
-  evidenceCaption:
-    "A guest books two rooms. The front desk sells from the same rows.",
+  vignette: {
+    kind: "race",
+    title: "Last-room booking test",
+    description:
+      "Twenty requests race for the last room. Exactly one booking wins.",
+    requests: 20,
+    rooms: 1,
+    bookings: 1,
+  },
+  cover: {
+    src: prBooking,
+    phone: prBookingPhone,
+    alt: "Booking two rooms at Riverside Glass House, with the stay summary and estimate",
+    device: "desktop",
+  },
   stack: [
     "Turborepo",
     "Next.js 16",
@@ -621,16 +638,22 @@ const DISHA: Work = {
   brief:
     "International students in the UK, asking urgent questions in their own words. Some of them are being scammed.",
   checkpoint: { label: "Safety rules before the model", highlight: 0 },
-  evidence: [
-    {
-      src: dishaScams,
-      phone: dishaScamsPhone,
-      alt: "Disha's page on scams that look real, with a fake visa fee message",
-      device: "desktop",
-    },
-  ],
-  evidenceCaption:
-    "Scams that look real: Disha says what to do first, and who to call.",
+  vignette: {
+    kind: "safety",
+    title: "Student safety check",
+    description:
+      "The safety rules flag a fake visa fee before it can reach the model. An ordinary question passes the checks and reaches it.",
+    steps: [
+      { input: "Fake visa fee", result: "Flagged by rules", tone: "blocked" },
+      { input: "Course question", result: "Sent to model", tone: "pass" },
+    ],
+  },
+  cover: {
+    src: dishaScams,
+    phone: dishaScamsPhone,
+    alt: "Disha's page on scams that look real, with a fake visa fee message",
+    device: "desktop",
+  },
   stack: [
     "Next.js 16",
     "React 19",
@@ -711,21 +734,21 @@ const PRIYAM: Work = {
   brief:
     "Businesses ordering printers and labels from their phones, each at its own negotiated price.",
   checkpoint: { label: "The server sets the price", highlight: 2 },
-  evidence: [
-    {
-      src: priyamProduct,
-      alt: "A product page showing the customer's own price and saving",
-      device: "phone",
-    },
-    {
-      src: priyamAdminPricing,
-      alt: "Admin: custom product pricing for one business customer",
-      device: "desktop",
-      hideOnPhone: true,
-    },
-  ],
-  evidenceCaption:
-    "The customer sees their own price. Staff set it in the admin.",
+  vignette: {
+    kind: "pricing",
+    title: "Wholesale order pricing",
+    description:
+      "The app sends only quantities. The server fills in the price negotiated for that customer.",
+    steps: [
+      { input: "App sends", result: "Quantities only", tone: "accent" },
+      { input: "Server applies", result: "Negotiated price", tone: "pass" },
+    ],
+  },
+  cover: {
+    src: priyamAdminPricing,
+    alt: "The admin's custom pricing table for one retailer, with negotiated prices beside catalogue prices",
+    device: "desktop",
+  },
   stack: [
     "Expo SDK 53",
     "React Native",
@@ -862,15 +885,22 @@ const HIGH_OCTANE: Work = {
   brief:
     "An arcade and adventure park that wants every booking paid online, before the guests arrive.",
   checkpoint: { label: "Payment verified first", highlight: 0 },
-  evidence: [
-    {
-      src: hoBooking,
-      phone: hoBookingPhone,
-      alt: "Go-karting page with a booking panel: date, package, players and total",
-      device: "desktop",
-    },
-  ],
-  evidenceCaption: "Booking: date, package, players, total. Then Razorpay.",
+  vignette: {
+    kind: "payment",
+    title: "Razorpay payment",
+    description:
+      "The server verifies Razorpay’s payment signature before the booking is confirmed.",
+    steps: [
+      { input: "Payment signature", result: "Verified", tone: "accent" },
+      { input: "Booking", result: "Confirmed", tone: "pass" },
+    ],
+  },
+  cover: {
+    src: hoBooking,
+    phone: hoBookingPhone,
+    alt: "Go-karting page with a booking panel: date, package, players and total",
+    device: "desktop",
+  },
   stack: [
     "Next.js 16",
     "TypeScript",

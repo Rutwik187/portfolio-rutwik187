@@ -18,8 +18,8 @@ const LINK =
 /** The colophon. A plain rule above it; no seam, nothing to check here. */
 export function SiteFooter() {
   return (
-    <footer className="mt-24 max-w-screen overflow-x-clip border-t border-rule pb-[calc(5rem+env(safe-area-inset-bottom,0))] lg:mt-36 lg:pb-14">
-      <div className="page-container grid gap-y-8 pt-12 md:grid-cols-8 md:gap-x-(--gap-columns) lg:grid-cols-12 lg:pt-16">
+    <footer className="mt-16 max-w-screen overflow-x-clip border-t border-rule pb-[calc(5rem+env(safe-area-inset-bottom,0))] md:mt-24 lg:pb-12">
+      <div className="page-container grid gap-y-6 pt-8 md:grid-cols-8 md:gap-x-(--gap-columns) lg:grid-cols-12 lg:pt-12">
         <div className="flex items-start gap-3 md:col-span-8 lg:col-span-5">
           <RutwikMark className="size-8 shrink-0" />
           <div>

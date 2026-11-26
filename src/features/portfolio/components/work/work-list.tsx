@@ -6,8 +6,8 @@ import { WorkDialogLoader } from "./work-dialog-loader"
 export function WorkList() {
   return (
     <div>
-      {WORK.map((work, index) => (
-        <CaseOpener key={work.id} work={work} index={index} />
+      {WORK.map((work) => (
+        <CaseOpener key={work.id} work={work} />
       ))}
       <WorkDialogLoader />
     </div>

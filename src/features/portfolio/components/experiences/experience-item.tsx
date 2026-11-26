@@ -80,7 +80,12 @@ export function SpineEntry({
         {dates}
         {isCurrent && <span className="sr-only"> (current role)</span>}
       </p>
-      <div className="relative pb-14 pl-8 md:col-span-6 md:pl-10 lg:col-span-8 lg:pb-20">
+      <div
+        className={cn(
+          "relative pl-5 md:col-span-6 md:pl-10 lg:col-span-8",
+          !isLast && "pb-10 md:pb-14 lg:pb-16"
+        )}
+      >
         <span
           className={cn(
             "absolute top-0 left-0 w-px bg-rule-2",
