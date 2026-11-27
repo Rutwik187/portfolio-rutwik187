@@ -24,11 +24,11 @@ export function CaseReview({
     return (
       <div
         key={edit.before}
-        className="flex min-w-0 items-center justify-between gap-2"
+        className="grid min-w-0 grid-cols-2 items-center gap-2"
       >
         <span
           className={cn(
-            "relative text-sm/tight text-ink-2",
+            "relative max-w-full justify-self-start truncate text-xs/tight text-ink-2 lg:text-sm/tight",
             replaced && "text-muted-foreground"
           )}
         >
@@ -42,7 +42,7 @@ export function CaseReview({
         </span>
         <span
           className={cn(
-            "w-36 shrink-0 rounded-md px-1.5 font-mono text-[0.6875rem]/5 whitespace-nowrap lg:w-41 lg:px-2 lg:text-xs",
+            "min-w-0 rounded-md font-mono text-[0.625rem]/5 tracking-tight whitespace-nowrap lg:text-xs",
             !replaced && "bg-paper-2"
           )}
         >

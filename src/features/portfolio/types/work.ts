@@ -19,13 +19,35 @@ export type WorkStep = {
   detail: string
 }
 
-/** The one screen on a case opener, with a phone capture to use below 768px. */
-export type CoverShot = {
+export type DemoHotspot = {
+  label: string
+  target: string
+  /** Centre of the target as percentages of the full capture. */
+  x: number
+  y: number
+}
+
+export type DemoFrame = {
+  id: string
+  caption: string
   src: StaticImageData
-  alt: string
+  hotspots: DemoHotspot[]
+  view?: {
+    zoom?: number
+    align?: "left" | "center" | "right"
+    /** Initial position as a fraction of the available vertical scroll. */
+    scroll?: number
+  }
+}
+
+export type DemoFlow = {
   device: Device
-  /** A phone capture of the same screen, shown on phones instead. */
-  phone?: StaticImageData
+  host?: string
+  frames: DemoFrame[]
+}
+
+export type WorkDemo = {
+  flows: DemoFlow[]
 }
 
 export type ReviewPart = string | { before: string; after: string }
@@ -65,8 +87,8 @@ export type Work = {
    * fewer; `highlight` points at the sentence in `highlights` that proves it.
    */
   checkpoint: { label: string; highlight: number }
-  /** The screenshot and checkpoint demonstration on the case opener. */
-  cover: CoverShot
+  /** The interactive devices and checkpoint demonstration on the case opener. */
+  demo: WorkDemo
   vignette: CaseVignetteData
   /** Optional step-by-step lanes, for example how a RAG pipeline runs. */
   process?: {

@@ -20,7 +20,7 @@ export const META_THEME_COLORS = {
 /** Sections on the home page; the header links jump to them. */
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Work",
+    title: "Projects",
     href: "/#work",
   },
   {

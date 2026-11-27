@@ -10,9 +10,9 @@ export function Work() {
       <SectionHead
         id={`${ID}-title`}
         href={`#${ID}`}
-        title="Selected work"
-        line="Six client projects, with a closer look at how each one works."
-        className="3xl:grid-cols-16 lg:[&>h2]:col-span-5 3xl:[&>h2]:col-span-7 lg:[&>p]:col-start-6 3xl:[&>p]:col-span-6 3xl:[&>p]:col-start-8"
+        title="Projects"
+        line="Explore six client projects and try their key screens."
+        className="mb-6 lg:mb-9 3xl:grid-cols-16 lg:[&>h2]:col-span-5 3xl:[&>h2]:col-span-7 lg:[&>p]:col-start-6 3xl:[&>p]:col-span-6 3xl:[&>p]:col-start-8"
       />
 
       <WorkList />

@@ -297,13 +297,19 @@
  * column's width divided by the word's measured width per em (a container
  * query unit), so the box is known before the font loads and never shifts.
  * Each width band picks its own stretch: tall and narrow on phones, wide on
- * big screens. A cap stops it from turning into a billboard at 2560px.
+ * big screens. It fills about three quarters of the column, and a cap stops
+ * it from turning into a billboard at 2560px.
  */
 @utility type-marquee {
   --name-stretch: 90%;
   --name-ratio: 3.06;
+  /* How much of the column the name fills: big, but not shouting. */
+  --name-fill: 0.78;
   font-family: var(--font-display);
-  font-size: min(calc(100cqi / var(--name-ratio) * 0.97), 13rem);
+  font-size: min(
+    calc(100cqi / var(--name-ratio) * 0.97 * var(--name-fill)),
+    9rem
+  );
   line-height: 0.84;
   font-weight: 840;
   letter-spacing: var(--tracking-marquee);
@@ -316,6 +322,7 @@
   @media (min-width: 64rem) {
     --name-stretch: 112%;
     --name-ratio: 3.732;
+    --name-fill: 0.72;
   }
   @media (min-width: 120rem) {
     --name-stretch: 125%;

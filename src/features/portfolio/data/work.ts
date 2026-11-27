@@ -77,6 +77,7 @@ import priyamSuccess from "@/assets/work/priyam/success.webp"
 import priyamVerification from "@/assets/work/priyam/verification.webp"
 
 import type { ReviewPart, Work } from "../types/work"
+import { WORK_DEMOS } from "./work-demos"
 
 // An excerpt of the demo slide in the Knowledge Hub review screen.
 export const REVIEW_PASSAGE: ReviewPart[] = [
@@ -190,11 +191,7 @@ const KNOWLEDGE_HUB: Work = {
   brief:
     "Years of research decks, full of client names. Make them searchable without leaking one.",
   checkpoint: { label: "Human review", highlight: 1 },
-  cover: {
-    src: qkhChat,
-    alt: "Knowledge Hub chat with a research answer and source slides",
-    device: "desktop",
-  },
+  demo: WORK_DEMOS.quantum,
   vignette: {
     kind: "review",
     title: "Demo deck · slide 14",
@@ -307,11 +304,7 @@ const GOVATS: Work = {
       { input: "Second scan", result: "Already served", tone: "blocked" },
     ],
   },
-  cover: {
-    src: govatsScanResult,
-    alt: "The volunteer scanner showing a green Serve the meal result",
-    device: "phone",
-  },
+  demo: WORK_DEMOS.govats,
   stack: [
     "Expo SDK 54",
     "React Native",
@@ -476,12 +469,7 @@ const PRATHAMESH: Work = {
     rooms: 1,
     bookings: 1,
   },
-  cover: {
-    src: prBooking,
-    phone: prBookingPhone,
-    alt: "Booking two rooms at Riverside Glass House, with the stay summary and estimate",
-    device: "desktop",
-  },
+  demo: WORK_DEMOS.resorts,
   stack: [
     "Turborepo",
     "Next.js 16",
@@ -648,12 +636,7 @@ const DISHA: Work = {
       { input: "Course question", result: "Sent to model", tone: "pass" },
     ],
   },
-  cover: {
-    src: dishaScams,
-    phone: dishaScamsPhone,
-    alt: "Disha's page on scams that look real, with a fake visa fee message",
-    device: "desktop",
-  },
+  demo: WORK_DEMOS.disha,
   stack: [
     "Next.js 16",
     "React 19",
@@ -744,11 +727,7 @@ const PRIYAM: Work = {
       { input: "Server applies", result: "Negotiated price", tone: "pass" },
     ],
   },
-  cover: {
-    src: priyamAdminPricing,
-    alt: "The admin's custom pricing table for one retailer, with negotiated prices beside catalogue prices",
-    device: "desktop",
-  },
+  demo: WORK_DEMOS.priyam,
   stack: [
     "Expo SDK 53",
     "React Native",
@@ -895,12 +874,7 @@ const HIGH_OCTANE: Work = {
       { input: "Booking", result: "Confirmed", tone: "pass" },
     ],
   },
-  cover: {
-    src: hoBooking,
-    phone: hoBookingPhone,
-    alt: "Go-karting page with a booking panel: date, package, players and total",
-    device: "desktop",
-  },
+  demo: WORK_DEMOS.octane,
   stack: [
     "Next.js 16",
     "TypeScript",

@@ -1,70 +1,88 @@
-import Image from "next/image"
+"use client"
 
-import { cn } from "@/lib/utils"
+import { useEffect, useRef, useState } from "react"
+import { useMotionValue, useSpring } from "motion/react"
 
-import type { CoverShot } from "../../types/work"
+import { useMediaQuery } from "@/hooks/use-media-query"
 
-const DESKTOP_SIZES =
-  "(min-width: 160rem) 1131px, (min-width: 120rem) 928px, (min-width: 90rem) 752px, (min-width: 64rem) 56vw, (min-width: 48rem) 56vw, 92vw"
+import type { WorkDemo } from "../../types/work"
+import styles from "./case-devices.module.css"
+import { DeviceDemo } from "./device-demo"
 
-/**
- * A case's one screen, on a paper mat of the same shape for every case, so
- * the six cases keep one rhythm. A desktop capture fills the mat from the
- * top. A phone capture stands in the middle, cut off by the bottom edge. On phones, a desktop screen with a
- * phone capture shows that capture, so a phone never downloads a desktop
- * frame it would shrink to nothing.
- */
-export function CaseCover({
-  shot,
-  className,
-}: {
-  shot: CoverShot
-  className?: string
-}) {
-  const mat =
-    "relative overflow-hidden rounded-[10px] bg-paper-2 outline-1 -outline-offset-1 outline-rule"
+export function CaseCover({ demo }: { demo: WorkDemo }) {
+  const { flows } = demo
+  const stage = useRef<HTMLDivElement>(null)
+  const [inView, setInView] = useState(false)
+  const [entered, setEntered] = useState(false)
+  const [interacted, setInteracted] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+  const allowMotion = useMediaQuery("(prefers-reduced-motion: no-preference)")
+  const finePointer = useMediaQuery("(any-pointer: fine)")
+  const aimX = useMotionValue(0)
+  const aimY = useMotionValue(0)
+  const tiltX = useSpring(aimX, { stiffness: 160, damping: 26 })
+  const tiltY = useSpring(aimY, { stiffness: 160, damping: 26 })
 
-  if (shot.device === "phone") {
-    return (
-      <div className={cn(mat, "aspect-4/3 md:aspect-video", className)}>
-        <PhoneShot src={shot.src} alt={shot.alt} />
-      </div>
+  useEffect(() => {
+    const element = stage.current
+    if (!element) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = entry.intersectionRatio >= 0.45
+        setInView(visible)
+        if (visible) setEntered(true)
+      },
+      { threshold: 0.45 }
     )
+    const updateVisibility = () => setPageVisible(!document.hidden)
+    observer.observe(element)
+    updateVisibility()
+    document.addEventListener("visibilitychange", updateVisibility)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener("visibilitychange", updateVisibility)
+    }
+  }, [])
+
+  const play = inView && pageVisible && !interacted && allowMotion
+  const stopDemo = () => setInteracted(true)
+  const resetTilt = () => {
+    aimX.set(0)
+    aimY.set(0)
   }
 
   return (
-    <div className={className}>
-      {shot.phone && (
-        <div className={cn(mat, "aspect-4/3 md:hidden")}>
-          <PhoneShot src={shot.phone} alt={shot.alt} />
-        </div>
-      )}
-      <div
-        className={cn(
-          mat,
-          "aspect-16/10 md:aspect-video",
-          shot.phone && "max-md:hidden"
-        )}
-      >
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          sizes={DESKTOP_SIZES}
-          className="absolute inset-0 size-full object-cover object-top"
+    <div
+      ref={stage}
+      className={styles.stage}
+      data-device-stage
+      data-combo={flows.length > 1 || undefined}
+      data-open={entered || undefined}
+      data-playing={play || undefined}
+      onFocusCapture={stopDemo}
+      onPointerDownCapture={stopDemo}
+      onWheelCapture={stopDemo}
+      onPointerMove={(event) => {
+        if (!allowMotion || event.pointerType !== "mouse" || event.buttons)
+          return
+        if (!finePointer) return
+        const bounds = event.currentTarget.getBoundingClientRect()
+        aimY.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 7)
+        aimX.set((0.5 - (event.clientY - bounds.top) / bounds.height) * 5)
+      }}
+      onPointerLeave={resetTilt}
+    >
+      {flows.map((flow) => (
+        <DeviceDemo
+          key={flow.device}
+          flow={flow}
+          tiltX={tiltX}
+          tiltY={tiltY}
+          play={play}
+          reduceMotion={!allowMotion}
         />
-      </div>
+      ))}
     </div>
-  )
-}
-
-/** A phone screen, upright in the mat, cut off by the mat's bottom edge. */
-function PhoneShot({ src, alt }: { src: CoverShot["src"]; alt: string }) {
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      sizes="(min-width: 160rem) 385px, (min-width: 120rem) 320px, (min-width: 90rem) 256px, (min-width: 48rem) 22vw, 46vw"
-      className="absolute top-[8%] left-1/2 h-auto w-[46%] -translate-x-1/2 rounded-[14px] shadow-[0_1px_2px_oklch(0_0_0/0.06),0_12px_32px_-12px_oklch(0_0_0/0.25)] outline-1 -outline-offset-1 outline-rule md:w-[38%] lg:w-[34%]"
-    />
   )
 }
