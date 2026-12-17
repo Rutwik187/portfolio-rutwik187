@@ -308,66 +308,18 @@
   padding-inline: var(--gutter);
 }
 
-/*
- * Display type. Archivo's width axis follows the screen: condensed on phones,
- * normal on laptops, a little wide on big desktops, so a two-word name fills
- * each frame without changing its size scale.
- */
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: 760;
+  font-weight: 740;
   letter-spacing: var(--tracking-display);
-  font-stretch: 78%;
-  font-optical-sizing: auto;
-
-  @media (min-width: 40rem) {
-    font-stretch: 90%;
-  }
-  @media (min-width: 64rem) {
-    font-stretch: 100%;
-  }
-  @media (min-width: 120rem) {
-    font-stretch: 112%;
-  }
 }
 
-/*
- * The name. Both words are six letters and almost the same width, so they
- * set as one flush block that fills its column: the font size is the
- * column's width divided by the word's measured width per em (a container
- * query unit), so the box is known before the font loads and never shifts.
- * Each width band picks its own stretch: tall and narrow on phones, wide on
- * big screens. It fills about three quarters of the column, and a cap stops
- * it from turning into a billboard at 2560px.
- */
 @utility type-marquee {
-  --name-stretch: 90%;
-  --name-ratio: 3.06;
-  /* How much of the column the name fills: big, but not shouting. */
-  --name-fill: 0.78;
   font-family: var(--font-display);
-  font-size: min(
-    calc(100cqi / var(--name-ratio) * 0.97 * var(--name-fill)),
-    9rem
-  );
-  line-height: 0.84;
-  font-weight: 840;
+  font-size: min(23cqi, 9rem);
+  line-height: 0.95;
+  font-weight: 800;
   letter-spacing: var(--tracking-marquee);
-  font-stretch: var(--name-stretch);
-
-  @media (min-width: 48rem) {
-    --name-stretch: 100%;
-    --name-ratio: 3.355;
-  }
-  @media (min-width: 64rem) {
-    --name-stretch: 112%;
-    --name-ratio: 3.732;
-    --name-fill: 0.72;
-  }
-  @media (min-width: 120rem) {
-    --name-stretch: 125%;
-    --name-ratio: 4.14;
-  }
 }
 
 /*

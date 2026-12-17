@@ -1,4 +1,4 @@
-import { Archivo, Kalam } from "next/font/google"
+import { Kalam, Manrope } from "next/font/google"
 import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 
@@ -26,14 +26,11 @@ const fontMono = localFont({
   ],
 })
 
-// The display face: a variable grotesque whose width axis lets the name run
-// condensed on phones and wide on big screens, in one file.
-const fontDisplay = Archivo({
+const fontDisplay = Manrope({
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
   adjustFontFallback: true,
-  variable: "--font-archivo",
+  variable: "--font-manrope",
 })
 
 // Reviewer's ink: a hand used only for short marks a person would make on a
@@ -51,5 +48,5 @@ export const fontVariables = cn(
   fontMono.variable,
   fontDisplay.variable,
   fontHand.variable,
-  "[--font-display:var(--font-archivo)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
+  "[--font-display:var(--font-manrope)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
 )
