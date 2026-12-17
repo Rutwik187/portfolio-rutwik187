@@ -52,11 +52,11 @@ export function HireDialog() {
           <div className="space-y-6">
             <div className="space-y-2 pr-8">
               <DialogTitle className="type-display text-display-s">
-                Start a project brief
+                Let’s talk
               </DialogTitle>
               <DialogDescription className="text-[0.9375rem] text-pretty">
-                A few lines are enough. It comes straight to my inbox, and I
-                reply by email.
+                Tell me about the role or what you’d like to build. I’ll reply
+                by email.
               </DialogDescription>
             </div>
             <BriefForm status={status} onStatusChange={setStatus} />

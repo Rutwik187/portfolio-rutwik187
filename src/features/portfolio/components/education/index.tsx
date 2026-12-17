@@ -1,30 +1,25 @@
 import { EDUCATION } from "@/features/portfolio/data/education"
 
-import { SpineEntry } from "../experiences/experience-item"
 import { EducationItem } from "./education-item"
 
-const ID = "education"
-
-/** Education closes the date spine. */
 export function Education() {
   return (
-    <div id={ID} aria-labelledby={`${ID}-title`} role="region">
-      <h3 id={`${ID}-title`} className="sr-only">
+    <section
+      id="education"
+      aria-labelledby="education-title"
+      className="grid gap-x-4 gap-y-2 border-y border-rule py-6 md:grid-cols-[30%_1fr] lg:py-7"
+    >
+      <h3
+        id="education-title"
+        className="font-display text-2xl font-[660] tracking-[-0.04em] lg:text-[1.75rem]"
+      >
         Education
       </h3>
-      <ol>
-        {EDUCATION.map((item, index) => (
-          <SpineEntry
-            key={item.id}
-            id={`education-${item.id}`}
-            label="Education"
-            isLast={index === EDUCATION.length - 1}
-            dates={`${item.period.start} – ${item.period.end ?? "now"}`}
-          >
-            <EducationItem item={item} />
-          </SpineEntry>
+      <div>
+        {EDUCATION.map((item) => (
+          <EducationItem key={item.id} item={item} />
         ))}
-      </ol>
-    </div>
+      </div>
+    </section>
   )
 }

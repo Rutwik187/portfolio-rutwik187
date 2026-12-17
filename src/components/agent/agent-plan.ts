@@ -174,7 +174,7 @@ export function planFor(question: string, catalog: AgentCatalog): AgentPlan {
     return {
       intent: "show_section(about)",
       steps: [scrollTo("about", "About")],
-      answer: `Rutwik is a full stack developer from Pune. He is ${article(catalog.currentRole.title)} ${catalog.currentRole.title} at ${catalog.currentRole.company}.`,
+      answer: `Rutwik is a full-stack AI engineer from Pune. He is ${article(catalog.currentRole.title)} ${catalog.currentRole.title} at ${catalog.currentRole.company}.`,
     }
   }
 
@@ -327,9 +327,9 @@ function projectAliases(work: AgentCatalog["work"][number]) {
   // A first word only counts if it is distinctive, so "high" alone does not
   // open High Octane.
   const firstWords = [title, client]
-    .map((name) => name.split(" ")[0])
+    .map((name) => name.replace(/^the /, "").split(" ")[0])
     .filter((word) => word.length >= 5)
-  return [title, client, ...firstWords]
+  return [title, client, work.id, ...firstWords]
 }
 
 function techAliases(item: AgentCatalog["tech"][number]) {

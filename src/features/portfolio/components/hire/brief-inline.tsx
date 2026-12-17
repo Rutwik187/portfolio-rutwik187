@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { BriefForm, SentTick, type BriefStatus } from "./brief-form"
 
 /**
- * The brief, written in place on the contact section's ruled paper. When it
+ * The brief, written in place on the contact section. When it
  * sends, the form gives way to a thank-you, and focus moves to its heading so
  * a keyboard or screen reader user lands on the result, not on the page body.
  */

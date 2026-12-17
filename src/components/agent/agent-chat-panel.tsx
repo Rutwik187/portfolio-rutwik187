@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 import { Kbd } from "@/components/ui/kbd"
 import { USER } from "@/features/portfolio/data/user"
 
-import { DOCK_POSITION, SPRING } from "./agent-mark"
+import { AgentMark, DOCK_POSITION, SPRING } from "./agent-mark"
 import { AgentReplyView } from "./agent-reply"
 import type { AgentMessage, AgentReply } from "./agent-state"
 
@@ -108,21 +108,10 @@ export function AgentChatPanel({
       )}
     >
       <header className="flex items-center gap-3 px-4 pt-3.5 pb-3">
-        <span className="relative shrink-0">
-          <img
-            src={USER.avatar}
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-full object-cover"
-          />
-          <span className="absolute -right-0.5 -bottom-0.5 flex size-3.5 items-center justify-center rounded-full bg-popover">
-            <span className="size-2 rounded-full bg-success" />
-          </span>
-        </span>
+        <AgentMark className="size-9" />
         <div className="min-w-0">
           <h2 className="text-sm/5 font-medium text-foreground">
-            {USER.firstName}&apos;s agent
+            {USER.firstName}&apos;s AI assistant
           </h2>
         </div>
         <div className="ml-auto flex items-center gap-0.5">

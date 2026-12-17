@@ -18,6 +18,12 @@ export const personJsonLd: Person = {
   "@type": "Person",
   "@id": JSON_LD_ID.person,
   name: USER.displayName,
+  jobTitle: USER.jobs[0].title,
+  worksFor: {
+    "@type": "Organization",
+    name: USER.jobs[0].company,
+    url: USER.jobs[0].website,
+  },
   alternateName: [USER.username],
   identifier: USER.username,
   image: USER.avatar,

@@ -1,3 +1,10 @@
+import tecBlogsPhone from "@/assets/work/chronicles/blogs-phone.webp"
+import tecBlogs from "@/assets/work/chronicles/blogs.webp"
+import tecHomePhone from "@/assets/work/chronicles/home-phone.webp"
+import tecHome from "@/assets/work/chronicles/home.webp"
+import tecIssuesPhone from "@/assets/work/chronicles/issues-phone.webp"
+import tecIssues from "@/assets/work/chronicles/issues.webp"
+import tecMenuPhone from "@/assets/work/chronicles/menu-phone.webp"
 import dishaHeroPhone from "@/assets/work/disha/hero-phone.webp"
 import dishaHero from "@/assets/work/disha/hero.webp"
 import dishaHowItWorks from "@/assets/work/disha/how-it-works.webp"
@@ -30,8 +37,8 @@ import qkhUploadPhone from "@/assets/work/knowledge-hub/upload-phone.webp"
 import qkhUpload from "@/assets/work/knowledge-hub/upload.webp"
 import prBookingPhone from "@/assets/work/prathamesh/booking-phone.webp"
 import prBooking from "@/assets/work/prathamesh/booking.webp"
-import prSiteGocrazyPhone from "@/assets/work/prathamesh/site-gocrazy-phone.webp"
-import prSiteGocrazy from "@/assets/work/prathamesh/site-gocrazy.webp"
+import prDatesPhone from "@/assets/work/prathamesh/dates-phone.webp"
+import prDates from "@/assets/work/prathamesh/dates.webp"
 import prSiteKhedPhone from "@/assets/work/prathamesh/site-khed-phone.webp"
 import prSiteKhed from "@/assets/work/prathamesh/site-khed.webp"
 import priyamAdminDashboard from "@/assets/work/priyam/admin-dashboard.webp"
@@ -180,6 +187,43 @@ export const WORK_DEMOS = {
       },
     ],
   },
+  chronicles: {
+    flows: [
+      {
+        device: "desktop",
+        host: "www.theentrepreneurialchronicle.com",
+        frames: [
+          frame("home", "Cover carousel", tecHome, [
+            ["magazines", "Browse magazines", 46, 6],
+            ["blogs", "Read articles", 52, 6],
+          ]),
+          frame("magazines", "Issue archive", tecIssues, [
+            ["blogs", "Read articles", 52, 6],
+            ["home", "Back to home", 19, 6],
+          ]),
+          frame("blogs", "Articles", tecBlogs, [
+            ["home", "Back to home", 19, 6],
+          ]),
+        ],
+      },
+      {
+        device: "phone",
+        frames: [
+          frame("home", "Covers", tecHomePhone, [["menu", "Open menu", 92, 3]]),
+          frame("menu", "Menu", tecMenuPhone, [
+            ["magazines", "Browse magazines", 12, 14.5],
+            ["blogs", "Read articles", 9, 19.5],
+          ]),
+          frame("magazines", "Issue archive", tecIssuesPhone, [
+            ["menu", "Open menu", 92, 3],
+          ]),
+          frame("blogs", "Articles", tecBlogsPhone, [
+            ["home", "Back to home", 20, 3],
+          ]),
+        ],
+      },
+    ],
+  },
   resorts: {
     flows: [
       {
@@ -187,32 +231,30 @@ export const WORK_DEMOS = {
         host: "prathameshresorts.vercel.app",
         frames: [
           frame("home", "Khed Shivapur", prSiteKhed, [
-            ["go-crazy", "Explore the resorts", 64.7, 4.5],
-            ["booking", "Book a stay", 80.6, 82.4],
+            ["stays", "Book a stay", 91, 5],
+            ["stays", "Rooms and rates", 25, 5],
           ]),
-          frame("go-crazy", "Go Crazy", prSiteGocrazy, [
-            ["booking", "Book a stay", 93.4, 4.5],
+          frame("stays", "Rooms and rates", prBooking, [
+            ["dates", "Choose dates", 29, 38],
+            ["home", "Back to home", 9, 5],
           ]),
-          frame(
-            "booking",
-            "Booking tray",
-            prBooking,
-            [["home", "Return to Khed Shivapur", 7, 4.7]],
-            { zoom: 1.08, align: "left" }
-          ),
+          frame("dates", "Choose dates", prDates, [
+            ["stays", "Close calendar", 47, 84],
+          ]),
         ],
       },
       {
         device: "phone",
         frames: [
-          frame("go-crazy", "Go Crazy", prSiteGocrazyPhone, [
-            ["booking", "Book a stay", 60, 4.3],
+          frame("home", "Khed Shivapur", prSiteKhedPhone, [
+            ["stays", "Book a stay", 64, 4],
           ]),
-          frame("booking", "Booking tray", prBookingPhone, [
-            ["khed", "Close the booking tray", 92, 21.5],
+          frame("stays", "Rooms and rates", prBookingPhone, [
+            ["dates", "Choose dates", 43, 48],
+            ["home", "Back to home", 17, 4],
           ]),
-          frame("khed", "Khed Shivapur", prSiteKhedPhone, [
-            ["booking", "Book a stay", 62, 4],
+          frame("dates", "Choose dates", prDatesPhone, [
+            ["stays", "Close calendar", 81, 83],
           ]),
         ],
       },

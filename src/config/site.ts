@@ -12,15 +12,17 @@ export const SITE_INFO = {
   keywords: USER.keywords,
 }
 
+export const BRAND_COLOR = "#ff681c"
+
 export const META_THEME_COLORS = {
-  light: "#F9F7F2",
+  light: "#FAFAF7",
   dark: "#161411",
 }
 
 /** Sections on the home page; the header links jump to them. */
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Projects",
+    title: "Work",
     href: "/#work",
   },
   {
@@ -32,8 +34,8 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#about",
   },
   {
-    title: "Play",
-    href: "/play",
+    title: "Contact",
+    href: "/#contact",
   },
 ]
 
@@ -43,6 +45,8 @@ export const MOBILE_NAV: NavItem<Route>[] = [
     href: "/",
   },
   ...MAIN_NAV,
+  { title: "Tech stack", href: "/#stack" },
+  { title: "Play snake", href: "/play" },
 ]
 
 export const GITHUB_USERNAME = SOCIAL.github.handle

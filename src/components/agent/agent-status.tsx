@@ -1,6 +1,5 @@
 "use client"
 
-import { SparklesIcon } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -124,39 +123,23 @@ export function AgentLauncher({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 12, scale: 0.9 }}
       transition={SPRING}
-      // Beside the scroll-to-top button. Phones open the chat from the
-      // bottom bar instead.
-      className="fixed bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] left-3 z-50 flex h-11 items-center gap-2 rounded-full border border-rule-2 bg-popover pr-2 pl-4 text-sm font-medium text-foreground transition-colors hover:bg-accent max-lg:hidden lg:right-20 lg:bottom-8 lg:left-auto"
+      className="fixed right-4 bottom-[calc(--spacing(4)+env(safe-area-inset-bottom,0))] z-50 flex h-12 items-center gap-2 rounded-full border border-rule bg-popover p-2 text-sm font-medium text-foreground shadow-md transition-colors hover:bg-accent lg:right-6 lg:bottom-20 min-[102rem]:right-20 min-[102rem]:bottom-7 min-[102rem]:pr-4"
     >
-      <span className="relative flex size-4 items-center justify-center">
-        <SparklesIcon
-          className={cn(
-            "size-4 text-brand-strong",
-            isBusy && "motion-safe:animate-pulse"
-          )}
-          aria-hidden
-        />
-        {isBusy && (
-          <span
-            className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin"
-            aria-hidden
-          />
-        )}
+      <span className="relative">
+        <AgentMark isBusy={isBusy} className="size-8 rounded-full" />
         {hasUnread && !isBusy && (
           <span
-            className="absolute -top-1 -right-1 size-2 rounded-full bg-brand ring-2 ring-popover"
+            className="absolute top-0 right-0 size-2 rounded-full bg-brand ring-2 ring-popover"
             aria-hidden
           />
         )}
       </span>
-      <span>
-        Ask<span className="hidden sm:inline"> the agent</span>
-      </span>
-      <KbdGroup className="hidden gap-0.5 sm:in-[.os-macos_&]:flex">
+      <span className="hidden min-[102rem]:inline">Ask my AI</span>
+      <KbdGroup className="hidden gap-0.5 min-[102rem]:in-[.os-macos_&]:flex">
         <Kbd className="size-5 min-w-auto text-xs">⌘</Kbd>
         <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
       </KbdGroup>
-      <KbdGroup className="hidden gap-0.5 sm:not-[.os-macos_&]:flex">
+      <KbdGroup className="hidden gap-0.5 min-[102rem]:not-[.os-macos_&]:flex">
         <Kbd className="h-5 text-xs">Ctrl</Kbd>
         <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
       </KbdGroup>

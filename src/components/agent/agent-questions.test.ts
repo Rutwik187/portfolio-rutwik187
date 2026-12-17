@@ -4,6 +4,29 @@ import { getAgentCatalog } from "./agent-catalog"
 import { planFor } from "./agent-plan"
 import { ASK_PLACEHOLDERS, ASK_SUGGESTIONS } from "./agent-questions"
 
+describe("questions about the portfolio", () => {
+  const catalog = getAgentCatalog()
+
+  it("uses the earliest employment year across month-year dates", () => {
+    const { answer } = planFor("Show me his experience", catalog)
+    expect(answer).toContain("since 2021")
+    expect(answer).toContain("Senior Software Engineer at GlobalBees")
+  })
+
+  it.each([
+    "The Entrepreneurial Chronicles",
+    "Entrepreneurial Chronicle",
+    "Chronicles",
+  ])(
+    "opens the magazine for %s and reports its approximate traffic",
+    (name) => {
+      const plan = planFor(`Open ${name}`, catalog)
+      expect(plan.intent).toBe('open_project("chronicles")')
+      expect(plan.answer).toContain("around 10k daily visits")
+    }
+  )
+})
+
 describe("the ask bar's example questions", () => {
   const catalog = getAgentCatalog()
 

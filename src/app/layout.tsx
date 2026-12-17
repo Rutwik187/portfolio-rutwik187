@@ -95,6 +95,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={cn(fontVariables, "overflow-x-clip")}
       suppressHydrationWarning
     >

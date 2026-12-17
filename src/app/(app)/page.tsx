@@ -34,19 +34,18 @@ export default function HomePage() {
           <ProfileHeader />
         </XRaySection>
 
-        <div className="h-8 sm:h-10 md:h-14 3xl:h-20" aria-hidden />
         <XRaySection id="work">
           <Work />
         </XRaySection>
 
         <SectionGap />
-        <XRaySection id="stack">
-          <TechStack />
+        <XRaySection id="experience">
+          <Experiences />
         </XRaySection>
 
         <SectionGap />
-        <XRaySection id="experience">
-          <Experiences />
+        <XRaySection id="stack">
+          <TechStack />
         </XRaySection>
 
         <SectionGap />
@@ -69,7 +68,7 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     "@type": "ProfilePage",
     "@id": absoluteUrl("/"),
     dateCreated: new Date(USER.dateCreated).toISOString(),
-    dateModified: new Date().toISOString(),
+    dateModified: process.env.BUILD_TIMESTAMP,
     // Reference the Person defined in the WebSite node (rendered globally in
     // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },

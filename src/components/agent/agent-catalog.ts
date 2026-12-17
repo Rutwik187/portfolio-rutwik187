@@ -12,7 +12,7 @@ export function getAgentCatalog(): AgentCatalog {
   const [current] = EXPERIENCES
   const positions = EXPERIENCES.flatMap((experience) => experience.positions)
   const firstYear = positions
-    .map((position) => position.employmentPeriod.start)
+    .map((position) => position.employmentPeriod.start.slice(-4))
     .sort()[0]
 
   return {

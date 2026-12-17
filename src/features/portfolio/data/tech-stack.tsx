@@ -1,8 +1,10 @@
 import {
+  IconBrandAws,
   IconBrandCpp,
   IconBrandFirebase,
   IconBrandMysql,
   IconBrandPrisma,
+  IconBrandReactNative,
   IconBrandRedux,
   IconBrandStripe,
 } from "@tabler/icons-react"
@@ -131,6 +133,13 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Frontend"],
   },
   {
+    key: "react-native",
+    title: "React Native",
+    href: "https://reactnative.dev",
+    icon: <IconBrandReactNative />,
+    categories: ["Mobile"],
+  },
+  {
     key: "expo",
     title: "Expo",
     href: "https://expo.dev",
@@ -156,6 +165,13 @@ export const TECH_STACK: TechStack[] = [
         />
       </svg>
     ),
+    categories: ["Backend"],
+  },
+  {
+    key: "fastapi",
+    title: "FastAPI",
+    href: "https://fastapi.tiangolo.com",
+    icon: <ServerIcon />,
     categories: ["Backend"],
   },
   {
@@ -345,6 +361,13 @@ export const TECH_STACK: TechStack[] = [
         />
       </svg>
     ),
+    categories: ["Tools"],
+  },
+  {
+    key: "aws",
+    title: "AWS",
+    href: "https://aws.amazon.com",
+    icon: <IconBrandAws />,
     categories: ["Tools"],
   },
   {

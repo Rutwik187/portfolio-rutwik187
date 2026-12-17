@@ -28,8 +28,6 @@ export function ScrollToTop({
       data-visible={visible}
       data-scroll-direction={scrollDirection}
       className={cn(
-        // Below 1024px the dock holds Hire in the same corner, so the dock's
-        // own controls are the way round the page there.
         "fixed right-8 bottom-[calc(2rem+env(safe-area-inset-bottom,0))] z-40 max-lg:hidden",
         "transition-[background-color,opacity,visibility] duration-300 data-[scroll-direction=down]:opacity-30 data-[scroll-direction=up]:opacity-100 data-[visible=false]:invisible data-[visible=false]:opacity-0",
         "data-[scroll-direction=down]:hover:opacity-100",

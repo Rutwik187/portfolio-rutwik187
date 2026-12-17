@@ -24,6 +24,7 @@ const STEP_TIMES = [450, 1150, 1850, 2600]
 const FINISHED = STEP_TIMES.length
 
 const ICONS = {
+  archive: FileTextIcon,
   review: FileTextIcon,
   scan: QrCodeIcon,
   race: KeyRoundIcon,

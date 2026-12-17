@@ -18,7 +18,7 @@ export function buildAgentSystemPrompt(catalog: AgentCatalog) {
   const experience = EXPERIENCES.flatMap((company) =>
     company.positions.map(
       (position) =>
-        `- ${position.title} at ${company.companyName}, ${position.employmentPeriod.start}–${position.employmentPeriod.end ?? "now"}`
+        `- ${position.title} at ${company.companyName}, ${position.employmentPeriod.start}–${position.employmentPeriod.end ?? "now"}. ${position.description ?? ""}`
     )
   ).join("\n")
 
