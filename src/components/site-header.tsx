@@ -32,7 +32,7 @@ export function SiteHeader() {
             enabledHotkeys
             projects={WORK.map(({ id, title }) => ({ id, title }))}
           />
-          <XRayToggle className="max-[380px]:hidden" />
+          <XRayToggle className="max-md:hidden" />
           <ThemeToggle />
           <HireButton
             source="header"

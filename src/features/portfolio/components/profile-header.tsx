@@ -31,12 +31,9 @@ export function ProfileHeader() {
           </a>
 
           <h1 id="hero-title" className={styles.name}>
-            {USER.firstName}{" "}
-            <span className="max-md:block">
-              {USER.lastName}
-              <span className="text-brand" aria-hidden>
-                .
-              </span>
+            {USER.displayName}
+            <span className="text-brand" aria-hidden>
+              .
             </span>
           </h1>
           <p className={styles.title}>
@@ -54,9 +51,8 @@ export function ProfileHeader() {
             </span>
           </p>
           <p className={styles.intro}>
-            I’ve spent 5+ years building web, mobile and AI products for{" "}
-            {USER.clientCount}&nbsp;clients. Today I lead a team of 12 engineers
-            at{" "}
+            In 5+ years, I’ve built web, mobile and AI products for{" "}
+            {USER.clientCount}&nbsp;clients. I lead 12 engineers at{" "}
             <a
               href={`#experience-${USER.jobs[0].experienceId}`}
               className="font-semibold text-foreground hover:underline hover:underline-offset-4"
@@ -79,7 +75,7 @@ export function ProfileHeader() {
             </a>
             <span
               aria-hidden
-              className="mx-1 h-5 w-px bg-rule-2 max-sm:hidden"
+              className="mx-1 h-5 w-px bg-rule-2 max-md:hidden"
             />
             <div className={styles.socials}>
               {SOCIAL_LINKS.map(({ name, href, title }) => (
