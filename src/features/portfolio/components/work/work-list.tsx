@@ -1,20 +1,71 @@
-import { WORK } from "../../data/work"
-import { CaseOpener } from "./case-opener"
-import { WorkDialogLoader } from "./work-dialog-loader"
+"use client"
 
-/** The six cases in normal scroll, and the one dialog they all open. */
-export function WorkList() {
+import { useState } from "react"
+import { useAtom } from "jotai"
+import { LayoutGridIcon, ListIcon } from "lucide-react"
+
+import type { Work } from "../../types/work"
+import { SectionHead } from "../section-head"
+import { workFilterAtom } from "./work-state"
+import styles from "./work.module.css"
+
+const filters = ["All", "Web", "AI", "Mobile"] as const
+
+export function WorkList({
+  projects,
+}: {
+  projects: { kind: Work["kind"]; card: React.ReactNode }[]
+}) {
+  const [filter, setFilter] = useAtom(workFilterAtom)
+  const [list, setList] = useState(false)
+  const visible = projects.filter((p) => filter === "All" || p.kind === filter)
   return (
-    <div className="mb-5 grid gap-5 md:mb-7 md:gap-7 xl:gap-8">
-      {WORK.map((work, index) => (
-        <CaseOpener
-          key={work.id}
-          work={work}
-          number={index + 1}
-          total={WORK.length}
-        />
-      ))}
-      <WorkDialogLoader />
-    </div>
+    <>
+      <div className={styles.bar}>
+        <SectionHead id="work-title" href="#work" title="Selected work" />
+        <div className={styles.controls}>
+          <div
+            className={styles.filters}
+            role="group"
+            aria-label="Filter projects"
+          >
+            {filters.map((kind) => (
+              <button
+                key={kind}
+                type="button"
+                aria-pressed={filter === kind}
+                onClick={() => setFilter(kind)}
+              >
+                {kind}
+              </button>
+            ))}
+          </div>
+          <div className={styles.view} role="group" aria-label="Project layout">
+            <button
+              type="button"
+              onClick={() => setList(false)}
+              aria-pressed={!list}
+              aria-label="Grid view"
+            >
+              <LayoutGridIcon />
+            </button>
+            <button
+              type="button"
+              onClick={() => setList(true)}
+              aria-pressed={list}
+              aria-label="List view"
+            >
+              <ListIcon />
+            </button>
+          </div>
+        </div>
+      </div>
+      <span className="sr-only" aria-live="polite">
+        {visible.length} projects
+      </span>
+      <div className={list ? styles.list : styles.grid}>
+        {visible.map((project) => project.card)}
+      </div>
+    </>
   )
 }

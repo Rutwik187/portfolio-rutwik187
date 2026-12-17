@@ -8,7 +8,6 @@ import { fireConfetti } from "@/lib/confetti"
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { XRayFileLabel } from "@/components/x-ray/x-ray-file-label"
 import { USER } from "@/features/portfolio/data/user"
 
 import { BRIEF_KINDS, type BriefKind } from "./hire-brief"
@@ -110,7 +109,9 @@ export function BriefForm({
       </div>
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">It is about</legend>
+        <legend className="text-sm font-medium">
+          What would you like to discuss?
+        </legend>
         <div className="flex flex-wrap gap-2">
           {BRIEF_KINDS.map((option) => (
             <button
@@ -131,7 +132,7 @@ export function BriefForm({
         </div>
       </fieldset>
 
-      <Field label="A few lines about it" htmlFor={`${ids}-message`}>
+      <Field label="Message" htmlFor={`${ids}-message`}>
         <textarea
           id={`${ids}-message`}
           name="message"
@@ -139,14 +140,8 @@ export function BriefForm({
           minLength={10}
           maxLength={3000}
           rows={5}
-          placeholder="What are you building, who is it for, and when do you need it?"
-          className={cn(
-            INPUT_CLASS,
-            "h-auto resize-none py-0 text-base/[28px]",
-            isInline
-              ? "ruled bg-card [--ruled-offset:-0.125rem]"
-              : "py-2.5 text-[0.9375rem]/relaxed"
-          )}
+          placeholder="Tell me about the role or project and your timeline."
+          className={cn(INPUT_CLASS, "h-auto resize-y py-3 text-base/relaxed")}
         />
       </Field>
 
@@ -160,23 +155,10 @@ export function BriefForm({
       />
 
       <div className="space-y-3">
-        {isInline ? (
-          <div className="relative -mx-(--gutter) flex min-h-14 flex-wrap items-center gap-x-4 gap-y-2 px-(--gutter) sm:-mx-6 sm:px-6 md:-mx-8 md:px-8">
-            {/* The seam: past it, the brief is in Rutwik's inbox. */}
-            <span
-              className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 bg-brand-2"
-              aria-hidden
-            />
-            <SubmitButton status={status} className="relative h-12 px-6" />
-            <span className="relative rounded-full border-[1.5px] border-ink bg-paper px-3 py-1.5 type-label text-foreground">
-              Goes straight to Rutwik’s inbox
-              <XRayFileLabel file="brief-form.tsx" />
-            </span>
-          </div>
-        ) : (
-          <SubmitButton status={status} className="w-full" size="lg" />
-        )}
-
+        <SubmitButton
+          status={status}
+          className="h-12 w-full rounded-xl text-base"
+        />
         <p
           className={cn(
             "text-sm",
@@ -214,9 +196,9 @@ function SubmitButton({
   return (
     <Button
       type="submit"
-      variant="brand"
+      variant="default"
       size={size}
-      className={cn("border-[1.5px] border-ink", className)}
+      className={className}
       disabled={isSending}
     >
       {isSending ? (
@@ -224,13 +206,13 @@ function SubmitButton({
       ) : (
         <SendIcon data-icon="inline-start" />
       )}
-      {isSending ? "Sending…" : "Send brief"}
+      {isSending ? "Sending…" : "Send message"}
     </Button>
   )
 }
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-lg border border-input bg-card px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+  "h-11 w-full rounded-lg border border-rule-2 bg-card px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
 
 function Field({
   label,

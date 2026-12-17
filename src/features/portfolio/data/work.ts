@@ -1,3 +1,9 @@
+import tecBlogsPhone from "@/assets/work/chronicles/blogs-phone.webp"
+import tecBlogs from "@/assets/work/chronicles/blogs.webp"
+import tecHomePhone from "@/assets/work/chronicles/home-phone.webp"
+import tecHome from "@/assets/work/chronicles/home.webp"
+import tecIssuesPhone from "@/assets/work/chronicles/issues-phone.webp"
+import tecIssues from "@/assets/work/chronicles/issues.webp"
 import dishaHeroPhone from "@/assets/work/disha/hero-phone.webp"
 import dishaHero from "@/assets/work/disha/hero.webp"
 import dishaHowItWorks from "@/assets/work/disha/how-it-works.webp"
@@ -52,6 +58,8 @@ import prAdminSignin from "@/assets/work/prathamesh/admin-signin.webp"
 import prAdminToday from "@/assets/work/prathamesh/admin-today.webp"
 import prBookingPhone from "@/assets/work/prathamesh/booking-phone.webp"
 import prBooking from "@/assets/work/prathamesh/booking.webp"
+import prDatesPhone from "@/assets/work/prathamesh/dates-phone.webp"
+import prDates from "@/assets/work/prathamesh/dates.webp"
 import prSiteBlissPhone from "@/assets/work/prathamesh/site-bliss-phone.webp"
 import prSiteBliss from "@/assets/work/prathamesh/site-bliss.webp"
 import prSiteGocrazyPhone from "@/assets/work/prathamesh/site-gocrazy-phone.webp"
@@ -101,9 +109,10 @@ const KNOWLEDGE_HUB: Work = {
   title: "Quantum Knowledge Hub",
   client: "Quantum CS",
   kind: "AI",
+  cover: { kind: "screen", src: qkhHome },
   year: "2025–26",
   role: "Full stack and AI engineer",
-  summary: "Document ingestion and RAG search, with a source for every answer",
+  summary: "Private AI search with a source for every answer",
   description:
     "A private research library for a consumer research agency. Years of study decks go in anonymised. Researchers ask questions across all of them and get answers with numbered sources.",
   highlights: [
@@ -281,8 +290,7 @@ const GOVATS: Work = {
   client: "Govats seva organisation",
   kind: "Mobile",
   year: "2026",
-  summary:
-    "QR meal passes and a scanner for a temple's devotees and volunteers",
+  summary: "QR meal passes for thousands of devotees a day",
   description:
     "An Android and iOS app for a seva organisation whose large events feed thousands of devotees a day. Devotees get events, a QR meal pass and live katha. Volunteers get a scanner for the meal counters. The office runs it all from a web admin.",
   highlights: [
@@ -441,6 +449,84 @@ const GOVATS: Work = {
   ],
 }
 
+const CHRONICLES: Work = {
+  id: "chronicles",
+  title: "The Entrepreneurial Chronicles",
+  client: "TEC",
+  kind: "Web",
+  cover: { kind: "magazines", src: tecIssues },
+  year: "Live in 2026",
+  summary: "A digital business magazine with around 10k daily visits",
+  description:
+    "The Entrepreneurial Chronicles gets around 10,000 visits a day. Readers can flip through magazine covers, search past issues by name and follow stories in their industry.",
+  brief: "Help readers find an issue or a founder’s story on any screen.",
+  highlights: [
+    "The cover carousel puts the latest issues up front. Readers who know the title can search the archive directly.",
+    "Each issue opens in an embedded reader with page controls and a full-screen view.",
+    "Industry pages group related reporting, with separate sections for featured stories and new articles.",
+  ],
+  checkpoint: { label: "Find an issue", highlight: 0 },
+  vignette: {
+    kind: "archive",
+    title: "Reader journey",
+    description: "From the homepage to a full magazine.",
+    steps: [
+      { input: "Browse covers", result: "Select an issue", tone: "accent" },
+      { input: "Open issue", result: "Read full screen", tone: "pass" },
+    ],
+  },
+  demo: WORK_DEMOS.chronicles,
+  stack: ["Next.js", "React", "PubHTML5", "Google Analytics"],
+  links: [
+    {
+      label: "Visit magazine",
+      href: "https://www.theentrepreneurialchronicle.com/",
+    },
+    {
+      label: "Browse issues",
+      href: "https://www.theentrepreneurialchronicle.com/magazines",
+    },
+  ],
+  shots: [
+    {
+      src: tecHome,
+      alt: "Business magazine covers arranged in a carousel",
+      caption: "Browse recent covers from the homepage.",
+      device: "desktop",
+    },
+    {
+      src: tecIssues,
+      alt: "Magazine archive with a title search",
+      caption: "Search the archive by issue name.",
+      device: "desktop",
+    },
+    {
+      src: tecBlogs,
+      alt: "Featured articles alongside the latest headlines",
+      caption: "Featured stories, new articles and the weekly newsletter.",
+      device: "desktop",
+    },
+    {
+      src: tecHomePhone,
+      alt: "Carousel with a single magazine cover in focus on a phone",
+      caption: "One issue at a time on mobile.",
+      device: "phone",
+    },
+    {
+      src: tecIssuesPhone,
+      alt: "Issue search and cover on a phone",
+      caption: "The mobile magazine archive.",
+      device: "phone",
+    },
+    {
+      src: tecBlogsPhone,
+      alt: "Featured stories on a phone",
+      caption: "A single column of featured articles.",
+      device: "phone",
+    },
+  ],
+}
+
 const PRATHAMESH: Work = {
   id: "prathamesh",
   title: "Prathamesh Resorts",
@@ -448,12 +534,12 @@ const PRATHAMESH: Work = {
   kind: "Web",
   year: "2026",
   role: "Full stack developer",
-  summary: "Four resort websites and a staff admin on one booking engine",
+  summary: "One booking engine for four resorts and their front desks",
   description:
     "Guests book on four resort websites. The front desk takes phone, walk-in and WhatsApp bookings in the admin. Both sell from the same rooms, so a night can never be sold twice.",
   highlights: [
     "Every room-night is one database row, so a double booking can't happen. A test races 20 guests for the last room, and exactly one wins.",
-    "One booking widget runs on all four sites, themed for each. On phones it becomes a bottom sheet.",
+    "The four sites share booking logic. Guests can compare rates, choose dates and assign guests to multiple rooms.",
     "GST invoices and credit notes for each resort's company, numbered per financial year with no gaps.",
     "Roles are data: one permission check guards every server action, and an audit log keeps the values before and after.",
   ],
@@ -489,15 +575,21 @@ const PRATHAMESH: Work = {
   shots: [
     {
       src: prSiteKhed,
-      alt: "Prathamesh Resorts Khed Shivapur home page: Breathe.",
-      caption: "Khed Shivapur: a drone-video hero over the valley.",
+      alt: "The Great Escape, featuring a zip line above Khed Shivapur",
+      caption:
+        "The new Khed Shivapur homepage puts activities and availability together.",
       device: "desktop",
     },
     {
       src: prBooking,
-      alt: "Shared booking widget with two rooms in the tray and a ₹28,300 estimate",
-      caption:
-        "The shared booking widget: add rooms, place each guest, see the estimate.",
+      alt: "Rooms and rates with a guest selector and a stay summary",
+      caption: "Compare rooms and rates, set the dates and add guests.",
+      device: "desktop",
+    },
+    {
+      src: prDates,
+      alt: "Two-month check-in and check-out calendar",
+      caption: "Choose the stay dates with weekend rates marked.",
       device: "desktop",
     },
     {
@@ -575,8 +667,14 @@ const PRATHAMESH: Work = {
     },
     {
       src: prBookingPhone,
-      alt: "The booking tray on a phone with two rooms and an estimate",
-      caption: "On a phone, the tray becomes a bottom sheet.",
+      alt: "Room selection and guest controls on mobile",
+      caption: "Guests can select rooms and dates on a phone.",
+      device: "phone",
+    },
+    {
+      src: prDatesPhone,
+      alt: "Single-month calendar for choosing a stay on a phone",
+      caption: "The phone calendar shows one month at a time.",
       device: "phone",
     },
     {
@@ -613,8 +711,7 @@ const DISHA: Work = {
   kind: "AI",
   year: "2026",
   role: "Lead engineer",
-  summary:
-    "An AI assistant for students in the UK, with its safety rules in code",
+  summary: "An AI guide for international students in the UK",
   description:
     "International students ask in their own words and get the next practical step, where the rule applies, and the source. When a student needs a person, Disha opens a case for a NISAU caseworker.",
   highlights: [
@@ -704,8 +801,7 @@ const PRIYAM: Work = {
   client: "Priyam IT Services, Pune",
   kind: "Mobile",
   year: "2025",
-  summary:
-    "A wholesale ordering app on Google Play, with a price for each customer",
+  summary: "Wholesale ordering with customer-specific prices",
   description:
     "Businesses order printers, scanners and labels from their phone. Every account is verified with its GST number, every customer sees their own negotiated prices, and checkout handles GST line by line.",
   highlights: [
@@ -852,7 +948,7 @@ const HIGH_OCTANE: Work = {
   kind: "Web",
   year: "2026",
   role: "Full stack developer",
-  summary: "Online booking and payments for an arcade and adventure park",
+  summary: "Bookings and payments for an adventure park",
   description:
     "Go-karting, cosmic bowling, paintball, VR and carnival rides, bookable online. Guests pick a date, a package and the number of players, then pay.",
   highlights: [
@@ -943,9 +1039,10 @@ const HIGH_OCTANE: Work = {
 
 /** Featured client work, in the order the list shows it. */
 export const WORK: Work[] = [
+  PRATHAMESH,
+  CHRONICLES,
   KNOWLEDGE_HUB,
   GOVATS,
-  PRATHAMESH,
   DISHA,
   PRIYAM,
   HIGH_OCTANE,

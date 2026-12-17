@@ -64,15 +64,19 @@ export type CaseVignetteData = {
 } & (
   | { kind: "review"; passage: ReviewPart[] }
   | { kind: "race"; requests: number; rooms: number; bookings: number }
-  | { kind: "scan" | "safety" | "pricing" | "payment"; steps: VignetteStep[] }
+  | {
+      kind: "scan" | "safety" | "pricing" | "payment" | "archive"
+      steps: VignetteStep[]
+    }
 )
 
 export type Work = {
   id: string
   title: string
   client: string
-  /** Short product type for the list: "Web", "Mobile" or "AI". */
-  kind: string
+  kind: "Web" | "Mobile" | "AI"
+  /** Override the default preview when the gallery opens on a different screen. */
+  cover?: { kind: "magazines" | "screen"; src: StaticImageData }
   year: string
   role?: string
   /** One line for the list. */

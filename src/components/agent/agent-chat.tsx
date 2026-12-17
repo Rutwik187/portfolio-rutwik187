@@ -22,6 +22,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
 import { xRayPhaseAtom, xRayViewAtom } from "@/components/x-ray/x-ray-state"
+import { workFilterAtom } from "@/features/portfolio/components/work/work-state"
 
 import { AgentCursor, AgentHighlight } from "./agent-cursor"
 import {
@@ -79,7 +80,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const runIdRef = useRef(0)
   const abortRef = useRef<AbortController | null>(null)
   const sentinelRef = useRef<HTMLSpanElement>(null)
-  /** Whatever had focus when the chat opened: the dock, the prompt, a key. */
+  /** Whatever had focus when the chat opened: the launcher, the computer, a key. */
   const openerRef = useRef<HTMLElement | null>(null)
 
   const isPageInert = useIsPageInert(sentinelRef)
@@ -177,28 +178,35 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   }, [focusComposer, setMessages, stop])
 
   /** Opens a project or the brief again, or points out anything else. */
-  const revisit = useCallback(async (target: string) => {
-    const element = document.querySelector<HTMLElement>(target)
-    if (!element) return
-    if (element.matches('[data-agent^="work-"]')) {
-      element.click()
-      return
-    }
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-    element.scrollIntoView({
-      behavior: reduceMotion ? "auto" : "smooth",
-      block: "center",
-    })
-    await waitForScrollEnd()
-    if (element.matches('[data-agent="hire"]')) {
-      element.focus({ preventScroll: true })
-      return
-    }
-    setHighlight(element.getBoundingClientRect())
-    setTimeout(() => setHighlight(null), 1600)
-  }, [])
+  const revisit = useCallback(
+    async (target: string) => {
+      if (target.startsWith('[data-agent="work-')) {
+        store.set(workFilterAtom, "All")
+        await new Promise(requestAnimationFrame)
+      }
+      const element = document.querySelector<HTMLElement>(target)
+      if (!element) return
+      if (element.matches('[data-agent^="work-"]')) {
+        element.click()
+        return
+      }
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+      element.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "center",
+      })
+      await waitForScrollEnd()
+      if (element.matches('[data-agent="hire"]')) {
+        element.focus({ preventScroll: true })
+        return
+      }
+      setHighlight(element.getBoundingClientRect())
+      setTimeout(() => setHighlight(null), 1600)
+    },
+    [store]
+  )
 
   const execute = useCallback(
     async (text: string) => {
@@ -293,6 +301,15 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
 
       /** Runs one step. False means it could not act on the page. */
       const perform = async (step: AgentStep): Promise<boolean | void> => {
+        if (
+          "target" in step &&
+          (step.target === "#work" ||
+            step.target.startsWith('[data-agent="work-')) &&
+          store.get(workFilterAtom) !== "All"
+        ) {
+          store.set(workFilterAtom, "All")
+          await new Promise(requestAnimationFrame)
+        }
         switch (step.kind) {
           case "scroll": {
             document.querySelector(step.target)?.scrollIntoView({
@@ -370,7 +387,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
 
       const runSteps = async () => {
         if (plan.steps.length === 0) return
-        // The cursor takes off from the chat, or from the hero's ask bar.
+        // The cursor takes off from the chat, or from the hero's computer.
         const origin = document
           .querySelector("[data-agent=chat], [data-agent=prompt]")
           ?.getBoundingClientRect()
@@ -430,7 +447,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   // Hidden while a dialog is open: the page behind it cannot take input.
   const isPanelShown = isOpen && !isPageInert && !isActing
   const isStatusShown = isOpen && !isPageInert && isActing && latest
-  // The hero's ask bar does the launcher's job while it is on screen.
+  // The hero's computer does the launcher's job while it is on screen.
   const isLauncherShown = !isOpen && !isPageInert && !isAskBarVisible
 
   return (
@@ -519,10 +536,9 @@ function useIsPageInert(ref: RefObject<HTMLElement | null>) {
 }
 
 /**
- * True while the hero's ask bar is on screen. It starts true, so the
+ * True while the hero's computer is on screen. It starts true, so the
  * launcher never flashes up on a load at the top of the page; the observer
- * corrects it within a frame. The chat only renders on the home page, where
- * the ask bar always is.
+ * corrects it within a frame. The chat only renders on the home page, alongside the computer.
  */
 function useIsAskBarVisible() {
   const [isVisible, setIsVisible] = useState(true)
@@ -584,6 +600,13 @@ async function getPlan(
     })
     if (!response.ok) throw new Error(`Agent API returned ${response.status}`)
     const data = (await response.json()) as { plan: AgentPlan; model: string }
+    if (
+      typeof data.plan?.intent !== "string" ||
+      typeof data.plan.answer !== "string" ||
+      !Array.isArray(data.plan.steps)
+    ) {
+      throw new Error("Incomplete agent response")
+    }
     return { plan: data.plan, engine: `${data.model} · AI SDK` }
   } catch {
     return {

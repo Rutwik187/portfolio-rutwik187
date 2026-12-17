@@ -24,7 +24,7 @@ export function PuneClock({ className }: { className?: string }) {
 
   return (
     <p className={className}>
-      Pune
+      Pune, IN
       <span aria-hidden> · </span>
       <span className="sr-only">, local time </span>
       <time className="tabular-nums" suppressHydrationWarning>

@@ -5,8 +5,8 @@
  */
 export const X_RAY_SECTIONS = {
   hero: {
-    component: "HeroFieldCanvas",
-    file: "src/features/portfolio/components/hero-field/hero-field-canvas.tsx",
+    component: "ProfileHeader",
+    file: "src/features/portfolio/components/profile-header.tsx",
   },
   work: {
     component: "CaseOpener",

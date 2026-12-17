@@ -3,12 +3,6 @@ import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react"
 import { PROJECTS } from "../../data/projects"
 import type { Project } from "../../types/projects"
 
-const SHOWN = 4
-
-/**
- * Nine smaller builds under the six cases, in a native disclosure. No seam
- * here: these rows have no checkpoint to show, so they use plain rules.
- */
 export function MoreBuilds() {
   return (
     <details id="projects" className="group/more border-t border-rule-2">
@@ -27,23 +21,10 @@ export function MoreBuilds() {
       </summary>
 
       <ul>
-        {PROJECTS.slice(0, SHOWN).map((project) => (
+        {PROJECTS.map((project) => (
           <BuildRow key={project.id} project={project} />
         ))}
       </ul>
-
-      {PROJECTS.length > SHOWN && (
-        <details className="group/all">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center border-t border-rule type-label text-foreground underline decoration-rule-2 underline-offset-4 group-open/all:hidden [&::-webkit-details-marker]:hidden">
-            Show all {PROJECTS.length}
-          </summary>
-          <ul>
-            {PROJECTS.slice(SHOWN).map((project) => (
-              <BuildRow key={project.id} project={project} />
-            ))}
-          </ul>
-        </details>
-      )}
     </details>
   )
 }

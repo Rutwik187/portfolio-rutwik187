@@ -90,7 +90,7 @@ export function AboutDoodles({ className }: { className?: string }) {
         >
           <svg
             viewBox="0 0 56 56"
-            className="doodle size-14 fill-none stroke-ballpoint stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round]"
+            className="doodle size-12 fill-none stroke-brand-strong stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round]"
           >
             {doodle.body}
           </svg>

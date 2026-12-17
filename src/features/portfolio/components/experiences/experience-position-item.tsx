@@ -1,121 +1,65 @@
-import { differenceInMonths, parse } from "date-fns"
+import { PlusIcon } from "lucide-react"
 
-import {
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
 import { Tag } from "@/components/ui/tag"
-import {
-  Collapsible,
-  CollapsibleChevronsUpDownIcon,
-} from "@/components/collapsible-animated"
 import { Markdown } from "@/components/markdown"
 import type { ExperiencePosition } from "@/features/portfolio/types/experiences"
 
 export function ExperiencePositionItem({
+  company,
   position,
+  location,
 }: {
+  company: string
   position: ExperiencePosition
+  location?: string
 }) {
   const { start, end } = position.employmentPeriod
-  const duration = formatDuration(start, end)
-
   return (
-    <Collapsible
-      className="group/experience-position"
-      defaultOpen={position.isExpanded}
-      disabled={!position.description}
-    >
-      <CollapsibleTrigger className="group grid w-full items-baseline gap-x-6 gap-y-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:grid-cols-[minmax(0,1fr)_auto] data-disabled:cursor-default">
-        <h4 className="text-lg font-semibold text-balance">{position.title}</h4>
-
-        <span className="flex items-center gap-3 type-label text-muted-foreground">
-          <span className="tabular-nums">
-            {start} to {end ?? "now"}
-          </span>
-          <span className="text-muted-foreground group-data-disabled:hidden [&_svg]:h-lh [&_svg]:w-4">
-            <CollapsibleChevronsUpDownIcon duration={0.15} />
-          </span>
+    <details className="group/role section-rule" open={position.isExpanded}>
+      <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-6 md:grid-cols-[30%_1fr_auto_auto] lg:py-7 [&::-webkit-details-marker]:hidden">
+        <span className="flex items-center gap-3 font-display text-2xl font-[660] tracking-[-0.04em] lg:text-[1.75rem]">
+          {company}
+          {!end && (
+            <span className="size-2 rounded-full bg-brand" aria-hidden />
+          )}
         </span>
-
-        <dl className="flex flex-wrap gap-x-4 text-sm text-muted-foreground sm:col-span-2">
-          {position.employmentType && (
-            <div>
-              <dt className="sr-only">Employment type</dt>
-              <dd>{position.employmentType}</dd>
+        <span className="text-base font-medium tracking-tight text-ink-2 md:text-lg">
+          {position.title}
+        </span>
+        <span className="font-mono text-[0.8125rem] text-muted-foreground sm:text-sm">
+          {formatMonth(start)} – {end ? formatMonth(end) : "Present"}
+        </span>
+        <span className="col-start-2 row-span-3 row-start-1 ml-3 grid size-9 place-items-center rounded-full border border-rule-2 transition-colors group-hover/role:border-ink md:col-start-auto md:row-auto lg:ml-10">
+          <PlusIcon
+            aria-hidden
+            className="size-4 transition-transform group-open/role:rotate-45 motion-reduce:transition-none"
+          />
+        </span>
+      </summary>
+      <div className="grid gap-x-4 gap-y-3 pb-8 md:grid-cols-[30%_1fr]">
+        <p className="text-sm text-muted-foreground">{location}</p>
+        <div>
+          {position.description && (
+            <div className="max-w-[68ch] text-base/relaxed text-ink-2 [&_a]:underline [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:marker:text-brand">
+              <Markdown>{position.description}</Markdown>
             </div>
           )}
-          {duration && (
-            <div>
-              <dt className="sr-only">Duration</dt>
-              <dd className="tabular-nums">{duration}</dd>
-            </div>
-          )}
-        </dl>
-      </CollapsibleTrigger>
-
-      <CollapsibleContent className="overflow-hidden">
-        {position.description && (
-          <div className="typeset typeset-description max-w-[68ch] pt-4">
-            <Markdown>{position.description}</Markdown>
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {position.skills?.map((skill) => (
+              <Tag key={skill}>{skill}</Tag>
+            ))}
           </div>
-        )}
-      </CollapsibleContent>
-
-      {Array.isArray(position.skills) && position.skills.length > 0 && (
-        <ul className="flex flex-wrap gap-1.5 pt-4">
-          {position.skills.map((skill, index) => (
-            <li key={index} className="flex">
-              <Tag>{skill}</Tag>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Collapsible>
+        </div>
+      </div>
+    </details>
   )
 }
 
-function formatDuration(start: string, end?: string): string {
-  const startHasMonth = start.includes(".")
-  const endHasMonth = end ? end.includes(".") : true
-
-  // Both year-only: granularity is years, no month arithmetic needed.
-  if (!startHasMonth && end && !endHasMonth) {
-    const years = parseInt(end, 10) - parseInt(start, 10)
-    if (years <= 0) {
-      return ""
-    }
-    return `${years}y`
-  }
-
-  const startDate = parsePeriodDate(start, "first")
-  const endDate = end ? parsePeriodDate(end, "last") : new Date()
-
-  // +1 to count both the start and end months inclusively.
-  const totalMonths = differenceInMonths(endDate, startDate) + 1
-  if (totalMonths <= 0) {
-    return ""
-  }
-
-  if (totalMonths < 12) {
-    return `${totalMonths}m`
-  }
-
-  const years = Math.floor(totalMonths / 12)
-  const months = totalMonths % 12
-  if (months === 0) {
-    return `${years}y`
-  }
-  return `${years}y ${months}m`
-}
-
-function parsePeriodDate(str: string, fallbackMonth: "first" | "last"): Date {
-  if (str.includes(".")) {
-    return parse(str, "MM.yyyy", new Date())
-  }
-  return parse(
-    `${fallbackMonth === "last" ? "12" : "01"}.${str}`,
-    "MM.yyyy",
-    new Date()
+function formatMonth(value: string) {
+  const [month, year] = value.split(".")
+  if (!year) return value
+  return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
+    "en-US",
+    { month: "short", year: "numeric" }
   )
 }

@@ -37,8 +37,8 @@ export function NavMobile({ items }: { items: NavItem<Route>[] }) {
 
       <PopoverContent
         className="w-56 rounded-xl p-1"
-        side="top"
-        align="center"
+        side="bottom"
+        align="end"
         sideOffset={8}
         finalFocus={false}
       >
@@ -75,7 +75,7 @@ function NavMobileTrigger(
 ) {
   return (
     <Button
-      className="group relative flex h-16 w-full touch-manipulation items-center justify-center gap-2 rounded-none border-none text-sm font-medium active:scale-none aria-expanded:bg-accent"
+      className="group relative flex size-9 touch-manipulation items-center justify-center gap-2 rounded-none border-none text-sm font-medium active:scale-none aria-expanded:bg-accent"
       variant="ghost"
       aria-label="Menu"
       {...props}
@@ -84,7 +84,6 @@ function NavMobileTrigger(
         <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:translate-y-0.75 group-data-popup-open:rotate-45" />
         <span className="flex h-0.5 w-4 transform rounded-[1px] bg-foreground transition-transform group-data-popup-open:-translate-y-0.75 group-data-popup-open:-rotate-45" />
       </span>
-      Menu
     </Button>
   )
 }

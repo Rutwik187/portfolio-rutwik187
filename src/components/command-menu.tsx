@@ -22,7 +22,6 @@ import {
   MonitorIcon,
   MoonStarIcon,
   PartyPopperIcon,
-  RotateCcwIcon,
   ScanTextIcon,
   SendIcon,
   SparklesIcon,
@@ -49,13 +48,14 @@ import { toast } from "@/components/ui/toast"
 import { toggleXRayAtom } from "@/components/x-ray/x-ray-state"
 import { hireDialogOpenAtom } from "@/features/portfolio/components/hire/hire-state"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
+import { useOpenWork } from "@/features/portfolio/components/work/use-open-work"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 import { SearchIcon } from "./icons"
 import { RutwikMark } from "./rutwik-mark"
 import { Button } from "./ui/button"
-import { Kbd, KbdGroup } from "./ui/kbd"
+import { Kbd } from "./ui/kbd"
 
 type CommandKind = "command" | "page" | "link"
 
@@ -165,8 +165,10 @@ const CHAI_LINES = [
 
 export function CommandMenu({
   enabledHotkeys = false,
+  projects = [],
 }: {
   enabledHotkeys?: boolean
+  projects?: { id: string; title: string }[]
 }) {
   const router = useRouter()
 
@@ -267,18 +269,12 @@ export function CommandMenu({
     setHireOpen(true)
   }, [setHireOpen])
 
-  const handleReplayTest = useCallback(() => {
+  const openWork = useOpenWork()
+  const showProject = (id: string) => {
     setOpen(false)
-    trackEvent({
-      name: "command_menu_action",
-      properties: { action: "replay_last_room_test" },
-    })
-    router.push("/#case-prathamesh" as Parameters<typeof router.push>[0])
-    // Wait for the jump, then run the figure's own replay.
-    setTimeout(() => {
-      document.querySelector<HTMLButtonElement>("[data-replay-test]")?.click()
-    }, 700)
-  }, [router])
+    openWork(id, "command_menu")
+    if (window.location.pathname !== "/") router.push("/")
+  }
 
   const handleShowSource = useCallback(() => {
     setOpen(false)
@@ -351,27 +347,26 @@ export function CommandMenu({
             />
 
             <CommandGroup heading="On this page">
+              {projects.map(({ id, title }) => (
+                <CommandMenuItem
+                  key={id}
+                  keywords={["work", "project", id]}
+                  onHighlight={handleCommandHighlight}
+                  onSelect={() => showProject(id)}
+                >
+                  <ScanTextIcon />
+                  {title}
+                </CommandMenuItem>
+              ))}
               <CommandMenuItem
-                keywords={[
-                  "knowledge hub",
-                  "review",
-                  "seam",
-                  "anonymise",
-                  "rag",
-                ]}
+                keywords={["résumé", "cv", "resume"]}
                 onHighlight={handleCommandHighlight}
-                onSelect={() => handleOpenLink("/#case-knowledge-hub")}
+                onSelect={() =>
+                  handleOpenLink("/rutwik-shinde-resume.pdf", true)
+                }
               >
-                <ScanTextIcon />
-                Go to the Knowledge Hub review
-              </CommandMenuItem>
-              <CommandMenuItem
-                keywords={["prathamesh", "booking", "concurrency", "test"]}
-                onHighlight={handleCommandHighlight}
-                onSelect={handleReplayTest}
-              >
-                <RotateCcwIcon />
-                Replay the last-room test
+                <DownloadIcon />
+                View résumé
               </CommandMenuItem>
               <CommandMenuItem
                 keywords={["x-ray", "xray", "code", "source"]}
@@ -476,24 +471,14 @@ function CommandMenuTrigger({ ...props }: React.ComponentProps<typeof Button>) {
   return (
     <Button
       data-slot="command-menu-trigger"
-      className="gap-1.5 border-none px-1.5 text-muted-foreground will-change-[scale] select-none"
+      className="size-8 border-none text-foreground select-none"
       variant="ghost"
       size="sm"
       {...props}
     >
       <SearchIcon />
 
-      <span className="font-sans text-sm/4 font-medium lg:sr-only">Search</span>
-
-      <KbdGroup className="hidden gap-0.75 lg:in-[.os-macos_&]:flex">
-        <Kbd className="w-5 min-w-auto">⌘</Kbd>
-        <Kbd className="w-5 min-w-auto">K</Kbd>
-      </KbdGroup>
-
-      <KbdGroup className="hidden gap-0.75 lg:not-[.os-macos_&]:flex">
-        <Kbd>Ctrl</Kbd>
-        <Kbd className="w-5 min-w-auto">K</Kbd>
-      </KbdGroup>
+      <span className="sr-only">Search</span>
     </Button>
   )
 }
