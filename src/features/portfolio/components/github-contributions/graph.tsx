@@ -3,7 +3,7 @@
 import { use, useId, useMemo, useState } from "react"
 import dynamic from "next/dynamic"
 import { formatNumber } from "@/utils/format"
-import { format, getDay, parseISO } from "date-fns"
+import { format, parseISO } from "date-fns"
 import { LoaderIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -15,6 +15,7 @@ import {
   ContributionGraphFooter,
   ContributionGraphLegend,
   ContributionGraphTotalCount,
+  useContributionGraph,
 } from "@/components/kit/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
@@ -25,20 +26,6 @@ const ContributionSkyline = dynamic(
 )
 
 type GraphView = "3d" | "flat"
-
-/** Split at the start of a calendar week so every band uses the same rows. */
-function splitCalendar(data: Activity[], bandCount: number) {
-  if (data.length === 0) return []
-  const startDay = getDay(parseISO(data[0].date))
-  const weeks = Math.ceil((startDay + data.length) / 7)
-  const bandLength = Math.ceil(weeks / bandCount) * 7
-  return Array.from({ length: bandCount }, (_, index) =>
-    data.slice(
-      Math.max(0, index * bandLength - startDay),
-      (index + 1) * bandLength - startDay
-    )
-  ).filter((band) => band.length > 0)
-}
 
 export function GitHubContributionGraph({
   contributions,
@@ -55,9 +42,6 @@ export function GitHubContributionGraph({
     () => new Map(data.map((activity, index) => [activity.date, index])),
     [data]
   )
-  const phoneBands = useMemo(() => splitCalendar(data, 4), [data])
-  const tabletBands = useMemo(() => splitCalendar(data, 2), [data])
-
   if (data.length === 0) {
     return null
   }
@@ -107,20 +91,6 @@ export function GitHubContributionGraph({
     />
   )
 
-  const renderBand = (band: Activity[]) => (
-    <ContributionGraph
-      key={band[0].date}
-      data={band}
-      blockSize={16}
-      blockMargin={4}
-      blockRadius={3}
-    >
-      <ContributionGraphCalendar className="*:h-auto *:max-w-full **:data-[slot=month-labels]:text-muted-foreground">
-        {block}
-      </ContributionGraphCalendar>
-    </ContributionGraph>
-  )
-
   return (
     <figure aria-labelledby={headingId} className="border-t border-rule pt-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -158,25 +128,11 @@ export function GitHubContributionGraph({
               {block}
             </ContributionGraphCalendar>
 
-            <div className="space-y-3 sm:hidden" aria-hidden>
-              {phoneBands.map(renderBand)}
-            </div>
-            <div className="hidden space-y-4 sm:block lg:hidden" aria-hidden>
-              {tabletBands.map(renderBand)}
-            </div>
+            <CompactCalendar>{block}</CompactCalendar>
           </div>
         )}
 
-        {view === "flat" && (
-          <p
-            id={dayLineId}
-            role="status"
-            className="type-label text-foreground tabular-nums"
-          >
-            {day.count} contribution{day.count === 1 ? "" : "s"} on{" "}
-            {format(parseISO(day.date), "EEE d MMM yyyy")}
-          </p>
-        )}
+        {view === "flat" && <ActivitySummary day={day} dayLineId={dayLineId} />}
 
         <ContributionGraphFooter className="items-center gap-y-3 text-sm text-muted-foreground">
           <ContributionGraphTotalCount>
@@ -203,6 +159,106 @@ export function GitHubContributionGraph({
         </ContributionGraphFooter>
       </ContributionGraph>
     </figure>
+  )
+}
+
+function CompactCalendar({
+  children,
+}: Pick<React.ComponentProps<typeof ContributionGraphCalendar>, "children">) {
+  const { weeks } = useContributionGraph()
+  const bands = useMemo(() => {
+    const columns = Math.ceil(weeks.length / 2)
+    return [weeks.slice(0, columns), weeks.slice(columns)]
+      .filter((band) => band.length)
+      .map((band) => ({
+        // Keep weekdays aligned and cells square even if the last row is shorter.
+        width: ((band.length * 20 - 4) / (columns * 20 - 4)) * 100,
+        activities: band.flat().filter((day): day is Activity => !!day),
+      }))
+  }, [weeks])
+
+  return (
+    <div className="space-y-4 lg:hidden" aria-hidden>
+      {bands.map(({ activities, width }) => (
+        <ContributionGraph
+          key={activities[0].date}
+          className="w-full"
+          style={{ width: `${width}%` }}
+          data={activities}
+          blockSize={16}
+          blockMargin={4}
+          blockRadius={3}
+          fontSize={20}
+        >
+          <ContributionGraphCalendar className="*:h-auto *:w-full **:data-[slot=month-labels]:text-muted-foreground sm:**:data-[slot=month-labels]:text-xs">
+            {children}
+          </ContributionGraphCalendar>
+        </ContributionGraph>
+      ))}
+    </div>
+  )
+}
+
+function ActivitySummary({
+  day,
+  dayLineId,
+}: {
+  day: Activity
+  dayLineId: string
+}) {
+  const { weeks, width, blockSize, blockMargin } = useContributionGraph()
+  const totals = useMemo(
+    () =>
+      weeks.map((week) =>
+        week.reduce((sum, day) => sum + (day?.count ?? 0), 0)
+      ),
+    [weeks]
+  )
+  const peak = Math.max(1, ...totals)
+  const selectedWeek = weeks.findIndex((week) =>
+    week.some((activity) => activity?.date === day.date)
+  )
+
+  return (
+    <>
+      <svg
+        aria-hidden
+        className="hidden h-16 w-full border-t border-rule pt-3 lg:block"
+        viewBox={`0 0 ${width} 48`}
+        preserveAspectRatio="none"
+      >
+        {totals.map((count, index) => {
+          const height = (count / peak) * 48
+          return (
+            <rect
+              key={index}
+              x={index * (blockSize + blockMargin)}
+              y={48 - height}
+              width={blockSize}
+              height={height}
+              rx={3}
+              className={
+                index === selectedWeek ? "fill-brand" : "fill-brand/35"
+              }
+            />
+          )
+        })}
+      </svg>
+      <p
+        id={dayLineId}
+        role="status"
+        className="flex justify-between type-label text-foreground tabular-nums"
+      >
+        <span>
+          {day.count} contribution{day.count === 1 ? "" : "s"} on{" "}
+          {format(parseISO(day.date), "EEE d MMM yyyy")}
+        </span>
+        <span className="hidden lg:inline">
+          <span className="text-muted-foreground">Week total</span>{" "}
+          {totals[selectedWeek]}
+        </span>
+      </p>
+    </>
   )
 }
 
