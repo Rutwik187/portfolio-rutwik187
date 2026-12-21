@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 import { useContributionGraph } from "@/components/kit/contribution-graph"
 
 import { getHighlights } from "./highlights"
-import { PixelScore } from "./pixel-score"
+import { ActivityPlanet, PixelScore } from "./pixel-score"
 
 const colors = [
   "stroke-rule",
@@ -220,12 +220,17 @@ export function ContributionOrbit({
         </div>
       </div>
       <div className="mx-auto w-full max-w-md">
-        <PixelScore total={totalCount} />
-        <p className="mt-1 text-sm text-muted-foreground">
-          Active on{" "}
-          <span className="font-mono text-foreground">{activeDays}</span> of{" "}
-          {data.length} days
-        </p>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <PixelScore total={totalCount} />
+            <p className="mt-1 text-sm text-muted-foreground">
+              Active on{" "}
+              <span className="font-mono text-foreground">{activeDays}</span> of{" "}
+              {data.length} days
+            </p>
+          </div>
+          <ActivityPlanet activeDays={activeDays} days={data.length} />
+        </div>
         {totalCount > 0 && (
           <div className="mt-6 divide-y divide-rule border-y border-rule">
             {records.map(({ icon: Icon, title, detail, value, index }) => (

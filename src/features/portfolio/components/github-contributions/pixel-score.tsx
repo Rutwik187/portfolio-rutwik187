@@ -26,23 +26,83 @@ export function PixelScore({ total }: { total: number }) {
       glyphs[char]
         .map((row, y) =>
           Array.from({ length: 5 }, (_, x) =>
-            row & (16 >> x) ? `M${left + x} ${y}h.92v.92h-.92Z` : ""
+            row & (16 >> x)
+              ? `M${left + x + 0.5} ${y + 0.08}a.42 .42 0 1 1 0 .84a.42 .42 0 1 1 0 -.84`
+              : ""
           ).join("")
         )
         .join("")
     )
   }
   return (
-    <h4>
-      <span className="sr-only">{score} </span>
+    <h4 className="flex flex-col gap-2">
+      <span className="text-sm font-medium">Total contributions</span>
+      <span className="sr-only">{score}</span>
       <svg
         aria-hidden
         viewBox={`0 0 ${width - 1} 8`}
-        className="w-full max-w-80 fill-brand"
+        className="h-10 max-w-full self-start fill-brand sm:h-12"
       >
         <path d={digits.join("")} />
       </svg>
-      <span className="type-display text-xl">Total contributions</span>
     </h4>
+  )
+}
+
+export function ActivityPlanet({
+  activeDays,
+  days,
+}: {
+  activeDays: number
+  days: number
+}) {
+  const percent = Math.round((activeDays / days) * 100)
+  return (
+    <svg
+      viewBox="-64 -52 128 104"
+      role="img"
+      aria-label={`Active on ${percent}% of days`}
+      className="w-24 shrink-0 sm:w-32"
+    >
+      <g fill="none" strokeWidth="1.3">
+        <ellipse
+          rx="63"
+          ry="13"
+          transform="rotate(-24)"
+          className="stroke-brand/50"
+        />
+        <circle r="39" className="fill-background stroke-rule" />
+        {Array.from({ length: 40 }, (_, i) => (
+          <path
+            key={i}
+            d="M0 -30v-6"
+            transform={`rotate(${i * 9})`}
+            strokeWidth="2.5"
+            className={
+              i < Math.round((activeDays / days) * 40)
+                ? "stroke-brand"
+                : "stroke-rule"
+            }
+          />
+        ))}
+        <path
+          d="M-63 0A63 13 0 0 0 -35 10.81M35 10.81A63 13 0 0 0 63 0"
+          transform="rotate(-24)"
+          className="stroke-brand"
+        />
+      </g>
+      <circle cx="52" cy="-29" r="3" className="fill-brand" />
+      <path
+        d="M-49 -38l1.6 5.4L-42 -31l-5.4 1.6L-49 -24l-1.6-5.4L-56 -31l5.4-1.6ZM40 28l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"
+        className="fill-brand"
+      />
+      <text
+        textAnchor="middle"
+        y="4"
+        className="fill-foreground font-mono text-lg font-semibold"
+      >
+        {percent}%
+      </text>
+    </svg>
   )
 }
