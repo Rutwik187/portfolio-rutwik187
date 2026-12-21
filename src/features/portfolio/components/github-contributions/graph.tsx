@@ -19,13 +19,15 @@ import {
 } from "@/components/kit/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
+import { ContributionOrbit } from "./orbit"
+
 // The 3D city loads its scene only when a visitor asks for it.
 const ContributionSkyline = dynamic(
   () => import("./skyline").then((mod) => mod.ContributionSkyline),
   { ssr: false, loading: () => <GitHubContributionFallback /> }
 )
 
-type GraphView = "3d" | "flat"
+type GraphView = "3d" | "flat" | "orbit"
 
 export function GitHubContributionGraph({
   contributions,
@@ -33,7 +35,7 @@ export function GitHubContributionGraph({
   contributions: Promise<Activity[]>
 }) {
   const data = use(contributions)
-  const [view, setView] = useState<GraphView>("flat")
+  const [view, setView] = useState<GraphView>("orbit")
   // One selected day, the same in both layouts: the latest by default.
   const [selected, setSelected] = useState(Math.max(data.length - 1, 0))
   const headingId = useId()
@@ -109,9 +111,13 @@ export function GitHubContributionGraph({
       >
         {view === "3d" ? (
           <ContributionSkyline onUnsupported={() => setView("flat")} />
+        ) : view === "orbit" ? (
+          <ContributionOrbit
+            selected={selected}
+            onSelect={setSelected}
+            onKeyDown={onKeyDown}
+          />
         ) : (
-          // One keyboard stop for the whole year; the day line below says
-          // which day is selected, for every layout.
           <div
             role="group"
             tabIndex={0}
@@ -132,7 +138,12 @@ export function GitHubContributionGraph({
           </div>
         )}
 
-        {view === "flat" && <ActivitySummary day={day} dayLineId={dayLineId} />}
+        {view === "flat" && (
+          <p id={dayLineId} role="status" className="type-label tabular-nums">
+            {day.count} contribution{day.count === 1 ? "" : "s"} on{" "}
+            {format(parseISO(day.date), "EEE d MMM yyyy")}
+          </p>
+        )}
 
         <ContributionGraphFooter className="items-center gap-y-3 text-sm text-muted-foreground">
           <ContributionGraphTotalCount>
@@ -199,70 +210,6 @@ function CompactCalendar({
   )
 }
 
-function ActivitySummary({
-  day,
-  dayLineId,
-}: {
-  day: Activity
-  dayLineId: string
-}) {
-  const { weeks, width, blockSize, blockMargin } = useContributionGraph()
-  const totals = useMemo(
-    () =>
-      weeks.map((week) =>
-        week.reduce((sum, day) => sum + (day?.count ?? 0), 0)
-      ),
-    [weeks]
-  )
-  const peak = Math.max(1, ...totals)
-  const selectedWeek = weeks.findIndex((week) =>
-    week.some((activity) => activity?.date === day.date)
-  )
-
-  return (
-    <>
-      <svg
-        aria-hidden
-        className="hidden h-16 w-full border-t border-rule pt-3 lg:block"
-        viewBox={`0 0 ${width} 48`}
-        preserveAspectRatio="none"
-      >
-        {totals.map((count, index) => {
-          const height = (count / peak) * 48
-          return (
-            <rect
-              key={index}
-              x={index * (blockSize + blockMargin)}
-              y={48 - height}
-              width={blockSize}
-              height={height}
-              rx={3}
-              className={
-                index === selectedWeek ? "fill-brand" : "fill-brand/35"
-              }
-            />
-          )
-        })}
-      </svg>
-      <p
-        id={dayLineId}
-        role="status"
-        className="flex justify-between type-label text-foreground tabular-nums"
-      >
-        <span>
-          {day.count} contribution{day.count === 1 ? "" : "s"} on{" "}
-          {format(parseISO(day.date), "EEE d MMM yyyy")}
-        </span>
-        <span className="hidden lg:inline">
-          <span className="text-muted-foreground">Week total</span>{" "}
-          {totals[selectedWeek]}
-        </span>
-      </p>
-    </>
-  )
-}
-
-/** Switches the graph between the 3D city and the flat grid. */
 function ViewSwitch({
   view,
   onChange,
@@ -276,7 +223,7 @@ function ViewSwitch({
       aria-label="Graph view"
       className="flex items-center rounded-full border border-rule p-0.5 font-mono text-xs"
     >
-      {(["flat", "3d"] as const).map((option) => (
+      {(["orbit", "flat", "3d"] as const).map((option) => (
         <button
           key={option}
           type="button"
@@ -289,7 +236,11 @@ function ViewSwitch({
           )}
           onClick={() => onChange(option)}
         >
-          {option === "3d" ? "3D skyline" : "Flat"}
+          {option === "3d"
+            ? "3D skyline"
+            : option === "orbit"
+              ? "Orbit"
+              : "Flat"}
         </button>
       ))}
     </div>
