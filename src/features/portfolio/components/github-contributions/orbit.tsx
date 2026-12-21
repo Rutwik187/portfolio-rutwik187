@@ -1,9 +1,20 @@
-import { useMemo } from "react"
+import { useMemo, useRef, useState } from "react"
+import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Flame,
+  Trophy,
+  Zap,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useContributionGraph } from "@/components/kit/contribution-graph"
+
+import { getHighlights } from "./highlights"
+import { PixelScore } from "./pixel-score"
 
 const colors = [
   "stroke-rule",
@@ -22,42 +33,75 @@ export function ContributionOrbit({
   onSelect: (index: number) => void
   onKeyDown: React.KeyboardEventHandler<HTMLDivElement>
 }) {
-  const { data, weeks } = useContributionGraph()
+  const { data, weeks, totalCount } = useContributionGraph()
+  const dial = useRef<HTMLDivElement>(null)
+  const [highlight, setHighlight] = useState<string | null>(null)
+  function selectDay(index: number) {
+    setHighlight(null)
+    onSelect(index)
+  }
   const day = data[selected]
   const step = 360 / weeks.length
   const offset = weeks[0].findIndex(Boolean)
-  const months = useMemo(() => {
-    const groups = new Map<
-      string,
-      { start: number; end: number; total: number; peak: number }
-    >()
-    data.forEach(({ date, count }, index) => {
-      const key = date.slice(0, 7)
-      const group = groups.get(key) ?? {
-        start: index,
-        end: index,
-        total: 0,
-        peak: index,
-      }
-      group.total += count
-      group.end = index
-      if (count > data[group.peak].count) group.peak = index
-      groups.set(key, group)
-    })
-    return Array.from(groups.values())
-  }, [data])
-  const max = Math.max(1, ...months.map((m) => m.total))
+  const { months, activeDays, peak, longest, streakEnd, bestMonth } = useMemo(
+    () => getHighlights(data),
+    [data]
+  )
+  const dateAt = (index: number) => parseISO(data[index].date)
+  const records = [
+    {
+      icon: Zap,
+      title: "Busiest day",
+      detail: format(dateAt(peak), "d MMM yyyy"),
+      value: formatNumber(data[peak].count),
+      index: peak,
+      start: peak,
+      end: peak,
+      count: data[peak].count,
+    },
+    {
+      icon: Flame,
+      title: "Longest streak",
+      detail: longest
+        ? format(dateAt(streakEnd - longest + 1), "d MMM") +
+          " – " +
+          format(dateAt(streakEnd), "d MMM")
+        : "",
+      value: longest + " " + (longest === 1 ? "day" : "days"),
+      index: streakEnd,
+      start: streakEnd - longest + 1,
+      end: streakEnd,
+      count: longest,
+    },
+    {
+      icon: Trophy,
+      title: "Top month",
+      detail: format(dateAt(bestMonth.start), "MMMM yyyy"),
+      value: formatNumber(bestMonth.total),
+      index: bestMonth.peak,
+      start: bestMonth.start,
+      end: bestMonth.end,
+      count: bestMonth.total,
+    },
+  ]
+  const record = records.find((item) => item.title === highlight)
+  const count = record?.count ?? day.count
+  const unit = record?.title === "Longest streak" ? "day" : "contribution"
   const date = parseISO(day.date)
-  const label = `${day.count} contribution${day.count === 1 ? "" : "s"} on ${format(date, "EEE d MMM yyyy")}`
+  const label = `${count} ${unit}${count === 1 ? "" : "s"}, ${record?.detail ?? format(date, "EEE d MMM yyyy")}`
   return (
     <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
       <div>
         <div
+          ref={dial}
           role="group"
           tabIndex={0}
           aria-label="Contributions by day. Arrow keys move between days."
-          onKeyDown={onKeyDown}
-          className="mx-auto max-w-120 rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
+          onKeyDown={(event) => {
+            onKeyDown(event)
+            if (event.defaultPrevented) setHighlight(null)
+          }}
+          className="mx-auto max-w-120 scroll-mt-20 rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
         >
           <svg
             viewBox="-200 -200 400 400"
@@ -85,14 +129,18 @@ export function ContributionOrbit({
                       strokeWidth={9.5}
                       className={cn(
                         "cursor-pointer",
-                        index === selected
-                          ? "stroke-foreground"
-                          : colors[activity.level]
+                        record
+                          ? index >= record.start && index <= record.end
+                            ? "stroke-brand"
+                            : "stroke-rule"
+                          : index === selected
+                            ? "stroke-foreground"
+                            : colors[activity.level]
                       )}
                       onPointerEnter={(event) => {
-                        if (event.pointerType === "mouse") onSelect(index)
+                        if (event.pointerType === "mouse") selectDay(index)
                       }}
-                      onClick={() => onSelect(index)}
+                      onClick={() => selectDay(index)}
                     />
                   )
                 })}
@@ -123,16 +171,23 @@ export function ContributionOrbit({
               className="pointer-events-none fill-foreground tabular-nums"
             >
               <text y="-40" className="fill-brand font-mono text-xs">
-                {format(date, "EEE").toUpperCase()}
+                {(record?.title ?? format(date, "EEE")).toUpperCase()}
               </text>
-              <text y="5" className="type-display text-5xl">
-                {day.count}
+              <text
+                y="5"
+                className={cn(
+                  "type-display",
+                  count >= 1000 ? "text-4xl" : "text-5xl"
+                )}
+              >
+                {formatNumber(count)}
               </text>
               <text y="24" className="fill-muted-foreground text-sm">
-                contribution{day.count === 1 ? "" : "s"}
+                {unit}
+                {count === 1 ? "" : "s"}
               </text>
               <text y="48" className="font-mono text-xs">
-                {format(date, "d MMM yyyy")}
+                {record?.detail ?? format(date, "d MMM yyyy")}
               </text>
             </g>
           </svg>
@@ -145,7 +200,7 @@ export function ContributionOrbit({
             type="button"
             aria-label="Previous day"
             disabled={selected === 0}
-            onClick={() => onSelect(selected - 1)}
+            onClick={() => selectDay(selected - 1)}
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-rule hover:bg-paper-3 disabled:opacity-30"
           >
             <ChevronLeft className="size-4" />
@@ -157,45 +212,53 @@ export function ContributionOrbit({
             type="button"
             aria-label="Next day"
             disabled={selected === data.length - 1}
-            onClick={() => onSelect(selected + 1)}
+            onClick={() => selectDay(selected + 1)}
             className="grid size-10 cursor-pointer place-items-center rounded-full border border-rule hover:bg-paper-3 disabled:opacity-30"
           >
             <ChevronRight className="size-4" />
           </button>
         </div>
       </div>
-      <div className="hidden md:block">
-        <h4 className="type-display text-xl">Monthly contributions</h4>
-        <p className="mb-4 text-sm text-muted-foreground">
-          Select a month to see its busiest day.
+      <div className="mx-auto w-full max-w-md">
+        <PixelScore total={totalCount} />
+        <p className="mt-1 text-sm text-muted-foreground">
+          Active on{" "}
+          <span className="font-mono text-foreground">{activeDays}</span> of{" "}
+          {data.length} days
         </p>
-        {months.map(({ start, end, total, peak }) => {
-          const active = selected >= start && selected <= end
-          const month = format(parseISO(data[start].date), "MMM yy")
-          return (
-            <button
-              key={start}
-              type="button"
-              onClick={() => onSelect(peak)}
-              className={cn(
-                "group grid w-full cursor-pointer grid-cols-[4rem_1fr_3rem] items-center gap-3 py-1.5 text-left font-mono text-sm tabular-nums hover:text-brand",
-                active ? "text-brand" : "text-muted-foreground"
-              )}
-            >
-              {month}
-              <span className="h-3 bg-rule/50">
-                <span
-                  className={cn(
-                    "block h-full group-hover:bg-brand",
-                    active ? "bg-brand" : "bg-brand/45"
-                  )}
-                  style={{ width: `${(100 * total) / max}%` }}
+        {totalCount > 0 && (
+          <div className="mt-6 divide-y divide-rule border-y border-rule">
+            {records.map(({ icon: Icon, title, detail, value, index }) => (
+              <button
+                type="button"
+                key={title}
+                aria-pressed={highlight === title}
+                onClick={() => {
+                  setHighlight(highlight === title ? null : title)
+                  onSelect(index)
+                  dial.current?.scrollIntoView({ block: "nearest" })
+                }}
+                className="group flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors hover:text-brand aria-pressed:text-brand sm:gap-4"
+              >
+                <Icon aria-hidden className="size-5 text-brand" />
+                <span className="flex-1">
+                  <span className="block text-sm font-medium">{title}</span>
+                  <span className="block font-mono text-xs text-muted-foreground">
+                    {detail}
+                  </span>
+                </span>
+                <span className="type-display text-xl tabular-nums">
+                  {value}
+                </span>
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4 text-muted-foreground group-hover:text-brand"
                 />
-              </span>
-              <span className="text-right">{total}</span>
-            </button>
-          )
-        })}
+                <span className="sr-only">Highlight on the orbit</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

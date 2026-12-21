@@ -149,7 +149,8 @@ export function GitHubContributionGraph({
           <ContributionGraphTotalCount>
             {({ totalCount }) => (
               <p className="text-pretty tabular-nums">
-                {formatNumber(totalCount)} contributions,{" "}
+                {view !== "orbit" &&
+                  `${formatNumber(totalCount)} contributions, `}
                 {format(parseISO(data[0].date), "d MMM yyyy")} to{" "}
                 {format(parseISO(data[data.length - 1].date), "d MMM yyyy")}.
                 Source:{" "}
