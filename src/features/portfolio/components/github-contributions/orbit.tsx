@@ -3,11 +3,11 @@ import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
 import {
   ArrowUpRight,
+  CalendarDays,
   ChevronLeft,
   ChevronRight,
   Flame,
   Trophy,
-  Zap,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -50,7 +50,7 @@ export function ContributionOrbit({
   const dateAt = (index: number) => parseISO(data[index].date)
   const records = [
     {
-      icon: Zap,
+      icon: CalendarDays,
       title: "Busiest day",
       detail: format(dateAt(peak), "d MMM yyyy"),
       value: formatNumber(data[peak].count),
