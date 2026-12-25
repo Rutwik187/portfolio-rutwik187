@@ -1,9 +1,8 @@
 "use client"
 
-import { useState, type MouseEvent } from "react"
+import { useState } from "react"
 import { useSetAtom } from "jotai"
 import { HeartIcon } from "lucide-react"
-import { flushSync } from "react-dom"
 
 import { trackEvent } from "@/lib/events"
 import { agentChatOpenAtom } from "@/components/agent/agent-state"
@@ -16,29 +15,6 @@ export function DesktopAssistant() {
   const openChat = useSetAtom(agentChatOpenAtom)
   const switchTheme = useSwitchTheme()
   const [pets, setPets] = useState(0)
-
-  function changeSky(event: MouseEvent<HTMLButtonElement>) {
-    if (
-      !document.startViewTransition ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      switchTheme()
-      return
-    }
-
-    // Keep the old page still while the new sky spreads from the sun.
-    const { left, top, width, height } =
-      event.currentTarget.getBoundingClientRect()
-    const root = document.documentElement
-    root.style.setProperty(
-      "--sun-center",
-      `${left + width / 2}px ${top + height / 2}px`
-    )
-    const transition = document.startViewTransition(() =>
-      flushSync(switchTheme)
-    )
-    transition.finished.finally(() => root.style.removeProperty("--sun-center"))
-  }
 
   return (
     <div className={styles.studio}>
@@ -100,7 +76,7 @@ export function DesktopAssistant() {
         <button
           type="button"
           className={styles.sun}
-          onClick={changeSky}
+          onClick={switchTheme}
           aria-label="Switch between day and night"
         >
           <span className="dark:hidden">See the night sky</span>

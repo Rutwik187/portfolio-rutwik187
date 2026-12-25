@@ -1,8 +1,9 @@
 "use client"
 
 import { useCallback, useRef, useState } from "react"
-import { useTiks } from "@rexa-developer/tiks/react"
 import { useWebHaptics } from "web-haptics/react"
+
+import { useFeedbackSounds } from "@/hooks/soundcn/use-feedback-sounds"
 
 export type CopyState = "idle" | "done" | "error"
 
@@ -21,7 +22,7 @@ export function useCopyToClipboard({
   const resetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const { trigger: haptic } = useWebHaptics()
-  const { success: tiksSuccess, error: tiksError } = useTiks()
+  const { success: tiksSuccess, error: tiksError } = useFeedbackSounds()
 
   const copy = useCallback(
     async (text: string | (() => string)) => {

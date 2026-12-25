@@ -1,0 +1,126 @@
+.theme-cut {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :root[data-theme-cut] {
+    --ninja-width: clamp(9rem, 21vw, 17rem);
+    /* The drawn blade points 29 degrees up. Match its path to the
+       diagonal from 82% to 18% of the visible viewport. */
+    --sword-angle: calc(29deg - atan2(64dvh, 100vw));
+    --hilt: calc(var(--ninja-width) * 0.18);
+  }
+
+  /* Only the old snapshot contains the artwork. Nothing is left on the
+     live page while the snapshots move or after an interrupted switch. */
+  :root[data-theme-cut="capture"] .theme-cut {
+    display: block;
+    pointer-events: none;
+    color: var(--brand);
+  }
+
+  .theme-cut svg {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    view-transition-name: blade;
+  }
+
+  .theme-cut svg + svg {
+    width: var(--ninja-width);
+    height: auto;
+    view-transition-name: ninja;
+  }
+
+  :root[data-theme-cut]::view-transition {
+    pointer-events: none;
+  }
+
+  :root[data-theme-cut]::view-transition-old(root),
+  :root[data-theme-cut]::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  :root[data-theme-cut]::view-transition-new(root) {
+    animation: cut-open 700ms cubic-bezier(0.32, 0.09, 0.22, 1) both;
+  }
+
+  ::view-transition-group(blade),
+  ::view-transition-group(ninja) {
+    z-index: 1;
+    animation: none;
+  }
+
+  ::view-transition-old(blade) {
+    animation: cut-stroke 700ms linear both;
+  }
+
+  ::view-transition-group(ninja) {
+    z-index: 2;
+  }
+
+  ::view-transition-old(ninja) {
+    animation: cut-leap 700ms linear both;
+  }
+
+  @keyframes cut-open {
+    0%,
+    49% {
+      clip-path: polygon(0 82%, 100% 18%, 100% 18%, 0 82%);
+    }
+    100% {
+      clip-path: polygon(0 -1%, 100% -65%, 100% 101%, 0 165%);
+    }
+  }
+
+  @keyframes cut-stroke {
+    0% {
+      clip-path: inset(0 100% 0 0);
+    }
+    20% {
+      clip-path: inset(0 calc(59% - var(--hilt)) 0 0);
+    }
+    35% {
+      clip-path: inset(0 calc(50% - var(--hilt)) 0 0);
+    }
+    42% {
+      clip-path: inset(0 calc(41% - var(--hilt)) 0 0);
+    }
+    53% {
+      clip-path: inset(0);
+      opacity: 1;
+    }
+    72%,
+    100% {
+      clip-path: inset(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes cut-leap {
+    0% {
+      transform: translate(calc(-50vw - 55%), 38dvh)
+        rotate(calc(var(--sword-angle) - 14deg)) scale(0.76);
+    }
+    20% {
+      transform: translate(-9vw, 5.76dvh)
+        rotate(calc(var(--sword-angle) - 6deg)) scale(0.98);
+    }
+    35% {
+      transform: translate(0, 0) rotate(var(--sword-angle)) scale(1.06);
+    }
+    42% {
+      transform: translate(9vw, -5.76dvh)
+        rotate(calc(var(--sword-angle) + 3deg)) scale(1);
+    }
+    57%,
+    100% {
+      transform: translate(calc(50vw + 55%), -38dvh)
+        rotate(calc(var(--sword-angle) - 8deg)) scale(0.78);
+    }
+  }
+}

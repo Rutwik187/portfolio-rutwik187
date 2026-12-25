@@ -3,10 +3,17 @@
 import { useState } from "react"
 import type { Route } from "next"
 import Link from "next/link"
-import { Gamepad2Icon, SearchIcon } from "lucide-react"
+import { useAtom } from "jotai"
+import {
+  Gamepad2Icon,
+  SearchIcon,
+  Volume2Icon,
+  VolumeXIcon,
+} from "lucide-react"
 
 import type { NavItem } from "@/types/nav"
 import { haptic } from "@/lib/haptic"
+import { soundEnabledAtom } from "@/hooks/soundcn/sound-preference"
 import { useActiveSection } from "@/hooks/use-active-section"
 import { Button } from "@/components/ui/button"
 import {
@@ -28,6 +35,8 @@ export default function SiteMenu({
 }) {
   const [open, setOpen] = useState(false)
   const active = useActiveSection(items, open)
+  const [sound, setSound] = useAtom(soundEnabledAtom)
+  const VolumeIcon = sound ? Volume2Icon : VolumeXIcon
 
   function changeMenu(next: boolean) {
     haptic()
@@ -115,7 +124,20 @@ export default function SiteMenu({
                 Play snake
               </Link>
             </div>
-            <PuneClock className="px-3 pb-1 text-xs text-muted-ink" />
+            <div className="flex items-center justify-between border-t border-rule pt-1 text-xs text-muted-ink">
+              <PuneClock className="pl-3" />
+              <button
+                type="button"
+                role="switch"
+                aria-checked={sound}
+                aria-label="Sound effects"
+                className="flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-ink/5 hover:text-ink"
+                onClick={() => setSound(!sound)}
+              >
+                <VolumeIcon aria-hidden className="size-4" />
+                Sound {sound ? "on" : "off"}
+              </button>
+            </div>
           </PopoverContent>
         </Popover>
       )}

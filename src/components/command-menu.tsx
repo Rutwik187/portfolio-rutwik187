@@ -4,7 +4,6 @@ import React, { useCallback, useState } from "react"
 import { copyToClipboardWithEvent } from "@/utils/copy"
 import { decodeEmail } from "@/utils/string"
 import { useRouter } from "@bprogress/next/app"
-import { useTiks } from "@rexa-developer/tiks/react"
 import { useSetAtom } from "jotai"
 import {
   BriefcaseBusinessIcon,
@@ -35,6 +34,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 import { fireConfetti } from "@/lib/confetti"
 import { trackEvent } from "@/lib/events"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
+import { useFeedbackSounds } from "@/hooks/soundcn/use-feedback-sounds"
 import { useMutationObserver } from "@/hooks/use-mutation-observer"
 import {
   CommandDialog,
@@ -193,7 +193,7 @@ export function CommandMenu({
 
   const [click] = useClickSound()
 
-  const { success: tiksSuccess } = useTiks()
+  const { success: tiksSuccess } = useFeedbackSounds()
 
   const setHireOpen = useSetAtom(hireDialogOpenAtom)
   const toggleXRay = useSetAtom(toggleXRayAtom)

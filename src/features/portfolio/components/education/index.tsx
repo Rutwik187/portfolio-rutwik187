@@ -11,7 +11,7 @@ export function Education() {
     >
       <h3
         id="education-title"
-        className="text-2xl font-[590] tracking-[-0.032em] lg:text-[1.75rem]"
+        className="type-display text-2xl lg:text-[1.75rem]"
       >
         Education
       </h3>

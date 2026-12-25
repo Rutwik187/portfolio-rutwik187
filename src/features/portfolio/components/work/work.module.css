@@ -84,7 +84,8 @@
 }
 
 .heading h3 {
-  font-weight: 590;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
   line-height: 1.15;
   letter-spacing: -0.032em;
   text-wrap: balance;

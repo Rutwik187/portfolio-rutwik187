@@ -52,7 +52,7 @@ export function SectionHead({
     <h2
       id={id}
       className={cn(
-        "type-story text-[clamp(1.95rem,3.5vw,3.2rem)] leading-[1.1] tracking-[-0.018em] text-balance",
+        "type-display text-[clamp(1.8rem,3.3vw,3rem)] leading-[1.1] text-balance",
         className
       )}
     >

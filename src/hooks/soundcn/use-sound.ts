@@ -37,17 +37,22 @@ export function useSound(
   const soundEnabled = _soundEnabled && !shouldReduceMotion
 
   useEffect(() => {
+    if (!soundEnabled) return
     let cancelled = false
-    decodeAudioData(sound.dataUri).then((buffer) => {
-      if (!cancelled) {
-        bufferRef.current = buffer
-        setDuration(buffer.duration)
-      }
-    })
+    decodeAudioData(sound.dataUri)
+      .then((buffer) => {
+        if (!cancelled) {
+          bufferRef.current = buffer
+          setDuration(buffer.duration)
+        }
+      })
+      .catch(() => {
+        // A blocked audio context must not break menu shortcuts.
+      })
     return () => {
       cancelled = true
     }
-  }, [sound.dataUri])
+  }, [sound.dataUri, soundEnabled])
 
   const stop = useCallback(() => {
     if (sourceRef.current) {

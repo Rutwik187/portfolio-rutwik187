@@ -14,10 +14,9 @@
   position: relative;
   width: max-content;
   font:
-    var(--story-weight) 6.55cqi/1.02 var(--font-story),
-    Georgia,
-    serif;
-  letter-spacing: -0.014em;
+    var(--display-weight) 6.55cqi/1.02 var(--font-display),
+    sans-serif;
+  letter-spacing: -0.055em;
 }
 .intro h2 span {
   margin-left: 0.015em;
@@ -26,7 +25,7 @@
 .flight {
   position: absolute;
   bottom: 4%;
-  left: 91%;
+  left: 96%;
   width: 29%;
   pointer-events: none;
 }

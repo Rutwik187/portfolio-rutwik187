@@ -10,8 +10,16 @@ export function ProfileHeader() {
     <section id="top" aria-labelledby="hero-title" className="page-container">
       <div className={styles.hero}>
         <div className={styles.identity}>
-          <h1 id="hero-title" className={styles.name}>
-            {USER.displayName}
+          <h1
+            id="hero-title"
+            className={styles.name}
+            aria-label={USER.displayName}
+          >
+            {USER.displayName
+              .split(/(i)/)
+              .map((part, index) =>
+                part === "i" ? <span key={index}>{part}</span> : part
+              )}
           </h1>
           <p className={styles.title}>{USER.jobTitle}</p>
         </div>

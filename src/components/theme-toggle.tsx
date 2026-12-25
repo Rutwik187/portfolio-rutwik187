@@ -1,11 +1,14 @@
 "use client"
 
+import { useAtomValue } from "jotai"
 import { MoonIcon, SunIcon } from "lucide-react"
 import { useTheme } from "next-themes"
+import { flushSync } from "react-dom"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { META_THEME_COLORS } from "@/config/site"
-import { useClickSound } from "@/hooks/soundcn/use-click-sound"
+import { prepareBladeSound } from "@/lib/soundcn/blade"
+import { soundEnabledAtom } from "@/hooks/soundcn/sound-preference"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import {
   Tooltip,
@@ -16,29 +19,63 @@ import {
 import { Button } from "./ui/button"
 import { Kbd } from "./ui/kbd"
 
+// Both the sky and the header can switch themes during the same cut.
+let active: { transition: ViewTransition; target: string } | undefined
+
 export function useSwitchTheme() {
   const { resolvedTheme, systemTheme, setTheme } = useTheme()
-
   const { setMetaColor } = useMetaColor()
-
-  const [click] = useClickSound()
+  const sound = useAtomValue(soundEnabledAtom)
 
   return () => {
-    const next = resolvedTheme === "dark" ? "light" : "dark"
+    const root = document.documentElement
+    const next = (active?.target ?? resolvedTheme) === "dark" ? "light" : "dark"
+    const apply = () => {
+      setTheme(next === systemTheme ? "system" : next)
+      setMetaColor(META_THEME_COLORS[next])
+    }
 
-    click()
-    setTheme(next === systemTheme ? "system" : next)
-    setMetaColor(
-      resolvedTheme === "dark"
-        ? META_THEME_COLORS.light
-        : META_THEME_COLORS.dark
-    )
+    if (active) {
+      active.transition.skipTransition()
+      active = undefined
+      delete root.dataset.themeCut
+      apply()
+      return
+    }
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce), (forced-colors: active)"
+      ).matches
+    ) {
+      apply()
+      return
+    }
+
+    const play = sound ? prepareBladeSound() : undefined
+    root.dataset.themeCut = "capture"
+    const transition = document.startViewTransition(() => {
+      if (active?.transition !== transition) return
+      root.dataset.themeCut = "animate"
+      flushSync(apply)
+    })
+    active = { transition, target: next }
+    // A skipped snapshot rejects ready, but the theme still changes.
+    void transition.ready.then(play).catch(() => {})
+    void transition.finished.then(() => {
+      if (active?.transition !== transition) return
+      delete root.dataset.themeCut
+      active = undefined
+    })
   }
 }
 
 export function ThemeToggle() {
   const switchTheme = useSwitchTheme()
-  useHotkeys("d", switchTheme)
+  useHotkeys("d", (event) => {
+    if (!event.repeat) switchTheme()
+  })
 
   return (
     <Tooltip>

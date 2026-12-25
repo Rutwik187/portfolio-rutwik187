@@ -1,4 +1,4 @@
-import { Fraunces, Kalam } from "next/font/google"
+import { Kalam, Space_Grotesk } from "next/font/google"
 import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 
@@ -26,13 +26,10 @@ const fontMono = localFont({
   ],
 })
 
-// Optical sizing keeps the serifs sturdy on small screens and finer at
-// display sizes. The same upright face runs from the name to the sign-off.
-const fontStory = Fraunces({
-  axes: ["opsz"],
+const fontDisplay = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-story",
+  variable: "--font-display",
 })
 
 // Reviewer's ink: a hand used only for short marks a person would make on a
@@ -49,6 +46,6 @@ export const fontVariables = cn(
   fontSans.variable,
   fontMono.variable,
   fontHand.variable,
-  fontStory.variable,
-  "[--font-display:var(--font-geist-sans)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
+  fontDisplay.variable,
+  "[--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
 )
