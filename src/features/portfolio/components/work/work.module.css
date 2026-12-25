@@ -175,31 +175,42 @@
 }
 
 .grid [data-project="prathamesh"] {
-  --cover:
-    radial-gradient(ellipse at 2% 115%, #afc86a, transparent 64%),
-    linear-gradient(144deg, #063830 5%, #1a5b50 58%, #638555);
+  --cover: url("../../../../assets/landscapes/valley.webp") 17% center / cover;
 }
 .grid [data-project="chronicles"] {
   --cover:
-    radial-gradient(ellipse at 20% 110%, #f8dda9, transparent 65%),
-    linear-gradient(130deg, #f1dbc0 5%, #d3a77f 65%, #b8805a);
+    linear-gradient(20deg, #a1571940, transparent),
+    url("../../../../assets/landscapes/cosmos.webp") center 16% / cover;
 }
 .grid [data-project="knowledge-hub"] {
-  --cover: linear-gradient(152deg, #272244, #5656a8 57%, #baaaee);
+  --cover:
+    linear-gradient(20deg, #40287b66, transparent),
+    url("../../../../assets/landscapes/starlight.webp") center 28% / cover;
 }
 .grid [data-project="govats"] {
-  --cover: linear-gradient(145deg, #7f2916, #c7521a 55%, #f9ab52);
+  --cover:
+    linear-gradient(15deg, #9b482256, transparent),
+    url("../../../../assets/landscapes/first-light.webp") 96% top / auto 145%;
 }
 .grid [data-project="disha"] {
-  --cover: linear-gradient(170deg, #14295a, #446b9f 54%, #b4d0f8);
+  --cover:
+    linear-gradient(#336da749, #385299a6),
+    url("../../../../assets/landscapes/valley.webp") 85% bottom / auto 160%;
 }
 .grid [data-project="priyam"] {
-  --cover: linear-gradient(135deg, #17388c, #286de9 60%, #a8cefb);
+  --cover:
+    linear-gradient(135deg, #283979d1, #2356b727),
+    url("../../../../assets/landscapes/after-hours.webp") right top / auto 175%;
 }
 .grid [data-project="high-octane"] {
-  --cover: linear-gradient(135deg, #031423, #103641 70%, #05679a);
+  --cover: url("../../../../assets/landscapes/orbit.webp") center 29% / cover;
 }
 
+.grid[data-editorial] .card:has(.feature) .screen {
+  height: 79%;
+  width: 82%;
+  left: 8%;
+}
 .art,
 .light {
   position: absolute;
@@ -561,7 +572,8 @@
   height: 1.6rem;
   padding: 0 0.2rem 0 0.5rem;
   color: white;
-  filter: drop-shadow(0 1px 2px #0008);
+  background: rgb(10 13 26 / 56%);
+  border-radius: 1rem;
 }
 .pager i {
   width: 6px;

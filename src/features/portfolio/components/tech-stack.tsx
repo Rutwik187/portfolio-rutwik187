@@ -1,5 +1,6 @@
 import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
+import { DeskIllustration } from "./desktop-assistant"
 import { HeroTerminal } from "./hero-terminal"
 import { SectionHead } from "./section-head"
 
@@ -16,7 +17,7 @@ export function TechStack() {
         title="Tech stack"
         className="mb-7"
       />
-      <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <div className="grid items-center gap-6 lg:grid-cols-[1.22fr_1fr] lg:gap-14">
         <dl className="divide-y divide-rule border-y border-rule">
           {Object.entries(groupByCategory(TECH_STACK)).map(
             ([category, items]) => (
@@ -49,8 +50,9 @@ export function TechStack() {
             )
           )}
         </dl>
-        <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
-          <HeroTerminal className="h-68 bg-card md:h-96" />
+        <div className="min-w-0">
+          <DeskIllustration />
+          <HeroTerminal className="h-64 bg-card shadow-sm sm:h-68" />
           <p className="mt-4 text-sm text-muted-foreground">
             Try <code className="font-mono text-foreground">help</code> for
             commands or{" "}

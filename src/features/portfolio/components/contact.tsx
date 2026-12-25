@@ -1,5 +1,5 @@
 import Image from "next/image"
-import mailRun from "@/assets/mail-run.webp"
+import mailRun from "@/assets/landscapes/courier.webp"
 import { ArrowUpRightIcon, MapPinIcon } from "lucide-react"
 
 import { AgentAskCard } from "@/components/agent/agent-ask-card"
@@ -34,7 +34,8 @@ export function Contact() {
           <h2 id="contact-title">
             Let’s work
             <br />
-            together<span>.</span>
+            <em>together</em>
+            <span>.</span>
             <svg
               className={styles.flight}
               viewBox="0 0 160 112"

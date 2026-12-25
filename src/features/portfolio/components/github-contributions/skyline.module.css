@@ -1,5 +1,6 @@
 .viewport {
   overflow-x: auto;
+  border-radius: 1rem 1rem 0 0;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--rule-2) transparent;
@@ -14,20 +15,13 @@
 }
 .backdrop {
   object-fit: cover;
-  object-position: center 72%;
-  filter: contrast(1.04);
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 5%,
-    #000 95%,
-    transparent
-  );
+  object-position: center 70%;
+  border-radius: 1rem;
+  mask-image: linear-gradient(to bottom, black 18%, transparent 93%);
 }
 :global(.dark) .backdrop {
-  mix-blend-mode: screen;
-  filter: invert(1) hue-rotate(180deg) contrast(1.08);
+  mask-image: linear-gradient(to bottom, black 38%, transparent 95%);
+  filter: brightness(0.85);
 }
 .city,
 .print {

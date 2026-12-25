@@ -1,4 +1,4 @@
-import { Kalam, Manrope } from "next/font/google"
+import { Instrument_Serif, Kalam, Manrope } from "next/font/google"
 import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 
@@ -26,6 +26,14 @@ const fontMono = localFont({
   ],
 })
 
+const fontStory = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-story",
+})
+
 const fontDisplay = Manrope({
   subsets: ["latin"],
   display: "swap",
@@ -48,5 +56,6 @@ export const fontVariables = cn(
   fontMono.variable,
   fontDisplay.variable,
   fontHand.variable,
+  fontStory.variable,
   "[--font-display:var(--font-manrope)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
 )

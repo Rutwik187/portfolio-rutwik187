@@ -15,8 +15,8 @@ export const SITE_INFO = {
 export const BRAND_COLOR = "#ff5912"
 
 export const META_THEME_COLORS = {
-  light: "#FBFAF6",
-  dark: "#131312",
+  light: "#FBFAF7",
+  dark: "#0E1018",
 }
 
 /** Sections on the home page; the header links jump to them. */

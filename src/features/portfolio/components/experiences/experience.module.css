@@ -26,10 +26,35 @@
   display: grid;
   place-items: end center;
   position: relative;
+  aspect-ratio: 1.06;
+}
+.summary[id="experience-globalbees"] {
+  --sky: url("../../../../assets/landscapes/first-light.webp") 94% top / auto
+    145%;
+}
+.summary[id="experience-alphanext"] {
+  --sky: url("../../../../assets/landscapes/valley.webp") 25% top / cover;
+}
+.summary[id="experience-aiedx"] {
+  --sky: url("../../../../assets/landscapes/starlight.webp") 58% 28% / cover;
+}
+.summary[id="experience-priyam-it"] {
+  --sky: url("../../../../assets/landscapes/orbit.webp") center 19% / cover;
+}
+.model::before {
+  content: "";
+  position: absolute;
+  inset: 0 6% 2%;
+  border-radius: 50% 50% 15% 15% / 47% 47% 10% 10%;
+  background: var(--sky);
+  mask-image: linear-gradient(black 55%, transparent 99%);
 }
 .model img {
+  position: absolute;
   width: 100%;
-  height: auto;
+  height: 75%;
+  object-fit: contain;
+  object-position: center bottom;
   filter: drop-shadow(0 4px 2px rgb(0 0 0 / 0.08));
 }
 .info {
@@ -198,11 +223,6 @@
   .job:not([open])::details-content {
     display: none;
   }
-  .model img {
-    height: 100%;
-    object-fit: contain;
-    object-position: center bottom;
-  }
   @media (width >= 54rem) {
     .path {
       display: grid;
@@ -221,12 +241,11 @@
     }
     .model {
       width: 69%;
-      aspect-ratio: 1.28;
     }
     .note {
       display: block;
       position: absolute;
-      top: -13%;
+      top: -6%;
       left: 88%;
       width: 4.45em;
       white-space: nowrap;
@@ -238,7 +257,7 @@
       display: block;
       width: 3.15em;
       margin-top: 0.12em;
-      margin-left: -1.1em;
+      margin-left: -0.5em;
     }
     .job[open] .model img {
       transform: translateY(-0.4rem) scale(1.07);
@@ -364,7 +383,6 @@
     }
     .model {
       width: min(68%, 9rem);
-      aspect-ratio: 1.28;
     }
     .title {
       font-size: clamp(0.75rem, 3.62cqi, 0.98rem);

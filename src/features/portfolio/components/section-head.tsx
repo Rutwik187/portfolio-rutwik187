@@ -6,7 +6,7 @@ export function ChapterMark({ href }: { href: `#${string}` }) {
   return (
     <span
       aria-hidden
-      className="relative inline-grid h-[0.92em] w-[1.14em] shrink-0 -rotate-6 place-items-center text-brand-strong"
+      className="relative inline-grid h-[0.9em] w-[1.04em] shrink-0 place-items-center text-brand-strong"
     >
       <svg
         className="absolute inset-0 size-full overflow-visible text-brand"
@@ -16,10 +16,21 @@ export function ChapterMark({ href }: { href: `#${string}` }) {
         strokeWidth="2"
         strokeLinecap="round"
       >
-        <path d="M47 7C34 0 4 8 3 25S31 49 50 36C63 27 59 11 44 6 33 2 17 4 10 10" />
-        <path strokeWidth="1" d="M3 21C-2 38 22 49 43 40M39 3Q51 5 56 14" />
+        <ellipse
+          cx="30"
+          cy="24"
+          rx="29"
+          ry="16"
+          strokeWidth="1.2"
+          transform="rotate(-28 30 24)"
+        />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M49 1Q49 10 58 10Q49 10 49 19Q49 10 40 10Q49 10 49 1"
+        />
       </svg>
-      <span className="font-handwritten text-[0.49em] leading-none">
+      <span className="font-mono text-[max(0.25em,0.7rem)] leading-none font-medium tracking-tight">
         {String(index + 1).padStart(2, "0")}
       </span>
     </span>
@@ -34,23 +45,27 @@ export function SectionHead({
 }: {
   id: string
   href: `#${string}`
-  title: React.ReactNode
+  title: string
   className?: string
 }) {
+  const split = title.lastIndexOf(" ")
   return (
     <h2
       id={id}
       className={cn(
-        "text-[clamp(1.85rem,3.6vw,3.625rem)] leading-[1.09] font-[620] tracking-[-0.055em] text-balance",
+        "font-story text-[clamp(2.25rem,4.2vw,4rem)] leading-none font-normal tracking-[-0.025em] text-balance",
         className
       )}
     >
       <a
         href={href}
-        className="inline-flex items-center gap-3 align-top sm:gap-5"
+        className="inline-flex items-center gap-2.5 align-top sm:gap-4"
       >
         <ChapterMark href={href} />
-        <span>{title}</span>
+        <span>
+          {title.slice(0, split + 1)}
+          <em className="ml-[0.045em]">{title.slice(split + 1)}</em>
+        </span>
       </a>
     </h2>
   )

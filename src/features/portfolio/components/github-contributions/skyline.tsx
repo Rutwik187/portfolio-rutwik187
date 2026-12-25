@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
-import panorama from "@/assets/pune-skyline.webp"
+import panorama from "@/assets/landscapes/valley.webp"
 import { format, parseISO } from "date-fns"
 
 import {
