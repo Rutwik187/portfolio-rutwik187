@@ -62,68 +62,70 @@ export function ProjectCard({
       onPointerCancel={reset}
     >
       {children}
-      <motion.div
-        aria-hidden
-        className={styles.light}
-        style={{ x: lightX, y: lightY }}
-      />
-      {touch ? (
-        <>
-          <div
-            ref={rail}
-            className={styles.rail}
-            onScroll={({ currentTarget: el }) => {
-              if (el.clientWidth)
-                setPage(
-                  Math.max(
-                    0,
-                    Math.min(
-                      previews.length - 1,
-                      Math.round(el.scrollLeft / el.clientWidth)
-                    )
-                  )
-                )
-            }}
-          >
-            {previews.map(({ index, caption, content }) => (
-              <div key={index} className={styles.slide}>
-                <div className={styles.art} aria-hidden>
-                  {content}
-                </div>
-                <button
-                  type="button"
-                  aria-label={`Open ${title} – ${caption}`}
-                  aria-haspopup="dialog"
-                  onClick={() => open(id, "preview", index)}
-                />
-              </div>
-            ))}
-          </div>
-          {previews.length > 1 && (
-            <button
-              className={styles.pager}
-              type="button"
-              onClick={next}
-              aria-label={`Next preview for ${title}, ${page + 1} of ${previews.length}`}
-            >
-              <span aria-hidden>
-                {previews.map(({ index }, i) => (
-                  <i key={index} data-active={page === i} />
-                ))}
-                <ChevronRightIcon />
-              </span>
-            </button>
-          )}
-        </>
-      ) : (
+      <div className={styles.stage}>
         <motion.div
           aria-hidden
-          className={styles.art}
-          style={{ transform: enabled ? tilt : "none" }}
-        >
-          {previews[0].content}
-        </motion.div>
-      )}
+          className={styles.light}
+          style={{ x: lightX, y: lightY }}
+        />
+        {touch ? (
+          <>
+            <div
+              ref={rail}
+              className={styles.rail}
+              onScroll={({ currentTarget: el }) => {
+                if (el.clientWidth)
+                  setPage(
+                    Math.max(
+                      0,
+                      Math.min(
+                        previews.length - 1,
+                        Math.round(el.scrollLeft / el.clientWidth)
+                      )
+                    )
+                  )
+              }}
+            >
+              {previews.map(({ index, caption, content }) => (
+                <div key={index} className={styles.slide}>
+                  <div className={styles.art} aria-hidden>
+                    {content}
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Open ${title} – ${caption}`}
+                    aria-haspopup="dialog"
+                    onClick={() => open(id, "preview", index)}
+                  />
+                </div>
+              ))}
+            </div>
+            {previews.length > 1 && (
+              <button
+                className={styles.pager}
+                type="button"
+                onClick={next}
+                aria-label={`Next preview for ${title}, ${page + 1} of ${previews.length}`}
+              >
+                <span aria-hidden>
+                  {previews.map(({ index }, i) => (
+                    <i key={index} data-active={page === i} />
+                  ))}
+                  <ChevronRightIcon />
+                </span>
+              </button>
+            )}
+          </>
+        ) : (
+          <motion.div
+            aria-hidden
+            className={styles.art}
+            style={{ transform: enabled ? tilt : "none" }}
+          >
+            {previews[0].content}
+          </motion.div>
+        )}
+      </div>
     </article>
   )
 }

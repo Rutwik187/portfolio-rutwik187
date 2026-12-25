@@ -1,6 +1,7 @@
-import Image from "next/image"
-import portrait from "@/assets/rutwik.webp"
-import { ArrowDownIcon, DownloadIcon } from "lucide-react"
+import { Mr_Dafoe } from "next/font/google"
+import { ArrowUpRightIcon, DownloadIcon } from "lucide-react"
+
+import { SignatureUnderline } from "@/components/rutwik-mark"
 
 import { SOCIAL_LINKS } from "../data/social-links"
 import { USER } from "../data/user"
@@ -8,63 +9,57 @@ import { DesktopAssistant } from "./desktop-assistant"
 import styles from "./profile-header.module.css"
 import { SOCIAL_ICONS } from "./social-link-icons"
 
+const signature = Mr_Dafoe({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+})
+
 export function ProfileHeader() {
+  const job = USER.jobs[0]
+
   return (
-    <section aria-labelledby="hero-title" className="page-container">
+    <section id="top" aria-labelledby="hero-title" className="page-container">
       <div className={styles.hero}>
         <div className={styles.identity}>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 rounded-full align-top text-sm font-medium hover:underline hover:underline-offset-4"
-          >
-            <span className="relative">
-              <Image
-                className="size-10 rounded-full object-cover md:size-9"
-                src={portrait}
-                alt=""
-                sizes="40px"
-                preload
-              />
-              <span className="absolute right-0 bottom-0 size-3 rounded-full bg-emerald-500 ring-[2.5px] ring-background" />
-            </span>
+          <a href="#contact" className={styles.availability}>
+            <span aria-hidden />
             Available for work
+            <ArrowUpRightIcon aria-hidden />
           </a>
-
           <h1 id="hero-title" className={styles.name}>
-            {USER.displayName}
-            <span className="text-brand" aria-hidden>
-              .
+            {USER.firstName}{" "}
+            <span className={signature.className}>
+              {USER.lastName}
+              <SignatureUnderline />
             </span>
           </h1>
-          <p className={styles.title}>
-            Full-stack{" "}
-            <span className="relative whitespace-nowrap">
-              AI engineer
-              <svg
-                aria-hidden
-                viewBox="0 0 240 15"
-                preserveAspectRatio="none"
-                className="absolute bottom-[-0.17em] left-0 h-[0.26em] w-full overflow-visible fill-brand"
-              >
-                <path d="M1 11C42 2 129 -3 220 5Q240 7 239 10C155 6 76 7 7 15Q-2 15 1 11Z" />
-              </svg>
+          <p className={styles.title}>{USER.jobTitle}</p>
+        </div>
+        <DesktopAssistant />
+        <div className={styles.details}>
+          <p className={styles.intro}>
+            I’ve spent 5+ years building apps for {USER.clientCount}
+            &nbsp;clients.{" "}
+            <span>
+              I lead 12 engineers at{" "}
+              <a href={`#experience-${job.experienceId}`}>{job.company}</a>.
             </span>
           </p>
-          <p className={styles.intro}>
-            In 5+ years, I’ve built web, mobile and AI products for{" "}
-            {USER.clientCount}&nbsp;clients. I lead 12 engineers at{" "}
-            <a
-              href={`#experience-${USER.jobs[0].experienceId}`}
-              className="font-semibold text-foreground hover:underline hover:underline-offset-4"
-            >
-              {USER.jobs[0].company}
-            </a>
-            .
-          </p>
-
           <div className={styles.actions}>
             <a href="#work" className={styles.primary}>
-              View work <ArrowDownIcon aria-hidden />
+              View work
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden
+              >
+                <path d="M3 4Q17 3 16 21M9 14l7 7 6-8" />
+              </svg>
             </a>
             <a
               href="/rutwik-shinde-resume.pdf"
@@ -73,10 +68,6 @@ export function ProfileHeader() {
             >
               Résumé <DownloadIcon aria-hidden />
             </a>
-            <span
-              aria-hidden
-              className="mx-1 h-5 w-px bg-rule-2 max-md:hidden"
-            />
             <div className={styles.socials}>
               {SOCIAL_LINKS.map(({ name, href, title }) => (
                 <a
@@ -93,7 +84,6 @@ export function ProfileHeader() {
             </div>
           </div>
         </div>
-        <DesktopAssistant />
       </div>
     </section>
   )

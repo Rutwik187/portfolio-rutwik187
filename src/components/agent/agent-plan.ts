@@ -81,6 +81,10 @@ const WORDS = {
     "source",
     "xray",
     "x-ray",
+    "how is this site built",
+    "how was this site built",
+    "how is this website built",
+    "how was this website built",
     "how is this built",
     "how was this built",
     "how is this made",
@@ -137,6 +141,15 @@ export function planFor(question: string, catalog: AgentCatalog): AgentPlan {
     matchesAny(query, projectAliases(work))
   )
   if (project) return openProject(project)
+
+  if (has(["github", "git hub", "contributions", "skyline"])) {
+    return {
+      intent: "show_section(github)",
+      steps: [scrollTo("github", "GitHub activity")],
+      answer:
+        "Here’s his GitHub activity. Pick a day to see its contribution count, or open his profile for the repositories.",
+    }
+  }
 
   const tech = catalog.tech.find((item) => matchesAny(query, techAliases(item)))
   if (tech) return checkSkill(tech, catalog)

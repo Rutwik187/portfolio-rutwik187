@@ -1,25 +1,15 @@
-/* Align the live display with the bezel in the 1312 × 1199 illustration. */
+/* Screen centre (457, 588) in the 1681 × 936 scene. */
 .screen {
   position: absolute;
-  left: calc(287 / 1312 * 100%);
-  top: calc(178 / 1199 * 100%);
-  width: calc(540 / 1312 * 100%);
+  left: 75.3%;
+  top: 58.2%;
+  width: 22%;
+  transform: translate(-50%, -50%);
   pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .screen {
-    display: none;
-  }
-}
-
 .phosphor {
-  fill: color-mix(in srgb, var(--brand) 90%, gold);
-  filter: drop-shadow(0 0 3px var(--brand)) drop-shadow(0 0 12px var(--brand));
-}
-
-.beam {
-  opacity: 0;
   fill: var(--brand);
+  filter: drop-shadow(0 0 3px var(--brand));
 }
 .hearts {
   opacity: 0;
@@ -32,12 +22,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .phosphor {
-    animation: power-up 550ms var(--ease-out) both;
-  }
-  .beam {
-    animation: scan 550ms linear both;
-  }
   .eyes {
     animation: blink 6s linear 1s infinite;
   }
@@ -62,10 +46,10 @@
   }
 }
 @media (hover: hover) and (pointer: fine) {
-  button:hover .eyes {
+  button:is(:hover, :focus-visible) .eyes {
     opacity: 0;
   }
-  button:hover .hearts {
+  button:is(:hover, :focus-visible) .hearts {
     opacity: 1;
     transform: scale(1);
   }
@@ -83,33 +67,5 @@
   36.5%,
   92.5% {
     transform: scaleY(0.12);
-  }
-}
-
-@keyframes power-up {
-  0% {
-    transform: scale(0.9, 0.04);
-    opacity: 0;
-  }
-  35% {
-    transform: scale(1, 0.08);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes scan {
-  0% {
-    transform: translateY(-215px);
-    opacity: 0;
-  }
-  35% {
-    opacity: 0.65;
-  }
-  100% {
-    transform: translateY(215px);
-    opacity: 0;
   }
 }

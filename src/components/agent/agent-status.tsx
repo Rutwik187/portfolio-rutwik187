@@ -3,8 +3,8 @@
 import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
 
+import { AgentAskBar, type AgentDockProps } from "./agent-ask-bar"
 import { AgentMark, DOCK_POSITION, SPRING } from "./agent-mark"
 import { answerWords, type AgentReply } from "./agent-state"
 
@@ -101,48 +101,15 @@ export function AgentStatusCard({
   )
 }
 
-/** The button that brings the chat back, from anywhere on the page. */
-export function AgentLauncher({
-  isBusy,
-  hasUnread,
-  onOpen,
-}: {
-  isBusy: boolean
-  hasUnread: boolean
-  onOpen: () => void
-}) {
+export function AgentLauncher(props: AgentDockProps) {
   return (
-    <motion.button
-      type="button"
-      data-agent="launcher"
-      onClick={onOpen}
-      aria-label={
-        hasUnread ? "Open the agent chat, new reply" : "Open the agent chat"
-      }
-      initial={{ opacity: 0, y: 12, scale: 0.9 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 12, scale: 0.9 }}
-      transition={SPRING}
-      className="fixed right-4 bottom-[calc(--spacing(4)+env(safe-area-inset-bottom,0))] z-50 flex h-12 items-center gap-2 rounded-full border border-rule bg-popover p-2 text-sm font-medium text-foreground shadow-md transition-colors hover:bg-accent lg:right-6 lg:bottom-20 min-[102rem]:right-20 min-[102rem]:bottom-7 min-[102rem]:pr-4"
+    <motion.div
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
+      className="sm:w-full sm:max-w-72"
     >
-      <span className="relative">
-        <AgentMark isBusy={isBusy} className="size-8 rounded-full" />
-        {hasUnread && !isBusy && (
-          <span
-            className="absolute top-0 right-0 size-2 rounded-full bg-brand ring-2 ring-popover"
-            aria-hidden
-          />
-        )}
-      </span>
-      <span className="hidden min-[102rem]:inline">Ask my AI</span>
-      <KbdGroup className="hidden gap-0.5 min-[102rem]:in-[.os-macos_&]:flex">
-        <Kbd className="size-5 min-w-auto text-xs">⌘</Kbd>
-        <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
-      </KbdGroup>
-      <KbdGroup className="hidden gap-0.5 min-[102rem]:not-[.os-macos_&]:flex">
-        <Kbd className="h-5 text-xs">Ctrl</Kbd>
-        <Kbd className="size-5 min-w-auto text-xs">I</Kbd>
-      </KbdGroup>
-    </motion.button>
+      <AgentAskBar dock={props} />
+    </motion.div>
   )
 }

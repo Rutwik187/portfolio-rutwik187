@@ -14,7 +14,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-rule pt-8 pb-[calc(4rem+env(safe-area-inset-bottom,0))] lg:mt-24 lg:pb-10">
       <div className="page-container flex flex-wrap items-center justify-between gap-6">
         <div className="flex items-center gap-5">
-          <Link href="/" aria-label="Back to the top">
+          <Link href="/#top" aria-label="Back to the top">
             <RutwikLogo />
           </Link>
           <p className="text-sm text-muted-foreground">

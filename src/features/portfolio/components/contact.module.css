@@ -1,0 +1,185 @@
+.contact {
+  display: grid;
+  grid-template-columns: 43% 51%;
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  align-items: center;
+  container-type: inline-size;
+}
+.intro {
+  min-width: 0;
+  align-self: end;
+}
+.intro h2 {
+  position: relative;
+  width: max-content;
+  font-size: 7.45cqi;
+  font-weight: 680;
+  line-height: 0.93;
+  letter-spacing: -0.065em;
+}
+.intro h2 span {
+  color: var(--brand);
+}
+.flight {
+  position: absolute;
+  bottom: 0;
+  left: 91%;
+  width: 34%;
+  pointer-events: none;
+}
+.plane {
+  transform-origin: 73% 27%;
+}
+.intro p {
+  color: var(--muted-ink);
+  font-size: clamp(1rem, 1.54cqi, 1.25rem);
+  line-height: 1.47;
+  margin-top: 1.35rem;
+  text-wrap: balance;
+  max-width: 43ch;
+}
+.delivery {
+  margin-block: clamp(1.25rem, 2.55cqi, 2.25rem) 1.6rem;
+  width: 97%;
+  height: auto;
+}
+.reach {
+  align-self: start;
+  min-width: 0;
+}
+.reach .email {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 550;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: clamp(1rem, 1.65cqi, 1.3rem);
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  text-decoration-color: var(--brand);
+  gap: 0.55rem;
+}
+.reach .email:hover {
+  text-decoration-thickness: 2px;
+}
+.reach .email svg {
+  flex-shrink: 0;
+  width: 1.04em;
+  height: 1.04em;
+}
+.local,
+.local > span,
+.links,
+.links a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.local {
+  margin-top: 1.1rem;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  color: var(--muted-ink);
+}
+.local > span,
+.local > div {
+  font-size: 0.875rem;
+  gap: 0.4rem;
+}
+.links {
+  margin-top: 0.7rem;
+  gap: 0 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 530;
+}
+.links a {
+  min-height: 2.75rem;
+  gap: 0.35rem;
+}
+.links a > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.links a > svg:last-child {
+  width: 0.92rem;
+  height: 0.92rem;
+}
+.links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.letter {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  min-width: 0;
+  position: relative;
+  border: 1px solid var(--rule-2);
+  border-radius: 0.9rem;
+  --airmail: repeating-linear-gradient(
+    -55deg,
+    var(--brand) 0 13px,
+    transparent 13px 25px,
+    var(--ink) 25px 38px,
+    transparent 38px 50px
+  );
+  background:
+    var(--airmail) top / 100% 0.5rem no-repeat,
+    var(--airmail) bottom / 100% 0.5rem no-repeat,
+    var(--card);
+  box-shadow:
+    0 2px 5px rgb(0 0 0 / 0.035),
+    0 18px 38px -18px rgb(48 37 22 / 0.17);
+  padding: clamp(1.5rem, 3.15cqi, 2.7rem);
+  container-type: inline-size;
+}
+:global(.dark) .letter {
+  background-color: var(--paper-2);
+  box-shadow: 0 12px 40px -16px rgb(0 0 0 / 0.6);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    transition: transform 400ms var(--ease-out);
+  }
+  .contact:has(.letter:focus-within) .plane {
+    transform: translate(6px, -5px) rotate(-7deg);
+  }
+}
+@media (width < 61rem) {
+  .contact {
+    grid-template-columns: 1fr;
+    max-width: 40rem;
+    margin-inline: auto;
+    gap: 1.7rem;
+  }
+  .intro h2 {
+    font-size: 16cqi;
+  }
+  .intro p {
+    font-size: clamp(1rem, 3.6cqi, 1.2rem);
+    margin-top: 1.1rem;
+  }
+  .delivery {
+    margin-bottom: 0;
+    width: 100%;
+  }
+  .letter {
+    grid-column: 1;
+    grid-row: 2;
+    padding: clamp(1.1rem, 6cqi, 2rem);
+    padding-block: clamp(1.6rem, 7cqi, 2.2rem);
+  }
+  .links {
+    gap: 0 1rem;
+    font-size: 0.875rem;
+  }
+  .local {
+    margin-top: 0.95rem;
+  }
+  .links a > svg:last-child {
+    display: none;
+  }
+}

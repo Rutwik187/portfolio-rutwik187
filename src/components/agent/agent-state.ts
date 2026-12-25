@@ -35,6 +35,8 @@ export type AgentMessage = AgentUserMessage | AgentReply
 export const agentMessagesAtom = atom<AgentMessage[]>([])
 
 export const agentChatOpenAtom = atom(false)
+export const agentDraftAtom = atom("")
+export const QUESTION_LIMIT = 200
 
 /** The latest question for the agent. `id` changes even if the text repeats. */
 export const agentQuestionAtom = atom<{ text: string; id: number } | null>(null)

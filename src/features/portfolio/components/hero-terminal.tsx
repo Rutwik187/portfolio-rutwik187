@@ -471,10 +471,7 @@ export function HeroTerminal({ className }: { className?: string }) {
   const [isBooting, setIsBooting] = useState(true)
   const [history, setHistory] = useState<string[]>([])
   const [historyIndex, setHistoryIndex] = useState<number | null>(null)
-  /** True for a moment after each key, so the cursor holds still. */
-  const [isTyping, setIsTyping] = useState(false)
   const [isFocused, setIsFocused] = useState(false)
-  const typingTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const nextId = useRef(0)
   const outputRef = useRef<HTMLDivElement>(null)
@@ -603,20 +600,8 @@ export function HeroTerminal({ className }: { className?: string }) {
     if (el) el.scrollTop = el.scrollHeight
   }, [lines, input])
 
-  useEffect(() => () => clearTimeout(typingTimer.current), [])
-
-  const markTyping = () => {
-    setIsTyping(true)
-    clearTimeout(typingTimer.current)
-    typingTimer.current = setTimeout(() => setIsTyping(false), 600)
-  }
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    markTyping()
-    if (isBooting) {
-      e.preventDefault()
-      return
-    }
+    if (isBooting || e.nativeEvent.isComposing) return
 
     if (e.key === "Enter") {
       e.preventDefault()
@@ -640,7 +625,7 @@ export function HeroTerminal({ className }: { className?: string }) {
       return
     }
 
-    if (e.key === "Tab") {
+    if (e.key === "Tab" && !e.shiftKey && !input.endsWith(" ")) {
       const partial = input.trim().toLowerCase()
       if (!partial || partial.includes(" ")) return
       const match = COMMAND_NAMES.find(
@@ -704,24 +689,26 @@ export function HeroTerminal({ className }: { className?: string }) {
 
       <div
         ref={outputRef}
-        className="no-scrollbar flex-1 space-y-1 overflow-y-auto overscroll-contain p-5"
+        role="log"
+        aria-live="polite"
+        aria-label="Terminal output"
+        tabIndex={0}
+        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain p-5 focus-visible:-outline-offset-2"
       >
-        <div role="log" aria-live="polite" aria-label="Terminal output">
-          {lines.map((line) =>
-            line.kind === "input" ? (
-              <p key={line.id} className="mt-1 wrap-break-word first:mt-0">
-                <span className="text-brand-strong" aria-hidden>
-                  {PROMPT}
-                </span>{" "}
-                {line.content}
-              </p>
-            ) : (
-              <div key={line.id} className="wrap-break-word">
-                {line.content}
-              </div>
-            )
-          )}
-        </div>
+        {lines.map((line) =>
+          line.kind === "input" ? (
+            <p key={line.id} className="mt-1 wrap-break-word first:mt-0">
+              <span className="text-brand-strong" aria-hidden>
+                {PROMPT}
+              </span>{" "}
+              {line.content}
+            </p>
+          ) : (
+            <div key={line.id} className="wrap-break-word">
+              {line.content}
+            </div>
+          )
+        )}
       </div>
 
       <label
@@ -738,15 +725,14 @@ export function HeroTerminal({ className }: { className?: string }) {
           <input
             ref={inputRef}
             value={input}
-            onChange={(e) => {
-              if (isBooting) return
-              setInput(e.target.value)
-              markTyping()
-            }}
+            onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            className="peer w-full min-w-0 bg-transparent text-foreground caret-transparent outline-none"
+            className={cn(
+              "w-full min-w-0 bg-transparent text-foreground outline-none",
+              input && !isBooting ? "caret-brand-strong" : "caret-transparent"
+            )}
             autoComplete="off"
             autoCapitalize="off"
             autoCorrect="off"
@@ -754,25 +740,22 @@ export function HeroTerminal({ className }: { className?: string }) {
             enterKeyHint="send"
             readOnly={isBooting}
           />
-          {/*
-           * A block cursor that follows the typed text. It blinks while the
-           * prompt waits, holds still while keys are pressed (and while the
-           * boot types), and never blinks under reduced motion. With focus
-           * it brightens, and the prompt line takes a faint wash.
-           */}
-          <span
-            className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-pre"
-            aria-hidden
-          >
-            <span className="invisible">{input}</span>
+          {/* Use the native caret while editing so it tracks the selection. */}
+          {(!input || isBooting) && (
             <span
-              className={cn(
-                "h-[1.15em] w-[0.62em] transition-colors",
-                isFocused ? "bg-brand" : "bg-brand/70",
-                !isBooting && !isTyping && "motion-safe:animate-cursor-blink"
-              )}
-            />
-          </span>
+              className="pointer-events-none absolute inset-y-0 left-0 flex items-center whitespace-pre"
+              aria-hidden
+            >
+              <span className="invisible">{input}</span>
+              <span
+                className={cn(
+                  "h-[1.15em] w-[0.62em] transition-colors",
+                  isFocused ? "bg-brand" : "bg-brand/70",
+                  !isBooting && "motion-safe:animate-cursor-blink"
+                )}
+              />
+            </span>
+          )}
         </span>
       </label>
     </div>

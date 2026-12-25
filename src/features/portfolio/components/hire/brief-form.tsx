@@ -7,10 +7,20 @@ import { LoaderIcon, SendIcon } from "lucide-react"
 import { fireConfetti } from "@/lib/confetti"
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
+import { useIsClient } from "@/hooks/use-is-client"
 import { Button } from "@/components/ui/button"
 import { USER } from "@/features/portfolio/data/user"
 
-import { BRIEF_KINDS, type BriefKind } from "./hire-brief"
+import { BRIEF_KINDS, briefSchema, type BriefKind } from "./hire-brief"
+import styles from "./postcard.module.css"
+
+type BriefField = "name" | "email" | "message"
+type FieldErrors = Partial<Record<BriefField, string>>
+
+function validateField(name: BriefField, value: string) {
+  const result = briefSchema.shape[name].safeParse(value)
+  return result.error?.issues[0]?.message
+}
 
 export type BriefStatus =
   | { state: "idle" }
@@ -34,12 +44,54 @@ export function BriefForm({
   variant?: "dialog" | "inline"
 }) {
   const [kind, setKind] = useState<BriefKind>(BRIEF_KINDS[0])
+  const [errors, setErrors] = useState<FieldErrors>({})
   const ids = useId()
+  const fieldProps = (name: BriefField) => ({
+    id: `${ids}-${name}`,
+    name,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${ids}-${name}-error` : undefined,
+    onChange(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
+      if (!errors[name]) return
+      const error = validateField(name, event.currentTarget.value)
+      if (errors[name] !== error)
+        setErrors((current) => ({ ...current, [name]: error }))
+    },
+  })
   const email = useMemo(() => decodeEmail(USER.emailB64), [])
   const isInline = variant === "inline"
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status.state === "sending") return
+    const invalid: FieldErrors = {}
+    let firstError: HTMLInputElement | HTMLTextAreaElement | undefined
+    for (const name of ["name", "email", "message"] as const) {
+      const field = event.currentTarget.elements.namedItem(name)
+      if (
+        !(
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        )
+      )
+        continue
+      const error = validateField(name, field.value)
+      if (error) {
+        invalid[name] = error
+        firstError ??= field
+      }
+    }
+    setErrors(invalid)
+    if (firstError) {
+      const field = firstError
+      field.focus({ preventScroll: true })
+      // Let inline errors take their space before scrolling past the sticky header.
+      requestAnimationFrame(() =>
+        field.scrollIntoView({ block: "nearest", behavior: "instant" })
+      )
+      return
+    }
+
     const form = new FormData(event.currentTarget)
     const brief = {
       name: String(form.get("name") ?? ""),
@@ -82,12 +134,15 @@ export function BriefForm({
   }
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit}>
+    <form
+      className={isInline ? styles.form : "space-y-6"}
+      noValidate
+      onSubmit={handleSubmit}
+    >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Your name" htmlFor={`${ids}-name`}>
+        <Field label="Your name" htmlFor={`${ids}-name`} error={errors.name}>
           <input
-            id={`${ids}-name`}
-            name="name"
+            {...fieldProps("name")}
             autoComplete="name"
             required
             maxLength={80}
@@ -95,10 +150,9 @@ export function BriefForm({
             className={INPUT_CLASS}
           />
         </Field>
-        <Field label="Your email" htmlFor={`${ids}-email`}>
+        <Field label="Your email" htmlFor={`${ids}-email`} error={errors.email}>
           <input
-            id={`${ids}-email`}
-            name="email"
+            {...fieldProps("email")}
             type="email"
             autoComplete="email"
             required
@@ -132,15 +186,18 @@ export function BriefForm({
         </div>
       </fieldset>
 
-      <Field label="Message" htmlFor={`${ids}-message`}>
+      <Field label="Message" htmlFor={`${ids}-message`} error={errors.message}>
         <textarea
-          id={`${ids}-message`}
-          name="message"
+          {...fieldProps("message")}
           required
           minLength={10}
           maxLength={3000}
-          rows={5}
-          placeholder="Tell me about the role or project and your timeline."
+          rows={isInline ? 3 : 5}
+          placeholder={
+            kind === "Full-time role"
+              ? "What would I work on with your team?"
+              : "What are you building, and when do you need it?"
+          }
           className={cn(INPUT_CLASS, "h-auto resize-y py-3 text-base/relaxed")}
         />
       </Field>
@@ -159,25 +216,27 @@ export function BriefForm({
           status={status}
           className="h-12 w-full rounded-xl text-base"
         />
-        <p
-          className={cn(
-            "text-sm",
-            !isInline && "text-center",
-            status.state === "error"
-              ? "text-destructive"
-              : "text-muted-foreground"
-          )}
-          aria-live="polite"
-        >
-          {status.state === "error" && `${status.message} `}
-          {status.state === "error" ? "Write to " : "Or write to "}
-          <a
-            href={`mailto:${email}`}
-            className="text-foreground underline decoration-rule-2 underline-offset-4 hover:decoration-brand-2"
+        {(!isInline || status.state === "error") && (
+          <p
+            className={cn(
+              "text-sm",
+              !isInline && "text-center",
+              status.state === "error"
+                ? "text-destructive"
+                : "text-muted-foreground"
+            )}
+            aria-live="polite"
           >
-            {email}
-          </a>
-        </p>
+            {status.state === "error" && `${status.message} `}
+            {status.state === "error" ? "Write to " : "Or write to "}
+            <a
+              href={`mailto:${email}`}
+              className="text-foreground underline decoration-rule-2 underline-offset-4 hover:decoration-brand-2"
+            >
+              {email}
+            </a>
+          </p>
+        )}
       </div>
     </form>
   )
@@ -192,6 +251,7 @@ function SubmitButton({
   className?: string
   size?: "pill" | "lg"
 }) {
+  const ready = useIsClient()
   const isSending = status.state === "sending"
   return (
     <Button
@@ -199,7 +259,7 @@ function SubmitButton({
       variant="default"
       size={size}
       className={className}
-      disabled={isSending}
+      disabled={!ready || isSending}
     >
       {isSending ? (
         <LoaderIcon className="animate-spin" data-icon="inline-start" />
@@ -212,15 +272,17 @@ function SubmitButton({
 }
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-lg border border-rule-2 bg-card px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+  "h-11 w-full scroll-mt-[calc(var(--header-height)+3rem)] scroll-mb-14 rounded-lg border border-rule-2 bg-card px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
 
 function Field({
   label,
   htmlFor,
+  error,
   children,
 }: {
   label: string
   htmlFor: string
+  error?: string
   children: React.ReactNode
 }) {
   return (
@@ -229,6 +291,15 @@ function Field({
         {label}
       </label>
       {children}
+      {error && (
+        <p
+          role="alert"
+          id={`${htmlFor}-error`}
+          className="mt-1 text-sm text-destructive"
+        >
+          {error}
+        </p>
+      )}
     </div>
   )
 }

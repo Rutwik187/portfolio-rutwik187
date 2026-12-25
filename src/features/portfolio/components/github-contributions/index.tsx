@@ -5,11 +5,14 @@ import { getGitHubContributions } from "@/features/portfolio/data/github-contrib
 import { GitHubContributionFallback, GitHubContributionGraph } from "./graph"
 
 export function GitHubContributions() {
-  const contributions = getGitHubContributions()
+  // An unavailable activity feed should leave the profile link usable.
+  const contributions = getGitHubContributions().catch(() => [])
 
   return (
-    <Suspense fallback={<GitHubContributionFallback />}>
-      <GitHubContributionGraph contributions={contributions} />
-    </Suspense>
+    <div id="github" className="scroll-mt-(--header-height)">
+      <Suspense fallback={<GitHubContributionFallback />}>
+        <GitHubContributionGraph contributions={contributions} />
+      </Suspense>
+    </div>
   )
 }

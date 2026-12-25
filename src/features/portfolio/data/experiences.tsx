@@ -10,6 +10,7 @@ export const EXPERIENCES: Experience[] = [
       {
         id: "senior-engineer",
         title: "Senior Software Engineer",
+        headline: "Commerce and creator tools",
         employmentPeriod: { start: "08.2026" },
         description: `- Lead 12 engineers across web and mobile teams. I plan releases, review code and make architecture decisions.
 - Built a marketplace where brands find creators, share briefs and track campaigns.
@@ -27,6 +28,7 @@ export const EXPERIENCES: Experience[] = [
       {
         id: "software-engineer",
         title: "Software Engineer",
+        headline: "AI search for research teams",
         employmentPeriod: { start: "08.2025", end: "08.2026" },
         description: `- Built a research chat app for a Swedish firm. It keeps each organisation’s data separate and searches documents synced from Google Drive.
 - Added web search, image generation and background processing for long tasks.
@@ -44,6 +46,7 @@ export const EXPERIENCES: Experience[] = [
       {
         id: "full-stack",
         title: "Full Stack Developer",
+        headline: "Private AI that works offline",
         employmentPeriod: { start: "01.2024", end: "08.2025" },
         description: `- Built research assistants that run entirely on the user’s device. People can ask questions about private files while offline.
 - Built tools for configuring and deploying custom AI assistants, including the first [BubblSpace](https://bubblspace.com) chat prototype.
@@ -60,6 +63,7 @@ export const EXPERIENCES: Experience[] = [
       {
         id: "full-stack",
         title: "Full Stack Developer",
+        headline: "Digital storefronts for local shops",
         employmentPeriod: { start: "06.2021", end: "01.2024" },
         description: `- Moved offline business systems to the cloud and built storefronts and inventory tools for 10+ businesses.
 - Shipped mobile apps with online payments and live order tracking.`,

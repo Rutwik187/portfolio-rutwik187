@@ -6,7 +6,11 @@ import { WorkList } from "./work-list"
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="page-container">
+    <section
+      id="work"
+      aria-labelledby="work-title"
+      className="page-container scroll-mt-(--header-height)"
+    >
       <WorkList
         projects={WORK.map((work) => ({
           kind: work.kind,

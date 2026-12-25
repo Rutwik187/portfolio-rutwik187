@@ -1,5 +1,7 @@
+import Image from "next/image"
+import assistantDog from "@/assets/assistant-dog.webp"
+
 import { cn } from "@/lib/utils"
-import { PIXEL_SMILE } from "@/components/rutwik-mark"
 
 /**
  * Small pieces the agent's always-loaded parts share with its lazy chat
@@ -22,21 +24,14 @@ export function AgentMark({
   return (
     <span
       className={cn(
-        "relative flex size-6 shrink-0 items-center justify-center rounded-[30%] bg-neutral-900 text-brand",
+        "relative inline-grid size-6 shrink-0 place-items-center",
         className
       )}
       aria-hidden
     >
-      <svg
-        viewBox="0 0 16 16"
-        fill="currentColor"
-        aria-hidden
-        className={cn("size-[72%]", isBusy && "motion-safe:animate-pulse")}
-      >
-        <path d={PIXEL_SMILE} />
-      </svg>
+      <Image src={assistantDog} alt="" unoptimized className="h-auto w-full" />
       {isBusy && (
-        <span className="absolute -inset-0.5 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin" />
+        <span className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin" />
       )}
     </span>
   )

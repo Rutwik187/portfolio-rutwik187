@@ -13,6 +13,7 @@ export const AGENT_SECTIONS = {
   about: "About",
   experience: "Experience",
   stack: "Stack",
+  github: "GitHub activity",
   education: "Education",
   contact: "Let's work together",
 } as const

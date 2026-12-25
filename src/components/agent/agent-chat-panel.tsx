@@ -1,10 +1,12 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useRef } from "react"
+import Image from "next/image"
+import computer from "@/assets/desktop.webp"
 import {
   ArrowUpIcon,
+  ChartNoAxesColumnIncreasingIcon,
   ChevronDownIcon,
-  CodeXmlIcon,
   HandshakeIcon,
   SmartphoneIcon,
   SparklesIcon,
@@ -18,16 +20,22 @@ import { Kbd } from "@/components/ui/kbd"
 import { USER } from "@/features/portfolio/data/user"
 
 import { AgentMark, DOCK_POSITION, SPRING } from "./agent-mark"
+import { STARTER_QUESTIONS } from "./agent-questions"
 import { AgentReplyView } from "./agent-reply"
-import type { AgentMessage, AgentReply } from "./agent-state"
-
-const MAX_LENGTH = 200
+import {
+  QUESTION_LIMIT,
+  type AgentMessage,
+  type AgentReply,
+} from "./agent-state"
 
 const STARTERS = [
-  { icon: SparklesIcon, text: "Show me his AI work" },
-  { icon: SmartphoneIcon, text: "Can he build a mobile app?" },
-  { icon: HandshakeIcon, text: "Is he available for a project?" },
-  { icon: CodeXmlIcon, text: "How is this site built?" },
+  { icon: SparklesIcon, text: STARTER_QUESTIONS.ai },
+  { icon: SmartphoneIcon, text: STARTER_QUESTIONS.mobile },
+  { icon: HandshakeIcon, text: STARTER_QUESTIONS.availability },
+  {
+    icon: ChartNoAxesColumnIncreasingIcon,
+    text: STARTER_QUESTIONS.github,
+  },
 ]
 
 /** Offered after a reply when the model did not suggest any follow-ups. */
@@ -211,13 +219,16 @@ export function AgentChatPanel({
 function Welcome({ onAsk }: { onAsk: (question: string) => void }) {
   return (
     <div className="pt-1">
-      <div className="flex gap-2.5">
-        <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center text-brand-strong">
-          <SparklesIcon className="size-3.5" aria-hidden />
-        </span>
+      <div className="mt-1 flex items-center gap-4 rounded-xl bg-paper-2 p-3">
+        <Image
+          src={computer}
+          sizes="80px"
+          alt=""
+          className="w-18 shrink-0 -rotate-3"
+        />
         <p className="text-sm/relaxed text-pretty text-foreground">
-          Ask about {USER.firstName}&apos;s work, skills or availability. I can
-          also take you to the relevant part of the site.
+          Ask me about {USER.firstName}&apos;s work. I can open projects, show
+          you his skills or help you get in touch.
         </p>
       </div>
 
@@ -315,7 +326,7 @@ function Composer({
           id="agent-chat-input"
           rows={1}
           value={draft}
-          maxLength={MAX_LENGTH}
+          maxLength={QUESTION_LIMIT}
           onChange={(event) => onDraftChange(event.target.value)}
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return
@@ -372,9 +383,9 @@ function Composer({
       </div>
       <p className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[0.6875rem] text-muted-foreground">
         <span className="truncate">Answers come only from his portfolio.</span>
-        {draft.length > MAX_LENGTH - 40 ? (
+        {draft.length > QUESTION_LIMIT - 40 ? (
           <span className="shrink-0 tabular-nums">
-            {draft.length}/{MAX_LENGTH}
+            {draft.length}/{QUESTION_LIMIT}
           </span>
         ) : (
           <span className="hidden shrink-0 items-center gap-1 sm:flex">

@@ -1,8 +1,12 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
+import mailDog from "@/assets/mail-dog.webp"
 
-import { BriefForm, SentTick, type BriefStatus } from "./brief-form"
+import { BriefForm, type BriefStatus } from "./brief-form"
+import { Postage } from "./postage"
+import styles from "./postcard.module.css"
 
 /**
  * The brief, written in place on the contact section. When it
@@ -33,8 +37,8 @@ export function BriefInline() {
       </p>
 
       {status.state === "sent" ? (
-        <div className="flex items-start gap-4 py-6">
-          <SentTick className="size-10 shrink-0" />
+        <div className={styles.sent}>
+          <Image src={mailDog} alt="" unoptimized />
           <div>
             <h3
               ref={headingRef}
@@ -56,13 +60,19 @@ export function BriefInline() {
           </div>
         </div>
       ) : (
-        <div ref={formRef}>
-          <BriefForm
-            variant="inline"
-            status={status}
-            onStatusChange={setStatus}
-          />
-        </div>
+        <>
+          <div className={styles.salutation}>
+            <h3>Dear Rutwik,</h3>
+            <Postage />
+          </div>
+          <div ref={formRef}>
+            <BriefForm
+              variant="inline"
+              status={status}
+              onStatusChange={setStatus}
+            />
+          </div>
+        </>
       )}
     </div>
   )

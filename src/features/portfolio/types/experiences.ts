@@ -1,6 +1,7 @@
 export type ExperiencePosition = {
   id: string
   title: string
+  headline?: string
   /**
    * Employment period of the position.
    * Use "MM.YYYY" or "YYYY" format. Omit `end` for current roles.

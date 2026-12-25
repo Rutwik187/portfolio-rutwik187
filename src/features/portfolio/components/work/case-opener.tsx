@@ -64,7 +64,7 @@ function ProjectPreview({
       <div className={styles.magazines}>
         {["left", "middle", "right"].map((side) => (
           <div key={side}>
-            <Image src={image} alt="" sizes="(min-width: 768px) 840px, 128vw" />
+            <Image src={image} alt="" sizes="(min-width: 768px) 960px, 135vw" />
           </div>
         ))}
       </div>
@@ -88,7 +88,7 @@ function ProjectPreview({
   const phone = cover && work.shots.find((shot) => shot.device === "phone")
   const alternate =
     cover && !phone && work.shots.find((shot) => shot.src !== image)
-  const sizes = "(min-width: 1280px) 480px, (min-width: 768px) 42vw, 85vw"
+  const sizes = "(min-width: 1280px) 620px, (min-width: 768px) 42vw, 88vw"
   return (
     <div className={styles.screen}>
       <div className={styles.window}>

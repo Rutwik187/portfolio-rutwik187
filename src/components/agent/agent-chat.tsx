@@ -18,6 +18,7 @@ import {
   useMotionValue,
 } from "motion/react"
 import { useTheme } from "next-themes"
+import { createPortal } from "react-dom"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
@@ -34,6 +35,7 @@ import {
 } from "./agent-plan"
 import {
   agentChatOpenAtom,
+  agentDraftAtom,
   agentMessagesAtom,
   agentQuestionAtom,
   answerWords,
@@ -69,7 +71,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const { resolvedTheme, setTheme } = useTheme()
   const router = useRouter()
 
-  const [draft, setDraft] = useState("")
+  const [draft, setDraft] = useAtom(agentDraftAtom)
   const [focusRequest, setFocusRequest] = useState(0)
   const [hasUnread, setHasUnread] = useState(false)
   const [highlight, setHighlight] = useState<DOMRect | null>(null)
@@ -84,7 +86,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const openerRef = useRef<HTMLElement | null>(null)
 
   const isPageInert = useIsPageInert(sentinelRef)
-  const isAskBarVisible = useIsAskBarVisible()
+  const headerSlot = useHeaderSlot()
 
   const latest = messages.findLast(
     (message): message is AgentReply => message.role === "agent"
@@ -131,11 +133,19 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
     requestAnimationFrame(() => {
       const opener = openerRef.current
       openerRef.current = null
-      if (opener?.isConnected && opener.checkVisibility?.() !== false) {
+      if (
+        opener?.isConnected &&
+        isInView(opener) &&
+        opener.checkVisibility?.() !== false
+      ) {
         opener.focus({ preventScroll: true })
         return
       }
-      document.querySelector<HTMLElement>("[data-agent=launcher]")?.focus()
+      const target =
+        document.querySelector<HTMLElement>("[data-agent=launcher]") ??
+        document.querySelector<HTMLElement>("[data-agent=prompt] button")
+      if (target && target.getBoundingClientRect().bottom > 0)
+        target.focus({ preventScroll: true })
     })
   }, [setIsOpen])
 
@@ -175,7 +185,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
     setMessages([])
     setDraft("")
     focusComposer()
-  }, [focusComposer, setMessages, stop])
+  }, [focusComposer, setDraft, setMessages, stop])
 
   /** Opens a project or the brief again, or points out anything else. */
   const revisit = useCallback(
@@ -387,7 +397,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
 
       const runSteps = async () => {
         if (plan.steps.length === 0) return
-        // The cursor takes off from the chat, or from the hero's computer.
+        // The cursor takes off from the chat, or from the hero's input.
         const origin = document
           .querySelector("[data-agent=chat], [data-agent=prompt]")
           ?.getBoundingClientRect()
@@ -447,8 +457,6 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   // Hidden while a dialog is open: the page behind it cannot take input.
   const isPanelShown = isOpen && !isPageInert && !isActing
   const isStatusShown = isOpen && !isPageInert && isActing && latest
-  // The hero's computer does the launcher's job while it is on screen.
-  const isLauncherShown = !isOpen && !isPageInert && !isAskBarVisible
 
   return (
     <MotionConfig reducedMotion="user">
@@ -482,15 +490,18 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
         {isStatusShown && (
           <AgentStatusCard key="status" reply={latest} onStop={stop} />
         )}
-        {isLauncherShown && (
+      </AnimatePresence>
+      {headerSlot &&
+        !isOpen &&
+        !isPageInert &&
+        createPortal(
           <AgentLauncher
-            key="launcher"
             isBusy={isBusy}
             hasUnread={hasUnread}
             onOpen={() => open("launcher")}
-          />
+          />,
+          headerSlot
         )}
-      </AnimatePresence>
     </MotionConfig>
   )
 }
@@ -535,25 +546,28 @@ function useIsPageInert(ref: RefObject<HTMLElement | null>) {
   return isInert
 }
 
-/**
- * True while the hero's computer is on screen. It starts true, so the
- * launcher never flashes up on a load at the top of the page; the observer
- * corrects it within a frame. The chat only renders on the home page, alongside the computer.
- */
-function useIsAskBarVisible() {
-  const [isVisible, setIsVisible] = useState(true)
+/** Keep chat available after the desk scrolls away without covering page controls. */
+function useHeaderSlot() {
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
 
   useEffect(() => {
-    const askBar = document.querySelector("[data-agent=prompt]")
-    if (!askBar) return
-    const observer = new IntersectionObserver(([entry]) =>
-      setIsVisible(entry.isIntersecting)
+    const prompt = document.querySelector("[data-agent=prompt]")
+    const headerSlot = document.getElementById("agent-header-slot")
+    if (!prompt || !headerSlot) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const pastDesk =
+          !entry.isIntersecting && entry.boundingClientRect.top < 0
+        setSlot(pastDesk ? headerSlot : null)
+      },
+      { rootMargin: "-58px 0px 0px" }
     )
-    observer.observe(askBar)
+    observer.observe(prompt)
     return () => observer.disconnect()
   }, [])
 
-  return isVisible
+  return slot
 }
 
 function isInView(element: Element) {

@@ -1,0 +1,63 @@
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-2) transparent;
+}
+.landscape {
+  position: relative;
+  isolation: isolate;
+  min-width: 46rem;
+  background: var(--paper-2);
+  aspect-ratio: 3.52;
+  margin-bottom: 1.7rem;
+}
+.backdrop {
+  object-fit: cover;
+  object-position: center 72%;
+  filter: contrast(1.04);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+:global(.dark) .backdrop {
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg) contrast(1.08);
+}
+.city {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 80%;
+  display: block;
+}
+.axis {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 3%;
+  right: 3%;
+  font: 400 0.75rem/1 var(--font-mono);
+  color: var(--muted-ink);
+}
+.axis span {
+  position: absolute;
+  translate: -50% 0;
+}
+.tooltip {
+  position: absolute;
+  translate: -50% -100%;
+  pointer-events: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: var(--shadow-card);
+  font: 500 0.75rem/1.3 var(--font-mono);
+  white-space: nowrap;
+}

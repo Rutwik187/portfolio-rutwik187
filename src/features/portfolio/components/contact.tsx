@@ -1,65 +1,87 @@
+import Image from "next/image"
+import mailRun from "@/assets/mail-run.webp"
 import { ArrowUpRightIcon, MapPinIcon } from "lucide-react"
 
 import { AgentAskCard } from "@/components/agent/agent-ask-card"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
+import styles from "./contact.module.css"
 import { EmailButton } from "./email-button"
 import { BriefInline } from "./hire/brief-inline"
 import { CurrentLocalTimeItem } from "./overview/current-local-time-item"
+import { SOCIAL_ICONS } from "./social-link-icons"
 
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="page-container grid gap-10 lg:grid-cols-2 lg:gap-24"
+      className="page-container"
     >
-      <div>
-        <h2
-          id="contact-title"
-          className="font-display text-[clamp(3.25rem,5.6vw,5.5rem)] leading-[0.98] font-[730] tracking-[-0.065em]"
-        >
-          <span className="block reveal">Let’s work</span>{" "}
-          <span className="block reveal">
-            together<span className="text-brand">.</span>
-          </span>
-        </h2>
-        <p className="mt-5 max-w-[40ch] text-lg text-pretty text-muted-foreground">
-          I’m open to full-time roles, freelance projects and contracts.
-        </p>
-        <EmailButton
-          variant="link"
-          showAddress
-          className="mt-5 h-auto max-w-full px-0 text-base font-medium wrap-anywhere whitespace-normal underline decoration-brand underline-offset-5 sm:text-lg"
-        />
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <MapPinIcon className="size-4" />
-            {USER.address}
-          </span>
-          <CurrentLocalTimeItem timeZone={USER.timeZone} />
-        </div>
-        <div className="mt-5 flex gap-5">
-          {SOCIAL_LINKS.map(({ title, href }) => (
-            <a
-              className="inline-flex items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
-              key={title}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+      <div className={styles.contact}>
+        <div className={styles.intro}>
+          <h2 id="contact-title">
+            Let’s work
+            <br />
+            together<span>.</span>
+            <svg
+              className={styles.flight}
+              viewBox="0 0 160 112"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.15"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
             >
-              {title}
-              <ArrowUpRightIcon className="size-4" aria-hidden />
-            </a>
-          ))}
+              <path
+                strokeDasharray="4 6"
+                d="M2 101C36 97 72 78 57 58S14 84 57 83Q91 83 110 42"
+              />
+              <g className={styles.plane}>
+                <path fill="var(--brand)" d="M82 23 149 6 120 57 111 38Z" />
+                <path fill="var(--paper)" d="M98 32 149 6 109 39 97 48Z" />
+                <path d="M97 48 108 37 112 42Z" fill="currentColor" />
+              </g>
+            </svg>
+          </h2>
+          <p>I’m open to full-time roles, freelance projects and contracts.</p>
+          <Image
+            className={styles.delivery}
+            src={mailRun}
+            unoptimized
+            alt="A golden retriever rushes to a postbox with your letter."
+          />
         </div>
-        <div className="max-w-sm max-lg:hidden">
-          <AgentAskCard />
+        <div className={styles.reach}>
+          <EmailButton className={styles.email} />
+          <div className={styles.local}>
+            <span>
+              <MapPinIcon aria-hidden className="size-4" />
+              {USER.address}
+            </span>
+            <CurrentLocalTimeItem timeZone={USER.timeZone} />
+          </div>
+          <div className={styles.links}>
+            {SOCIAL_LINKS.map(({ name, title, href }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {SOCIAL_ICONS[name]}
+                {title}
+                <ArrowUpRightIcon aria-hidden />
+              </a>
+            ))}
+            <AgentAskCard />
+          </div>
         </div>
-      </div>
-      <div className="self-start rounded-3xl border border-rule bg-paper-2 p-5 sm:p-8">
-        <BriefInline />
+        <div className={styles.letter}>
+          <BriefInline />
+        </div>
       </div>
     </section>
   )

@@ -22,16 +22,18 @@ export function SectionHead({
     >
       <h2
         id={id}
-        className="font-display text-[clamp(1.875rem,2.5vw,2.375rem)] leading-[1.1] font-[720] tracking-[-0.052em] max-md:text-[1.625rem]"
+        className="text-[clamp(2.25rem,3.45vw,3.5rem)] leading-[1.09] font-[650] tracking-[-0.06em] max-md:text-[1.95rem]"
       >
-        <a href={href} className="flex items-center gap-3">
+        <a href={href} className="flex items-center gap-3.5">
           <svg
-            viewBox="0 0 18 18"
-            fill="currentColor"
-            className="size-[0.78em] section-spark text-brand"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="4.75"
+            className="size-[0.77em] section-spark text-brand"
             aria-hidden
           >
-            <path d="M7.5 0h3v5H12V3.5h1.5V2H16v2.5h-1.5V6H13v1.5h5v3h-5V12h1.5v1.5H16V16h-2.5v-1.5H12V13h-1.5v5h-3v-5H6v1.5H4.5V16H2v-2.5h1.5V12H5v-1.5H0v-3h5V6H3.5V4.5H2V2h2.5v1.5H6V5h1.5z" />
+            <path d="M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M30 2.68L10 37.32M2.68 30l34.64-20" />
           </svg>
           {title}
         </a>

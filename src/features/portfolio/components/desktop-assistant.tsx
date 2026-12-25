@@ -1,64 +1,114 @@
 "use client"
 
-import Image from "next/image"
-import computer from "@/assets/desktop.webp"
+import { useState, type MouseEvent } from "react"
 import { useSetAtom } from "jotai"
+import { HeartIcon } from "lucide-react"
+import { flushSync } from "react-dom"
 
 import { trackEvent } from "@/lib/events"
+import { AgentAskBar } from "@/components/agent/agent-ask-bar"
 import { agentChatOpenAtom } from "@/components/agent/agent-state"
+import { useSwitchTheme } from "@/components/theme-toggle"
 
 import { ComputerScreen } from "./computer-screen"
 import styles from "./profile-header.module.css"
 
 export function DesktopAssistant() {
   const openChat = useSetAtom(agentChatOpenAtom)
+  const switchTheme = useSwitchTheme()
+  const [pets, setPets] = useState(0)
+
+  function changeSky(event: MouseEvent<HTMLButtonElement>) {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      switchTheme()
+      return
+    }
+
+    // Keep the old page still while the new sky spreads from the sun.
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    const root = document.documentElement
+    root.style.setProperty(
+      "--sun-center",
+      `${left + width / 2}px ${top + height / 2}px`
+    )
+    const transition = document.startViewTransition(() =>
+      flushSync(switchTheme)
+    )
+    transition.finished.finally(() => root.style.removeProperty("--sun-center"))
+  }
 
   return (
-    <button
-      className={styles.desktop}
-      type="button"
-      data-agent="prompt"
-      aria-label="Ask my AI about my work"
-      onClick={() => {
-        openChat(true)
-        trackEvent({
-          name: "open_agent_chat",
-          properties: { method: "prompt" },
-        })
-      }}
-    >
-      <span className={styles.machine}>
-        <Image src={computer} alt="" preload unoptimized draggable={false} />
-        <ComputerScreen />
-        <svg
-          viewBox="0 0 42 44"
-          aria-hidden
-          className={styles.rays}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={4}
-          strokeLinecap="round"
+    <div className={styles.studio}>
+      <div
+        className={styles.scene}
+        role="group"
+        aria-label="At my desk in Pune"
+      >
+        <div className={styles.illustration} />
+        <button
+          className={styles.computer}
+          type="button"
+          aria-label="Ask my AI about my work"
+          onClick={() => {
+            openChat(true)
+            trackEvent({
+              name: "open_agent_chat",
+              properties: { method: "prompt" },
+            })
+          }}
         >
-          <path d="M37 17 32 2M24 25 5 11M17 39 2 37" />
-        </svg>
-      </span>
-      <span className={styles.note}>
-        Ask my AI
-        <svg
-          viewBox="0 0 84 66"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2.15}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
+          <ComputerScreen />
+          <span className={styles.note}>
+            Ask my AI
+            <svg
+              viewBox="0 0 80 70"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path
+                pathLength="1"
+                d="M6 5C1 31 36 49 48 29C58 13 18 14 32 40Q41 57 69 60M57 49L71 60L56 66"
+              />
+            </svg>
+          </span>
+        </button>
+        <button
+          type="button"
+          className={styles.sun}
+          onClick={changeSky}
+          aria-label="Switch between day and night"
         >
-          <path
-            pathLength="1"
-            d="M77 3C83 27 60 52 45 42C31 32 64 20 55 42C50 54 26 61 5 51M16 45 3 51 12 63"
-          />
-        </svg>
-      </span>
-    </button>
+          <span className="dark:hidden">Night shift</span>
+          <span className="hidden dark:inline">Day shift</span>
+        </button>
+        <button
+          type="button"
+          className={styles.dog}
+          aria-label="Pet the dog"
+          onClick={() => setPets((count) => count + 1)}
+        >
+          <span className="sr-only" role="status">
+            {pets > 0 && `Happy dog! Pets: ${pets}`}
+          </span>
+          <HeartIcon className={styles.hint} aria-hidden />
+          {pets > 0 && (
+            <span key={pets} className={styles.hearts} aria-hidden>
+              <HeartIcon />
+              <HeartIcon />
+              <HeartIcon />
+            </span>
+          )}
+        </button>
+      </div>
+      <AgentAskBar />
+    </div>
   )
 }

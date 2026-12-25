@@ -72,7 +72,7 @@ type CommandLinkItem = {
 const PAGE_LINKS: CommandLinkItem[] = [
   {
     title: "Home",
-    href: "/",
+    href: "/#top",
     kind: "page",
     icon: <HouseIcon />,
     shortcut: "GH",

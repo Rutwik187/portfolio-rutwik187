@@ -16,14 +16,14 @@ import {
 import { Button } from "./ui/button"
 import { Kbd } from "./ui/kbd"
 
-export function ThemeToggle() {
+export function useSwitchTheme() {
   const { resolvedTheme, systemTheme, setTheme } = useTheme()
 
   const { setMetaColor } = useMetaColor()
 
   const [click] = useClickSound()
 
-  const switchTheme = () => {
+  return () => {
     const next = resolvedTheme === "dark" ? "light" : "dark"
 
     click()
@@ -34,8 +34,11 @@ export function ThemeToggle() {
         : META_THEME_COLORS.dark
     )
   }
+}
 
-  useHotkeys("d", () => switchTheme())
+export function ThemeToggle() {
+  const switchTheme = useSwitchTheme()
+  useHotkeys("d", switchTheme)
 
   return (
     <Tooltip>
@@ -46,7 +49,7 @@ export function ThemeToggle() {
             variant="ghost"
             size="icon-sm"
             aria-label="Toggle mode"
-            onClick={() => switchTheme()}
+            onClick={switchTheme}
           >
             <span
               className="absolute size-12 pointer-fine:hidden"

@@ -12,11 +12,11 @@ export const SITE_INFO = {
   keywords: USER.keywords,
 }
 
-export const BRAND_COLOR = "#ff681c"
+export const BRAND_COLOR = "#ff5912"
 
 export const META_THEME_COLORS = {
-  light: "#FAFAF7",
-  dark: "#161411",
+  light: "#FBFAF6",
+  dark: "#131312",
 }
 
 /** Sections on the home page; the header links jump to them. */
@@ -42,7 +42,7 @@ export const MAIN_NAV: NavItem<Route>[] = [
 export const MOBILE_NAV: NavItem<Route>[] = [
   {
     title: "Home",
-    href: "/",
+    href: "/#top",
   },
   ...MAIN_NAV,
   { title: "Tech stack", href: "/#stack" },

@@ -1,0 +1,206 @@
+.salutation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.25rem, 5.2cqi, 2rem);
+}
+.salutation h3 {
+  font: 400 clamp(1.5rem, 8cqi, 2.65rem)/1.25 var(--font-handwritten);
+  rotate: -3deg;
+}
+.postage {
+  position: relative;
+  width: 32%;
+  max-width: 10.25rem;
+  aspect-ratio: 1.75;
+  user-select: none;
+}
+.stamp {
+  position: absolute;
+  width: 52%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  rotate: 8deg;
+  padding: 5%;
+  background: #fff8e7;
+  box-shadow: inset 0 0 0 3px #d5c8af;
+  mask:
+    radial-gradient(circle at top, transparent 1.8px, #000 2.1px) top / 8px 100%
+      repeat-x,
+    radial-gradient(circle at bottom, transparent 1.8px, #000 2.1px) bottom /
+      8px 100% repeat-x,
+    radial-gradient(circle at left, transparent 1.8px, #000 2.1px) left / 100%
+      8px repeat-y,
+    radial-gradient(circle at right, transparent 1.8px, #000 2.1px) right / 100%
+      8px repeat-y;
+  mask-composite: intersect;
+}
+.stamp > div {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--brand);
+  border: 1px solid #2b271e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.stamp span {
+  margin-top: 6%;
+  color: var(--brand-foreground);
+  font: 700 clamp(0.37rem, 2cqi, 0.68rem)/1 var(--font-mono);
+  letter-spacing: 0.19em;
+}
+.stamp img {
+  width: 140%;
+  max-width: none;
+  position: absolute;
+  bottom: 0;
+}
+.postmark {
+  position: absolute;
+  width: 73%;
+  left: -11%;
+  bottom: 5%;
+  rotate: -12deg;
+  color: var(--ink);
+  opacity: 0.75;
+  font-family: var(--font-mono);
+}
+:global(.dark) .postmark {
+  filter: drop-shadow(0 1px 1px #191713);
+}
+.form {
+  display: grid;
+  gap: 1.45rem;
+}
+.form label,
+.form legend {
+  font-size: 0.925rem;
+  color: var(--ink);
+  font-weight: 545;
+}
+.form input:not([aria-hidden]),
+.form textarea {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--input);
+  padding: 0;
+  min-width: 0;
+  background-color: transparent;
+  font-size: 1rem;
+  box-shadow: none;
+  transition: border-color 180ms;
+  caret-color: var(--brand-strong);
+}
+.form input:not([aria-hidden]) {
+  height: 2.25rem;
+}
+.form input:focus,
+.form textarea:focus {
+  border-color: var(--brand-strong);
+  box-shadow: 0 1px var(--brand-strong);
+}
+.form :is(input:not([aria-hidden]), textarea)[aria-invalid="true"] {
+  border-bottom-color: var(--destructive);
+}
+.form textarea {
+  --leading: 2rem;
+  line-height: var(--leading);
+  min-height: calc(3 * var(--leading) + 1px);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(var(--leading) - 1px),
+    var(--rule-2) calc(var(--leading) - 1px) var(--leading)
+  );
+  background-attachment: local;
+}
+.form fieldset button {
+  padding-inline: clamp(0.7rem, 3cqi, 1.15rem);
+  min-height: 2.5rem;
+  font-size: clamp(0.825rem, 3cqi, 0.925rem);
+  cursor: pointer;
+}
+.form fieldset button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.form fieldset button[aria-pressed="false"] {
+  background-color: transparent;
+}
+.form button[type="submit"] {
+  border-radius: 999px;
+  background-color: var(--brand);
+  color: var(--brand-foreground);
+  height: 3.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.form button[type="submit"]:hover {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.form button[type="submit"] svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.sent {
+  padding-block: 2rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.sent img {
+  width: 11rem;
+  margin-inline: auto;
+}
+.sent h3 {
+  margin-top: 1rem;
+}
+@container (width < 25rem) {
+  .form {
+    gap: 1.15rem;
+  }
+  .form fieldset > div {
+    gap: 0.35rem;
+  }
+  .form fieldset button {
+    min-height: 2.5rem;
+    font-size: 0.79rem;
+    padding-inline: 0.58rem;
+  }
+  .form > div:first-child {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+  .form input:not([aria-hidden]) {
+    height: 1.85rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    transition: rotate 280ms var(--ease-out);
+  }
+  .salutation:has(+ div:focus-within) .stamp {
+    rotate: 3deg;
+  }
+  .form button[type="submit"] svg {
+    transition: transform 220ms var(--ease-out);
+  }
+  .form button[type="submit"]:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .sent img {
+    animation: delivered 360ms var(--ease-out);
+  }
+}
+@keyframes delivered {
+  from {
+    transform: translateY(0.75rem) scale(0.94);
+    opacity: 0;
+  }
+}

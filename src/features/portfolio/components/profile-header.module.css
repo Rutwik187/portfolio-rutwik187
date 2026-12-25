@@ -1,44 +1,104 @@
 .hero {
-  display: grid;
-  grid-template-columns: 57% 43%;
-  align-items: center;
   position: relative;
-  padding-block: clamp(1.625rem, 12svh - 3.5rem, 4.5rem)
-    clamp(2.25rem, 14svh - 3.75rem, 5.25rem);
+  display: grid;
+  grid-template-columns: 36% 64%;
+  align-items: center;
+  padding-block: clamp(2rem, 5.5svh, 4.75rem) clamp(2.5rem, 6svh, 5rem);
+  border-bottom: 1px solid var(--rule-2);
+  container-type: inline-size;
 }
 
-.identity {
-  container-type: inline-size;
+.identity,
+.details {
+  position: relative;
+  z-index: 1;
   min-width: 0;
+  align-self: end;
+}
+.details {
+  align-self: start;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-block: 0.45rem;
+  vertical-align: top;
+  font: 500 0.8125rem/1.3 var(--font-mono);
+  letter-spacing: -0.01em;
+}
+.availability span {
+  width: 0.56rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin-inline: 0.22rem 0.12rem;
+  background: #27a263;
+  box-shadow: 0 0 0 0.22rem #29ae651e;
+}
+.availability svg {
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: -0.3em;
 }
 
 .name {
-  margin: 0.875rem 0 0 -0.052em;
-  font-family: var(--font-display);
-  font-size: 13cqi;
-  font-weight: 735;
-  letter-spacing: -0.038em;
-  word-spacing: 0.035em;
-  line-height: 1;
-  white-space: nowrap;
+  margin: 0.105em 0 0 -0.057em;
+  font-size: 10.3cqi;
+  font-weight: 745;
+  letter-spacing: -0.021em;
+  line-height: 0.88;
+}
+.name span {
+  display: block;
+  position: relative;
+  width: max-content;
+  margin: 0.043em 0 0 0.225em;
+  color: var(--brand);
+  font-size: 1.13em;
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: -0.014em;
+  transform: rotate(-4deg);
+}
+.name svg {
+  position: absolute;
+  width: 93%;
+  left: 9%;
+  bottom: -0.066em;
+  overflow: visible;
 }
 
 .title {
-  font-size: clamp(1.6rem, 6.1cqi, 2.75rem);
-  font-weight: 500;
-  margin: 0.2em 0 0 -0.035em;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.4rem, 2.35cqi, 2.5rem);
+  margin: 1.17em 0 0 -0.036em;
+  font-weight: 560;
+  line-height: 1.14;
+  letter-spacing: -0.04em;
 }
-
 .intro {
-  margin-top: clamp(1.25rem, 3.6cqi, 1.6rem);
-  max-width: 47ch;
-  color: var(--muted-ink);
-  font-size: clamp(1rem, 2.86cqi, 1.125rem);
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  margin-top: 0.65rem;
+  max-width: min(46ch, 95%);
   text-wrap: balance;
+  color: var(--muted-ink);
+  font-size: clamp(1rem, 1.37cqi, 1.2rem);
+  line-height: 1.53;
+  letter-spacing: -0.012em;
+}
+@container (width >= 68rem) {
+  .intro span {
+    display: block;
+  }
+}
+.intro a {
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 0.19em;
+}
+.intro a:hover {
+  text-decoration-thickness: 2px;
 }
 
 .actions,
@@ -47,33 +107,29 @@
   display: flex;
   align-items: center;
 }
-
 .actions {
-  gap: 0.7rem;
-  margin-top: clamp(1.375rem, 3.75cqi, 1.875rem);
+  gap: 0.75rem;
+  margin-top: 1.6rem;
 }
-
 .actions a {
   justify-content: center;
+  border-radius: 999px;
+  white-space: nowrap;
   transition:
     color 180ms,
     background-color 180ms,
-    border-color 180ms,
-    transform 180ms;
+    border-color 180ms;
 }
 
 .primary,
 .resume {
-  height: 2.75rem;
-  gap: 0.65rem;
-  padding-inline: 1.125rem;
-  border-radius: 0.7rem;
+  height: 3rem;
+  gap: 0.75rem;
+  padding-inline: 1.3rem;
   font-size: 0.9375rem;
   font-weight: 550;
-  letter-spacing: -0.018em;
-  white-space: nowrap;
+  letter-spacing: -0.014em;
 }
-
 .primary svg,
 .resume svg {
   width: 1.125em;
@@ -84,150 +140,218 @@
   background: var(--ink);
   color: var(--paper);
 }
-
 .resume {
   border: 1px solid var(--rule-2);
-  background: var(--card);
 }
-
 .primary:hover {
-  background: var(--ink-2);
+  color: var(--brand-foreground);
+  background: var(--brand);
 }
-
 .resume:hover {
   border-color: var(--ink);
 }
 
+.socials {
+  gap: 0.15rem;
+  margin-left: 0.45rem;
+}
 .socials a {
-  height: 2.75rem;
+  height: 2.65rem;
   width: 2.5rem;
-  color: var(--ink-2);
-  border-radius: 50%;
 }
 .socials svg {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 .socials a:hover {
-  color: var(--ink);
-  background: var(--paper-2);
+  background: var(--paper-3);
 }
 
-.desktop {
+/* Both editions share the same drawing. Anchor each target to its paper coordinates. */
+.studio {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  width: 108%;
+  margin-left: -3%;
+}
+@media (width >= 64rem) {
+  .studio form {
+    margin-top: max(-1.3vw, -1.25rem);
+  }
+}
+.scene {
   position: relative;
+  aspect-ratio: 1681 / 936;
   isolation: isolate;
-  cursor: pointer;
-  width: 100%;
-  border-radius: 2rem;
   container-type: inline-size;
+  background: var(--paper);
 }
-
-.desktop::before {
-  content: "";
+.illustration {
   position: absolute;
-  z-index: -2;
-  inset: -16% -24% -14% -22%;
-  background: radial-gradient(circle, var(--rule-2) 0.85px, transparent 1.15px)
-    center / 17px 17px;
-  mask-image: radial-gradient(ellipse, black 10%, transparent 70%);
-  pointer-events: none;
+  inset: 0;
+  background: url("../../../assets/pune-day.webp") center / contain no-repeat;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04);
+}
+:global(.dark) .illustration {
+  background-image: url("../../../assets/pune-night.webp");
+  mix-blend-mode: screen;
+  filter: contrast(1.16);
 }
 
-.machine {
-  position: relative;
-  display: block;
-  width: 77%;
-  margin-left: 8%;
-}
-
-.machine::before {
-  content: "";
+.scene button {
+  cursor: pointer;
   position: absolute;
-  z-index: -1;
-  bottom: 1%;
-  left: 4%;
-  width: 95%;
-  height: 20%;
-  transform: rotate(4deg);
-  background: #31180033;
-  filter: blur(18px);
-  border-radius: 50%;
+  border-radius: 12%;
 }
-
-.machine img {
-  width: 100%;
-  height: auto;
+.computer {
+  width: 22.8%;
+  left: 10%;
+  top: 11%;
+  height: 89%;
 }
 .note {
   position: absolute;
-  right: 0;
-  top: 2%;
-  font: 400 clamp(1.125rem, 4.7cqi, 1.8rem)/1 var(--font-handwritten);
-  transform: rotate(9deg);
+  top: 10%;
+  left: 15%;
+  font: 400 clamp(1rem, 2.9cqi, 2rem)/1 var(--font-handwritten);
+  transform: rotate(-9deg);
   white-space: nowrap;
 }
 .note svg {
   position: absolute;
-  right: 16%;
-  top: 115%;
-  width: 80%;
-  transform: rotate(-14deg);
+  width: 72%;
+  left: 30%;
+  top: 117%;
+  transform: rotate(10deg);
 }
-.rays {
+.scene .sun {
+  left: 36%;
+  top: 8%;
+  height: 32%;
+  width: 30%;
+  border-radius: 50%;
+}
+/* The exposed sliver of sun to the left of the headphones. */
+.sun::before {
+  content: "";
   position: absolute;
-  width: 10.5%;
-  left: 4%;
-  top: 5%;
-  color: var(--brand);
+  left: 5%;
+  top: 65%;
+  width: 20%;
+  height: 60%;
+  border-radius: 50%;
+  rotate: -30deg;
+}
+.sun span {
+  position: absolute;
+  bottom: 65%;
+  left: 50%;
+  translate: -50% 50%;
+  width: max-content;
+  border-radius: 2rem;
+  padding: 0.48em 0.95em;
+  font-size: clamp(0.75rem, 1.7cqi, 1rem);
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0;
+}
+.dog {
+  left: 60%;
+  top: 67%;
+  width: 34%;
+  height: 23%;
+}
+.dog svg {
+  position: absolute;
+  width: 10%;
+  height: auto;
+  top: 0;
+  left: 12%;
+  fill: var(--brand);
+  stroke-width: 1.5;
+  stroke: var(--paper);
+}
+.hint {
+  opacity: 0;
+  translate: 0 -125%;
+  rotate: -12deg;
+}
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: flash 900ms both;
+}
+.hearts svg:nth-child(2) {
+  left: 25%;
+  top: -15%;
+  rotate: 12deg;
+}
+.hearts svg:last-child {
+  left: 36%;
+  top: 3%;
+  rotate: 22deg;
 }
 
+.sun:focus-visible span,
+.dog:focus-visible .hint {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .sun:hover span,
+  .dog:hover .hint {
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .title svg {
-    animation: underline 550ms var(--ease-out) 180ms both;
+  .hearts {
+    animation: affection 1s ease-out both;
   }
   .note path {
     stroke-dasharray: 1;
-    animation: draw-arrow 600ms var(--ease-out) 250ms backwards;
+    animation: draw-arrow 650ms var(--ease-out) 200ms backwards;
   }
-  .rays {
-    animation: ping 550ms var(--ease-out) 350ms backwards;
-    transition: transform 250ms var(--ease-out);
+  .name svg {
+    animation: sign 520ms var(--ease-out) 240ms both;
   }
-  @supports (animation-timeline: scroll()) {
-    .machine {
-      animation: drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 26rem;
-    }
+  .availability svg,
+  .note,
+  .actions svg {
+    transition: transform 220ms var(--ease-out);
   }
-  .primary svg,
-  .resume svg {
-    transition: transform 200ms var(--ease-out);
+  .hint,
+  .sun span {
+    transition: opacity 160ms;
   }
-  @media (hover: hover) and (pointer: fine) {
-    .desktop:hover .rays {
-      transform: translate(-18%, -16%) rotate(-8deg) scale(1.25);
-    }
-    .primary:hover svg,
-    .resume:hover svg {
-      transform: translateY(15%);
-    }
+  .computer:is(:hover, :focus-visible) .note {
+    transform: rotate(-5deg) scale(1.08);
   }
-  .actions a:active {
-    transform: scale(0.97);
+  .availability:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .primary:hover svg,
+  .resume:hover svg {
+    transform: translateY(15%);
   }
 }
-@keyframes drift {
-  to {
-    transform: translateY(1.25rem);
-  }
-}
-@keyframes underline {
+
+@keyframes sign {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(-5% 102% -5% -2%);
   }
   to {
-    clip-path: inset(0);
+    clip-path: inset(-5% -2%);
   }
 }
 @keyframes draw-arrow {
@@ -235,95 +359,124 @@
     stroke-dashoffset: 1;
   }
 }
-@keyframes ping {
-  0% {
-    scale: 0.9;
+@keyframes affection {
+  from {
     opacity: 0;
+    transform: translateY(15%) scale(0.7);
   }
-  40% {
-    scale: 1.15;
+  22%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-60%) rotate(-8deg);
   }
 }
 
-@container (width < 30rem) {
+@container (width < 70rem) {
   .actions {
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
   .primary,
   .resume {
-    height: 2.8rem;
-    font-size: 0.9375rem;
-    gap: 0.5rem;
+    height: 2.75rem;
     padding-inline: 1rem;
+    font-size: 0.875rem;
+    gap: 0.5rem;
+  }
+  .socials {
+    margin-left: 0;
+    gap: 0;
   }
   .socials a {
-    width: 2.3rem;
-  }
-  .socials svg {
-    width: 1.2rem;
-    height: 1.2rem;
+    width: 2.2rem;
   }
 }
-
-@media (width < 48rem) {
+@media (48rem <= width < 64rem) {
   .hero {
-    grid-template-columns: 100%;
-    padding-block: 1.5rem 2.75rem;
-    text-align: center;
+    grid-template-columns: 43% 57%;
   }
-  .identity > a,
-  .socials {
-    display: none;
+  .name {
+    font-size: 11.7cqi;
   }
-  .desktop {
-    grid-row: 1;
-    justify-self: center;
-    width: min(100%, 23rem);
+  .actions {
+    margin-top: 1.25rem;
   }
-  .machine {
-    width: min(51%, clamp(9.5rem, 23svh, 11.75rem));
-    margin-inline: auto;
-    animation: none;
+  .studio {
+    width: 106%;
+    margin-left: -3%;
+  }
+  .studio form {
+    width: 86%;
+  }
+  .intro {
+    font-size: 0.9375rem;
   }
   .note {
     top: 6%;
-    right: 5%;
-    font-size: clamp(0.875rem, 4.65cqi, 1.1rem);
   }
-  .note svg {
-    width: 72%;
-  }
-  .name {
-    font-size: min(12.8cqi, 3.75rem);
-    margin: 1.375rem 0 0;
-  }
-  .title {
-    font-size: clamp(1.25rem, 6.1cqi, 1.65rem);
-    margin: 0.45rem 0 0;
-  }
-  .intro {
-    margin: 1.375rem auto 0;
-    font-size: 0.9375rem;
-    max-width: 40ch;
-    line-height: 1.55;
-  }
+}
+@media (48rem <= width < 54rem) {
   .actions {
-    justify-content: center;
-    margin-top: 1.35rem;
-    gap: 0.75rem;
+    gap: 0.4rem;
   }
   .primary,
   .resume {
-    font-size: 0.875rem;
-    height: 2.75rem;
-    padding-inline: clamp(0.75rem, 5cqi, 1.5rem);
+    padding-inline: 0.75rem;
   }
 }
-@media (width < 48rem) and (height < 45rem) {
+@media (width < 48rem) {
   .hero {
-    padding-block: 1.125rem 2rem;
+    grid-template-columns: 100%;
+    justify-items: center;
+    padding-block: 1.65rem 2.6rem;
+    text-align: center;
+  }
+  .availability {
+    font-size: 0.75rem;
   }
   .name {
-    margin-top: 1rem;
+    margin: 0.65rem 0 0;
+    font-size: min(14.2cqi, 5.6rem);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .name span {
+    display: inline-block;
+    margin: 0 0.21em 0 0.13em;
+    font-size: 1.18em;
+  }
+  .title {
+    margin: 0.8em auto 0;
+    font-size: clamp(1.25rem, 6cqi, 1.7rem);
+  }
+  .studio {
+    grid-column: auto;
+    grid-row: auto;
+    width: min(109%, 36rem);
+    margin: 0.75rem 0 0;
+  }
+  .note {
+    top: 1%;
+    left: 0%;
+  }
+  .note svg {
+    width: 66%;
+  }
+  .intro {
+    font-size: 0.975rem;
+    margin: 1.5rem auto 0;
+    max-width: 38ch;
+    text-wrap: balance;
+  }
+  .actions {
+    justify-content: center;
+    margin-top: 1.4rem;
+  }
+}
+@media (width < 23rem) {
+  .socials {
+    display: none;
   }
 }
