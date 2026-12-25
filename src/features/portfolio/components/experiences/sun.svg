@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150">
+  <mask id="clouds">
+    <circle cx="100" cy="75" r="74" fill="white"/>
+    <path d="M24 52 56 48 49 46 80 47 74 49 97 50 66 53 76 55 22 57ZM128 29 147 26 143 24 176 23 175 29 154 28 150 30ZM123 75 143 71 140 69 179 66 177 74 151 73Z"/>
+  </mask>
+  <path mask="url(#clouds)" d="M0 0H200V150H0Z"/>
+</svg>

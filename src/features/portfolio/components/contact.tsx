@@ -1,5 +1,5 @@
 import Image from "next/image"
-import mailRun from "@/assets/landscapes/courier.webp"
+import mailRun from "@/assets/mail-run.webp"
 import { ArrowUpRightIcon, MapPinIcon } from "lucide-react"
 
 import { AgentAskCard } from "@/components/agent/agent-ask-card"
@@ -61,7 +61,7 @@ export function Contact() {
           <Image
             className={styles.delivery}
             src={mailRun}
-            unoptimized
+            sizes="(max-width: 976px) 86vw, 480px"
             alt="A golden retriever rushes to a postbox with your letter."
           />
         </div>

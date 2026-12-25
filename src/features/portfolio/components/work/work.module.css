@@ -141,6 +141,7 @@
   z-index: 3;
 }
 .stage {
+  --tint: 78%;
   grid-column: 1 / -1;
   grid-row: 1;
   position: relative;
@@ -148,9 +149,15 @@
   aspect-ratio: 1.72;
   width: 100%;
   overflow: hidden;
-  background: var(--cover);
+  background: var(
+    --landscape,
+    color-mix(in srgb, var(--cover) var(--tint), transparent)
+  );
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px #0000000a;
+}
+:global(.dark) .stage {
+  --tint: 44%;
 }
 .stage::before {
   content: "";
@@ -175,7 +182,12 @@
 }
 
 .grid [data-project="prathamesh"] {
-  --cover: url("../../../../assets/landscapes/valley.webp") 17% center / cover;
+  --landscape: url("../../../../assets/landscapes/first-light.webp") 86%
+    center / cover;
+}
+:global(.dark) .grid [data-project="prathamesh"] {
+  --landscape: url("../../../../assets/landscapes/valley.webp") 17% center /
+    cover;
 }
 .grid [data-project="chronicles"] {
   --cover: #e0c5a1;
@@ -196,9 +208,34 @@
   --cover: #325e65;
 }
 
+/* Keep the project itself sharp against the softer landscape. */
+.grid[data-editorial] .card:has(.feature) .stage {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.grid[data-editorial] .card:has(.feature) .stage::before {
+  background: var(--landscape);
+  opacity: 1;
+  mask-image:
+    radial-gradient(ellipse 66% 65%, black 49%, transparent),
+    linear-gradient(transparent, black 23% 75%, transparent),
+    linear-gradient(to right, transparent, black 16% 84%, transparent);
+  mask-composite: intersect;
+}
+.grid[data-editorial] .card:has(.feature) .light {
+  display: none;
+}
+.grid[data-editorial] .card:has(.feature) .slide .window {
+  box-shadow:
+    0 1.5cqi 4cqi -1cqi #0004,
+    0 0 0 1px #ffffff40;
+}
 .grid[data-editorial] .card:has(.feature) .screen {
-  height: 79%;
-  width: 82%;
+  top: 13%;
+  height: auto;
+  bottom: auto;
+  width: 81%;
   left: 8%;
 }
 .art,
@@ -682,10 +719,12 @@
   }
   .grid[data-editorial] .card:has(.feature) .stage {
     grid-column: 1;
-    border-radius: 1rem;
     aspect-ratio: 1.55;
     align-self: center;
     container-type: inline-size;
+  }
+  .grid[data-editorial] .card:has(.feature) .stage::before {
+    inset: -5% -7% -6% -10%;
   }
   .grid[data-editorial] .card:has(.feature) .heading {
     grid-column: 2;

@@ -29,30 +29,17 @@
   position: relative;
   aspect-ratio: 1.06;
 }
-.summary[id="experience-globalbees"] {
-  --sky: url("../../../../assets/landscapes/first-light.webp") 94% top / auto
-    145%;
-}
-.summary[id="experience-alphanext"] {
-  --sky: url("../../../../assets/landscapes/valley.webp") 25% top / cover;
-}
-.summary[id="experience-aiedx"] {
-  --sky: url("../../../../assets/landscapes/starlight.webp") 58% 28% / cover;
-}
-.summary[id="experience-priyam-it"] {
-  --sky: url("../../../../assets/landscapes/orbit.webp") center 19% / cover;
-}
 .model::before {
   content: "";
   position: absolute;
-  inset: 0 6% 2%;
-  border-radius: 50% 50% 15% 15% / 47% 47% 10% 10%;
-  background: var(--sky);
-  opacity: 0.45;
-  mask-image: linear-gradient(black 55%, transparent 99%);
+  inset: 5% 0 auto;
+  aspect-ratio: 200 / 150;
+  background-color: var(--ink);
+  opacity: 0.09;
+  mask: url("./sun.svg") center / contain no-repeat;
 }
-.job[open] .model::before,
-.summary:is(:hover, :focus-visible) .model::before {
+.job[open] .model::before {
+  background-color: var(--brand);
   opacity: 1;
 }
 .model img {
@@ -364,7 +351,9 @@
     transition: color 180ms;
   }
   .model::before {
-    transition: opacity 180ms;
+    transition:
+      opacity 180ms,
+      background-color 180ms;
   }
   .job[open] .role {
     animation: appear 320ms var(--ease-out) both;

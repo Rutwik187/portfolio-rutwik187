@@ -40,24 +40,21 @@ export default function HomePage() {
           <Work />
         </XRaySection>
 
-        <XRaySection id="experience" className="py-16 md:py-24">
+        <XRaySection id="experience" className="pt-16 md:pt-24">
           <Experiences />
         </XRaySection>
 
-        <XRaySection
-          id="github"
-          className="rounded-none border-y border-rule bg-paper-2/40 py-12 md:py-18"
-        >
+        <XRaySection id="github" className="pt-16 md:pt-24">
           <div className="page-container">
             <GitHubContributions />
           </div>
         </XRaySection>
 
-        <XRaySection id="stack" className={`${sky.flight} py-16 md:py-24`}>
+        <XRaySection id="stack" className={`${sky.flight} pt-16 md:pt-24`}>
           <TechStack />
         </XRaySection>
 
-        <XRaySection id="about">
+        <XRaySection id="about" className="pt-16 md:pt-24">
           <Hello />
         </XRaySection>
 

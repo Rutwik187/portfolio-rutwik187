@@ -12,16 +12,26 @@
   position: absolute;
   z-index: -1;
   pointer-events: none;
-  inset: -18% -64% 6%;
+  inset: -19% -68% 6%;
   background: url("../../../assets/landscapes/first-light.webp") right top /
     auto 109% no-repeat;
-  mask-image: radial-gradient(ellipse 46% 48%, black 30%, transparent 100%);
-  opacity: 0.8;
+  mask-image: radial-gradient(
+    ellipse 46% 48%,
+    black 26%,
+    #0005 69%,
+    transparent
+  );
+  opacity: 0.7;
 }
 :global(.dark) .album::before {
   background: url("../../../assets/landscapes/starlight.webp") center 9% / 90%
     auto no-repeat;
-  mask-image: radial-gradient(ellipse 44% 49%, black 43%, transparent 100%);
+  mask-image: radial-gradient(
+    ellipse 44% 49%,
+    black 36%,
+    #0006 73%,
+    transparent
+  );
   opacity: 0.72;
 }
 .stack {

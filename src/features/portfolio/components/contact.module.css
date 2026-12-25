@@ -45,9 +45,8 @@
   max-width: 43ch;
 }
 .delivery {
-  margin-block: clamp(1.25rem, 2.55cqi, 2.25rem) 1.6rem;
-  border-radius: 0.9rem;
-  width: 100%;
+  margin-top: clamp(1.5rem, 2.75cqi, 2.5rem);
+  width: 88%;
   height: auto;
 }
 .reach {
@@ -169,8 +168,8 @@
     margin-top: 1.1rem;
   }
   .delivery {
-    margin-bottom: 0;
-    width: 100%;
+    margin-inline: auto;
+    width: min(96%, 26rem);
   }
   .letter {
     grid-column: 1;
@@ -198,9 +197,6 @@
   .letter {
     grid-row: 1;
     align-self: center;
-  }
-  .delivery {
-    margin-bottom: 0;
   }
   .reach {
     grid-column: 1/-1;

@@ -17,7 +17,13 @@ export function ProfileHeader() {
             Available for work
           </a>
           <h1 id="hero-title" className={styles.name}>
-            {USER.firstName} <em>{USER.lastName}</em>
+            {USER.firstName}{" "}
+            <span>
+              {USER.lastName}
+              <svg aria-hidden viewBox="0 0 222 12" fill="currentColor">
+                <path d="M1 9C53 0 153-1 221 5C158 4 74 5 7 11Q2 11 1 9Z" />
+              </svg>
+            </span>
           </h1>
           <p className={styles.title}>{USER.jobTitle}</p>
 

@@ -1,6 +1,10 @@
+/* Only the buildings pan. The sky stays aligned with both page margins. */
+.frame {
+  position: relative;
+  --axis-space: 1.7rem;
+}
 .viewport {
   overflow-x: auto;
-  border-radius: 1rem 1rem 0 0;
   overscroll-behavior-inline: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--rule-2) transparent;
@@ -10,19 +14,22 @@
   isolation: isolate;
   min-width: 46rem;
   aspect-ratio: 3.52;
-  margin-bottom: 1.7rem;
+  margin-bottom: var(--axis-space);
 }
 .backdrop {
   position: absolute;
-  inset: 0;
+  inset: 0 0 var(--axis-space, 0);
+  pointer-events: none;
   overflow: hidden;
-  border-radius: 1rem;
   background: linear-gradient(155deg, #bbd6ec, #fff3e2 60%, #ffdfc6);
-  mask-image: linear-gradient(to bottom, black 18%, transparent 93%);
+  /* Feather only the panorama. The buildings and axes stay fully opaque. */
+  mask-image:
+    linear-gradient(transparent, black 26% 46%, transparent 94%),
+    linear-gradient(to right, transparent, black 9% 91%, transparent);
+  mask-composite: intersect;
 }
 :global(.dark) .backdrop {
   background: var(--night-paper-2);
-  mask-image: linear-gradient(to bottom, black 38%, transparent 95%);
   filter: brightness(0.85);
 }
 .city,

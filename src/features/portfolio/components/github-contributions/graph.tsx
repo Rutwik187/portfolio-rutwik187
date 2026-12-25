@@ -1,8 +1,6 @@
 "use client"
 
 import { use, useId, useMemo, useState } from "react"
-import Image from "next/image"
-import panorama from "@/assets/landscapes/valley.webp"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
 import {
@@ -34,8 +32,7 @@ import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { SectionHead } from "../section-head"
 import { getHighlights } from "./highlights"
 import { ContributionOrbit } from "./orbit"
-import { ContributionSkyline } from "./skyline"
-import styles from "./skyline.module.css"
+import { ContributionSkyline, SkylineBackdrop } from "./skyline"
 
 const VIEWS = [
   { value: "3d", label: "Skyline", icon: Boxes },
@@ -70,13 +67,7 @@ export function GitHubContributionGraph({
           View my work on GitHub <ProfileLink />
         </p>
         <div className="relative mt-5 aspect-4/1 min-h-40">
-          <Image
-            src={panorama}
-            alt=""
-            fill
-            unoptimized
-            className={styles.backdrop}
-          />
+          <SkylineBackdrop />
         </div>
       </>
     )

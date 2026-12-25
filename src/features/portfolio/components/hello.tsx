@@ -9,11 +9,7 @@ const ID = "about"
 
 export function Hello() {
   return (
-    <section
-      id={ID}
-      aria-labelledby={`${ID}-title`}
-      className="border-y border-rule bg-paper-2/40 py-12 md:py-16 lg:py-20"
-    >
+    <section id={ID} aria-labelledby={`${ID}-title`}>
       <div className="page-container grid items-center gap-y-7 md:grid-cols-[38%_1fr] md:gap-x-[6%]">
         <SectionHead
           id="about-title"

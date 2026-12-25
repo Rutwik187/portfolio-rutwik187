@@ -268,9 +268,20 @@
 .flight {
   --scene: url("./flight.svg");
   --haze: #a3cefa80;
-  background:
-    var(--scene) 95% 16% / min(39%, 34rem) auto no-repeat,
-    radial-gradient(ellipse 42% 50% at 84% 17%, var(--haze), transparent);
+  background: var(--scene) 95% 19% / min(39%, 34rem) auto no-repeat;
+}
+.flight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -9rem 0 auto;
+  height: 36rem;
+  background: radial-gradient(
+    ellipse 44% 50% at 84% 50%,
+    var(--haze),
+    transparent
+  );
 }
 :global(.dark) .flight {
   --scene: url("./meteor.svg");
@@ -280,12 +291,8 @@
   .flight {
     --span: min(14rem, 100vw - 16.5rem);
     --top: 7rem;
-    background-size:
-      var(--span) auto,
-      auto;
-    background-position:
-      right 3% top calc(var(--top) - var(--span) * 0.13),
-      center;
+    background-size: var(--span) auto;
+    background-position: right 3% top calc(var(--top) - var(--span) * 0.13);
   }
 }
 @media (width < 48rem) {
@@ -296,5 +303,8 @@
 @media (width < 22rem), print, (forced-colors: active) {
   .flight {
     background: none;
+  }
+  .flight::before {
+    display: none;
   }
 }

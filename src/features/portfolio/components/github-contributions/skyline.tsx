@@ -21,6 +21,27 @@ import {
 import type { SkylineScene } from "./skyline-scene"
 import styles from "./skyline.module.css"
 
+export function SkylineBackdrop() {
+  return (
+    <div className={styles.backdrop}>
+      <Image
+        src={pune}
+        alt=""
+        fill
+        unoptimized
+        className="object-cover object-[73%_84%] mix-blend-multiply dark:hidden"
+      />
+      <Image
+        src={valley}
+        alt=""
+        fill
+        unoptimized
+        className="hidden object-cover object-[center_70%] dark:block"
+      />
+    </div>
+  )
+}
+
 export function ContributionSkyline({
   day,
   onSelect,
@@ -39,7 +60,7 @@ export function ContributionSkyline({
   const handleSelect = useEffectEvent(onSelect)
   const currentDate = useEffectEvent(() => day.date)
 
-  // On phones the panorama pans horizontally. Keep a day chosen with the
+  // On phones the buildings pan horizontally. Keep a day chosen with the
   // keyboard or the previous/next buttons in view without moving the page.
   useEffect(() => {
     sceneRef.current?.select(day.date)
@@ -169,43 +190,31 @@ export function ContributionSkyline({
   }, [weeks])
 
   return (
-    <div ref={scrollRef} className={styles.viewport} aria-hidden>
-      <div className={styles.landscape}>
-        <div className={styles.backdrop}>
-          <Image
-            src={pune}
-            alt=""
-            fill
-            unoptimized
-            className="object-cover object-[center_84%] mix-blend-multiply dark:hidden"
-          />
-          <Image
-            src={valley}
-            alt=""
-            fill
-            unoptimized
-            className="hidden object-cover object-[center_70%] dark:block"
-          />
-        </div>
-        <canvas ref={canvasRef} className={styles.city} />
-        <SkylinePrint />
-        <span ref={tooltipRef} hidden className={styles.tooltip}>
-          {format(parseISO(day.date), "d MMM yyyy")} · {day.count} contribution
-          {day.count === 1 ? "" : "s"}
-        </span>
-        <div className={styles.axis}>
-          {weeks.map((week, index) => {
-            const first = week.find(Boolean)
-            if (!first || parseISO(first.date).getDate() > 7) return null
-            return (
-              <span
-                key={first.date}
-                style={{ left: `${(100 * (index + 0.5)) / weeks.length}%` }}
-              >
-                {format(parseISO(first.date), "MMM")}
-              </span>
-            )
-          })}
+    <div className={styles.frame} aria-hidden>
+      <SkylineBackdrop />
+      <div ref={scrollRef} className={styles.viewport}>
+        <div className={styles.landscape}>
+          <canvas ref={canvasRef} className={styles.city} />
+          <SkylinePrint />
+          <span ref={tooltipRef} hidden className={styles.tooltip}>
+            {format(parseISO(day.date), "d MMM yyyy")} · {day.count}{" "}
+            contribution
+            {day.count === 1 ? "" : "s"}
+          </span>
+          <div className={styles.axis}>
+            {weeks.map((week, index) => {
+              const first = week.find(Boolean)
+              if (!first || parseISO(first.date).getDate() > 7) return null
+              return (
+                <span
+                  key={first.date}
+                  style={{ left: `${(100 * (index + 0.5)) / weeks.length}%` }}
+                >
+                  {format(parseISO(first.date), "MMM")}
+                </span>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>

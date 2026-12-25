@@ -3,7 +3,6 @@
   grid-template-columns: 40% 60%;
   align-items: center;
   padding-block: clamp(2.5rem, 4.6vw, 5rem) clamp(3rem, 5vw, 5.5rem);
-  border-bottom: 1px solid var(--rule);
   container-type: inline-size;
 }
 
@@ -39,18 +38,19 @@
 
 .name {
   margin: 0.18em 0 0 -0.045em;
-  font: 630 min(5.7cqi, 4.75rem)/1.04 var(--font-sans);
+  font: 625 min(5.42cqi, 4.5rem)/1.1 var(--font-sans);
   letter-spacing: -0.05em;
   white-space: nowrap;
 }
-.name em {
-  margin-left: 0.06em;
-  color: var(--brand-strong);
-  font:
-    italic 400 1.14em/1 var(--font-story),
-    Georgia,
-    serif;
-  letter-spacing: -0.03em;
+.name span {
+  position: relative;
+}
+.name svg {
+  position: absolute;
+  inset: auto 0 0.015em;
+  width: 100%;
+  color: var(--brand);
+  pointer-events: none;
 }
 
 .title {
@@ -384,7 +384,7 @@
   }
   .name {
     margin: 0.2em 0 0;
-    font-size: min(13.9cqi, 3.6rem);
+    font-size: min(13.35cqi, 3.375rem);
   }
   .title {
     margin: 0.6em auto 0;
