@@ -81,12 +81,31 @@ describe("planFor", () => {
     ])
   })
 
+  it("opens Skills for general questions and keeps specific tools searchable", () => {
+    for (const question of [
+      "What are his skills?",
+      "Show me the tech stack",
+      "Which tools does he use?",
+    ]) {
+      expect(plan(question).steps).toEqual([
+        {
+          kind: "scroll",
+          target: "#stack",
+          label: "Scroll to Skills and tools",
+        },
+      ])
+    }
+    expect(plan("Is Python one of his skills?").intent).toBe(
+      'check_skill("python")'
+    )
+  })
+
   it("reads punctuated tech names", () => {
     expect(plan("any next.js work?").intent).toBe('check_skill("nextjs")')
   })
 
   it("does not claim a skill was shipped when it was not", () => {
-    expect(plan("docker?").answer).toBe("Yes. Docker is in his stack.")
+    expect(plan("docker?").answer).toBe("Yes. He uses Docker.")
   })
 
   it("filters work by kind, matching whole words only", () => {

@@ -8,7 +8,7 @@ export function MoreBuilds() {
     <details id="projects" className="group/more border-t border-rule-2">
       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
         <span className="type-display text-title">
-          {PROJECTS.length} more builds
+          {PROJECTS.length} more projects
         </span>
         <span className="flex items-center gap-2 type-label text-muted-foreground">
           <span className="group-open/more:hidden">Show</span>

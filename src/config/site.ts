@@ -30,7 +30,7 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#experience",
   },
   { title: "GitHub", href: "/#github" },
-  { title: "Stack", href: "/#stack" },
+  { title: "Skills", href: "/#stack" },
   {
     title: "About",
     href: "/#about",

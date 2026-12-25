@@ -46,8 +46,8 @@ export function CaseOpener({ work }: { work: Work }) {
         {work.vignette.kind === "race" && (
           <div className={styles.feature}>
             <p>
-              {work.summary}. What happens when {work.vignette.requests} guests
-              try to book the last room?
+              {work.summary}. When {work.vignette.requests} guests try to book
+              the last room at once, only one booking goes through.
             </p>
             <CaseVignette data={work.vignette} className={styles.test} />
             <span className={styles.read} aria-hidden>

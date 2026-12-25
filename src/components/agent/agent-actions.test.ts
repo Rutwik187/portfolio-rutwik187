@@ -85,7 +85,7 @@ describe("toAgentPlan", () => {
     )
 
     expect(plan.steps).toEqual([
-      { kind: "scroll", target: "#stack", label: "Scroll to Stack" },
+      { kind: "scroll", target: "#stack", label: "Scroll to Skills and tools" },
       {
         kind: "point",
         target: AGENT_TARGET.tech("python"),

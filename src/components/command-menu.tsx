@@ -110,11 +110,11 @@ const SECTION_LINKS: CommandLinkItem[] = [
     keywords: ["work", "jobs"],
   },
   {
-    title: "Stack",
+    title: "Skills and tools",
     href: "/#stack",
     kind: "page",
     icon: <LayersIcon />,
-    keywords: ["skills", "tech"],
+    keywords: ["skills", "tech", "stack", "terminal"],
   },
   {
     title: "Education",

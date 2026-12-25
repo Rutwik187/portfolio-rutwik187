@@ -320,7 +320,7 @@ function WorkDetails({
                 </div>
               )}
               <div>
-                <dt className="type-label text-muted-foreground">Stack</dt>
+                <dt className="type-label text-muted-foreground">Tools used</dt>
                 <dd className="mt-2">
                   <ul className="flex flex-wrap gap-1.5">
                     {work.stack.map((item) => (

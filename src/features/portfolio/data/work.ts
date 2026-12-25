@@ -534,7 +534,7 @@ const PRATHAMESH: Work = {
   kind: "Web",
   year: "2026",
   role: "Full stack developer",
-  summary: "One booking engine for four resorts and their front desks",
+  summary: "One booking system for four resorts",
   description:
     "Guests book on four resort websites. The front desk takes phone, walk-in and WhatsApp bookings in the admin. Both sell from the same rooms, so a night can never be sold twice.",
   highlights: [

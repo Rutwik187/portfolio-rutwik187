@@ -23,10 +23,8 @@
   height: 3.6875rem;
   border-radius: 1.125rem;
   background: var(--card);
-  border-color: color-mix(in srgb, var(--ink) 35%, var(--paper));
-  box-shadow:
-    0 3px 0 var(--rule),
-    0 6px 20px #00000008;
+  border-color: var(--rule-2);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 5%);
 }
 .desk .send {
   width: 2.75rem;
@@ -100,11 +98,13 @@
     0 3px 0 color-mix(in srgb, var(--brand) 63%, black);
 }
 
-@media (width < 40rem) {
+@media (width < 54rem) {
   .desk {
     --portrait: 2.8rem;
     gap: 0.5rem;
   }
+}
+@media (width < 40rem) {
   .dock {
     width: fit-content;
     height: 2.75rem;

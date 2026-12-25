@@ -21,7 +21,7 @@ export function Nav({
       data-active-id={activeId}
       className={cn("flex items-center gap-5 xl:gap-8", className)}
     >
-      {items.map(({ title, href }, index) => {
+      {items.map(({ title, href }) => {
         const isActive = exactMatch
           ? activeId === href
           : activeId === href ||
@@ -35,12 +35,6 @@ export function Nav({
             href={href}
             aria-current={isActive ? "page" : undefined}
           >
-            <span
-              aria-hidden
-              className="mr-1 hidden align-super font-mono text-[0.625rem] text-muted-ink group-aria-[current=page]:text-brand-strong min-[86rem]:inline"
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
             {title}
           </NavItem>
         )

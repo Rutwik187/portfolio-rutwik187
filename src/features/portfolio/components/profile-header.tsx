@@ -9,8 +9,8 @@ export function ProfileHeader() {
   const job = USER.jobs[0]
 
   return (
-    <section id="top" aria-labelledby="hero-title" className={styles.cover}>
-      <div className={`page-container ${styles.hero}`}>
+    <section id="top" aria-labelledby="hero-title" className="page-container">
+      <div className={styles.hero}>
         <div className={styles.identity}>
           <a href="#contact" className={styles.availability}>
             <span aria-hidden />

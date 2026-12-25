@@ -19,6 +19,7 @@
   display: none;
 }
 .marker,
+.caret,
 .note {
   display: none;
 }
@@ -47,7 +48,12 @@
   inset: 0 6% 2%;
   border-radius: 50% 50% 15% 15% / 47% 47% 10% 10%;
   background: var(--sky);
+  opacity: 0.45;
   mask-image: linear-gradient(black 55%, transparent 99%);
+}
+.job[open] .model::before,
+.summary:is(:hover, :focus-visible) .model::before {
+  opacity: 1;
 }
 .model img {
   position: absolute;
@@ -308,7 +314,19 @@
       gap: 0.42rem;
     }
     .company {
-      font-size: clamp(1.35rem, 2.25cqi, 1.9rem);
+      font-size: clamp(1.25rem, 2.15cqi, 1.8rem);
+    }
+    .caret {
+      display: inline;
+      width: 0.68em;
+      height: 0.68em;
+      margin-left: 0.25em;
+      vertical-align: 0.02em;
+      color: var(--muted-ink);
+    }
+    .job[open] .caret {
+      rotate: 180deg;
+      color: var(--brand-strong);
     }
     .dates {
       font-size: clamp(0.74rem, 1.05cqi, 0.875rem);
@@ -336,6 +354,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .model img,
+  .caret,
   .toggle svg {
     transition:
       transform 320ms var(--ease-out),
@@ -343,6 +362,9 @@
   }
   .company {
     transition: color 180ms;
+  }
+  .model::before {
+    transition: opacity 180ms;
   }
   .job[open] .role {
     animation: appear 320ms var(--ease-out) both;

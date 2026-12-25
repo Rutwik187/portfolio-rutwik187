@@ -1,6 +1,5 @@
 import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
-import { DeskIllustration } from "./desktop-assistant"
 import { HeroTerminal } from "./hero-terminal"
 import { SectionHead } from "./section-head"
 
@@ -14,7 +13,7 @@ export function TechStack() {
       <SectionHead
         id="stack-title"
         href="#stack"
-        title="Tech stack"
+        title="Skills and tools"
         className="mb-7"
       />
       <div className="grid items-center gap-6 lg:grid-cols-[1.22fr_1fr] lg:gap-14">
@@ -50,16 +49,7 @@ export function TechStack() {
             )
           )}
         </dl>
-        <div className="min-w-0">
-          <DeskIllustration />
-          <HeroTerminal className="h-64 bg-card shadow-sm sm:h-68" />
-          <p className="mt-4 text-sm text-muted-foreground">
-            Try <code className="font-mono text-foreground">help</code> for
-            commands or{" "}
-            <code className="font-mono text-foreground">cd github</code> for my
-            activity.
-          </p>
-        </div>
+        <HeroTerminal className="h-64 min-w-0 bg-card shadow-sm sm:h-72" />
       </div>
     </section>
   )

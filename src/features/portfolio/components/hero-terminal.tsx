@@ -565,7 +565,7 @@ export function HeroTerminal({ className }: { className?: string }) {
         kind: "output",
         content: (
           <Muted>
-            Type <Accent>help</Accent> and press Enter. Go on, it does not bite.
+            Type <Accent>help</Accent> or choose a command above.
           </Muted>
         ),
       })
@@ -661,14 +661,13 @@ export function HeroTerminal({ className }: { className?: string }) {
     >
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule px-5 py-2.5">
         <span className="flex items-center gap-3">
-          {/* Window dots, like the browser the hero field draws. */}
           <span className="flex gap-1.5" aria-hidden>
             <span className="size-2.5 rounded-full border-[1.5px] border-brand-2 bg-brand" />
             <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
             <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
           </span>
           <span className="font-sans text-sm font-medium text-foreground">
-            Type a command
+            Terminal
           </span>
         </span>
         <span className="flex gap-1.5" role="group" aria-label="Run a command">

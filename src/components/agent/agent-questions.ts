@@ -7,6 +7,6 @@ export const STARTER_QUESTIONS = {
 } as const
 
 export const ASK_PLACEHOLDERS = {
-  desk: "Ask my AI anything…",
+  desk: "Ask AI about my work…",
   dock: "Ask my AI…",
 } as const

@@ -12,7 +12,7 @@ export const AGENT_SECTIONS = {
   work: "Selected work",
   about: "About",
   experience: "Experience",
-  stack: "Stack",
+  stack: "Skills and tools",
   github: "GitHub activity",
   education: "Education",
   contact: "Let's work together",

@@ -178,32 +178,22 @@
   --cover: url("../../../../assets/landscapes/valley.webp") 17% center / cover;
 }
 .grid [data-project="chronicles"] {
-  --cover:
-    linear-gradient(20deg, #a1571940, transparent),
-    url("../../../../assets/landscapes/cosmos.webp") center 16% / cover;
+  --cover: #e0c5a1;
 }
 .grid [data-project="knowledge-hub"] {
-  --cover:
-    linear-gradient(20deg, #40287b66, transparent),
-    url("../../../../assets/landscapes/starlight.webp") center 28% / cover;
+  --cover: #747095;
 }
 .grid [data-project="govats"] {
-  --cover:
-    linear-gradient(15deg, #9b482256, transparent),
-    url("../../../../assets/landscapes/first-light.webp") 96% top / auto 145%;
+  --cover: #eeaf77;
 }
 .grid [data-project="disha"] {
-  --cover:
-    linear-gradient(#336da749, #385299a6),
-    url("../../../../assets/landscapes/valley.webp") 85% bottom / auto 160%;
+  --cover: #9fafd0;
 }
 .grid [data-project="priyam"] {
-  --cover:
-    linear-gradient(135deg, #283979d1, #2356b727),
-    url("../../../../assets/landscapes/after-hours.webp") right top / auto 175%;
+  --cover: #5376a8;
 }
 .grid [data-project="high-octane"] {
-  --cover: url("../../../../assets/landscapes/orbit.webp") center 29% / cover;
+  --cover: #325e65;
 }
 
 .grid[data-editorial] .card:has(.feature) .screen {

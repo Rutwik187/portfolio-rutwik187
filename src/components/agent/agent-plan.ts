@@ -103,6 +103,13 @@ const WORDS = {
     "storefront",
     "dashboard",
   ],
+  skills: [
+    "skills",
+    "tech stack",
+    "tools",
+    "technologies",
+    "programming languages",
+  ],
   work: ["work", "projects", "project", "portfolio", "shipped", "built"],
   experience: [
     "experience",
@@ -156,6 +163,14 @@ export function planFor(question: string, catalog: AgentCatalog): AgentPlan {
 
   if (has(WORDS.hire)) return startBrief()
   if (has(WORDS.code)) return showCode()
+  if (has(WORDS.skills)) {
+    return {
+      intent: "show_section(stack)",
+      steps: [scrollTo("stack", "Skills and tools")],
+      answer:
+        "Here are the tools Rutwik uses. Ask about a specific one to see where he’s used it.",
+    }
+  }
 
   const kinds = KINDS.filter((kind) => has(WORDS[kind]))
   if (kinds.length > 0) return showWorkOfKinds(kinds, catalog)
@@ -224,7 +239,7 @@ function checkSkill(
   )
 
   const steps: AgentStep[] = [
-    scrollTo("stack", "Stack"),
+    scrollTo("stack", "Skills and tools"),
     {
       kind: "point",
       target: AGENT_TARGET.tech(tech.key),
@@ -244,8 +259,8 @@ function checkSkill(
     steps,
     answer:
       shippedIn.length > 0
-        ? `Yes. ${tech.title} is in his stack, and he shipped it in ${list(shippedIn.map((work) => work.title))}.`
-        : `Yes. ${tech.title} is in his stack.`,
+        ? `Yes. He used ${tech.title} in ${list(shippedIn.map((work) => work.title))}.`
+        : `Yes. He uses ${tech.title}.`,
   }
 }
 

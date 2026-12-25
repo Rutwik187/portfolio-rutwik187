@@ -13,12 +13,15 @@
 .intro h2 {
   position: relative;
   width: max-content;
+  font: 620 6.35cqi/1 var(--font-sans);
+  letter-spacing: -0.05em;
+}
+.intro h2 em {
   font:
-    400 8.1cqi var(--font-story),
+    italic 400 1.32em/0.96 var(--font-story),
     Georgia,
     serif;
-  line-height: 0.93;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 .intro h2 span {
   color: var(--brand);
@@ -26,8 +29,8 @@
 .flight {
   position: absolute;
   bottom: 0;
-  left: 91%;
-  width: 34%;
+  left: 84%;
+  width: 30%;
   pointer-events: none;
 }
 .plane {
@@ -159,7 +162,7 @@
     gap: 1.7rem;
   }
   .intro h2 {
-    font-size: min(18cqi, 6.5rem);
+    font-size: min(15.5cqi, 5.5rem);
   }
   .intro p {
     font-size: clamp(1rem, 3.6cqi, 1.2rem);

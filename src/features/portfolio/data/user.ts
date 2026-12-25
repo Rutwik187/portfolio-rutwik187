@@ -28,10 +28,10 @@ export const USER: User = {
   ],
   buildingSince: 2019,
   clientCount: "50+",
-  about: `- I’m Rutwik, a full-stack AI engineer based in Pune. I started building software in 2019. My work ranges from storefronts for local businesses to AI assistants that run offline.
-- I like problems where the details matter. How do you serve thousands of meals with a patchy connection? What happens when 20 people try to book the last room?
-- My applied AI research has been published by Springer. I also took first place at Waving the Web, a national hackathon with over 500 teams, and made the Smart India Hackathon finals.
-- Away from the keyboard, I’m usually playing a game, walking my dog or learning a song on guitar.
+  about: `- I live in Pune and started building software in 2019. Since then, I’ve built everything from online shops to AI assistants that work offline.
+- For Govats, I built a way for volunteers to check thousands of meal passes a day, even on a weak connection.
+- Springer published my AI research. I won Waving the Web, a national hackathon with over 500 teams, and reached the Smart India Hackathon finals.
+- Outside work, I walk my dog, play games and learn songs on guitar.
 `,
   avatar: "https://avatars.githubusercontent.com/u/86617402?v=4",
   ogImage: "/og/simple",

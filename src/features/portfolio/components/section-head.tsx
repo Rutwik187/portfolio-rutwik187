@@ -48,12 +48,11 @@ export function SectionHead({
   title: string
   className?: string
 }) {
-  const split = title.lastIndexOf(" ")
   return (
     <h2
       id={id}
       className={cn(
-        "font-story text-[clamp(2.25rem,4.2vw,4rem)] leading-none font-normal tracking-[-0.025em] text-balance",
+        "font-sans text-[clamp(1.85rem,3.3vw,3rem)] leading-tight font-semibold tracking-tighter text-balance",
         className
       )}
     >
@@ -62,10 +61,7 @@ export function SectionHead({
         className="inline-flex items-center gap-2.5 align-top sm:gap-4"
       >
         <ChapterMark href={href} />
-        <span>
-          {title.slice(0, split + 1)}
-          <em className="ml-[0.045em]">{title.slice(split + 1)}</em>
-        </span>
+        {title}
       </a>
     </h2>
   )

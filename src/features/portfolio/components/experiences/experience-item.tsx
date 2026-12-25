@@ -48,7 +48,10 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
             <span className={styles.dates}>
               {formatMonth(start)} – {end ? formatMonth(end) : "Present"}
             </span>
-            <span className={styles.company}>{companyName}</span>
+            <span className={styles.company}>
+              {companyName}
+              <ChevronDownIcon aria-hidden className={styles.caret} />
+            </span>
             <span className={styles.title}>{positions[0].title}</span>
           </span>
           <span className={styles.toggle} aria-hidden>
