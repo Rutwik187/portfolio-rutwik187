@@ -2,7 +2,8 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
-import panorama from "@/assets/landscapes/valley.webp"
+import valley from "@/assets/landscapes/valley.webp"
+import pune from "@/assets/pune-skyline.webp"
 import { format, parseISO } from "date-fns"
 
 import {
@@ -170,13 +171,22 @@ export function ContributionSkyline({
   return (
     <div ref={scrollRef} className={styles.viewport} aria-hidden>
       <div className={styles.landscape}>
-        <Image
-          src={panorama}
-          alt=""
-          fill
-          unoptimized
-          className={styles.backdrop}
-        />
+        <div className={styles.backdrop}>
+          <Image
+            src={pune}
+            alt=""
+            fill
+            unoptimized
+            className="object-cover object-[center_84%] mix-blend-multiply dark:hidden"
+          />
+          <Image
+            src={valley}
+            alt=""
+            fill
+            unoptimized
+            className="hidden object-cover object-[center_70%] dark:block"
+          />
+        </div>
         <canvas ref={canvasRef} className={styles.city} />
         <SkylinePrint />
         <span ref={tooltipRef} hidden className={styles.tooltip}>

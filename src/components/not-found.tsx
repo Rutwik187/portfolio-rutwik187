@@ -3,10 +3,12 @@ import { ArrowRightIcon, Gamepad2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { RutwikMark } from "@/components/rutwik-mark"
+import { Sky } from "@/components/sky/sky"
 
 export function NotFound() {
   return (
-    <div className="grid min-h-svh place-items-center dot-grid px-4 py-6">
+    <div className="relative isolate grid min-h-svh place-items-center px-4 py-6">
+      <Sky />
       <section className="flex max-w-md flex-col items-center gap-6 text-center">
         <RutwikMark className="size-12" blink />
 

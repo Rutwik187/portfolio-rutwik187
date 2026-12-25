@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="393" viewBox="0 0 560 393" stroke-linecap="round">
+  <g id="dust" stroke="#92b0d2" stroke-width="1.15">
+    <path d="M11 2h.1M35 110h.1M17 140h.1M269 19h.1M131 52h.1M72 115h.1M115 31h.1M17 163h.1M255 20h.1M134 106h.1M184 183h.1M248 97h.1M59 3h.1M199 45h.1M108 132h.1M214 140h.1M85 36h.1M129 27h.1M257 177h.1M48 59h.1M149 9h.1M196 131h.1M4 92h.1M207 89h.1M175 87h.1M224 118h.1M94 14h.1M126 153h.1M94 168h.1M3 38h.1M150 65h.1M249 63h.1M45 132h.1M212 2h.1M146 177h.1M175 22h.1M246 169h.1M155 144h.1M107 67h.1M172 119h.1M18 137h.1M59 104h.1"/>
+    <path stroke="#eac8a3" stroke-width="1.7" d="M7 78h.1M152 114h.1M125 39h.1M165 47h.1M99 76h.1M47 184h.1M29 18h.1M76 139h.1M244 73h.1M226 111h.1M264 182h.1"/>
+  </g>
+  <use href="#dust" transform="translate(547 181) rotate(180)" opacity=".58"/>
+  <use href="#dust" transform="translate(266 200) scale(-1 1)" opacity=".78"/>
+  <use href="#dust" transform="translate(286 385) scale(1 -1)" opacity=".4"/>
+</svg>

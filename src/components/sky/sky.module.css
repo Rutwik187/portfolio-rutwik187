@@ -1,0 +1,300 @@
+.sky {
+  --cool: #abcded;
+  --warm: #ffdaa5;
+  --light: var(--muted-ink);
+  --glow: #fff4e1;
+  --veil: color-mix(in srgb, var(--paper) 64%, transparent);
+  --depth: 23%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(
+      ellipse 49% 30rem at 0 35%,
+      color-mix(in srgb, var(--warm) var(--depth), transparent),
+      transparent
+    ),
+    radial-gradient(
+        ellipse 55% 32rem at 100% 64%,
+        color-mix(in srgb, var(--cool) var(--depth), transparent),
+        transparent
+      )
+      var(--paper);
+  background-size: 100% 90rem;
+}
+:global(.dark) .sky {
+  --cool: #36528b;
+  --warm: #664f8f;
+  --light: #dfecff;
+  --glow: #80aaff;
+  --depth: 25%;
+  --veil: color-mix(in srgb, var(--paper) 55%, transparent);
+}
+
+.sky::before,
+.horizon,
+.horizon::before,
+.margins {
+  position: absolute;
+  inset: 0;
+}
+.sky::before {
+  content: "";
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      var(--veil) 24%,
+      var(--veil) 76%,
+      transparent
+    ),
+    url("./dust.svg") center top / 43rem auto;
+  opacity: 0.42;
+}
+:global(.dark) .sky::before {
+  background:
+    linear-gradient(
+      to right,
+      transparent,
+      var(--veil) 15%,
+      var(--veil) 67%,
+      transparent
+    ),
+    url("./stars.svg") 50% 0 / 82rem auto,
+    url("./dust.svg") right 5rem / 32rem auto;
+  opacity: 0.82;
+}
+:global(.dark) .sky::after {
+  height: 4rem;
+}
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(transparent, var(--paper));
+}
+
+.horizon {
+  height: clamp(28rem, 42vw, 44rem);
+  background:
+    radial-gradient(ellipse 34% 43% at 68% 44%, #ffe6c6a1, transparent),
+    radial-gradient(ellipse 75% 92% at 90% 0%, #acdaff82, transparent),
+    radial-gradient(ellipse 40% 55% at 0% 0%, #ffdfb75e, transparent);
+}
+.horizon::before {
+  content: "";
+  background: url("./cirrus.svg") center 22% / max(100%, 67rem) auto no-repeat;
+}
+:global(.dark) .horizon {
+  background:
+    radial-gradient(ellipse 37% 56% at 71% 42%, #882d141f, transparent),
+    radial-gradient(ellipse 73% 80% at 83% 0%, #2338618c, transparent),
+    radial-gradient(ellipse 40% 70% at 0 10%, #30214a5e, transparent);
+}
+:global(.dark) .horizon::before {
+  background:
+    url("./stars.svg") 15% 42% / 68rem auto,
+    url("../../assets/landscapes/valley.webp") center top / max(100%, 64rem)
+      auto no-repeat;
+  mask-image: radial-gradient(ellipse 64% 54% at 77% 0%, black, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
+
+.margins {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 3rem calc(var(--gutter) * 0.42) 8rem;
+  gap: 13rem;
+}
+.glint {
+  position: relative;
+  flex: none;
+  width: 0.78rem;
+  aspect-ratio: 1;
+  color: var(--light);
+  opacity: 0.68;
+  background: radial-gradient(closest-side, currentColor 10%, transparent 34%);
+}
+.glint::before,
+.glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.glint::before {
+  background: currentColor;
+  clip-path: polygon(
+    50% 0%,
+    58% 38%,
+    100% 50%,
+    58% 61%,
+    50% 100%,
+    41% 61%,
+    0 50%,
+    41% 38%
+  );
+}
+.glint::after {
+  inset: -125%;
+  background: radial-gradient(closest-side, var(--glow), transparent 75%);
+  opacity: 0.26;
+}
+.glint:nth-child(2n) {
+  align-self: flex-end;
+  width: 0.56rem;
+  animation-delay: -2.6s;
+}
+.glint:nth-child(3n) {
+  width: 0.94rem;
+  color: color-mix(in srgb, var(--brand) 55%, var(--paper));
+  animation-delay: -4.1s;
+}
+.glint:nth-child(5n) {
+  margin-inline: calc(var(--gutter) * 0.22);
+  animation-delay: -1.5s;
+}
+:global(.dark) .glint:nth-child(3n) {
+  color: color-mix(in srgb, var(--brand) 45%, white);
+  --glow: var(--brand);
+}
+.horizon .glint {
+  position: absolute;
+  left: 41%;
+  top: 22%;
+}
+.horizon .glint:nth-child(2) {
+  left: 87%;
+  top: 13%;
+}
+.horizon .glint:nth-child(3) {
+  left: 34%;
+  top: 79%;
+  width: 0.66rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glint {
+    animation-name: twinkle;
+    animation-duration: 5.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .glint:nth-child(2n) {
+    animation-duration: 7.2s;
+  }
+  .glint:nth-child(3n) {
+    animation-duration: 4.7s;
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.26;
+  }
+  45% {
+    opacity: 0.95;
+  }
+  65% {
+    opacity: 0.52;
+  }
+  78% {
+    opacity: 0.66;
+  }
+}
+
+@media (48rem <= width < 68rem) {
+  .margins {
+    padding-top: 1.25rem;
+  }
+  .horizon .glint:nth-child(3) {
+    left: 37%;
+    top: 86%;
+  }
+}
+@media (width < 48rem) {
+  .sky {
+    --depth: 19%;
+  }
+  :global(.dark) .sky {
+    --veil: color-mix(in srgb, var(--paper) 38%, transparent);
+  }
+  .horizon {
+    height: 35rem;
+  }
+  .horizon::before {
+    background-size: 52rem auto;
+    background-position: 60% 55%;
+  }
+  :global(.dark) .horizon::before {
+    background-size:
+      58rem auto,
+      auto 100%;
+    mask-image: radial-gradient(ellipse 77% 58% at 100% 3%, black, transparent);
+  }
+  .horizon .glint {
+    left: 10%;
+    top: 36%;
+  }
+  .horizon .glint:nth-child(2) {
+    left: 87%;
+    top: 7%;
+  }
+  .horizon .glint:nth-child(3) {
+    left: 91%;
+    top: 44%;
+  }
+  .margins {
+    padding: 9rem 0.375rem 6rem;
+  }
+  .margins .glint {
+    width: 0.52rem;
+    margin: 0;
+  }
+}
+@media print, (forced-colors: active) {
+  .sky {
+    display: none;
+  }
+}
+
+/* Keep this above the terminal on desktop and beside the heading on phones. */
+.flight {
+  --scene: url("./flight.svg");
+  --haze: #a3cefa80;
+  background:
+    var(--scene) 95% 16% / min(39%, 34rem) auto no-repeat,
+    radial-gradient(ellipse 42% 50% at 84% 17%, var(--haze), transparent);
+}
+:global(.dark) .flight {
+  --scene: url("./meteor.svg");
+  --haze: #29457970;
+}
+@media (width < 64rem) {
+  .flight {
+    --span: min(14rem, 100vw - 16.5rem);
+    --top: 7rem;
+    background-size:
+      var(--span) auto,
+      auto;
+    background-position:
+      right 3% top calc(var(--top) - var(--span) * 0.13),
+      center;
+  }
+}
+@media (width < 48rem) {
+  .flight {
+    --top: 5rem;
+  }
+}
+@media (width < 22rem), print, (forced-colors: active) {
+  .flight {
+    background: none;
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 138">
+  <defs>
+    <linearGradient id="tail" x1="0" x2="1" y1="1" y2="0">
+      <stop stop-color="#fff8e5"/>
+      <stop offset=".28" stop-color="#d9e4ff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#b1ccff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#fffcdf"/>
+      <stop offset=".18" stop-color="#ffe4ab" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#a4cdff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="streak">
+      <path fill="url(#tail)" d="M0-1Q96-45 231-65 88-38 0 1Z"/>
+      <circle r="13" fill="url(#haze)"/>
+      <circle r="2.1" fill="#fff9e9"/>
+    </g>
+  </defs>
+  <use href="#streak" x="185" y="88"/>
+  <use href="#streak" opacity=".6" transform="translate(294 94) scale(.5)"/>
+</svg>

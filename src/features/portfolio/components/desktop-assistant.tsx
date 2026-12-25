@@ -47,7 +47,6 @@ export function DesktopAssistant() {
         role="group"
         aria-label="At my desk in Pune"
       >
-        <div className={styles.illustration} />
         <svg
           aria-hidden
           className={styles.orbit}

@@ -6,6 +6,7 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { getAgentCatalog } from "@/components/agent/agent-catalog"
 import { AgentChat } from "@/components/agent/agent-chat"
+import sky from "@/components/sky/sky.module.css"
 import { XRayController } from "@/components/x-ray/x-ray-controller"
 import { XRaySection } from "@/components/x-ray/x-ray-section"
 import { Contact } from "@/features/portfolio/components/contact"
@@ -30,7 +31,7 @@ export default function HomePage() {
       <XRayController />
       <AgentChat catalog={getAgentCatalog()} />
 
-      <div className="relative isolate">
+      <div className="relative">
         <XRaySection id="hero">
           <ProfileHeader />
         </XRaySection>
@@ -45,14 +46,14 @@ export default function HomePage() {
 
         <XRaySection
           id="github"
-          className="rounded-none border-y border-rule bg-paper-2 py-12 md:py-18"
+          className="rounded-none border-y border-rule bg-paper-2/40 py-12 md:py-18"
         >
           <div className="page-container">
             <GitHubContributions />
           </div>
         </XRaySection>
 
-        <XRaySection id="stack" className="py-16 md:py-24">
+        <XRaySection id="stack" className={`${sky.flight} py-16 md:py-24`}>
           <TechStack />
         </XRaySection>
 

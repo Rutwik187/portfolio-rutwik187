@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1020" viewBox="0 0 1320 1020" fill="none" stroke-linecap="round">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#ecf6ff"/>
+      <stop offset=".09" stop-color="#b8d3ff" stop-opacity=".85"/>
+      <stop offset=".38" stop-color="#75a3ff" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#75a3ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="glimmer">
+      <circle r="11" fill="url(#halo)"/>
+      <path d="M0-4 .6-.7 3.8 0 .6.7 0 4.4-.6.7-4 0-.6-.7Z" fill="#fffaf3"/>
+    </g>
+    <g id="points">
+      <path stroke="#c1d3ff" opacity=".64" stroke-width="1.4" d="M42 84h.1M12 273h.1M43 243h.1M69 203h.1M56 235h.1M84 101h.1M86 377h.1M235 167h.1M395 220h.1M464 83h.1M424 268h.1M182 312h.1M612 72h.1M582 105h.1M541 92h.1M77 494h.1M409 440h.1M368 371h.1M358 352h.1M489 447h.1M258 7h.1M292 473h.1M343 421h.1M651 303h.1M210 190h.1M535 285h.1M573 263h.1M183 28h.1M108 42h.1M498 175h.1M311 99h.1M263 394h.1M135 411h.1M97 328h.1M390 25h.1M439 38h.1M201 235h.1M610 460h.1M549 358h.1M61 24h.1M78 183h.1M146 152h.1M310 299h.1M27 469h.1M222 343h.1M354 207h.1M379 242h.1M613 215h.1M653 400h.1M568 475h.1M211 444h.1"/>
+      <path stroke="#fff5d6" opacity=".86" stroke-width="1.65" d="M55 134h.1M375 149h.1M639 112h.1M294 365h.1M119 347h.1M101 355h.1M99 259h.1M463 494h.1M222 40h.1M544 329h.1M530 25h.1M567 198h.1M381 395h.1M245 215h.1M150 105h.1M430 308h.1M138 481h.1M638 371h.1M451 138h.1M312 198h.1M14 329h.1M501 406h.1M525 418h.1M513 387h.1"/>
+      <path stroke="#d1e7ff" stroke-width="2.2" d="M609 17h.1M522 241h.1M361 388h.1M31 416h.1M107 211h.1M251 311h.1M200 94h.1M448 163h.1M173 455h.1M594 396h.1M280 77h.1"/>
+    </g>
+  </defs>
+  <use href="#points"/>
+  <use href="#points" transform="translate(1320 0) scale(-1 1)" opacity=".65"/>
+  <use href="#points" transform="translate(660 1020) rotate(180)" opacity=".74"/>
+  <use href="#points" transform="translate(660 510)" opacity=".93"/>
+  <use href="#glimmer" x="51" y="223"/>
+  <use href="#glimmer" x="532" y="60"/>
+  <use href="#glimmer" x="385" y="367"/>
+  <use href="#glimmer" x="857" y="117"/>
+  <use href="#glimmer" x="1113" y="413"/>
+  <use href="#glimmer" x="1215" y="268"/>
+  <use href="#glimmer" x="743" y="578"/>
+  <use href="#glimmer" x="1277" y="690"/>
+  <use href="#glimmer" x="947" y="837"/>
+  <use href="#glimmer" x="216" y="569"/>
+  <use href="#glimmer" x="478" y="773"/>
+  <use href="#glimmer" x="63" y="923"/>
+</svg>

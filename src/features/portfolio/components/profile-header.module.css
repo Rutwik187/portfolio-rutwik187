@@ -169,13 +169,20 @@
   grid-row: 1 / 3;
   grid-column: 2;
   min-width: 0;
+  position: relative;
+}
+.studio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  mask: url("./desk-shade.svg") center / contain no-repeat;
 }
 .scene {
   position: relative;
+  z-index: 1;
   aspect-ratio: 1681 / 936;
-  isolation: isolate;
   container-type: inline-size;
-  background: var(--paper);
 }
 .orbit {
   position: absolute;
@@ -184,14 +191,16 @@
   color: var(--brand);
   pointer-events: none;
 }
-.illustration {
+.studio::after {
+  content: "";
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background: url("../../../assets/pune-day.webp") center / contain no-repeat;
   mix-blend-mode: multiply;
   filter: contrast(1.04);
 }
-:global(.dark) .illustration {
+:global(.dark) .studio::after {
   background-image: url("../../../assets/pune-night.webp");
   mix-blend-mode: screen;
   filter: contrast(1.16);

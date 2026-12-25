@@ -1,8 +1,28 @@
 .album {
+  position: relative;
+  isolation: isolate;
   width: min(73%, 18.5rem);
   margin: 1rem auto 0;
   grid-row: 1 / span 2;
   grid-column: 1;
+}
+/* Echo the light from the prints on the page behind them. */
+.album::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -18% -64% 6%;
+  background: url("../../../assets/landscapes/first-light.webp") right top /
+    auto 109% no-repeat;
+  mask-image: radial-gradient(ellipse 46% 48%, black 30%, transparent 100%);
+  opacity: 0.8;
+}
+:global(.dark) .album::before {
+  background: url("../../../assets/landscapes/starlight.webp") center 9% / 90%
+    auto no-repeat;
+  mask-image: radial-gradient(ellipse 44% 49%, black 43%, transparent 100%);
+  opacity: 0.72;
 }
 .stack {
   position: relative;
@@ -86,5 +106,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .print {
     transition: transform 380ms var(--ease-out);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .album::before {
+    display: none;
   }
 }

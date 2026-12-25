@@ -9,17 +9,19 @@
   position: relative;
   isolation: isolate;
   min-width: 46rem;
-  background: var(--paper-2);
   aspect-ratio: 3.52;
   margin-bottom: 1.7rem;
 }
 .backdrop {
-  object-fit: cover;
-  object-position: center 70%;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   border-radius: 1rem;
+  background: linear-gradient(155deg, #bbd6ec, #fff3e2 60%, #ffdfc6);
   mask-image: linear-gradient(to bottom, black 18%, transparent 93%);
 }
 :global(.dark) .backdrop {
+  background: var(--night-paper-2);
   mask-image: linear-gradient(to bottom, black 38%, transparent 95%);
   filter: brightness(0.85);
 }

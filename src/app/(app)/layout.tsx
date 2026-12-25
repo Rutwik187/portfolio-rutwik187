@@ -2,6 +2,7 @@ import dynamic from "next/dynamic"
 
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
+import { Sky } from "@/components/sky/sky"
 
 const ScrollToTop = dynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop)
@@ -20,7 +21,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     <div className="group/layout relative isolate">
       <SiteHeader />
-      <main className="max-w-screen overflow-x-clip">{children}</main>
+      <main className="relative isolate max-w-screen overflow-x-clip pb-[clamp(3rem,6vw,7rem)]">
+        <Sky />
+        {children}
+      </main>
       <SiteFooter />
       <ScrollToTop />
       <HireDialog />
