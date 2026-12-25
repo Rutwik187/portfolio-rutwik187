@@ -148,6 +148,15 @@
   font-weight: 500;
   background: var(--paper-2);
 }
+@media (width >= 48rem) {
+  /* Swap the two-line bio for suggestions without moving the input. */
+  .hero:has(.ask input:placeholder-shown):has(.topics:not([hidden])) .intro {
+    visibility: hidden;
+  }
+  .topics {
+    bottom: calc(100% + 1.5rem);
+  }
+}
 @container (width < 56rem) {
   .topics button {
     font-size: 0.75rem;

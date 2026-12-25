@@ -9,7 +9,7 @@ export function GitHubContributions() {
   const contributions = getGitHubContributions().catch(() => [])
 
   return (
-    <div id="github" className="scroll-mt-(--header-height)">
+    <div id="github">
       <Suspense fallback={<GitHubContributionFallback />}>
         <GitHubContributionGraph contributions={contributions} />
       </Suspense>
