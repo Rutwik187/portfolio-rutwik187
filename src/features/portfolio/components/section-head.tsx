@@ -52,13 +52,13 @@ export function SectionHead({
     <h2
       id={id}
       className={cn(
-        "font-sans text-[clamp(1.85rem,3.3vw,3rem)] leading-tight font-semibold tracking-tighter text-balance",
+        "type-story text-[clamp(1.95rem,3.5vw,3.2rem)] leading-[1.1] tracking-[-0.018em] text-balance",
         className
       )}
     >
       <a
         href={href}
-        className="inline-flex items-center gap-2.5 align-top sm:gap-4"
+        className="inline-flex items-center gap-[0.3em] align-top [&>span]:text-[0.86em]"
       >
         <ChapterMark href={href} />
         {title}

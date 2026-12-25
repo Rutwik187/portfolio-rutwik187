@@ -5,7 +5,7 @@ import type { Project } from "../../types/projects"
 
 export function MoreBuilds() {
   return (
-    <details id="projects" className="group/more border-t border-rule-2">
+    <details id="projects" className="group/more border-t fade-rule">
       <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
         <span className="type-display text-title">
           {PROJECTS.length} more projects

@@ -50,7 +50,7 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "group relative py-2 text-sm font-medium tracking-[-0.015em] text-ink-2 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100 motion-safe:after:transition-transform",
+        "group relative py-2 text-[0.9375rem] font-medium tracking-[-0.015em] text-ink-2 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100 motion-safe:after:transition-transform",
         className
       )}
       {...props}

@@ -17,14 +17,14 @@ export function TechStack() {
         className="mb-7"
       />
       <div className="grid items-center gap-6 lg:grid-cols-[1.22fr_1fr] lg:gap-14">
-        <dl className="divide-y divide-rule border-y border-rule">
+        <dl className="divide-y divide-rule border-y fade-rule">
           {Object.entries(groupByCategory(TECH_STACK)).map(
             ([category, items]) => (
               <div
                 key={category}
                 className="flex items-baseline gap-x-2 py-2 sm:gap-x-3 sm:py-3"
               >
-                <dt className="min-w-20 font-display text-sm font-semibold tracking-tight sm:min-w-24 sm:text-base">
+                <dt className="min-w-20 type-display text-sm sm:min-w-24 sm:text-base">
                   {category}
                 </dt>
                 <dd>

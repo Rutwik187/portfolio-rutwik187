@@ -287,7 +287,7 @@ function YearStats() {
     },
   ]
   return (
-    <dl className="mt-2 grid grid-cols-2 gap-y-6 border-t border-rule-2 pt-6 sm:grid-cols-4">
+    <dl className="mt-2 grid grid-cols-2 gap-y-6 border-t pt-6 fade-rule sm:grid-cols-4">
       {records.map(({ icon: Icon, label, value, unit }) => (
         <div
           key={label}

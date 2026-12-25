@@ -7,11 +7,11 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="grid gap-x-4 gap-y-2 border-y border-rule py-6 md:grid-cols-[30%_1fr] lg:py-7"
+      className="grid gap-x-4 gap-y-2 border-y py-6 fade-rule md:grid-cols-[30%_1fr] lg:py-7"
     >
       <h3
         id="education-title"
-        className="font-display text-2xl font-[660] tracking-[-0.04em] lg:text-[1.75rem]"
+        className="text-2xl font-[590] tracking-[-0.032em] lg:text-[1.75rem]"
       >
         Education
       </h3>

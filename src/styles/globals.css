@@ -173,10 +173,7 @@
   /* Wide desktops: the grid moves to 16 columns. */
   --breakpoint-3xl: 120rem;
 
-  /*
-   * Type roles at 360 / 768 / 1440 / 1920: marquee (the name) 50/66/93/112,
-   * display (h2) 32/41/56/66, display-s (h3) 24/28/36/40.
-   */
+  /* Sizes for utility headings, dialogue titles and figures. */
   --text-marquee: clamp(3rem, 2.2rem + 4vw, 7.5rem);
   --text-marquee--line-height: 0.9;
   --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
@@ -311,8 +308,17 @@
 
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: 740;
+  font-weight: 600;
   letter-spacing: var(--tracking-display);
+}
+
+@utility type-story {
+  font-family: var(--font-story), Georgia, serif;
+  font-weight: var(--story-weight);
+}
+
+@utility fade-rule {
+  border-image: var(--rule-fade) 1;
 }
 
 @utility type-marquee {
@@ -656,6 +662,13 @@
   --muted-ink: #5a5e69;
   --rule: #e1e1e3;
   --rule-2: #cbccd2;
+  --rule-fade: linear-gradient(
+    90deg,
+    transparent,
+    var(--rule-2) 9% 91%,
+    transparent
+  );
+  --story-weight: 490;
   --saffron: #ff5912;
   --saffron-ink: #b03c06;
   --ballpoint: oklch(0.45 0.17 262);
@@ -800,7 +813,6 @@
   /* The highlighter behind a marked phrase in long text. */
   --highlight: oklch(0.86 0.17 95);
 
-  /* The three faces. next/font loads them; these name the roles. */
   --font-outlier: "Geist Mono", ui-monospace, monospace;
 
   /* The page grid: one container, capped and centred. */
@@ -870,6 +882,8 @@
   --muted-ink: var(--night-muted-ink);
   --rule: var(--night-rule);
   --rule-2: var(--night-rule-2);
+  /* Light letters look heavier against the night sky. */
+  --story-weight: 455;
   --saffron: var(--night-saffron);
   --saffron-ink: var(--night-saffron-ink);
   --ballpoint: var(--night-ballpoint);

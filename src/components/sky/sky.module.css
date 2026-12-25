@@ -245,6 +245,10 @@ main > .sky .margins {
     left: 12%;
     top: 29%;
   }
+  .horizon .glint:nth-child(2) {
+    left: 92%;
+    top: 14%;
+  }
   .horizon .glint:nth-child(3) {
     left: 91%;
     top: 44%;

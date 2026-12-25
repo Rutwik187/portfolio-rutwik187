@@ -1,4 +1,4 @@
-import { Instrument_Serif, Kalam, Manrope } from "next/font/google"
+import { Fraunces, Kalam } from "next/font/google"
 import localFont from "next/font/local"
 import { GeistSans } from "geist/font/sans"
 
@@ -26,19 +26,13 @@ const fontMono = localFont({
   ],
 })
 
-const fontStory = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+// Optical sizing keeps the serifs sturdy on small screens and finer at
+// display sizes. The same upright face runs from the name to the sign-off.
+const fontStory = Fraunces({
+  axes: ["opsz"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-story",
-})
-
-const fontDisplay = Manrope({
-  subsets: ["latin"],
-  display: "swap",
-  adjustFontFallback: true,
-  variable: "--font-manrope",
 })
 
 // Reviewer's ink: a hand used only for short marks a person would make on a
@@ -54,8 +48,7 @@ const fontHand = Kalam({
 export const fontVariables = cn(
   fontSans.variable,
   fontMono.variable,
-  fontDisplay.variable,
   fontHand.variable,
   fontStory.variable,
-  "[--font-display:var(--font-manrope)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
+  "[--font-display:var(--font-geist-sans)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
 )

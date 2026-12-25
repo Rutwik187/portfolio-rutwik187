@@ -37,7 +37,7 @@ export function CaseOpener({ work }: { work: Work }) {
     >
       <div className={styles.heading}>
         <div className={styles.meta}>
-          {work.kind} <span aria-hidden>/</span> {work.year}
+          {work.kind} <span aria-hidden>·</span> {work.year}
         </div>
         <h3>
           <CaseOpenButton id={work.id} title={work.title} />

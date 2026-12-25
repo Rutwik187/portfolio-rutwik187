@@ -1,6 +1,13 @@
 "use client"
 
-import { useRef, useState, type PointerEvent, type ReactNode } from "react"
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from "react"
 import { ChevronRightIcon } from "lucide-react"
 import { motion, useMotionTemplate, useTransform } from "motion/react"
 
@@ -31,6 +38,32 @@ export function ProjectCard({
   const tilt = useMotionTemplate`perspective(950px) rotateX(${pitch}deg) rotateY(${yaw}deg)`
   const lightX = useTransform(x, [-1, 1], ["-50%", "50%"])
   const lightY = useTransform(y, [-1, 1], ["-50%", "50%"])
+
+  const currentPage = useEffectEvent(() => page)
+  useEffect(() => {
+    const el = rail.current
+    if (!touch || !el) return
+
+    // WebKit can snap to a different image when the card changes width.
+    // Keep the selected slide through rotation and grid/list switches.
+    let width = 0
+    const resize = new ResizeObserver(() => {
+      if (width === el.clientWidth) return
+      width = el.clientWidth
+      el.scrollTo({ left: currentPage() * width, behavior: "instant" })
+    })
+    function onScroll() {
+      if (!width || el?.clientWidth !== width) return
+      const index = Math.round(el.scrollLeft / width)
+      setPage(Math.max(0, Math.min(previews.length - 1, index)))
+    }
+    resize.observe(el)
+    el.addEventListener("scroll", onScroll)
+    return () => {
+      resize.disconnect()
+      el.removeEventListener("scroll", onScroll)
+    }
+  }, [touch, previews.length])
 
   function followPointer(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "touch") return
@@ -70,22 +103,7 @@ export function ProjectCard({
         />
         {touch ? (
           <>
-            <div
-              ref={rail}
-              className={styles.rail}
-              onScroll={({ currentTarget: el }) => {
-                if (el.clientWidth)
-                  setPage(
-                    Math.max(
-                      0,
-                      Math.min(
-                        previews.length - 1,
-                        Math.round(el.scrollLeft / el.clientWidth)
-                      )
-                    )
-                  )
-              }}
-            >
+            <div ref={rail} className={styles.rail}>
               {previews.map(({ index, caption, content }) => (
                 <div key={index} className={styles.slide}>
                   <div className={styles.art} aria-hidden>

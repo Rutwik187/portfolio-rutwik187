@@ -34,8 +34,7 @@ export function Contact() {
           <h2 id="contact-title">
             Let’s work
             <br />
-            <em>together</em>
-            <span>.</span>
+            together<span>.</span>
             <svg
               className={styles.flight}
               viewBox="0 0 160 112"

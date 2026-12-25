@@ -84,10 +84,10 @@
 }
 
 .heading h3 {
-  font-family: var(--font-sans);
-  font-weight: 610;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-weight: 590;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
 }
 
 .heading h3 button {
@@ -108,7 +108,7 @@
   outline-offset: 4px;
 }
 .heading p {
-  line-height: 1.4;
+  line-height: 1.5;
   letter-spacing: -0.012em;
   text-wrap: pretty;
 }
@@ -595,26 +595,27 @@
 .pager span {
   display: flex;
   align-items: center;
-  gap: 5px;
-  height: 1.6rem;
-  padding: 0 0.2rem 0 0.5rem;
-  color: white;
-  background: rgb(10 13 26 / 56%);
+  gap: 3px;
+  height: 1.3rem;
+  padding: 0 0.125rem 0 0.375rem;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
   border-radius: 1rem;
 }
 .pager i {
-  width: 6px;
+  width: 3px;
   height: 3px;
   border-radius: 1rem;
-  background: #fff9;
+  background: currentColor;
+  opacity: 0.55;
 }
 .pager i[data-active="true"] {
-  width: 14px;
-  background: white;
+  width: 9px;
+  opacity: 1;
 }
 .pager svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .rail {
@@ -660,13 +661,13 @@
 }
 
 .meta {
-  font: 450 0.75rem/1.4 var(--font-mono);
-  text-transform: uppercase;
+  font: 450 0.8125rem/1.4 var(--font-mono);
   color: var(--muted-ink);
   margin-bottom: 0.6rem;
 }
 .meta span {
-  margin-inline: 0.35em;
+  margin-inline: 0.125em;
+  font-weight: 700;
   color: var(--brand-strong);
 }
 .feature,
@@ -716,6 +717,7 @@
     border-radius: 0;
     padding-bottom: clamp(2.5rem, 4vw, 4rem);
     border-bottom: 1px solid var(--rule);
+    border-image: var(--rule-fade) 1;
   }
   .grid[data-editorial] .card:has(.feature) .stage {
     grid-column: 1;
@@ -731,13 +733,14 @@
     grid-row: 1;
   }
   .grid[data-editorial] .card:has(.feature) h3 {
-    font-size: clamp(1.65rem, 3.3cqi, 3.4rem);
+    font-size: clamp(1.5rem, 3.1cqi, 3rem);
   }
   .grid[data-editorial] .feature p {
     font-size: clamp(1rem, 1.45cqi, 1.25rem);
     line-height: 1.55;
-    margin-top: 1rem;
+    margin-top: 0.85rem;
     max-width: 38ch;
+    color: var(--ink-2);
   }
   .grid[data-editorial] .card:has(.feature) .meta {
     margin-bottom: 1rem;
@@ -789,7 +792,7 @@
     font-size: 0.875rem;
   }
   .grid[data-editorial] .card:not(:has(.feature)) .meta {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     margin-bottom: 0.3rem;
   }
   .grid[data-editorial] .card:not(:has(.feature)) .art {

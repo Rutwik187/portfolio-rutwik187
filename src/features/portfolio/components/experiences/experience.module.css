@@ -64,9 +64,9 @@
 .company,
 .role h3 {
   font-size: clamp(1.35rem, 2.1vw, 1.925rem);
-  letter-spacing: -0.045em;
-  font-weight: 650;
-  line-height: 1.12;
+  letter-spacing: -0.032em;
+  font-weight: 590;
+  line-height: 1.15;
   text-wrap: balance;
 }
 .title {
