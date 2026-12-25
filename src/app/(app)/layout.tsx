@@ -21,7 +21,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     <div className="group/layout relative isolate">
       <SiteHeader />
-      <main className="relative isolate max-w-screen overflow-x-clip pb-[clamp(3rem,6vw,7rem)]">
+      <main className="relative isolate -mt-(--header-height) max-w-screen overflow-x-clip pt-(--header-height) pb-[clamp(3rem,6vw,7rem)]">
         <Sky />
         {children}
       </main>

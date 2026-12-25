@@ -41,7 +41,7 @@ const mobileItems = MOBILE_NAV.map((item) => {
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-background/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 forced-colors:bg-[Canvas] noscript:bg-paper">
       <div className="page-container flex h-(--header-height) items-center justify-between max-[22rem]:px-3 min-[72rem]:grid min-[72rem]:grid-cols-[1fr_auto_minmax(17rem,0.8fr)]">
         <div className="flex min-w-0 items-center gap-1.5 max-[72rem]:flex-1 min-[23rem]:gap-3 sm:pr-3 md:gap-5 md:pr-5">
           <Link
@@ -55,7 +55,7 @@ export function SiteHeader() {
             id="agent-header-slot"
             className="peer min-w-0 flex-1 empty:hidden"
           />
-          <PuneClock className="hidden border-l border-rule-2 pl-5 font-mono text-xs text-muted-foreground peer-not-empty:hidden sm:block" />
+          <PuneClock className="hidden border-l border-ink/20 pl-5 font-mono text-xs text-ink-2 peer-not-empty:hidden sm:block" />
         </div>
         <NavDesktop items={MAIN_NAV} />
         <div className="flex shrink-0 items-center justify-end gap-1 max-[23rem]:gap-0 md:gap-2 [&_svg]:size-4.5">

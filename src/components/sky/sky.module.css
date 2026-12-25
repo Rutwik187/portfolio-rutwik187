@@ -113,6 +113,9 @@
   padding: 3rem calc(var(--gutter) * 0.42) 8rem;
   gap: 13rem;
 }
+main > .sky .margins {
+  top: var(--header-height);
+}
 .glint {
   position: relative;
   flex: none;
@@ -171,7 +174,7 @@
 }
 .horizon .glint:nth-child(2) {
   left: 87%;
-  top: 13%;
+  top: calc(var(--header-height) + 7%);
 }
 .horizon .glint:nth-child(3) {
   left: 34%;
@@ -241,10 +244,6 @@
   .horizon .glint {
     left: 10%;
     top: 36%;
-  }
-  .horizon .glint:nth-child(2) {
-    left: 87%;
-    top: 7%;
   }
   .horizon .glint:nth-child(3) {
     left: 91%;

@@ -1,21 +1,24 @@
 "use client"
 
-import { motion, useScroll, useSpring } from "motion/react"
+import { motion, useScroll, useTransform } from "motion/react"
 
-/** A thin saffron bar under the header that fills as the page is read. */
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 40,
-    restDelta: 0.001,
-  })
+  const { scrollY, scrollYProgress } = useScroll()
+  // Keep the sky clear until the first content approaches the sticky links.
+  const opacity = useTransform(scrollY, [0, 48], [0, 1])
 
   return (
-    <motion.div
-      className="absolute inset-x-0 -bottom-px h-px origin-left bg-brand"
-      style={{ scaleX }}
-      aria-hidden
-    />
+    <>
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 -bottom-3 -z-10 bg-paper mask-[linear-gradient(black_calc(100%-1.5rem),transparent)] backdrop-blur-lg supports-backdrop-filter:bg-paper/78"
+        style={{ opacity }}
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left bg-brand"
+        style={{ scaleX: scrollYProgress }}
+      />
+    </>
   )
 }
