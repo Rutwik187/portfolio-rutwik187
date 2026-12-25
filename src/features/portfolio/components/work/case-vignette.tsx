@@ -75,10 +75,7 @@ export function CaseVignette({
           observer.disconnect()
           return
         }
-        if (entry.intersectionRatio < 0.75) {
-          setStep(0)
-          return
-        }
+        if (entry.intersectionRatio < 0.75) return
         observer.disconnect()
         play()
       },

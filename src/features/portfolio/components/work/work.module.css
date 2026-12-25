@@ -24,7 +24,7 @@
 }
 .filters button,
 .view button {
-  padding-inline: 0.875rem;
+  padding-inline: 0.75rem;
   height: 2.125rem;
   border-radius: 2rem;
   color: var(--muted-ink);
@@ -51,6 +51,11 @@
 .view svg {
   width: 1.2rem;
   height: 1.2rem;
+}
+.filters button span {
+  margin-left: 0.42em;
+  font: 450 0.8em/1 var(--font-mono);
+  vertical-align: 0.1em;
 }
 .filters button:hover,
 .view button:hover,
@@ -85,20 +90,20 @@
   letter-spacing: -0.04em;
 }
 
-.heading button {
+.heading h3 button {
   text-align: left;
   letter-spacing: inherit;
   outline: none;
 }
 
-.heading button::after {
+.heading h3 button::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   border-radius: inherit;
 }
-.card:has(:focus-visible) {
+.card:has(h3 :focus-visible) {
   outline: 3px solid var(--ring);
   outline-offset: 4px;
 }
@@ -468,21 +473,13 @@
   }
 }
 @media (min-width: 64rem) {
-  .grid:has(> :nth-child(3):last-child) {
+  .grid:has(> :nth-child(3):last-child),
+  .grid[data-editorial] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid:has(> :nth-child(3):last-child) .stage,
-  .grid:has(> :nth-child(7)) .card:nth-child(n + 5) .stage {
-    aspect-ratio: 1.36;
-  }
-  .grid:has(> :nth-child(7)) {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  .grid:has(> :nth-child(7)) .card {
-    grid-column: span 3;
-  }
-  .grid:has(> :nth-child(7)) .card:nth-child(n + 5) {
-    grid-column: span 2;
+  .grid[data-editorial] .stage {
+    aspect-ratio: 1.48;
   }
 }
 @media (max-width: 63.99rem) {
@@ -501,7 +498,7 @@
   }
 
   .filters button {
-    padding-inline: 0.8rem;
+    padding-inline: 0.55rem;
   }
   .grid {
     grid-template-columns: minmax(0, 1fr);
@@ -516,9 +513,9 @@
     font-size: clamp(1.25rem, 5.7cqi, 1.5rem);
   }
 }
-@media (width < 24rem) {
-  .filters button {
-    padding-inline: 0.6rem;
+@media (width < 22rem) {
+  .filters button span {
+    display: none;
   }
 }
 
@@ -552,9 +549,8 @@
 .pager {
   position: absolute;
   z-index: 4;
-  bottom: 0.25rem;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 0;
+  right: 0;
   height: 2.75rem;
   padding-inline: 0.5rem;
 }
@@ -563,26 +559,23 @@
   align-items: center;
   gap: 5px;
   height: 1.6rem;
-  padding: 0 6px 0 10px;
-  background: #161411db;
+  padding: 0 0.2rem 0 0.5rem;
   color: white;
-  border: 1px solid #fff4;
-  border-radius: 2rem;
-  box-shadow: 0 2px 8px #0003;
+  filter: drop-shadow(0 1px 2px #0008);
 }
 .pager i {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 3px;
   border-radius: 1rem;
-  background: #fffa;
+  background: #fff9;
 }
 .pager i[data-active="true"] {
   width: 14px;
   background: white;
 }
 .pager svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .rail {
@@ -624,5 +617,156 @@
   }
   .view button {
     width: 2.125rem;
+  }
+}
+
+.meta {
+  font: 450 0.75rem/1.4 var(--font-mono);
+  text-transform: uppercase;
+  color: var(--muted-ink);
+  margin-bottom: 0.6rem;
+}
+.meta span {
+  margin-inline: 0.35em;
+  color: var(--brand-strong);
+}
+.feature,
+.list .meta {
+  display: none;
+}
+.grid[data-editorial] .card:has(.feature) .summary,
+.grid[data-editorial] .card:has(.feature) .arrow {
+  display: none;
+}
+.grid[data-editorial] .feature {
+  display: block;
+}
+.grid[data-editorial] .card:has(.feature) .heading {
+  grid-column: 1 / -1;
+}
+.test {
+  position: relative;
+  z-index: 3;
+  margin-block: 1.25rem 0.65rem;
+  max-width: 25rem;
+}
+.read {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 0.35em;
+}
+.read svg {
+  width: 1rem;
+}
+.card:hover .read {
+  color: var(--brand-strong);
+}
+@media (width >= 48rem) {
+  .grid[data-editorial] .card:has(.feature) {
+    grid-column: 1 / -1;
+    grid-template-columns: 58% 1fr;
+    grid-template-rows: auto;
+    align-items: center;
+    column-gap: 5%;
+    border-radius: 0;
+    padding-bottom: clamp(2.5rem, 4vw, 4rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .grid[data-editorial] .card:has(.feature) .stage {
+    grid-column: 1;
+    border-radius: 1rem;
+    aspect-ratio: 1.55;
+    align-self: center;
+    container-type: inline-size;
+  }
+  .grid[data-editorial] .card:has(.feature) .heading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .grid[data-editorial] .card:has(.feature) h3 {
+    font-size: clamp(1.65rem, 3.3cqi, 3.4rem);
+  }
+  .grid[data-editorial] .feature p {
+    font-size: clamp(1rem, 1.45cqi, 1.25rem);
+    line-height: 1.55;
+    margin-top: 1rem;
+    max-width: 38ch;
+  }
+  .grid[data-editorial] .card:has(.feature) .meta {
+    margin-bottom: 1rem;
+    color: var(--brand-strong);
+  }
+  .grid[data-editorial] .card:has(.feature) .phone {
+    opacity: 1;
+    transform: translate(3%, 12%) rotate(5deg);
+    width: 24%;
+    right: -2%;
+  }
+  .grid[data-editorial] .card:has(.feature):hover .phone {
+    transform: none;
+  }
+}
+@media (48rem <= width < 64rem) {
+  .grid[data-editorial] .card:has(.feature) {
+    grid-template-columns: 52% 1fr;
+    column-gap: 4%;
+  }
+}
+@media (width < 48rem) {
+  .grid {
+    row-gap: 1.25rem;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) {
+    grid-template-columns: min(38%, 12rem) minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: center;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .stage {
+    grid-column: 1;
+    aspect-ratio: 1.05;
+    border-radius: 0.75rem;
+    container-type: inline-size;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .heading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .arrow {
+    display: none;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) h3 {
+    font-size: clamp(1.025rem, 4.6cqi, 1.35rem);
+    line-height: 1.15;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) p {
+    font-size: 0.875rem;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .meta {
+    font-size: 0.6875rem;
+    margin-bottom: 0.3rem;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .art {
+    top: 16%;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .screen {
+    left: 8%;
+    width: 134%;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .phones {
+    width: 112%;
+    left: -6%;
+  }
+  .grid[data-editorial] .card:not(:has(.feature)) .magazines {
+    width: 121%;
+    left: -10.5%;
+  }
+  .pager {
+    padding-bottom: 1rem;
   }
 }

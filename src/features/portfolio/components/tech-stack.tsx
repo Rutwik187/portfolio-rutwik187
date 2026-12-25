@@ -1,5 +1,6 @@
 import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
+import { HeroTerminal } from "./hero-terminal"
 import { SectionHead } from "./section-head"
 
 export function TechStack() {
@@ -15,38 +16,49 @@ export function TechStack() {
         title="Tech stack"
         className="mb-7"
       />
-      <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2 xl:gap-x-16">
-        {Object.entries(groupByCategory(TECH_STACK)).map(
-          ([category, items]) => (
-            <div
-              key={category}
-              className="section-rule flex flex-col gap-x-4 gap-y-2 pt-4 lg:flex-row lg:items-baseline"
-            >
-              <dt className="min-w-26 font-display text-xl font-semibold tracking-tight">
-                {category}
-              </dt>
-              <dd>
-                <ul className="flex flex-wrap gap-x-5 gap-y-1">
-                  {items.map((item) => (
-                    <li key={item.key}>
-                      <a
-                        data-agent={`tech-${item.key}`}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener"
-                        className="flex min-h-9 items-center gap-2 text-[0.9375rem] text-ink-2 transition-colors hover:text-brand-strong [&_svg]:size-4"
-                      >
-                        {item.icon}
-                        {item.title}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          )
-        )}
-      </dl>
+      <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+        <dl className="divide-y divide-rule border-y border-rule">
+          {Object.entries(groupByCategory(TECH_STACK)).map(
+            ([category, items]) => (
+              <div
+                key={category}
+                className="flex items-baseline gap-x-2 py-2 sm:gap-x-3 sm:py-3"
+              >
+                <dt className="min-w-20 font-display text-sm font-semibold tracking-tight sm:min-w-24 sm:text-base">
+                  {category}
+                </dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-x-3 sm:gap-x-4 sm:gap-y-1">
+                    {items.map((item) => (
+                      <li key={item.key}>
+                        <a
+                          data-agent={`tech-${item.key}`}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener"
+                          className="flex min-h-7 items-center gap-1.5 text-[0.8125rem] text-ink-2 transition-colors hover:text-brand-strong sm:min-h-8 sm:gap-2 sm:text-sm [&_svg]:size-4"
+                        >
+                          {item.icon}
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )
+          )}
+        </dl>
+        <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
+          <HeroTerminal className="h-68 bg-card md:h-96" />
+          <p className="mt-4 text-sm text-muted-foreground">
+            Try <code className="font-mono text-foreground">help</code> for
+            commands or{" "}
+            <code className="font-mono text-foreground">cd github</code> for my
+            activity.
+          </p>
+        </div>
+      </div>
     </section>
   )
 }

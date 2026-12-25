@@ -37,6 +37,12 @@ export function WorkList({
                 onClick={() => setFilter(kind)}
               >
                 {kind}
+                <span aria-hidden>
+                  {kind === "All"
+                    ? projects.length
+                    : projects.filter((project) => project.kind === kind)
+                        .length}
+                </span>
               </button>
             ))}
           </div>
@@ -63,7 +69,10 @@ export function WorkList({
       <span className="sr-only" aria-live="polite">
         {visible.length} projects
       </span>
-      <div className={list ? styles.list : styles.grid}>
+      <div
+        data-editorial={(filter === "All" && !list) || undefined}
+        className={list ? styles.list : styles.grid}
+      >
         {visible.map((project) => project.card)}
       </div>
     </>

@@ -53,6 +53,7 @@ const SECTIONS = [
   "experience",
   "stack",
   "projects",
+  "github",
   "education",
   "contact",
 ]
@@ -99,7 +100,9 @@ function scrollBehavior(): ScrollBehavior {
 }
 
 function scrollToSection(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior() })
+  const section = document.getElementById(id)
+  if (section instanceof HTMLDetailsElement) section.open = true
+  section?.scrollIntoView({ behavior: scrollBehavior() })
 }
 
 function puneTime() {

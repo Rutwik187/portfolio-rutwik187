@@ -29,7 +29,13 @@ export function AgentMark({
       )}
       aria-hidden
     >
-      <Image src={assistantDog} alt="" unoptimized className="h-auto w-full" />
+      <Image
+        src={assistantDog}
+        alt=""
+        loading="eager"
+        unoptimized
+        className="h-auto w-full"
+      />
       {isBusy && (
         <span className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin" />
       )}

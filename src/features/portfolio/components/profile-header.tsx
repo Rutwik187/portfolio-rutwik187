@@ -3,6 +3,7 @@ import { ArrowDownIcon, DownloadIcon } from "lucide-react"
 
 import { USER } from "../data/user"
 import { DesktopAssistant } from "./desktop-assistant"
+import { HeroAsk } from "./hero-ask"
 import styles from "./profile-header.module.css"
 
 const signature = Mr_Dafoe({
@@ -27,9 +28,7 @@ export function ProfileHeader() {
             <span className={signature.className}>{USER.lastName}</span>
           </h1>
           <p className={styles.title}>{USER.jobTitle}</p>
-        </div>
-        <DesktopAssistant />
-        <div className={styles.details}>
+
           <p className={styles.intro}>
             I’ve built apps for {USER.clientCount}&nbsp;clients.{" "}
             <span>
@@ -37,6 +36,10 @@ export function ProfileHeader() {
               <a href={`#experience-${job.experienceId}`}>{job.company}</a>.
             </span>
           </p>
+        </div>
+        <DesktopAssistant />
+        <div className={styles.details}>
+          <HeroAsk />
           <div className={styles.actions}>
             <a href="#work" className={styles.primary}>
               View work <ArrowDownIcon aria-hidden />

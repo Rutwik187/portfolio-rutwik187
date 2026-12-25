@@ -97,7 +97,7 @@ export function buildTree() {
   }
 
   function leaves(centre: Vector3) {
-    const radius = 0.012 + random() * 0.026
+    const radius = 0.009 + random() * 0.022
     const light = 0.38 + random() * 0.65
     const warmth = random() * 0.7 + (0.33 - centre.y) * 1.6
     for (let i = 0; i < 39; i++) {
@@ -153,10 +153,10 @@ export function buildTree() {
     limb(elbow, toe, 0.015, 0.006, radial(angle, -0.01, -0.016))
     limb(
       toe,
-      radial(angle + 0.3 * signed(), 0.09 + random() * 0.05, -0.003),
+      radial(angle + 0.3 * signed(), 0.09 + random() * 0.05, 0.002),
       0.006,
       0.0004,
-      radial(angle + 1, 0.007, -0.002)
+      radial(angle + 1, 0.007, 0.001)
     )
   }
 
@@ -165,6 +165,9 @@ export function buildTree() {
     const level = i / 20
     const width = 0.37 * Math.sqrt(1 - level ** 1.65) * (0.94 + 0.08 * signed())
     const aim = radial(angle, width, 0.204 + level * 0.227 + signed() * 0.023)
+    // The higher forks lean into the light over the ridge.
+    aim.x -= 0.095 * level ** 2
+    aim.y += 0.048 * Math.sin(angle * 3 + 0.8) * (1 - level)
     const origin = elbow.clone().lerp(heart, Math.min(1, 0.25 + level * 1.22))
     const joint = origin
       .clone()
@@ -177,7 +180,7 @@ export function buildTree() {
       0.007,
       radial(angle + 1.55, 0.009 * signed(), 0.007 * signed())
     )
-    fork(joint, aim, 0.0075, 0.066, 4)
+    fork(joint, aim, 0.0075, 0.055, 4)
   }
 
   // A few loose embers around the crown, and points of light on the roots.

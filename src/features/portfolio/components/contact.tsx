@@ -10,6 +10,7 @@ import styles from "./contact.module.css"
 import { EmailButton } from "./email-button"
 import { BriefInline } from "./hire/brief-inline"
 import { CurrentLocalTimeItem } from "./overview/current-local-time-item"
+import { ChapterMark } from "./section-head"
 import { SOCIAL_ICONS } from "./social-link-icons"
 
 export function Contact() {
@@ -21,6 +22,15 @@ export function Contact() {
     >
       <div className={styles.contact}>
         <div className={styles.intro}>
+          <a
+            href="#contact"
+            className="mb-5 inline-flex items-center gap-3 text-3xl"
+          >
+            <ChapterMark href="#contact" />
+            <span className="font-mono text-xs text-muted-ink uppercase">
+              Contact
+            </span>
+          </a>
           <h2 id="contact-title">
             Let’s work
             <br />

@@ -1,44 +1,57 @@
+import { MAIN_NAV } from "@/config/site"
 import { cn } from "@/lib/utils"
+
+export function ChapterMark({ href }: { href: `#${string}` }) {
+  const index = MAIN_NAV.findIndex((item) => item.href === `/${href}`)
+  return (
+    <span
+      aria-hidden
+      className="relative inline-grid h-[0.92em] w-[1.14em] shrink-0 -rotate-6 place-items-center text-brand-strong"
+    >
+      <svg
+        className="absolute inset-0 size-full overflow-visible text-brand"
+        viewBox="0 0 60 48"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      >
+        <path d="M47 7C34 0 4 8 3 25S31 49 50 36C63 27 59 11 44 6 33 2 17 4 10 10" />
+        <path strokeWidth="1" d="M3 21C-2 38 22 49 43 40M39 3Q51 5 56 14" />
+      </svg>
+      <span className="font-handwritten text-[0.49em] leading-none">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+    </span>
+  )
+}
 
 export function SectionHead({
   id,
   href,
   title,
-  line,
   className,
 }: {
   id: string
   href: `#${string}`
   title: React.ReactNode
-  line?: React.ReactNode
   className?: string
 }) {
   return (
-    <header
+    <h2
+      id={id}
       className={cn(
-        "flex flex-wrap items-baseline justify-between gap-3",
+        "text-[clamp(1.85rem,3.6vw,3.625rem)] leading-[1.09] font-[620] tracking-[-0.055em] text-balance",
         className
       )}
     >
-      <h2
-        id={id}
-        className="text-[clamp(2.25rem,3.45vw,3.5rem)] leading-[1.09] font-[650] tracking-[-0.06em] max-md:text-[1.95rem]"
+      <a
+        href={href}
+        className="inline-flex items-center gap-3 align-top sm:gap-5"
       >
-        <a href={href} className="flex items-center gap-3.5">
-          <svg
-            viewBox="0 0 40 40"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="4.75"
-            className="size-[0.77em] section-spark text-brand"
-            aria-hidden
-          >
-            <path d="M20 0v40M0 20h40M10 2.68l20 34.64M2.68 10l34.64 20M30 2.68L10 37.32M2.68 30l34.64-20" />
-          </svg>
-          {title}
-        </a>
-      </h2>
-      {line && <p className="max-w-[46ch] text-muted-foreground">{line}</p>}
-    </header>
+        <ChapterMark href={href} />
+        <span>{title}</span>
+      </a>
+    </h2>
   )
 }

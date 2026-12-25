@@ -29,13 +29,27 @@
   mix-blend-mode: screen;
   filter: invert(1) hue-rotate(180deg) contrast(1.08);
 }
-.city {
+.city,
+.print {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
   height: 80%;
   display: block;
+}
+.print {
+  pointer-events: none;
+  stroke: color-mix(in srgb, var(--ink) 65%, var(--paper));
+  stroke-linejoin: round;
+}
+.city[data-painted] + .print {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .print {
+    transition: opacity 320ms ease-out;
+  }
 }
 .axis {
   position: absolute;

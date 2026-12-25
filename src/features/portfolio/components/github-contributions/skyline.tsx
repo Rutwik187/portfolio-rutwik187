@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useEffectEvent, useRef } from "react"
+import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
 import panorama from "@/assets/pune-skyline.webp"
 import { format, parseISO } from "date-fns"
@@ -10,6 +10,13 @@ import {
   type Activity,
 } from "@/components/kit/contribution-graph"
 
+import {
+  DEPTH,
+  ELEVATION,
+  FOOTPRINT,
+  layoutSkyline,
+  skylineBounds,
+} from "./skyline-layout"
 import type { SkylineScene } from "./skyline-scene"
 import styles from "./skyline.module.css"
 
@@ -171,6 +178,7 @@ export function ContributionSkyline({
           className={styles.backdrop}
         />
         <canvas ref={canvasRef} className={styles.city} />
+        <SkylinePrint />
         <span ref={tooltipRef} hidden className={styles.tooltip}>
           {format(parseISO(day.date), "d MMM yyyy")} · {day.count} contribution
           {day.count === 1 ? "" : "s"}
@@ -191,5 +199,60 @@ export function ContributionSkyline({
         </div>
       </div>
     </div>
+  )
+}
+
+// Project each row of the city into ink paths while the 3D module loads.
+// Grouping by depth and colour keeps a year of buildings to at most 35 paths.
+function SkylinePrint() {
+  const { weeks } = useContributionGraph()
+  const bounds = skylineBounds(weeks.length, 3.52 / 0.8)
+  const paths = useMemo(() => {
+    const rows = Array.from({ length: 7 }, () => Array<string>(5).fill(""))
+    const width = Math.round(FOOTPRINT * 100)
+    const side = Math.round(width * DEPTH)
+    const roof = Math.round(width * Math.sin(ELEVATION))
+    const days = layoutSkyline(weeks)
+    for (const { activity, weekIndex, dayIndex, height } of days) {
+      const x = Math.round(
+        (weekIndex -
+          weeks.length / 2 +
+          DEPTH * (dayIndex - 3) +
+          bounds.width / 2) *
+          100
+      )
+      const floor = Math.round(
+        (bounds.bottom + (dayIndex - 2.5) * Math.sin(ELEVATION)) * 100
+      )
+      const h = Math.round(height * Math.cos(ELEVATION) * 100)
+      rows[dayIndex][activity.level] +=
+        `M${x} ${floor}h${width}v-${h}l-${side} -${roof}h-${width}v${h}zM${x} ${floor}v-${h}m0 0h${width}m-${width} 0l-${side} -${roof}`
+    }
+    return rows
+  }, [weeks, bounds.bottom, bounds.width])
+  const span = Math.round(bounds.width * 100)
+  const height = Math.round(bounds.height * 100)
+  return (
+    <svg
+      className={styles.print}
+      viewBox={`0 -${height} ${span} ${height}`}
+      preserveAspectRatio="none"
+      strokeWidth="4"
+    >
+      {paths.map((row, i) => (
+        <g key={i}>
+          {row.map(
+            (d, level) =>
+              d && (
+                <path
+                  key={level}
+                  d={d}
+                  fill={`color-mix(in srgb, var(--brand) ${[0, 18, 43, 75, 100][level]}%, var(--paper-3))`}
+                />
+              )
+          )}
+        </g>
+      ))}
+    </svg>
   )
 }

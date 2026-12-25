@@ -17,11 +17,15 @@ import {
 import { isDarkMode, readCssColor } from "@/lib/css-color"
 import type { Activity } from "@/components/kit/contribution-graph"
 
-const ELEVATION = 0.5
-const FOOTPRINT = 0.86
-const MAX_HEIGHT = 8.4
-const GROW_SECONDS = 1.35
-const DEPTH = 0.34
+import {
+  DEPTH,
+  ELEVATION,
+  FOOTPRINT,
+  layoutSkyline,
+  skylineBounds,
+} from "./skyline-layout"
+
+const GROW_SECONDS = 0.95
 
 export type SkylineScene = {
   resize(width: number, height: number): void
@@ -103,13 +107,8 @@ export function createSkylineScene(
   renderer.setClearColor(0, 0)
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
 
-  const days = options.weeks.flatMap((week, weekIndex) =>
-    week.flatMap((activity, dayIndex) =>
-      activity ? [{ activity, weekIndex, dayIndex }] : []
-    )
-  )
+  const days = layoutSkyline(options.weeks)
   const weekCount = options.weeks.length
-  const maxCount = Math.max(1, ...days.map((day) => day.activity.count))
   const scene = new Scene()
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0.1, 400)
   camera.position.set(0, Math.sin(ELEVATION) * 100, Math.cos(ELEVATION) * 100)
@@ -131,11 +130,6 @@ export function createSkylineScene(
   bars.matrixAutoUpdate = false
   scene.add(bars)
 
-  const heights = days.map(({ activity }) =>
-    activity.count === 0
-      ? 0.08
-      : 0.25 + Math.pow(activity.count / maxCount, 0.6) * MAX_HEIGHT
-  )
   const positions = days.map(
     ({ weekIndex, dayIndex }) =>
       new Vector3(weekIndex - (weekCount - 1) / 2, 0, dayIndex - 3)
@@ -157,11 +151,11 @@ export function createSkylineScene(
   const raycaster = new Raycaster()
 
   function placeBars() {
-    days.forEach(({ weekIndex }, index) => {
+    days.forEach(({ weekIndex, height }, index) => {
       const start = (weekIndex / weekCount) * 0.52
       const t = Math.min(1, Math.max(0, (growth - start) / 0.48))
-      const eased = 1 - Math.pow(1 - t, 3)
-      scale.set(FOOTPRINT, Math.max(heights[index] * eased, 0.02), FOOTPRINT)
+      const eased = 1 - 0.45 * Math.pow(1 - t, 3)
+      scale.set(FOOTPRINT, height * eased, FOOTPRINT)
       matrix.compose(positions[index], rotation, scale)
       bars.setMatrixAt(index, matrix)
     })
@@ -191,6 +185,9 @@ export function createSkylineScene(
     bars.matrix.makeShear(0, 0, 0, 0, depth, 0)
     bars.matrixWorldNeedsUpdate = true
     renderer.render(scene, camera)
+    if (!canvas.hasAttribute("data-painted") && size.width > 1) {
+      canvas.setAttribute("data-painted", "")
+    }
     const settled = Math.abs(targetDepth - depth) < 0.0005
     frame = isGrowing || !settled ? requestAnimationFrame(tick) : 0
   }
@@ -239,11 +236,11 @@ export function createSkylineScene(
       size.width = Math.max(width, 1)
       size.height = Math.max(height, 1)
       renderer.setSize(size.width, size.height, false)
-      const span = Math.max(weekCount + 3.8, (12 * size.width) / size.height)
-      camera.left = -span / 2
-      camera.right = span / 2
-      camera.bottom = -3.5 * Math.sin(ELEVATION) - 0.15
-      camera.top = camera.bottom + (span * size.height) / size.width
+      const bounds = skylineBounds(weekCount, size.width / size.height)
+      camera.left = -bounds.width / 2
+      camera.right = bounds.width / 2
+      camera.bottom = bounds.bottom
+      camera.top = bounds.bottom + bounds.height
       camera.updateProjectionMatrix()
       wake()
     },
@@ -282,6 +279,7 @@ export function createSkylineScene(
     },
     refreshColors,
     dispose() {
+      canvas.removeAttribute("data-painted")
       cancelAnimationFrame(frame)
       geometry.dispose()
       material.dispose()

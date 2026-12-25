@@ -1,6 +1,8 @@
 "use client"
 
 import { use, useId, useMemo, useState } from "react"
+import Image from "next/image"
+import panorama from "@/assets/pune-skyline.webp"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
 import {
@@ -29,9 +31,11 @@ import {
 } from "@/components/kit/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
+import { SectionHead } from "../section-head"
 import { getHighlights } from "./highlights"
 import { ContributionOrbit } from "./orbit"
 import { ContributionSkyline } from "./skyline"
+import styles from "./skyline.module.css"
 
 const VIEWS = [
   { value: "3d", label: "Skyline", icon: Boxes },
@@ -59,10 +63,22 @@ export function GitHubContributionGraph({
   )
   if (data.length === 0)
     return (
-      <p className="flex flex-wrap items-center gap-2 border-t border-rule-2 pt-6 text-sm">
-        <GitHubIcon className="size-5" aria-hidden />
-        View my work on GitHub <ProfileLink />
-      </p>
+      <>
+        <SectionHead id={headingId} href="#github" title="GitHub activity" />
+        <p className="flex flex-wrap items-center gap-2 pt-6 text-sm">
+          <GitHubIcon className="size-5" aria-hidden />
+          View my work on GitHub <ProfileLink />
+        </p>
+        <div className="relative mt-5 aspect-4/1 min-h-40">
+          <Image
+            src={panorama}
+            alt=""
+            fill
+            unoptimized
+            className={styles.backdrop}
+          />
+        </div>
+      </>
     )
 
   const day = data[Math.min(selected, data.length - 1)]
@@ -111,16 +127,10 @@ export function GitHubContributionGraph({
   )
 
   return (
-    <figure aria-labelledby={headingId} className="border-t border-rule-2 pt-8">
+    <figure aria-labelledby={headingId} className="min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-5">
         <div>
-          <h3
-            id={headingId}
-            className="flex items-center gap-2.5 type-display text-2xl sm:text-3xl"
-          >
-            <GitHubIcon className="size-[1em]" aria-hidden />
-            GitHub activity
-          </h3>
+          <SectionHead id={headingId} href="#github" title="GitHub activity" />
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-ink">
             <ProfileLink />
             <span>

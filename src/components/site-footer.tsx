@@ -14,30 +14,27 @@ const BUILD_YEAR = new Date(
 
 export function SiteFooter() {
   return (
-    <footer className={styles.footer}>
-      <FooterTree />
-      <div className={`page-container ${styles.content}`}>
-        <div className={styles.credits}>
-          <Link href="/#top" aria-label="Back to the top">
-            <RutwikLogo />
-          </Link>
-          <span>Built in Pune on cutting chai.</span>
-          <p>
-            © {BUILD_YEAR} {USER.displayName}
-          </p>
-        </div>
-        <nav aria-label="Footer" className={styles.links}>
-          <a href={TEMPLATE_CREDIT.url} target="_blank" rel="noopener">
-            Template credit
-          </a>
-          <a href="/llms.txt" target="_blank">
-            llms.txt
-          </a>
-          <Link href="/play">
-            <Gamepad2Icon aria-hidden /> Play snake
-          </Link>
-        </nav>
+    <FooterTree>
+      <div className={styles.credits}>
+        <Link href="/#top" aria-label="Back to the top">
+          <RutwikLogo />
+        </Link>
+        <span>Built in Pune on cutting chai.</span>
+        <p>
+          © {BUILD_YEAR} {USER.displayName}
+        </p>
       </div>
-    </footer>
+      <nav aria-label="Footer" className={styles.links}>
+        <a href={TEMPLATE_CREDIT.url} target="_blank" rel="noopener">
+          Template credit
+        </a>
+        <a href="/llms.txt" target="_blank">
+          llms.txt
+        </a>
+        <Link href="/play">
+          <Gamepad2Icon aria-hidden /> Play snake
+        </Link>
+      </nav>
+    </FooterTree>
   )
 }

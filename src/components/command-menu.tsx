@@ -15,6 +15,7 @@ import {
   DownloadIcon,
   FileTextIcon,
   Gamepad2Icon,
+  GitCommitHorizontalIcon,
   GraduationCapIcon,
   HandshakeIcon,
   HouseIcon,
@@ -120,6 +121,13 @@ const SECTION_LINKS: CommandLinkItem[] = [
     href: "/#education",
     kind: "page",
     icon: <GraduationCapIcon />,
+  },
+  {
+    title: "GitHub activity",
+    href: "/#github",
+    kind: "page",
+    icon: <GitCommitHorizontalIcon />,
+    keywords: ["contributions", "skyline", "calendar", "orbit"],
   },
   {
     title: "Contact",

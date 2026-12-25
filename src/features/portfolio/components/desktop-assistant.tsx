@@ -6,7 +6,6 @@ import { HeartIcon } from "lucide-react"
 import { flushSync } from "react-dom"
 
 import { trackEvent } from "@/lib/events"
-import { AgentAskBar } from "@/components/agent/agent-ask-bar"
 import { agentChatOpenAtom } from "@/components/agent/agent-state"
 import { useSwitchTheme } from "@/components/theme-toggle"
 
@@ -49,6 +48,20 @@ export function DesktopAssistant() {
         aria-label="At my desk in Pune"
       >
         <div className={styles.illustration} />
+        <div className={styles.caption} aria-hidden>
+          <span className="dark:hidden">Try night mode</span>
+          <span className="hidden dark:inline">Try day mode</span>
+          <svg
+            viewBox="0 0 100 46"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M5 3C-1 34 51 38 49 19 46 3 16 36 90 38M81 29l12 9-13 5" />
+          </svg>
+        </div>
         <button
           className={styles.computer}
           type="button"
@@ -108,7 +121,6 @@ export function DesktopAssistant() {
           )}
         </button>
       </div>
-      <AgentAskBar />
     </div>
   )
 }

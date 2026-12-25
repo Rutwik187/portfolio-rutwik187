@@ -557,13 +557,18 @@ function useHeaderSlot() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const pastDesk =
-          !entry.isIntersecting && entry.boundingClientRect.top < 0
-        setSlot(pastDesk ? headerSlot : null)
+        const edge = entry.rootBounds?.top ?? 0
+        setSlot(
+          prompt.getBoundingClientRect().bottom < edge ? headerSlot : null
+        )
       },
       { rootMargin: "-58px 0px 0px" }
     )
     observer.observe(prompt)
+    // An anchor jump can skip the entire input on short screens. In that
+    // case it was outside the viewport both before and after the jump.
+    const hero = document.getElementById("top")
+    if (hero) observer.observe(hero)
     return () => observer.disconnect()
   }, [])
 

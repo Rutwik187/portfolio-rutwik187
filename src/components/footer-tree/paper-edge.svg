@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="60" viewBox="0 0 960 60" preserveAspectRatio="none">
+  <filter id="f" x="-10%" y="-100%" width="120%" height="300%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".05 .22" numOctaves="5" seed="19" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <path filter="url(#f)" d="M-20 -30H980V31Q860 19 727 24T514 25T352 39T192 26T-20 31Z"/>
+</svg>

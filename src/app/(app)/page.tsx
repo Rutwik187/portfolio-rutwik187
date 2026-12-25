@@ -10,6 +10,7 @@ import { XRayController } from "@/components/x-ray/x-ray-controller"
 import { XRaySection } from "@/components/x-ray/x-ray-section"
 import { Contact } from "@/features/portfolio/components/contact"
 import { Experiences } from "@/features/portfolio/components/experiences"
+import { GitHubContributions } from "@/features/portfolio/components/github-contributions"
 import { Hello } from "@/features/portfolio/components/hello"
 import { ProfileHeader } from "@/features/portfolio/components/profile-header"
 import { TechStack } from "@/features/portfolio/components/tech-stack"
@@ -38,23 +39,28 @@ export default function HomePage() {
           <Work />
         </XRaySection>
 
-        <SectionGap />
-        <XRaySection id="experience">
+        <XRaySection id="experience" className="py-16 md:py-24">
           <Experiences />
         </XRaySection>
 
-        <SectionGap />
-        <XRaySection id="stack">
+        <XRaySection
+          id="github"
+          className="rounded-none border-y border-rule bg-paper-2 py-12 md:py-18"
+        >
+          <div className="page-container">
+            <GitHubContributions />
+          </div>
+        </XRaySection>
+
+        <XRaySection id="stack" className="py-16 md:py-24">
           <TechStack />
         </XRaySection>
 
-        <SectionGap />
         <XRaySection id="about">
           <Hello />
         </XRaySection>
 
-        <SectionGap />
-        <XRaySection id="contact">
+        <XRaySection id="contact" className="pt-16 md:pt-24">
           <Contact />
         </XRaySection>
       </div>
@@ -73,9 +79,4 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },
   }
-}
-
-/** The one space between sections, so every seam reads the same. */
-function SectionGap() {
-  return <div className="h-18 md:h-24 lg:h-28 3xl:h-32" aria-hidden />
 }

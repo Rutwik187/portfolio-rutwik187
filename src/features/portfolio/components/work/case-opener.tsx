@@ -3,6 +3,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 
 import type { Work } from "../../types/work"
 import { CaseOpenButton } from "./case-open-button"
+import { CaseVignette } from "./case-vignette"
 import { ProjectCard } from "./project-card"
 import styles from "./work.module.css"
 
@@ -35,10 +36,25 @@ export function CaseOpener({ work }: { work: Work }) {
       }))}
     >
       <div className={styles.heading}>
+        <div className={styles.meta}>
+          {work.kind} <span aria-hidden>/</span> {work.year}
+        </div>
         <h3>
           <CaseOpenButton id={work.id} title={work.title} />
         </h3>
-        <p>{work.summary}</p>
+        <p className={styles.summary}>{work.summary}</p>
+        {work.vignette.kind === "race" && (
+          <div className={styles.feature}>
+            <p>
+              {work.summary}. What happens when {work.vignette.requests} guests
+              try to book the last room?
+            </p>
+            <CaseVignette data={work.vignette} className={styles.test} />
+            <span className={styles.read} aria-hidden>
+              View case study <ArrowUpRightIcon />
+            </span>
+          </div>
+        )}
       </div>
       <div aria-hidden className={styles.arrow}>
         <ArrowUpRightIcon />
@@ -88,7 +104,7 @@ function ProjectPreview({
   const phone = cover && work.shots.find((shot) => shot.device === "phone")
   const alternate =
     cover && !phone && work.shots.find((shot) => shot.src !== image)
-  const sizes = "(min-width: 1280px) 620px, (min-width: 768px) 42vw, 88vw"
+  const sizes = "(min-width: 1280px) 700px, (min-width: 768px) 52vw, 88vw"
   return (
     <div className={styles.screen}>
       <div className={styles.window}>

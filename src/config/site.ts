@@ -29,6 +29,8 @@ export const MAIN_NAV: NavItem<Route>[] = [
     title: "Experience",
     href: "/#experience",
   },
+  { title: "GitHub", href: "/#github" },
+  { title: "Stack", href: "/#stack" },
   {
     title: "About",
     href: "/#about",
@@ -45,7 +47,6 @@ export const MOBILE_NAV: NavItem<Route>[] = [
     href: "/#top",
   },
   ...MAIN_NAV,
-  { title: "Tech stack", href: "/#stack" },
   { title: "Play snake", href: "/play" },
 ]
 
