@@ -242,8 +242,8 @@ main > .sky .margins {
     mask-image: radial-gradient(ellipse 77% 58% at 100% 3%, black, transparent);
   }
   .horizon .glint {
-    left: 10%;
-    top: 36%;
+    left: 12%;
+    top: 29%;
   }
   .horizon .glint:nth-child(3) {
     left: 91%;

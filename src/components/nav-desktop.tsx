@@ -8,5 +8,10 @@ import { Nav } from "@/components/nav"
 
 export function NavDesktop({ items }: { items: NavItem<Route>[] }) {
   const active = useActiveSection(items)
-  return <Nav className="max-[72rem]:hidden" items={items} activeId={active} />
+  const primary = items.filter(({ href }) =>
+    ["/#work", "/#experience", "/#about"].includes(href)
+  )
+  return (
+    <Nav className="gap-9 max-lg:hidden" items={primary} activeId={active} />
+  )
 }

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: 40% 60%;
   align-items: center;
-  padding-block: clamp(2.5rem, 4.6vw, 5rem) clamp(3rem, 5vw, 5.5rem);
+  padding-block: clamp(3.75rem, 5.7vw, 6.25rem);
   container-type: inline-size;
 }
 
@@ -10,75 +10,33 @@
   align-self: end;
 }
 .details {
-  margin-top: 1.75rem;
+  margin-top: 2rem;
   width: min(100%, 25rem);
   align-self: start;
 }
 
-.availability {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  gap: 0.65rem;
-  vertical-align: top;
-  font-size: 0.875rem;
-  color: var(--muted-ink);
-}
-.availability span {
-  width: 0.55rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  margin-left: 0.2rem;
-  background: #27a263;
-  box-shadow: 0 0 0 0.22rem #29ae651e;
-}
-.availability:hover {
-  color: var(--ink);
-}
-
 .name {
-  margin: 0.18em 0 0 -0.045em;
-  font: 625 min(5.42cqi, 4.5rem)/1.1 var(--font-sans);
-  letter-spacing: -0.05em;
+  margin-left: -0.045em;
+  font: 585 min(5.24cqi, 4.45rem)/1.1 var(--font-sans);
+  letter-spacing: -0.053em;
   white-space: nowrap;
 }
-.name span {
-  position: relative;
+.name::after {
+  content: "";
+  display: inline-block;
+  width: 0.135em;
+  aspect-ratio: 1;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--brand);
 }
-.name svg {
-  position: absolute;
-  inset: auto 0 0.015em;
-  width: 100%;
-  color: var(--brand);
-  pointer-events: none;
-}
-
 .title {
-  margin: 0.65em 0 0 -0.025em;
-  font-size: clamp(1.16rem, 2cqi, 1.65rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-}
-.intro {
-  margin-top: 0.85rem;
+  margin: 0.7em 0 0 -0.025em;
+  font-size: clamp(1.15rem, 1.8cqi, 1.5rem);
+  font-weight: 460;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
   color: var(--ink-2);
-  font-size: clamp(1rem, 1.37cqi, 1.15rem);
-  line-height: 1.55;
-  letter-spacing: -0.012em;
-}
-.intro span {
-  display: block;
-}
-.intro a {
-  color: var(--ink);
-  font-weight: 500;
-}
-.intro a:hover,
-.resume:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--brand);
-  text-underline-offset: 0.25em;
 }
 
 .actions,
@@ -88,7 +46,7 @@
 }
 .actions {
   gap: 1.85rem;
-  margin-top: 1.1rem;
+  margin-top: 0.85rem;
 }
 .actions a {
   justify-content: center;
@@ -97,23 +55,18 @@
   font-size: 0.9375rem;
   font-weight: 520;
   letter-spacing: -0.014em;
-  transition:
-    color 180ms,
-    background-color 180ms;
 }
 .actions svg {
   width: 1.125em;
   height: 1.125em;
 }
-.primary {
-  padding-inline: 1.35rem;
-  border-radius: 2rem;
-  color: var(--paper);
-  background: var(--ink);
+.primary svg {
+  color: var(--brand-strong);
 }
-.primary:hover {
-  background: var(--brand);
-  color: var(--brand-foreground);
+.actions a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--brand);
+  text-underline-offset: 0.3em;
 }
 .resume {
   color: var(--ink-2);
@@ -146,12 +99,13 @@
   background: var(--paper-2);
 }
 @media (width >= 48rem) {
-  /* Swap the two-line bio for suggestions without moving the input. */
-  .hero:has(.ask input:placeholder-shown):has(.topics:not([hidden])) .intro {
-    visibility: hidden;
-  }
   .topics {
-    bottom: calc(100% + 1.5rem);
+    inset-block: calc(100% + 0.7rem) auto;
+  }
+  /* Keep the links in the tab order. Leaving the prompt restores them. */
+  .details:has(input:placeholder-shown):has(.topics:not([hidden])) .actions {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 @container (width < 56rem) {
@@ -365,7 +319,6 @@
 @container (width < 64rem) {
   .actions {
     gap: 1.45rem;
-    margin-top: 1.4rem;
   }
   .actions a {
     height: 2.75rem;
@@ -376,29 +329,22 @@
   .hero {
     grid-template-columns: 100%;
     justify-items: center;
-    padding-block: 1.2rem 1.6rem;
+    padding-block: 2.4rem 2rem;
     text-align: center;
   }
-  .availability {
-    font-size: 0.8125rem;
-  }
   .name {
-    margin: 0.2em 0 0;
-    font-size: min(13.35cqi, 3.375rem);
+    margin: 0;
+    font-size: min(12.5cqi, 3.25rem);
   }
   .title {
-    margin: 0.6em auto 0;
+    margin: 0.75em auto 0;
     font-size: clamp(1.125rem, 5.3cqi, 1.4rem);
   }
   .studio {
     grid-column: auto;
     grid-row: auto;
     width: min(calc(100% + var(--gutter)), 32rem);
-    margin-block: 0.75rem 0;
-  }
-  .intro {
-    font-size: clamp(0.9rem, 4cqi, 1rem);
-    margin: 0.7rem auto 0;
+    margin-block: 1rem 0.7rem;
   }
   .actions {
     justify-content: center;

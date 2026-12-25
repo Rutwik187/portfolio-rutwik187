@@ -28,7 +28,7 @@ export const USER: User = {
   ],
   buildingSince: 2019,
   clientCount: "50+",
-  about: `- I live in Pune and started building software in 2019. Since then, I’ve built everything from online shops to AI assistants that work offline.
+  about: `- I’m based in Pune. Since 2019, I’ve built apps for 50+ clients, from online shops to AI assistants that work offline. I now lead 12 engineers at [GlobalBees](/#experience-globalbees).
 - For Govats, I built a way for volunteers to check thousands of meal passes a day, even on a weak connection.
 - Springer published my AI research. I won Waving the Web, a national hackathon with over 500 teams, and reached the Smart India Hackathon finals.
 - Outside work, I walk my dog, play games and learn songs on guitar.

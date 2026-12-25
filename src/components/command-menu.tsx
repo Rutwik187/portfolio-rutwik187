@@ -174,9 +174,13 @@ const CHAI_LINES = [
 export function CommandMenu({
   enabledHotkeys = false,
   projects = [],
+  renderTrigger,
+  onOpen,
 }: {
   enabledHotkeys?: boolean
   projects?: { id: string; title: string }[]
+  renderTrigger?: (openSearch: () => void) => React.ReactNode
+  onOpen?: () => void
 }) {
   const router = useRouter()
 
@@ -194,23 +198,21 @@ export function CommandMenu({
   const setHireOpen = useSetAtom(hireDialogOpenAtom)
   const toggleXRay = useSetAtom(toggleXRayAtom)
 
+  function openSearch(key?: string) {
+    onOpen?.()
+    setOpen(true)
+    trackEvent({
+      name: "open_command_menu",
+      properties: key ? { method: "keyboard", key } : { method: "click" },
+    })
+  }
+
   useHotkeys(
     "mod+k, slash",
     (e) => {
       e.preventDefault()
-
-      setOpen((open) => {
-        if (!open) {
-          trackEvent({
-            name: "open_command_menu",
-            properties: {
-              method: "keyboard",
-              key: e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k",
-            },
-          })
-        }
-        return !open
-      })
+      if (open) setOpen(false)
+      else openSearch(e.key === "/" ? "/" : e.metaKey ? "cmd+k" : "ctrl+k")
     },
     { enabled: enabledHotkeys }
   )
@@ -321,17 +323,11 @@ export function CommandMenu({
 
   return (
     <>
-      <CommandMenuTrigger
-        onClick={() => {
-          setOpen(true)
-          trackEvent({
-            name: "open_command_menu",
-            properties: {
-              method: "click",
-            },
-          })
-        }}
-      />
+      {renderTrigger ? (
+        renderTrigger(openSearch)
+      ) : (
+        <CommandMenuTrigger onClick={() => openSearch()} />
+      )}
 
       <CommandDialog open={open} onOpenChange={setOpen}>
         <CommandInput placeholder="Type a command or search…" />
