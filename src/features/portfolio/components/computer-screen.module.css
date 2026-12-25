@@ -1,11 +1,17 @@
 /* Screen centre (457, 588) in the 1681 × 936 scene. */
 .screen {
   position: absolute;
-  left: 75.3%;
-  top: 58.2%;
-  width: 22%;
+  left: 75%;
+  top: 50%;
+  width: 25%;
+  overflow: visible;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+button:focus-visible .screen rect {
+  stroke: var(--ring);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
 }
 .phosphor {
   fill: var(--brand);

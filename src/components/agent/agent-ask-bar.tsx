@@ -2,7 +2,7 @@
 
 import { useRef } from "react"
 import { useAtom, useSetAtom } from "jotai"
-import { ArrowUpIcon, CornerDownLeftIcon } from "lucide-react"
+import { ArrowUpIcon } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
@@ -112,18 +112,7 @@ export function AgentAskBar({ dock }: { dock?: AgentDockProps }) {
         className={styles.send}
       >
         <span>
-          {dock ? (
-            <ArrowUpIcon className="size-5" strokeWidth={2.25} aria-hidden />
-          ) : (
-            <>
-              Ask
-              <CornerDownLeftIcon
-                className="size-4.5 max-[23rem]:hidden"
-                strokeWidth={2.25}
-                aria-hidden
-              />
-            </>
-          )}
+          <ArrowUpIcon className="size-5" strokeWidth={2.25} aria-hidden />
         </span>
       </button>
     </form>
