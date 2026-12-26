@@ -1,12 +1,12 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { useSetAtom } from "jotai"
+import { useAtomValue, useSetAtom } from "jotai"
 
 import { trackEvent } from "@/lib/events"
 import { AgentAskBar } from "@/components/agent/agent-ask-bar"
 import { STARTER_QUESTIONS } from "@/components/agent/agent-questions"
-import { askAgentAtom } from "@/components/agent/agent-state"
+import { agentChatOpenAtom, askAgentAtom } from "@/components/agent/agent-state"
 
 import styles from "./profile-header.module.css"
 
@@ -19,6 +19,7 @@ const TOPICS: { label: string; question: string }[] = [
 
 export function HeroAsk() {
   const ask = useSetAtom(askAgentAtom)
+  const chatOpen = useAtomValue(agentChatOpenAtom)
 
   const [open, setOpen] = useState(false)
   const input = useRef<HTMLInputElement | null>(null)
@@ -44,7 +45,7 @@ export function HeroAsk() {
     >
       <AgentAskBar />
       <ul
-        hidden={!open}
+        hidden={!open || chatOpen}
         className={styles.topics}
         aria-label="Example questions"
       >

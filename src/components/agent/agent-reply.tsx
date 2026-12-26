@@ -1,23 +1,25 @@
 "use client"
 
-import { useId, useState } from "react"
+import { memo, useId, useState } from "react"
 import {
   ArrowUpRightIcon,
   CheckIcon,
   ChevronDownIcon,
   CircleDashedIcon,
   LoaderCircleIcon,
+  SparklesIcon,
   SquareIcon,
 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { CopyButton } from "@/components/copy-button"
 
-import { AgentMark, SPRING } from "./agent-mark"
+import { SPRING } from "./agent-mark"
 import { answerWords, formatMs, type AgentReply } from "./agent-state"
 
 /** One reply from the agent: the answer, and what it did on the page. */
-export function AgentReplyView({
+export const AgentReplyView = memo(function AgentReplyView({
   reply,
   onRevisit,
 }: {
@@ -30,12 +32,18 @@ export function AgentReplyView({
 
   return (
     <div className="flex gap-2.5">
-      <AgentMark isBusy={isBusy} />
+      <SparklesIcon
+        aria-hidden
+        className={cn(
+          "mt-1 size-4.5 shrink-0 text-brand-strong",
+          isBusy && "motion-safe:animate-pulse"
+        )}
+      />
       <div className="min-w-0 flex-1 pt-0.5">
         {reply.status === "thinking" && <Shimmer>Thinking…</Shimmer>}
 
         {words.length > 0 && (
-          <p className="text-sm/relaxed text-pretty wrap-break-word text-foreground">
+          <p className="text-[0.9375rem]/6 wrap-anywhere text-foreground">
             {words.map((word, index) => (
               // Each word fades in as it arrives, so the stream feels smooth.
               <span
@@ -59,7 +67,7 @@ export function AgentReplyView({
                 <button
                   type="button"
                   onClick={() => onRevisit(source.target)}
-                  className="group inline-flex items-center gap-1 rounded-full border border-rule-2 py-0.5 pr-2 pl-2.5 text-xs text-foreground transition-colors duration-150 hover:bg-paper-3"
+                  className="group inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-xl border border-rule-2 px-3 py-1 text-left text-sm wrap-anywhere text-foreground transition-colors hover:bg-paper-3 pointer-coarse:min-h-11"
                 >
                   {source.label}
                   <ArrowUpRightIcon
@@ -76,12 +84,12 @@ export function AgentReplyView({
       </div>
     </div>
   )
-}
+})
 
 /** The agent's small badge, which pulses while it works. */
 export function Shimmer({ children }: { children: React.ReactNode }) {
   return (
-    <p className="w-fit animate-shimmer bg-[linear-gradient(90deg,var(--color-muted-foreground)_40%,var(--color-foreground)_50%,var(--color-muted-foreground)_60%)] bg-size-[200%_100%] bg-clip-text text-sm text-transparent motion-reduce:animate-none">
+    <p className="w-fit animate-shimmer bg-[linear-gradient(90deg,var(--color-muted-foreground)_40%,var(--color-foreground)_50%,var(--color-muted-foreground)_60%)] bg-size-[200%_100%] bg-clip-text text-sm text-transparent motion-reduce:animate-none forced-colors:text-[CanvasText]">
       {children}
     </p>
   )
@@ -103,42 +111,50 @@ function Trace({ reply }: { reply: AgentReply }) {
         ? "Showing you on the page"
         : doneCount < count
           ? `Stopped after ${doneCount} of ${count} steps`
-          : `Showed you ${count} ${count === 1 ? "thing" : "things"} on the page`
+          : `View ${count} ${count === 1 ? "step" : "steps"}`
 
   return (
-    <div className="mt-2">
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        onClick={() => setIsOpen((open) => !open)}
-        className="-mx-1 inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-      >
-        {isWorking ? (
-          <LoaderCircleIcon
-            className="size-3.5 text-brand-strong motion-safe:animate-spin"
-            aria-hidden
-          />
-        ) : doneCount < count ? (
-          <SquareIcon
-            className="size-3 fill-current text-muted-foreground"
-            aria-hidden
-          />
-        ) : (
-          <CheckIcon className="size-3.5 text-success" aria-hidden />
-        )}
-        {summary}
-        <span className="font-mono tabular-nums">
-          · {formatMs(reply.planMs + stepsMs)}
-        </span>
-        <ChevronDownIcon
-          className={cn(
-            "size-3.5 transition-transform duration-200",
-            isOpen && "rotate-180"
+    <div className="mt-1">
+      <div className="flex items-center justify-between gap-1">
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => setIsOpen((open) => !open)}
+          className="-mx-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg p-1 text-left text-xs text-muted-ink transition-colors hover:bg-accent hover:text-foreground pointer-coarse:min-h-11"
+        >
+          {isWorking ? (
+            <LoaderCircleIcon
+              className="size-3.5 text-brand-strong motion-safe:animate-spin"
+              aria-hidden
+            />
+          ) : doneCount < count ? (
+            <SquareIcon
+              className="size-3 fill-current text-muted-foreground"
+              aria-hidden
+            />
+          ) : (
+            <CheckIcon className="size-3.5 text-success" aria-hidden />
           )}
-          aria-hidden
-        />
-      </button>
+          {summary}
+          <ChevronDownIcon
+            className={cn(
+              "size-3.5 transition-transform duration-200",
+              isOpen && "rotate-180"
+            )}
+            aria-hidden
+          />
+        </button>
+        {!isWorking && reply.answer && (
+          <CopyButton
+            text={reply.answer}
+            variant="ghost"
+            className="size-9 shrink-0 text-muted-ink hover:text-ink pointer-coarse:size-11"
+            title="Copy answer"
+            aria-label="Copy answer"
+          />
+        )}
+      </div>
 
       <AnimatePresence initial={false}>
         {isOpen && (
@@ -195,8 +211,11 @@ function Trace({ reply }: { reply: AgentReply }) {
                   )}
                 </p>
               ))}
-              <p className="truncate pt-1 text-muted-foreground/70">
-                {reply.engine}
+              <p className="flex justify-between gap-2 pt-1 text-muted-ink">
+                <span className="truncate">{reply.engine}</span>
+                <span className="shrink-0 tabular-nums">
+                  {formatMs(reply.planMs + stepsMs)} total
+                </span>
               </p>
             </div>
           </motion.div>

@@ -2,7 +2,6 @@
 
 import { useRef } from "react"
 import { useAtom, useSetAtom } from "jotai"
-import { ArrowUpIcon } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
 import { cn } from "@/lib/utils"
@@ -17,6 +16,7 @@ import {
   askAgentAtom,
   QUESTION_LIMIT,
 } from "./agent-state"
+import { SendPlane } from "./send-plane"
 
 export type AgentDockProps = {
   isBusy: boolean
@@ -46,11 +46,8 @@ export function AgentAskBar({ dock }: { dock?: AgentDockProps }) {
       className={cn(styles.bar, dock ? styles.dock : styles.desk)}
       onSubmit={(event) => {
         event.preventDefault()
-        if (!question) {
-          inputRef.current?.focus()
-          return
-        }
         inputRef.current?.blur()
+        if (!question) return open()
         ask(question)
         setDraft("")
         trackEvent({ name: "open_agent_chat", properties: { method: "typed" } })
@@ -108,11 +105,12 @@ export function AgentAskBar({ dock }: { dock?: AgentDockProps }) {
       <button
         type="submit"
         disabled={!ready}
-        aria-label={dock ? "Send question" : "Ask a question"}
+        aria-label={question ? "Send question" : "Open chat"}
+        title={question ? "Send question" : "Open chat"}
         className={styles.send}
       >
         <span>
-          <ArrowUpIcon className="size-5" strokeWidth={2.25} aria-hidden />
+          <SendPlane className="size-5" />
         </span>
       </button>
     </form>

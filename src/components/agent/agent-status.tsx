@@ -37,18 +37,18 @@ export function AgentStatusCard({
       style={{ transformOrigin: "bottom right" }}
       className={cn(
         DOCK_POSITION,
-        "z-60 rounded-[14px] border border-rule-2 bg-popover p-3 shadow-card sm:w-88 dark:shadow-none"
+        "z-60 rounded-3xl border border-rule-2 bg-popover px-4 py-3 shadow-card sm:w-96"
       )}
     >
       <div className="flex items-center gap-2.5">
-        <AgentMark isBusy />
+        <AgentMark className="size-9" isBusy />
         <div className="relative min-w-0 flex-1 overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.p
               key={step?.label}
-              initial={{ opacity: 0, y: 8, filter: "blur(2px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -8, filter: "blur(2px)" }}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="truncate text-sm font-medium text-foreground"
               aria-live="polite"
@@ -63,7 +63,7 @@ export function AgentStatusCard({
         <button
           type="button"
           onClick={onStop}
-          className="h-7 shrink-0 rounded-lg bg-muted px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-accent"
+          className="h-11 shrink-0 rounded-xl bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
         >
           Stop
         </button>

@@ -4,6 +4,7 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useLayoutEffect,
   useRef,
   useState,
   type RefObject,
@@ -72,6 +73,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const router = useRouter()
 
   const [draft, setDraft] = useAtom(agentDraftAtom)
+  const [expanded, setExpanded] = useState(false)
   const [focusRequest, setFocusRequest] = useState(0)
   const [hasUnread, setHasUnread] = useState(false)
   const [highlight, setHighlight] = useState<DOMRect | null>(null)
@@ -118,8 +120,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
     [focusComposer, setIsOpen]
   )
 
-  // Remember the opener, whichever control opened the chat.
-  useEffect(() => {
+  // Remember the opener before the composer takes focus.
+  useLayoutEffect(() => {
     if (!isOpen) return
     const active = document.activeElement
     if (active instanceof HTMLElement && active !== document.body) {
@@ -183,6 +185,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const newChat = useCallback(() => {
     stop()
     setMessages([])
+    setExpanded(false)
     setDraft("")
     focusComposer()
   }, [focusComposer, setDraft, setMessages, stop])
@@ -480,6 +483,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
             draft={draft}
             onDraftChange={setDraft}
             focusRequest={focusRequest}
+            expanded={expanded}
+            onExpand={() => setExpanded((value) => !value)}
             onAsk={ask}
             onStop={stop}
             onNewChat={newChat}

@@ -1,25 +1,34 @@
 "use client"
 
-import { useEffect, useLayoutEffect, useRef } from "react"
-import Image from "next/image"
-import computer from "@/assets/desktop.webp"
 import {
-  ArrowUpIcon,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react"
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
   ChartNoAxesColumnIncreasingIcon,
   ChevronDownIcon,
+  CornerDownRightIcon,
   HandshakeIcon,
+  Maximize2Icon,
+  Minimize2Icon,
+  RotateCcwIcon,
   SmartphoneIcon,
   SparklesIcon,
   SquareIcon,
   SquarePenIcon,
 } from "lucide-react"
-import { AnimatePresence, motion } from "motion/react"
+import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
-import { Kbd } from "@/components/ui/kbd"
 import { USER } from "@/features/portfolio/data/user"
 
-import { AgentMark, DOCK_POSITION, SPRING } from "./agent-mark"
+import styles from "./agent-chat-panel.module.css"
+import { AgentMark, SPRING } from "./agent-mark"
 import { STARTER_QUESTIONS } from "./agent-questions"
 import { AgentReplyView } from "./agent-reply"
 import {
@@ -27,6 +36,7 @@ import {
   type AgentMessage,
   type AgentReply,
 } from "./agent-state"
+import { SendPlane } from "./send-plane"
 
 const STARTERS = [
   { icon: SparklesIcon, text: STARTER_QUESTIONS.ai },
@@ -47,11 +57,41 @@ const FALLBACK_FOLLOW_UPS = [
   "Show me the code",
 ]
 
+function useChatViewport() {
+  const panelRef = useRef<HTMLElement>(null)
+  // Mobile Safari can pan the visual viewport when the keyboard opens.
+  // A fixed bottom offset alone would put the send button behind it.
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport
+    const panel = panelRef.current
+    if (!panel || !viewport) return
+    const fit = () => {
+      if (viewport.scale !== 1) return
+      const covered = window.innerHeight - viewport.height - viewport.offsetTop
+      panel.style.setProperty("--pan", viewport.offsetTop + "px")
+      panel.style.setProperty("--keyboard", Math.max(0, covered) + "px")
+      panel.style.setProperty("--viewport-height", viewport.height + "px")
+      panel.toggleAttribute("data-short", viewport.height < 510)
+    }
+    fit()
+    viewport.addEventListener("resize", fit)
+    viewport.addEventListener("scroll", fit)
+    return () => {
+      viewport.removeEventListener("resize", fit)
+      viewport.removeEventListener("scroll", fit)
+    }
+  }, [])
+
+  return panelRef
+}
+
 export function AgentChatPanel({
   messages,
   draft,
   onDraftChange,
   focusRequest,
+  expanded,
+  onExpand,
   onAsk,
   onStop,
   onNewChat,
@@ -63,6 +103,8 @@ export function AgentChatPanel({
   onDraftChange: (draft: string) => void
   /** Changes when the composer should take focus. */
   focusRequest: number
+  expanded: boolean
+  onExpand: () => void
   onAsk: (question: string) => void
   onStop: () => void
   onNewChat: () => void
@@ -70,6 +112,10 @@ export function AgentChatPanel({
   /** Takes the visitor back to something the agent showed them. */
   onRevisit: (target: string) => void
 }) {
+  const panelRef = useChatViewport()
+  const inputRef = useRef<HTMLTextAreaElement>(null)
+  const [scrolledBack, setScrolledBack] = useState(false)
+  const hasMessages = messages.length > 0
   const listRef = useRef<HTMLDivElement>(null)
   const isPinnedRef = useRef(true)
 
@@ -79,16 +125,38 @@ export function AgentChatPanel({
   const isBusy = latest?.status === "thinking" || latest?.status === "working"
   const lastQuestion = messages.findLast((message) => message.role === "user")
 
-  // Follow the newest message, unless the visitor scrolled up to read.
+  // Keep the newest turn visible through streaming, resizing and line wraps.
+  // Leave the reader's place alone when they scroll back through history.
   useLayoutEffect(() => {
     const list = listRef.current
-    if (list && isPinnedRef.current) list.scrollTop = list.scrollHeight
-  }, [messages])
+    if (!list || !hasMessages) return
+    const follow = () => {
+      if (isPinnedRef.current) list.scrollTop = list.scrollHeight
+      else if (list.scrollHeight - list.scrollTop - list.clientHeight < 48) {
+        isPinnedRef.current = true
+        setScrolledBack(false)
+      }
+    }
+    const observer = new ResizeObserver(follow)
+    observer.observe(list)
+    if (list.firstElementChild) observer.observe(list.firstElementChild)
+    return () => observer.disconnect()
+  }, [hasMessages])
+
+  useLayoutEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    isPinnedRef.current = true
+    list.scrollTop = lastQuestion ? list.scrollHeight : 0
+  }, [lastQuestion])
 
   const ask = (question: string) => {
     const text = question.trim()
     if (!text) return
     isPinnedRef.current = true
+    setScrolledBack(false)
+    if (window.matchMedia("(pointer: coarse)").matches) inputRef.current?.blur()
+    else inputRef.current?.focus({ preventScroll: true })
     onAsk(text)
   }
 
@@ -97,7 +165,9 @@ export function AgentChatPanel({
 
   return (
     <motion.section
+      ref={panelRef}
       data-agent="chat"
+      data-expanded={hasMessages && expanded}
       aria-label={`Chat with ${USER.firstName}'s agent`}
       initial={{ opacity: 0, y: 16, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -105,28 +175,42 @@ export function AgentChatPanel({
       transition={SPRING}
       style={{ transformOrigin: "bottom right" }}
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
+        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
           event.stopPropagation()
           onClose()
         }
       }}
-      className={cn(
-        DOCK_POSITION,
-        "z-60 flex max-h-[calc(100dvh-var(--header-height)-(--spacing(4)))] flex-col overflow-hidden rounded-[14px] border border-rule-2 bg-popover shadow-card sm:max-h-[min(40rem,calc(100dvh-var(--header-height)-(--spacing(8))))] sm:w-100 dark:shadow-none"
-      )}
+      className={cn(styles.panel, hasMessages && styles.thread)}
     >
-      <header className="flex items-center gap-3 px-4 pt-3.5 pb-3">
-        <AgentMark className="size-9" />
-        <div className="min-w-0">
-          <h2 className="text-sm/5 font-medium text-foreground">
-            {USER.firstName}&apos;s AI assistant
-          </h2>
-        </div>
-        <div className="ml-auto flex items-center gap-0.5">
-          {messages.length > 0 && (
-            <HeaderButton label="Start a new chat" onClick={onNewChat}>
-              <SquarePenIcon />
-            </HeaderButton>
+      <div aria-hidden className={styles.sky} />
+      <header className={styles.header}>
+        {hasMessages ? (
+          <AgentMark className="size-9" isBusy={isBusy} />
+        ) : (
+          <SparklesIcon className="size-5 text-brand-strong" aria-hidden />
+        )}
+        <h2>{USER.firstName}’s AI</h2>
+        <div className="flex shrink-0">
+          {hasMessages && (
+            <>
+              <HeaderButton
+                label="Start a new chat"
+                onClick={() => {
+                  setScrolledBack(false)
+                  isPinnedRef.current = true
+                  onNewChat()
+                }}
+              >
+                <SquarePenIcon />
+              </HeaderButton>
+              <HeaderButton
+                className={styles.expand}
+                label={expanded ? "Restore chat size" : "Expand chat"}
+                onClick={onExpand}
+              >
+                {expanded ? <Minimize2Icon /> : <Maximize2Icon />}
+              </HeaderButton>
+            </>
           )}
           <HeaderButton label="Minimise the chat" onClick={onClose}>
             <ChevronDownIcon />
@@ -137,142 +221,159 @@ export function AgentChatPanel({
       <div
         ref={listRef}
         role="log"
+        tabIndex={0}
+        aria-label="Conversation"
         aria-live="polite"
         aria-busy={isBusy}
         onScroll={(event) => {
+          if (!hasMessages) return
           const list = event.currentTarget
           const below = list.scrollHeight - list.scrollTop - list.clientHeight
           isPinnedRef.current = below < 48
-          // Fade an edge only when there is more to scroll to beyond it.
-          list.toggleAttribute("data-fade-top", list.scrollTop > 4)
-          list.toggleAttribute("data-fade-bottom", below > 4)
+          setScrolledBack(!isPinnedRef.current)
         }}
-        className="min-h-0 flex-1 scrollbar-thin overflow-y-auto overscroll-contain mask-[linear-gradient(to_bottom,transparent,black_var(--fade-top),black_calc(100%-var(--fade-bottom)),transparent)] px-4 pb-4 [--fade-bottom:0px] [--fade-top:0px] data-fade-bottom:[--fade-bottom:1.5rem] data-fade-top:[--fade-top:1.5rem]"
+        className={cn(styles.log, "scrollbar-thin")}
       >
-        {messages.length === 0 ? (
+        {!hasMessages ? (
           <Welcome onAsk={ask} />
         ) : (
-          <ol className="space-y-5 pt-1">
-            <AnimatePresence initial={false}>
+          <div>
+            <ol className="space-y-5">
               {messages.map((message) => (
                 <motion.li
                   key={message.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={SPRING}
+                  transition={{ duration: 0.18 }}
                 >
                   {message.role === "user" ? (
-                    <UserBubble text={message.text} />
+                    <div className="flex justify-end pl-8">
+                      <p className="rounded-[1.125rem] rounded-br-[0.3rem] bg-ink/7.5 px-4 py-2.5 text-[0.9375rem]/6 wrap-anywhere whitespace-pre-wrap">
+                        {message.text}
+                      </p>
+                    </div>
                   ) : (
                     <AgentReplyView reply={message} onRevisit={onRevisit} />
                   )}
                 </motion.li>
               ))}
-            </AnimatePresence>
-          </ol>
+            </ol>
+            {latest?.status === "stopped" && lastQuestion && (
+              <button
+                type="button"
+                className="ml-7 flex min-h-11 items-center gap-2 text-sm font-medium text-brand-strong hover:underline"
+                onClick={() => ask(lastQuestion.text)}
+              >
+                <RotateCcwIcon className="size-4" aria-hidden /> Try again
+              </button>
+            )}
+            {followUps.length > 0 && (
+              <ul
+                aria-label="Suggested questions"
+                className="mt-1 ml-7 border-t border-rule pt-1"
+              >
+                {followUps.map((question) => (
+                  <li key={question}>
+                    <button
+                      type="button"
+                      onClick={() => ask(question)}
+                      className="flex min-h-10 w-full items-center gap-2 py-1.5 text-left text-sm wrap-anywhere text-ink-2 hover:text-brand-strong pointer-coarse:min-h-11"
+                    >
+                      <CornerDownRightIcon
+                        aria-hidden
+                        className="size-4 shrink-0 text-brand-strong"
+                      />
+                      {question}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
-
-        <AnimatePresence>
-          {followUps.length > 0 && (
-            <motion.ul
-              key={latest?.id}
-              aria-label="Suggested questions"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ ...SPRING, delay: 0.15 }}
-              className="mt-3 flex flex-wrap gap-1.5 pl-8.5"
-            >
-              {followUps.map((question) => (
-                <li key={question}>
-                  <button
-                    type="button"
-                    onClick={() => ask(question)}
-                    className="rounded-full border border-rule-2 px-3 py-1.5 text-left text-sm text-muted-foreground transition-colors duration-150 hover:bg-paper-3 hover:text-foreground"
-                  >
-                    {question}
-                  </button>
-                </li>
-              ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
       </div>
 
-      <Composer
-        draft={draft}
-        onDraftChange={onDraftChange}
-        focusRequest={focusRequest}
-        isBusy={isBusy}
-        lastQuestion={lastQuestion?.role === "user" ? lastQuestion.text : ""}
-        hasMessages={messages.length > 0}
-        onSubmit={() => {
-          ask(draft)
-          onDraftChange("")
-        }}
-        onStop={onStop}
-      />
+      <div className="relative">
+        {scrolledBack && (
+          <button
+            type="button"
+            className="absolute bottom-full left-1/2 z-10 mb-1 flex min-h-10 -translate-x-1/2 items-center gap-1.5 rounded-full border bg-ink px-4 text-sm font-medium text-paper shadow-md"
+            onClick={() => {
+              const list = listRef.current
+              if (list) list.scrollTop = list.scrollHeight
+              list?.focus({ preventScroll: true })
+            }}
+          >
+            <ArrowDownIcon aria-hidden className="size-4" /> Latest
+          </button>
+        )}
+        <Composer
+          inputRef={inputRef}
+          draft={draft}
+          onDraftChange={onDraftChange}
+          focusRequest={focusRequest}
+          isBusy={isBusy}
+          lastQuestion={lastQuestion?.role === "user" ? lastQuestion.text : ""}
+          hasMessages={hasMessages}
+          onSubmit={() => {
+            ask(draft)
+            onDraftChange("")
+          }}
+          onStop={onStop}
+        />
+      </div>
     </motion.section>
   )
 }
 
 function Welcome({ onAsk }: { onAsk: (question: string) => void }) {
   return (
-    <div className="pt-1">
-      <div className="mt-1 flex items-center gap-4 rounded-xl bg-paper-2 p-3">
-        <Image
-          src={computer}
-          sizes="80px"
-          alt=""
-          className="w-18 shrink-0 -rotate-3"
-        />
-        <p className="text-sm/relaxed text-pretty text-foreground">
-          Ask me about {USER.firstName}&apos;s work. I can open projects, show
-          you his skills or help you get in touch.
-        </p>
+    <>
+      <div className={styles.intro}>
+        <h3>
+          What can I<br />
+          show you<span>?</span>
+        </h3>
+        <div className={styles.illustration} aria-hidden>
+          <svg viewBox="0 0 210 135" fill="none">
+            <path
+              d="M156 36Q198 20 194 33Q190 45 151 64M64 90Q5 111 20 90Q30 78 60 64"
+              stroke="currentColor"
+              strokeWidth="1.1"
+            />
+            <path
+              d="M182 16Q182 28 194 28Q182 28 182 40Q182 28 170 28ZM26 47Q26 56 35 56Q26 56 26 65Q26 56 17 56Z"
+              fill="currentColor"
+            />
+            <path
+              d="M153 89Q166 69 176 86M155 99Q172 79 187 92"
+              stroke="currentColor"
+              strokeWidth="1.3"
+              strokeLinecap="round"
+            />
+            <circle cx="35" cy="98" r="3" fill="currentColor" />
+            <circle cx="55" cy="24" r="1.7" fill="currentColor" />
+          </svg>
+          <AgentMark className={styles.puppy} />
+        </div>
       </div>
-
-      <ul className="mt-4 grid gap-1.5" aria-label="Example questions">
-        {STARTERS.map(({ icon: Icon, text }, index) => (
-          <motion.li
-            key={text}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...SPRING, delay: 0.05 + index * 0.04 }}
-          >
-            <button
-              type="button"
-              onClick={() => onAsk(text)}
-              className="group flex w-full items-center gap-3 rounded-[10px] border border-rule px-3 py-2.5 text-left text-sm text-foreground transition-colors duration-150 hover:bg-paper-3"
-            >
-              <Icon
-                className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-strong"
-                aria-hidden
-              />
+      <ul className={styles.starters} aria-label="Example questions">
+        {STARTERS.map(({ icon: Icon, text }) => (
+          <li key={text}>
+            <button type="button" onClick={() => onAsk(text)}>
+              <Icon aria-hidden />
               {text}
-              <ArrowUpIcon
-                className="ml-auto size-4 shrink-0 rotate-45 text-muted-foreground opacity-0 transition-[opacity,translate] group-hover:translate-x-0.5 group-hover:opacity-100"
-                aria-hidden
-              />
+              <ArrowUpRightIcon aria-hidden />
             </button>
-          </motion.li>
+          </li>
         ))}
       </ul>
-    </div>
-  )
-}
-
-function UserBubble({ text }: { text: string }) {
-  return (
-    <div className="flex justify-end pl-10">
-      <p className="rounded-[14px] rounded-br-[4px] bg-paper-3 px-3.5 py-2 text-sm/relaxed text-pretty wrap-break-word text-foreground">
-        {text}
-      </p>
-    </div>
+    </>
   )
 }
 
 function Composer({
+  inputRef,
   draft,
   onDraftChange,
   focusRequest,
@@ -288,36 +389,39 @@ function Composer({
   isBusy: boolean
   lastQuestion: string
   hasMessages: boolean
+  inputRef: RefObject<HTMLTextAreaElement | null>
   onSubmit: () => void
   onStop: () => void
 }) {
-  const inputRef = useRef<HTMLTextAreaElement>(null)
   const canSend = draft.trim().length > 0
   // While the agent works, the button stops it, unless there is a new question.
   const showStop = isBusy && !canSend
 
   useEffect(() => {
-    if (focusRequest > 0) inputRef.current?.focus({ preventScroll: true })
-  }, [focusRequest])
+    if (document.activeElement?.matches("#contact input, #contact textarea"))
+      return
+    if (focusRequest > 0 || window.matchMedia("(pointer: fine)").matches) {
+      inputRef.current?.focus({ preventScroll: true })
+    }
+  }, [focusRequest, inputRef])
 
-  // Grow with the text, up to about five lines.
   useLayoutEffect(() => {
     const input = inputRef.current
-    if (!input) return
+    if (!input || CSS.supports("field-sizing: content")) return
     input.style.height = "auto"
-    input.style.height = `${Math.min(input.scrollHeight, 128)}px`
-  }, [draft])
+    input.style.height = input.scrollHeight + "px"
+  }, [draft, inputRef])
 
   return (
     <form
       data-agent="composer"
-      className="px-3 pb-3"
+      className={styles.composer}
       onSubmit={(event) => {
         event.preventDefault()
         if (canSend) onSubmit()
       }}
     >
-      <div className="flex items-end gap-2 rounded-xl border bg-background py-1.5 pr-1.5 pl-3 shadow-xs transition-[border-color,box-shadow] focus-within:border-brand/50 focus-within:ring-3 focus-within:ring-brand/15">
+      <div className={styles.field}>
         <label htmlFor="agent-chat-input" className="sr-only">
           Your question
         </label>
@@ -329,7 +433,11 @@ function Composer({
           maxLength={QUESTION_LIMIT}
           onChange={(event) => onDraftChange(event.target.value)}
           onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return
+            if (
+              event.nativeEvent.isComposing ||
+              event.nativeEvent.keyCode === 229
+            )
+              return
             if (event.key === "Enter" && !event.shiftKey) {
               event.preventDefault()
               event.currentTarget.form?.requestSubmit()
@@ -338,58 +446,37 @@ function Composer({
               onDraftChange(lastQuestion)
             }
           }}
-          placeholder={
-            hasMessages ? "Ask a follow-up…" : "Ask about his work, skills…"
-          }
+          placeholder={hasMessages ? "Ask a follow-up…" : "Ask about Rutwik…"}
+          enterKeyHint="send"
           autoComplete="off"
-          className="max-h-32 min-h-8 flex-1 resize-none bg-transparent py-1 text-base/6 text-foreground outline-none placeholder:text-muted-foreground sm:text-sm/6"
         />
-        <AnimatePresence mode="popLayout" initial={false}>
-          {showStop ? (
-            <motion.button
-              key="stop"
-              type="button"
-              onClick={onStop}
-              aria-label="Stop the agent"
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.15 }}
-              className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-background transition-opacity hover:opacity-85"
-            >
-              <SquareIcon className="size-3 fill-current" aria-hidden />
-            </motion.button>
-          ) : (
-            <motion.button
-              key="send"
-              type="submit"
-              disabled={!canSend}
-              aria-label="Send"
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.15 }}
-              className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-lg transition-[background-color,color,box-shadow,scale] duration-200 active:scale-95",
-                canSend
-                  ? "bg-brand text-brand-foreground shadow-md shadow-brand/30"
-                  : "bg-muted text-muted-foreground"
-              )}
-            >
-              <ArrowUpIcon className="size-4" aria-hidden />
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
-      <p className="mt-1.5 flex items-center justify-between gap-2 px-1 text-[0.6875rem] text-muted-foreground">
-        <span className="truncate">Answers come only from his portfolio.</span>
-        {draft.length > QUESTION_LIMIT - 40 ? (
-          <span className="shrink-0 tabular-nums">
-            {draft.length}/{QUESTION_LIMIT}
-          </span>
+        {showStop ? (
+          <button
+            key="stop"
+            type="button"
+            onClick={onStop}
+            aria-label="Stop the agent"
+            className={styles.send}
+          >
+            <SquareIcon className="size-4 fill-current" aria-hidden />
+          </button>
         ) : (
-          <span className="hidden shrink-0 items-center gap-1 sm:flex">
-            <Kbd className="h-4 min-w-0 px-1 text-[0.625rem]">esc</Kbd> to close
+          <button
+            key="send"
+            type="submit"
+            disabled={!canSend}
+            aria-label="Send"
+            className={styles.send}
+          >
+            <SendPlane className="size-5" />
+          </button>
+        )}
+      </div>
+      <p className={styles.footnote}>
+        Based on {USER.firstName}’s portfolio
+        {draft.length > QUESTION_LIMIT - 40 && (
+          <span className="shrink-0 font-mono tabular-nums">
+            {draft.length}/{QUESTION_LIMIT}
           </span>
         )}
       </p>
@@ -401,18 +488,20 @@ function HeaderButton({
   label,
   onClick,
   children,
+  className,
 }: {
   label: string
   onClick: () => void
   children: React.ReactNode
+  className?: string
 }) {
   return (
     <button
+      className={className}
       type="button"
       aria-label={label}
       title={label}
       onClick={onClick}
-      className="flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground [&_svg]:size-4"
     >
       {children}
     </button>
@@ -426,9 +515,10 @@ function pickFollowUps(reply: AgentReply, messages: AgentMessage[]) {
       .filter((message) => message.role === "user")
       .map((message) => message.text.toLowerCase())
   )
-  const options =
+  const options = new Set(
     reply.followUps.length > 0 ? reply.followUps : FALLBACK_FOLLOW_UPS
-  return options
+  )
+  return [...options]
     .filter((question) => !asked.has(question.toLowerCase()))
-    .slice(0, 3)
+    .slice(0, 2)
 }

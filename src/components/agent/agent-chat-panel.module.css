@@ -1,0 +1,387 @@
+.panel {
+  --edge: 1rem;
+  --pad: 1.35rem;
+  --visible: min(100dvh, var(--viewport-height, 100dvh));
+  position: fixed;
+  z-index: 60;
+  right: var(--edge);
+  bottom: calc(
+    var(--keyboard, 0px) + max(var(--edge), env(safe-area-inset-bottom))
+  );
+  display: flex;
+  flex-direction: column;
+  container-type: size;
+  isolation: isolate;
+  width: min(27rem, 100% - 2 * var(--edge));
+  height: 33rem;
+  max-height: calc(
+    var(--visible) - var(--header-height) - 2 * var(--edge) -
+      env(safe-area-inset-bottom)
+  );
+  color: var(--ink);
+  background: var(--popover);
+  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 1.65rem;
+  overflow: hidden;
+  box-shadow:
+    0 20px 76px -16px rgb(8 12 29 / 0.32),
+    0 3px 12px -3px rgb(8 12 29 / 0.12);
+}
+:global(.dark) .panel {
+  box-shadow: 0 22px 74px -12px rgb(0 0 0 / 0.52);
+}
+.panel[data-expanded="true"] {
+  width: min(38rem, 100% - 2 * var(--edge));
+  height: 46rem;
+}
+@media (width >= 64rem) {
+  .panel {
+    --edge: 1.75rem;
+  }
+}
+@media (width < 40rem) {
+  .panel {
+    --edge: 0.5rem;
+    --pad: 1.125rem;
+  }
+  .panel[data-expanded="true"] {
+    height: var(--visible);
+  }
+}
+@media (width < 23rem) {
+  .panel {
+    --pad: 0.875rem;
+  }
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 4rem;
+  padding-inline: var(--pad) 0.65rem;
+  position: relative;
+}
+.header h2 {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: -0.032em;
+  font: 610 1.08rem/1.2 var(--font-display);
+}
+.header button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--ink-2);
+  border-radius: 50%;
+}
+.header button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.header button svg {
+  width: 1.12rem;
+  height: 1.12rem;
+}
+/* The viewport already limits both dimensions. Queries exclude the panel border. */
+@container (width < calc(27rem - 2px)) and (height < calc(33rem - 2px)) {
+  .header .expand {
+    display: none;
+  }
+}
+
+.sky {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 12.25rem;
+  background:
+    radial-gradient(ellipse 77% 100% at 100% 0, #bddfffad, transparent),
+    radial-gradient(ellipse 86% 95% at 20% 0, #ffdeb77a, transparent);
+}
+:global(.dark) .sky {
+  background:
+    url("../sky/stars.svg") right 24% / 52rem auto,
+    radial-gradient(ellipse 90% 120% at 100% 0, #344d80a1, transparent),
+    radial-gradient(ellipse 70% 95% at 12% 0, #43305280, transparent);
+  mask-image: linear-gradient(black 52%, transparent);
+}
+
+.thread .sky {
+  height: 6rem;
+}
+.thread .header {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+.intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(7.3rem, 30cqi, 8rem);
+  padding: 0 var(--pad) 1rem;
+  isolation: isolate;
+}
+.intro h3 {
+  font: 615 clamp(1.55rem, 8.6cqi, 2.35rem)/1.04 var(--font-display);
+  letter-spacing: -0.052em;
+}
+.intro h3 span {
+  color: var(--brand-strong);
+}
+.illustration {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  width: 49%;
+  height: 103%;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+  align-items: end;
+}
+.illustration::before {
+  content: "";
+  position: absolute;
+  bottom: 0.25rem;
+  width: 56%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--brand);
+}
+:global(.dark) .illustration::before {
+  box-shadow: 0 5px 17px -5px color-mix(in srgb, var(--brand) 52%, transparent);
+}
+.illustration svg {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  bottom: 0;
+  color: var(--brand);
+}
+.illustration .puppy {
+  width: 54%;
+  height: auto;
+  transform-origin: bottom;
+  bottom: -0.18rem;
+}
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--pad) 0;
+  height: 1px;
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rule-2) 34%,
+    var(--ink-2) 82%,
+    transparent
+  );
+}
+
+.starters {
+  padding: 0.55rem var(--pad);
+}
+.starters li + li {
+  border-top: 1px solid var(--rule);
+}
+.starters button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.2rem;
+  padding: 0.44rem 0;
+  text-align: left;
+  font-size: 0.94rem;
+  letter-spacing: -0.012em;
+  gap: 0.8rem;
+}
+.starters button svg {
+  width: 1.08rem;
+  height: 1.08rem;
+  flex: none;
+}
+.starters button svg:first-child {
+  color: var(--brand-strong);
+}
+.starters button svg:last-child {
+  margin-left: auto;
+  color: var(--muted-ink);
+}
+.starters button:is(:hover, :focus-visible),
+.starters button:is(:hover, :focus-visible) svg {
+  color: var(--brand-strong);
+}
+@container (width < 21rem) {
+  .starters button {
+    font-size: 0.875rem;
+    gap: 0.5rem;
+  }
+  .header {
+    gap: 0.25rem;
+  }
+  .header h2 {
+    font-size: 1rem;
+  }
+  .illustration {
+    width: 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .illustration .puppy {
+    animation: peek 0.48s cubic-bezier(0.17, 0.72, 0.31, 1) both;
+  }
+  .starters button svg:last-child {
+    transition: translate 180ms;
+  }
+  .starters button:hover svg:last-child {
+    translate: 2px -2px;
+  }
+}
+@keyframes peek {
+  from {
+    transform: translateY(14px) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.log {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+}
+.thread .log {
+  padding: 1rem var(--pad);
+}
+.composer {
+  position: relative;
+  flex: none;
+  padding: 0.5rem 0.875rem 0.7rem;
+}
+.field {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+  background: var(--paper);
+  border-radius: 1.15rem;
+  border: 1px solid var(--rule-2);
+  padding: 0.45rem 0.45rem 0.45rem 1rem;
+  box-shadow: 0 3px 9px rgb(15 20 40 / 0.04);
+}
+.field:focus-within {
+  border-color: color-mix(in srgb, var(--brand-strong) 68%, var(--rule-2));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+.field textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  min-height: 1.5rem;
+  max-height: 7.5rem;
+  margin-block: 0.625rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5rem;
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+  caret-color: var(--brand-strong);
+  resize: none;
+  outline: 0;
+}
+.field textarea::placeholder {
+  color: var(--muted-ink);
+}
+.send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+.send:disabled {
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  color: var(--muted-ink);
+}
+.send:enabled:hover {
+  filter: brightness(1.08);
+}
+.footnote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.55rem;
+  color: var(--muted-ink);
+  font-size: 0.75rem;
+}
+.panel[data-short] {
+  --edge: 0.375rem;
+  max-height: calc(
+    var(--visible) - max(0px, var(--header-height) - var(--pan, 0px)) - 2 *
+      var(--edge) - env(safe-area-inset-bottom)
+  );
+}
+/* In landscape or above the keyboard, put questions within immediate reach. */
+@container (height < 28rem) {
+  .intro {
+    display: none;
+  }
+  .starters {
+    padding-block: 0;
+  }
+  .starters button {
+    min-height: 2.75rem;
+  }
+  .field textarea {
+    max-height: 4.5rem;
+  }
+}
+@container (height < 16rem) {
+  .field textarea {
+    max-height: 1.5rem;
+  }
+}
+.panel[data-short] .footnote {
+  display: none;
+}
+.panel[data-short] .footnote:has(span) {
+  display: flex;
+  margin-top: 0.25rem;
+}
+.panel[data-short] .header {
+  min-height: 2.875rem;
+}
+.panel[data-short] .composer {
+  padding-block: 0.25rem 0.5rem;
+}
+.panel[data-short] .sky {
+  height: 4rem;
+}
+@media (forced-colors: active) {
+  .panel,
+  .field,
+  .send {
+    border: 1px solid ButtonText;
+  }
+  .field:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .sky,
+  .illustration::before {
+    display: none;
+  }
+}
