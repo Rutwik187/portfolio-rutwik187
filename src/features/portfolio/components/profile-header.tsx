@@ -3,11 +3,16 @@ import { ArrowDownIcon, DownloadIcon } from "lucide-react"
 import { USER } from "../data/user"
 import { DesktopAssistant } from "./desktop-assistant"
 import { HeroAsk } from "./hero-ask"
+import paper from "./paper-tear.module.css"
 import styles from "./profile-header.module.css"
 
 export function ProfileHeader() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="page-container">
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className={`page-container ${paper.opening}`}
+    >
       <div className={styles.hero}>
         <div className={styles.identity}>
           <h1
@@ -38,6 +43,11 @@ export function ProfileHeader() {
               Résumé <DownloadIcon aria-hidden />
             </a>
           </div>
+        </div>
+      </div>
+      <div className={paper.seam} aria-hidden>
+        <div className={paper.tear}>
+          <div className={paper.landscape} />
         </div>
       </div>
     </section>

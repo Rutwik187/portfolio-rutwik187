@@ -1,0 +1,97 @@
+.seam {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 48%) {
+    /* The exit range only starts once the bottom of the hero is in view. */
+    .opening {
+      view-timeline-name: --desk;
+      view-timeline-inset: var(--header-height) 0;
+    }
+    .seam {
+      display: block;
+      position: relative;
+      width: min(72vw, 57rem);
+      height: 2rem;
+      margin-inline: auto;
+      pointer-events: none;
+    }
+  }
+}
+
+/* The opening travels from left to right. The painting moves by the same
+   distance in reverse, so its horizon stays still behind the paper. */
+.tear {
+  position: absolute;
+  bottom: clamp(1.25rem, 2.8vw, 3.5rem);
+  translate: 0 50%;
+  width: 150%;
+  height: clamp(5rem, 9.7vw, 9rem);
+  mask: url("./paper-tip.svg") center / 100% 100% no-repeat;
+}
+.landscape {
+  position: relative;
+  width: calc(100% / 1.5);
+  height: 100%;
+  filter: drop-shadow(0 1px 2px rgb(59 33 16 / 24%));
+}
+.landscape::before,
+.landscape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url("./paper-tear.svg") center / 100% 100% no-repeat;
+}
+.landscape::before {
+  inset: -3px 0 -4px -2px;
+  background: #fffdf8;
+}
+.landscape::after {
+  background: url("../../../assets/landscapes/first-light.webp") 0 74% / cover;
+}
+:global(.dark) .landscape {
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 48%));
+}
+:global(.dark) .landscape::before {
+  background: linear-gradient(115deg, #60596a, #cbab86, #ffdcaa 68%, #49506a);
+}
+:global(.dark) .landscape::after {
+  background-image: url("../../../assets/landscapes/after-hours.webp");
+  background-position-y: 71.5%;
+}
+
+.tear,
+.landscape {
+  animation: rip cubic-bezier(0.28, 0.31, 0.54, 0.94) both;
+  animation-timeline: --desk;
+  animation-range: exit 0% exit 48%;
+}
+.landscape {
+  animation-name: hold;
+}
+@keyframes rip {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes hold {
+  from {
+    transform: translateX(150%);
+  }
+}
+
+@media (width < 48rem) {
+  .seam {
+    width: min(100%, 33rem);
+    height: 1.75rem;
+  }
+  .tear {
+    height: 4.75rem;
+    bottom: 50%;
+  }
+  .landscape::after {
+    background-size: clamp(100%, 28rem, 125%) auto;
+    background-position-x: 97%;
+  }
+}
