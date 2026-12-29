@@ -142,6 +142,12 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
             <p>{work.stack.join(" · ")}</p>
           </section>
           <div className="flex flex-wrap gap-x-6">
+            <Link
+              href="/hire"
+              className="inline-flex min-h-11 items-center gap-1 text-base font-medium underline decoration-brand underline-offset-4"
+            >
+              Work with Rutwik <ArrowRight aria-hidden className="size-4" />
+            </Link>
             {work.links.map((link) => (
               <a
                 key={link.href}

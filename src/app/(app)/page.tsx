@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    types: { "text/markdown": "/llms-full.txt" },
   },
 }
 

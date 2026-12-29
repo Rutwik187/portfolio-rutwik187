@@ -56,7 +56,16 @@ export function Contact() {
               </g>
             </svg>
           </h2>
-          <p>I’m open to full-time roles, freelance projects and contracts.</p>
+          <p>
+            I’m open to full-time roles, freelance projects and contracts.{" "}
+            <a
+              href="/hire"
+              className="underline decoration-brand underline-offset-4"
+            >
+              See my services and experience
+            </a>
+            .
+          </p>
           <Image
             className={styles.delivery}
             src={mailRun}

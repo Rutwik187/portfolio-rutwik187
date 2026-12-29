@@ -18,6 +18,17 @@ export const personJsonLd: Person = {
   "@type": "Person",
   "@id": JSON_LD_ID.person,
   name: USER.displayName,
+  givenName: USER.firstName,
+  familyName: USER.lastName,
+  knowsAbout: [
+    "Full-stack web development",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "React Native",
+    "Python",
+    "AI search",
+  ],
   description: USER.bio,
   homeLocation: {
     "@type": "City",

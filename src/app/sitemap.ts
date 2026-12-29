@@ -7,7 +7,7 @@ export const revalidate = false
 export const dynamic = "force-static"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/play", ...WORK.map(({ id }) => `/work/${id}`)].map(
+  return ["/", "/hire", "/play", ...WORK.map(({ id }) => `/work/${id}`)].map(
     (route) => ({
       url: `${SITE_INFO.url}${route}`,
     })

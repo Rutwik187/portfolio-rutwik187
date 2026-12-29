@@ -37,11 +37,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
-        source: "/llms-full.txt",
-        destination: "/llms.txt",
-        permanent: true,
-      },
-      {
         source: "/game",
         destination: "/play",
         permanent: false,
@@ -55,16 +50,16 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         {
           source: "/index.md",
-          destination: "/llms.txt",
+          destination: "/llms-full.txt",
         },
         {
           source: "/",
-          destination: "/llms.txt",
+          destination: "/llms-full.txt",
           has: [
             {
               type: "header",
               key: "accept",
-              value: "(?<accept>.*text/markdown.*)",
+              value: "(?<accept>text/markdown.*)",
             },
           ],
         },

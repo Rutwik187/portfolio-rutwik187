@@ -8,7 +8,7 @@ export const USER: User = {
   username: "rutwik187",
   gender: "male",
   pronouns: "he/him",
-  bio: "Rutwik Shinde is a full-stack AI engineer in Pune, India. Explore web and mobile apps, private AI search and booking systems built for 50+ clients.",
+  bio: "Rutwik Shinde is a full-stack developer and AI engineer in Pune, India. Explore projects for 50+ clients or get in touch for freelance work and full-time roles.",
   flipSentences: [
     "Full-stack AI engineer.",
     "I turn ideas into shipped products.",
@@ -29,7 +29,7 @@ export const USER: User = {
   ],
   buildingSince: 2019,
   clientCount: "50+",
-  about: `- I’m based in Pune. Since 2019, I’ve built apps for 50+ clients, from online shops to AI assistants that work offline. I now lead 12 engineers at [GlobalBees](/#experience-globalbees).
+  about: `- I’m Rutwik, a full-stack developer based in Pune, India. Since 2019, I’ve built apps for 50+ clients, from online shops to AI assistants that work offline. I now lead 12 engineers at [GlobalBees](/#experience-globalbees).
 - For Govats, I built a way for volunteers to check thousands of meal passes a day, even on a weak connection.
 - Springer published my AI research. I won Waving the Web, a national hackathon with over 500 teams, and reached the Smart India Hackathon finals.
 - Outside work, I walk my dog, play games and learn songs on guitar.
