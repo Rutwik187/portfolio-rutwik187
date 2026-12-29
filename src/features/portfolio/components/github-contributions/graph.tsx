@@ -12,7 +12,6 @@ import {
   Flame,
   GitCommitHorizontal,
   Grid3X3,
-  LoaderIcon,
   Orbit,
   Trophy,
 } from "lucide-react"
@@ -390,14 +389,6 @@ function ViewSwitch({
           </button>
         )
       )}
-    </div>
-  )
-}
-
-export function GitHubContributionFallback() {
-  return (
-    <div className="flex h-45 w-full items-center justify-center">
-      <LoaderIcon className="animate-spin text-muted-foreground" />
     </div>
   )
 }

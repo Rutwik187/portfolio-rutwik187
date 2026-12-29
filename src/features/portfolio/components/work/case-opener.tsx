@@ -80,7 +80,7 @@ function ProjectPreview({
       <div className={styles.magazines}>
         {["left", "middle", "right"].map((side) => (
           <div key={side}>
-            <Image src={image} alt="" sizes="(min-width: 768px) 960px, 135vw" />
+            <Image src={image} alt="" sizes="(min-width: 768px) 760px, 112vw" />
           </div>
         ))}
       </div>

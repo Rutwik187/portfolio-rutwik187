@@ -33,7 +33,7 @@ export function AgentMark({
         src={assistantDog}
         alt=""
         loading="eager"
-        unoptimized
+        sizes="56px"
         className="h-auto w-full"
       />
       {isBusy && (

@@ -165,12 +165,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: url("../../../assets/pune-day.webp") center / contain no-repeat;
+  background: var(--desk-day) center / contain no-repeat;
   mix-blend-mode: multiply;
   filter: contrast(1.04);
 }
 :global(.dark) .studio::after {
-  background-image: url("../../../assets/pune-night.webp");
+  background-image: var(--desk-night);
   mix-blend-mode: screen;
   filter: contrast(1.16);
 }
@@ -367,5 +367,14 @@
   }
   .details {
     margin-top: 0.5rem;
+  }
+}
+
+@media (width < 40rem) {
+  .studio::after {
+    background-image: var(--desk-day-small);
+  }
+  :global(.dark) .studio::after {
+    background-image: var(--desk-night-small);
   }
 }

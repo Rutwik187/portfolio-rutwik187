@@ -111,8 +111,18 @@ export function FooterTree({ children }: { children: ReactNode }) {
       <div className={styles.stage} aria-hidden>
         <div className={styles.frame}>
           <picture>
-            <source media={portraitQuery} srcSet={portraitPoster.src} />
-            <Image src={poster} fill unoptimized alt="" />
+            <source
+              media={portraitQuery}
+              width={portraitPoster.width}
+              height={portraitPoster.height}
+              srcSet={portraitPoster.src}
+            />
+            <Image
+              src={poster}
+              className="absolute inset-0 size-full"
+              unoptimized
+              alt=""
+            />
           </picture>
           <canvas
             ref={canvasRef}

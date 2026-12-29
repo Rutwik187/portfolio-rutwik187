@@ -26,7 +26,11 @@ export function ExperienceItem({ experience }: { experience: Experience }) {
       <details name="career" className={styles.job} open={isCurrentEmployer}>
         <summary id={`experience-${id}`} className={styles.summary}>
           <span className={styles.model}>
-            <Image src={scenes[id]} alt="" unoptimized />
+            <Image
+              src={scenes[id]}
+              alt=""
+              sizes="(min-width: 864px) min(16vw, 220px), min(22vw, 112px)"
+            />
             {isCurrentEmployer && (
               <span aria-hidden className={styles.note}>
                 Here now

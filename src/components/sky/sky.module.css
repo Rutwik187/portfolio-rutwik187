@@ -236,9 +236,9 @@ main > .sky .margins {
     background-position: 60% 55%;
   }
   :global(.dark) .horizon::before {
-    background-size:
-      58rem auto,
-      auto 100%;
+    background:
+      url("./stars.svg") 15% 42% / 58rem auto,
+      radial-gradient(ellipse at 85% 0%, #5473b3, transparent 68%);
     mask-image: radial-gradient(ellipse 77% 58% at 100% 3%, black, transparent);
   }
   .horizon .glint {

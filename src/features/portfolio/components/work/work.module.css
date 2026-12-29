@@ -91,13 +91,13 @@
   text-wrap: balance;
 }
 
-.heading h3 button {
+.heading h3 a {
   text-align: left;
   letter-spacing: inherit;
   outline: none;
 }
 
-.heading h3 button::after {
+.heading h3 a::after {
   content: "";
   position: absolute;
   inset: 0;

@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/origin"
 import { PROJECTS } from "@/features/portfolio/data/projects"
 import { WORK } from "@/features/portfolio/data/work"
 
@@ -21,7 +22,7 @@ const featured = WORK.map((item) => {
         .join("\n\n")}`
     : ""
 
-  return `### ${item.title} (${item.client}, ${item.year})
+  return `### [${item.title}](${SITE_ORIGIN}/work/${item.id}) (${item.client}, ${item.year})
 
 ${item.description}
 

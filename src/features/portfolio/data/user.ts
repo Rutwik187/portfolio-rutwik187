@@ -8,7 +8,7 @@ export const USER: User = {
   username: "rutwik187",
   gender: "male",
   pronouns: "he/him",
-  bio: "Full-stack AI engineer in Pune with 5+ years building web and mobile products for 50+ clients. I lead a team of 12 at GlobalBees.",
+  bio: "Rutwik Shinde is a full-stack AI engineer in Pune, India. Explore web and mobile apps, private AI search and booking systems built for 50+ clients.",
   flipSentences: [
     "Full-stack AI engineer.",
     "I turn ideas into shipped products.",

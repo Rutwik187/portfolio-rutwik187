@@ -93,7 +93,13 @@ function WorkDetails({
     >
       <header className="relative shrink-0 border-b border-rule py-3.5 pr-16 pl-5 sm:py-4 sm:pl-6">
         <p className="mb-1 text-sm text-muted-foreground">
-          {work.client} · {work.year}
+          {work.client} · {work.year} ·{" "}
+          <a
+            className="underline decoration-brand underline-offset-4"
+            href={`/work/${work.id}`}
+          >
+            Full case study
+          </a>
         </p>
         <DialogTitle className="font-display text-xl font-[680] tracking-tight text-pretty sm:text-2xl">
           {work.title}

@@ -19,7 +19,10 @@ import { Work } from "@/features/portfolio/components/work"
 import { USER } from "@/features/portfolio/data/user"
 
 export const metadata: Metadata = {
-  verification: { google: "uCnDqHNbLBUxvpthTZWC3bbBzwT3rkRVuOJXKHlekfc" },
+  verification: {
+    other: { "msvalidate.01": "56268FAB76E18D3AAA4420DD4D60AA5B" },
+    google: "uCnDqHNbLBUxvpthTZWC3bbBzwT3rkRVuOJXKHlekfc",
+  },
   alternates: {
     canonical: "/",
   },
@@ -55,11 +58,17 @@ export default function HomePage() {
           <TechStack />
         </XRaySection>
 
-        <XRaySection id="about" className="pt-16 md:pt-24">
+        <XRaySection
+          className="pt-16 [contain-intrinsic-size:auto_36rem] [content-visibility:auto] md:pt-24"
+          id="about"
+        >
           <Hello />
         </XRaySection>
 
-        <XRaySection id="contact" className="pt-16 md:pt-24">
+        <XRaySection
+          className="pt-16 [contain-intrinsic-size:auto_40rem] [content-visibility:auto] md:pt-24"
+          id="contact"
+        >
           <Contact />
         </XRaySection>
       </div>

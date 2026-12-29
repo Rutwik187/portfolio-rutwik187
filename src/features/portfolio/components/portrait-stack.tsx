@@ -54,7 +54,7 @@ export function PortraitStack() {
             className={styles.print}
             data-position={(i - index + prints.length) % prints.length}
           >
-            <Image src={src} alt={alt} unoptimized />
+            <Image src={src} alt={alt} sizes="(min-width: 480px) 296px, 65vw" />
           </div>
         ))}
         <div className={styles.caption} aria-live="polite" aria-atomic="true">
