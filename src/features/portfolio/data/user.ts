@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/config/origin"
 import type { User } from "@/features/portfolio/types/user"
 
 export const USER: User = {
@@ -16,7 +17,7 @@ export const USER: User = {
   ],
   address: "Pune, Maharashtra, India",
   emailB64: "cnV0d2lrc2hpbmRlMzRAZ21haWwuY29t", // base64 encoded
-  website: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  website: SITE_ORIGIN,
   jobTitle: "Full-stack AI engineer",
   jobs: [
     {

@@ -1,5 +1,7 @@
+import { SITE_ORIGIN } from "@/config/origin"
+
 export { cn } from "cn"
 
 export function absoluteUrl(path: string) {
-  return `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}${path}`
+  return `${SITE_ORIGIN}${path}`
 }

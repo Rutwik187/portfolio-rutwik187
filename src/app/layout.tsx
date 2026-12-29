@@ -2,7 +2,7 @@ import "@/styles/globals.css"
 
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { GoogleTagManager } from "@next/third-parties/google"
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google"
 import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { WebSite, WithContext } from "schema-dts"
 
@@ -48,6 +48,9 @@ export const metadata: Metadata = {
     default: `${USER.displayName} – ${USER.jobTitle}`,
   },
   description: SITE_INFO.description,
+  robots: {
+    googleBot: { "max-image-preview": "large" },
+  },
   keywords: SITE_INFO.keywords,
   authors: [
     {
@@ -112,15 +115,16 @@ export default function RootLayout({
         <JsonLdScript data={getWebSiteJsonLd()} />
       </head>
 
-      {process.env.NEXT_PUBLIC_GTM_ID && (
-        <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-      )}
-
       <body className="overflow-x-clip">
         <Providers>
           <NuqsAdapter>{children}</NuqsAdapter>
           <KonamiEasterEgg />
         </Providers>
+        {process.env.NEXT_PUBLIC_GTM_ID ? (
+          <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+        ) : process.env.VERCEL_ENV === "production" ? (
+          <GoogleAnalytics gaId="G-5XY46Q8ZTD" />
+        ) : null}
       </body>
     </html>
   )
