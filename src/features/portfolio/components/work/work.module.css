@@ -274,6 +274,7 @@
 }
 .phone,
 .alternate {
+  display: none;
   position: absolute;
   opacity: 0;
 }
@@ -477,6 +478,10 @@
     transition:
       transform 450ms var(--ease-out),
       opacity 200ms ease;
+  }
+  .phone,
+  .alternate {
+    display: block;
   }
   .card:hover .window {
     transform: translate(-4%, 3%) rotate(-2deg) scale(1.035);

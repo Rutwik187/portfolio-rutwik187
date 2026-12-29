@@ -1,20 +1,18 @@
-import { Kalam, Space_Grotesk } from "next/font/google"
-import localFont from "next/font/local"
-import { GeistSans } from "geist/font/sans"
+import { Geist, Geist_Mono, Kalam, Space_Grotesk } from "next/font/google"
 
 import { cn } from "@/lib/utils"
 
-const fontSans = GeistSans
+const fontSans = Geist({
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
+})
 
-// The labels' face. The `geist` package gives it an Arial-shaped fallback,
-// which is proportional, so mono labels re-wrapped when the font arrived and
-// moved the hero. A monospace fallback keeps every character the same width
-// (Geist Mono's advance is 0.6em, like Menlo's and Courier's), so the swap
-// changes the letters, not the lines.
-const fontMono = localFont({
-  src: "../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+// A proportional fallback can rewrap the mono labels when the font arrives.
+const fontMono = Geist_Mono({
+  subsets: ["latin"],
+  preload: false,
   variable: "--font-geist-mono",
-  weight: "100 900",
   display: "swap",
   adjustFontFallback: false,
   fallback: [

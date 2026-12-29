@@ -9,7 +9,12 @@ import {
   type ReactNode,
 } from "react"
 import { ChevronRightIcon } from "lucide-react"
-import { motion, useMotionTemplate, useTransform } from "motion/react"
+import {
+  motion,
+  useInView,
+  useMotionTemplate,
+  useTransform,
+} from "motion/react"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
 
@@ -29,6 +34,8 @@ export function ProjectCard({
   previews: { index: number; caption: string; content: ReactNode }[]
 }) {
   const touch = useMediaQuery("(any-pointer: coarse), (width < 48rem)")
+  const card = useRef<HTMLElement>(null)
+  const near = useInView(card, { once: true, margin: "400px 0px" })
   const rail = useRef<HTMLDivElement>(null)
   const [page, setPage] = useState(0)
   const open = useOpenWork()
@@ -86,6 +93,7 @@ export function ProjectCard({
 
   return (
     <article
+      ref={card}
       className={styles.card}
       data-project={id}
       id={`case-${id}`}
@@ -104,10 +112,10 @@ export function ProjectCard({
         {touch ? (
           <>
             <div ref={rail} className={styles.rail}>
-              {previews.map(({ index, caption, content }) => (
+              {previews.map(({ index, caption, content }, slide) => (
                 <div key={index} className={styles.slide}>
                   <div className={styles.art} aria-hidden>
-                    {content}
+                    {(slide === 0 || near) && content}
                   </div>
                   <button
                     type="button"

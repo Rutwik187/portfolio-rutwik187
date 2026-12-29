@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
@@ -40,37 +41,41 @@ export default function HomePage() {
           <ProfileHeader />
         </XRaySection>
 
-        <XRaySection id="work">
-          <Work />
-        </XRaySection>
+        {/* Let React hydrate the hero independently of the project gallery and lower sections. */}
+        <Suspense>
+          <XRaySection id="work">
+            <Work />
+          </XRaySection>
+        </Suspense>
+        <Suspense>
+          <XRaySection id="experience" className="pt-16 md:pt-24">
+            <Experiences />
+          </XRaySection>
 
-        <XRaySection id="experience" className="pt-16 md:pt-24">
-          <Experiences />
-        </XRaySection>
+          <XRaySection id="github" className="pt-16 md:pt-24">
+            <div className="page-container">
+              <GitHubContributions />
+            </div>
+          </XRaySection>
 
-        <XRaySection id="github" className="pt-16 md:pt-24">
-          <div className="page-container">
-            <GitHubContributions />
-          </div>
-        </XRaySection>
+          <XRaySection id="stack" className={`${sky.flight} pt-16 md:pt-24`}>
+            <TechStack />
+          </XRaySection>
 
-        <XRaySection id="stack" className={`${sky.flight} pt-16 md:pt-24`}>
-          <TechStack />
-        </XRaySection>
+          <XRaySection
+            className="pt-16 [contain-intrinsic-size:auto_36rem] [content-visibility:auto] md:pt-24"
+            id="about"
+          >
+            <Hello />
+          </XRaySection>
 
-        <XRaySection
-          className="pt-16 [contain-intrinsic-size:auto_36rem] [content-visibility:auto] md:pt-24"
-          id="about"
-        >
-          <Hello />
-        </XRaySection>
-
-        <XRaySection
-          className="pt-16 [contain-intrinsic-size:auto_40rem] [content-visibility:auto] md:pt-24"
-          id="contact"
-        >
-          <Contact />
-        </XRaySection>
+          <XRaySection
+            className="pt-16 [contain-intrinsic-size:auto_40rem] [content-visibility:auto] md:pt-24"
+            id="contact"
+          >
+            <Contact />
+          </XRaySection>
+        </Suspense>
       </div>
     </>
   )

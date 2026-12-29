@@ -1,3 +1,5 @@
+import valley from "@/assets/landscapes/valley.webp"
+
 import cirrus from "./cirrus.svg"
 import styles from "./sky.module.css"
 import stars from "./stars.svg"
@@ -20,6 +22,13 @@ export function Sky() {
         href={cirrus.src}
         fetchPriority="high"
         media="(prefers-color-scheme: light)"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href={valley.src}
+        fetchPriority="high"
+        media="(width >= 48rem) and (prefers-color-scheme: dark)"
       />
       <div className={styles.horizon}>
         <i className={styles.glint} />

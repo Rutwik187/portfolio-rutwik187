@@ -17,16 +17,38 @@ function deskImage(src: StaticImageData, width: number) {
     const [url, density] = candidate.split(" ")
     return `url("${url}") ${density}`
   })
-  return candidates
-    ? `image-set(${candidates.join(", ")})`
-    : `url("${src.src}")`
+  return {
+    srcSet: props.srcSet,
+    background: candidates
+      ? `image-set(${candidates.join(", ")})`
+      : `url("${src.src}")`,
+  }
 }
-const desk = {
-  "--desk-day": deskImage(day, 640),
-  "--desk-night": deskImage(night, 640),
-  "--desk-day-small": deskImage(day, 384),
-  "--desk-night-small": deskImage(night, 384),
-} as CSSProperties
+const paintings = [
+  {
+    name: "--desk-day",
+    media: "(width >= 40rem) and (prefers-color-scheme: light)",
+    ...deskImage(day, 640),
+  },
+  {
+    name: "--desk-night",
+    media: "(width >= 40rem) and (prefers-color-scheme: dark)",
+    ...deskImage(night, 640),
+  },
+  {
+    name: "--desk-day-small",
+    media: "(width < 40rem) and (prefers-color-scheme: light)",
+    ...deskImage(day, 384),
+  },
+  {
+    name: "--desk-night-small",
+    media: "(width < 40rem) and (prefers-color-scheme: dark)",
+    ...deskImage(night, 384),
+  },
+]
+const desk = Object.fromEntries(
+  paintings.map(({ name, background }) => [name, background])
+) as CSSProperties
 
 export function ProfileHeader() {
   return (
@@ -35,6 +57,16 @@ export function ProfileHeader() {
       aria-labelledby="hero-title"
       className={`page-container ${paper.opening}`}
     >
+      {paintings.map(({ name, media, srcSet }) => (
+        <link
+          key={name}
+          rel="preload"
+          as="image"
+          imageSrcSet={srcSet}
+          media={media}
+          fetchPriority="high"
+        />
+      ))}
       <div className={styles.hero} style={desk}>
         <div className={styles.identity}>
           <h1
