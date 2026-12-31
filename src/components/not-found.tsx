@@ -12,9 +12,9 @@ const SNAKE_LENGTH = 13
 
 /** Squares missing from the last digit, counted from its top left corner. */
 const BITES = [
-  { x: 3.37, y: -0.03 },
-  { x: 4.37, y: -0.03 },
-  { x: 4.37, y: 0.97 },
+  { x: 3.37, y: -0.15 },
+  { x: 4.37, y: -0.15 },
+  { x: 4.37, y: 0.85 },
 ]
 
 export function NotFound() {

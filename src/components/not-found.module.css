@@ -102,10 +102,11 @@
   --snake: var(--night-saffron);
 }
 
+/* Taller than a square, so that no hairline of the digit is left above it. */
 .bite {
   background: var(--paper);
   width: calc(var(--cell) * 1.04);
-  height: calc(var(--cell) * 1.04);
+  height: calc(var(--cell) * 1.16);
 }
 
 /* ---- The words ---- */
@@ -150,9 +151,10 @@
     padding-bottom: 0.5rem;
   }
 
+  /* “by the snake.” is 4.44em long, so three lines fill the page. */
   .line {
-    max-width: 3.8em;
-    font-size: clamp(3.25rem, 20.5vw, 8rem);
+    max-width: none;
+    font-size: min((100vw - 2 * var(--gutter)) / 4.5, 8rem);
   }
 }
 
