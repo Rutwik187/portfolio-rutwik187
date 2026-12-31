@@ -1,5 +1,6 @@
 import { EDUCATION } from "@/features/portfolio/data/education"
 
+import styles from "../experiences/experience.module.css"
 import { EducationItem } from "./education-item"
 
 export function Education() {
@@ -7,19 +8,19 @@ export function Education() {
     <section
       id="education"
       aria-labelledby="education-title"
-      className="grid gap-x-4 gap-y-2 border-y py-6 fade-rule md:grid-cols-[30%_1fr] lg:py-7"
+      className={styles.school}
     >
       <h3
         id="education-title"
-        className="type-display text-2xl lg:text-[1.75rem]"
+        className="type-display text-tile leading-[0.92]"
       >
         Education
       </h3>
-      <div>
+      <ul>
         {EDUCATION.map((item) => (
           <EducationItem key={item.id} item={item} />
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

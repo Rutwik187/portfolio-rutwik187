@@ -7,27 +7,24 @@ import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { SectionHead } from "../section-head"
 import { CareerPath } from "./career-path"
 import { ExperienceItem } from "./experience-item"
+import styles from "./experience.module.css"
 
 export function Experiences() {
   return (
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="page-container"
+      data-field="wine"
+      className="scroll-mt-(--header-height)"
     >
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
+      <div className={styles.head}>
         <SectionHead
           id="experience-title"
           href="#experience"
           title="Experience"
         />
-        <a
-          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-rule-2 px-4 text-sm font-medium transition-colors hover:border-ink max-[23rem]:px-3"
-          href="/rutwik-shinde-resume.pdf"
-          download
-        >
-          <span className="max-[23rem]:sr-only">Résumé</span>{" "}
-          <DownloadIcon className="size-4" aria-hidden />
+        <a className={styles.resume} href="/rutwik-shinde-resume.pdf" download>
+          Résumé <DownloadIcon aria-hidden />
         </a>
       </div>
       <CareerPath>
