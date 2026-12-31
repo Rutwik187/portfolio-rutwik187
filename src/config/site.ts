@@ -13,11 +13,14 @@ export const SITE_INFO = {
   keywords: USER.keywords,
 }
 
-export const BRAND_COLOR = "#ff5912"
+/** The saffron and the ink of the page, for places CSS cannot reach. */
+export const BRAND_COLOR = "#f4500f"
+export const INK_COLOR = "#1f060b"
 
+/** The opening block by day and by night. The header updates it on scroll. */
 export const META_THEME_COLORS = {
-  light: "#FBFAF7",
-  dark: "#0E1018",
+  light: BRAND_COLOR,
+  dark: "#4a0b18",
 }
 
 /** Sections on the home page; the header links jump to them. */

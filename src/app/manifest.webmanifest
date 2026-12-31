@@ -19,7 +19,7 @@
   "id": "/?utm_source=pwa",
   "start_url": "/?utm_source=pwa",
   "display": "standalone",
-  "background_color": "#131312",
-  "theme_color": "#131312",
+  "background_color": "#f4500f",
+  "theme_color": "#f4500f",
   "scope": "/"
 }

@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import { motion, useMotionValueEvent, useScroll } from "motion/react"
+import { useTheme } from "next-themes"
+
+import { useMetaColor } from "@/hooks/use-meta-color"
 
 /** Whole blocks only: a tile inside one never recolours the bar. */
 const BLOCKS = "main section[data-field], footer[data-field]"
@@ -46,6 +49,18 @@ export function HeaderShell({
       window.removeEventListener("resize", matchBlock)
     }
   }, [pathname, matchBlock])
+
+  // The browser's own bar takes the same colour. It waits a frame, because the
+  // theme class reaches the page after this effect runs.
+  const { resolvedTheme } = useTheme()
+  const { setMetaColor } = useMetaColor()
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      if (!ref.current) return
+      setMetaColor(getComputedStyle(ref.current).getPropertyValue("--paper"))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [field, resolvedTheme, setMetaColor])
 
   return (
     <header
