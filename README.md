@@ -4,12 +4,12 @@ Personal portfolio of Rutwik Shinde, a Full Stack AI Developer from Pune, India.
 
 ## What is on the site
 
-- **Interactive terminal.** The top of the home page is a working terminal. Type `help` to see the commands, `work` to open a project, or `hire`. There are a few hidden ones too.
-- **Selected work.** A short list of client products. Hover a row for a preview of the screens. Open one for screenshots, highlights, the stack and, for the Knowledge Hub, how its RAG pipeline works.
-- **Hire me.** A project brief dialog that previews the email as a printed receipt, then opens the visitor's mail app.
+- **Interactive terminal.** The skills section has a working terminal. Type `help` to see the commands, `work` to open a project, or `hire`. There are a few hidden ones too.
+- **Selected work.** Client products, each one a poster in its own colour. Switch to the list to see one line per project. Open one for screenshots, highlights, the stack and, for the Knowledge Hub, how its RAG pipeline works.
+- **Let's talk.** A short letter to fill in, in a dialog and in the contact section. It goes straight to the inbox.
 - **Profile.** About, experience, stack, more projects, and education, all driven by data files.
-- **GitHub contributions graph.** Live data, drawn in the site's saffron accent.
-- **Snake.** `/play` is a Snake game played on a contribution graph. Every bite fills in a square.
+- **GitHub contributions graph.** Live data, drawn as a skyline of Pune, a calendar or an orbit.
+- **Snake.** `/play` is a Snake game played on a contribution graph. The snake eats marigolds.
 - **Easter eggs.** Try the Konami code, or open the command menu (`⌘K` or `/`) and brew a chai.
 - **Light and dark themes**, an installable web app manifest, a downloadable vCard, and a generated Open Graph image.
 - **AI-readable.** `/llms.txt` and the `.md` routes give agents a plain-text version of the profile.
