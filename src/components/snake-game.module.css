@@ -1,0 +1,190 @@
+/* The page of the game: a marigold side for the words, the board on ink. */
+.game {
+  display: grid;
+  grid-template:
+    "title board" auto
+    "intro board" auto
+    "desk board" 1fr
+    / minmax(0, 5fr) minmax(0, 8fr);
+  container-type: inline-size;
+  /* Runs up under the header, so the bar takes this colour. */
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: var(--header-height);
+}
+
+/* “Snake.exe” is 3.39em long, so it fills its column. */
+.title {
+  --column: calc(100cqi * 5 / 13);
+  grid-area: title;
+  padding: clamp(1.75rem, 2.9vw, 4rem) 0 0 var(--gutter);
+  font-size: calc(
+    (var(--column) - var(--gutter) - clamp(1.75rem, 3vw, 4rem)) / 3.42
+  );
+  white-space: nowrap;
+}
+
+.intro {
+  grid-area: intro;
+  max-width: 34rem;
+  padding: 1.25rem clamp(1.75rem, 3vw, 4rem) 0 var(--gutter);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.intro p + p {
+  margin-top: 0.75rem;
+  font-size: 1.0625rem;
+}
+
+/* ---- Scores, the line of comment, and buttons for touch ---- */
+
+.desk {
+  grid-area: desk;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem clamp(1.75rem, 3vw, 4rem) clamp(1.75rem, 2.9vw, 4rem)
+    var(--gutter);
+}
+
+.status {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+.scores > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 0.75rem;
+}
+
+.scores > div + div {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--ink);
+}
+
+.scores dt {
+  font-weight: 600;
+}
+
+.scores dd {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 6.2vw, 8rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.86;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 3.75rem);
+  gap: 0.5rem;
+  align-self: center;
+  margin-top: 1.5rem;
+}
+
+.pad button {
+  width: 100%;
+  height: 3.25rem;
+}
+
+@media (pointer: fine) {
+  .pad {
+    display: none;
+  }
+}
+
+/* ---- The board ---- */
+
+.board {
+  grid-area: board;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.75rem, 2.9vw, 4rem);
+}
+
+.field {
+  position: relative;
+  width: 100%;
+  /* The whole board stays on screen, even on a low laptop. */
+  max-width: calc((100svh - var(--header-height) - 5rem) * 1.4);
+  outline: none;
+  touch-action: none;
+}
+
+.field:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 0.6rem;
+}
+
+.field canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 15;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Holds the board back once a game is on it. */
+.cover:not([data-status="idle"]) {
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+}
+
+.over {
+  font-size: clamp(3.25rem, 9vw, 11rem);
+  text-align: center;
+}
+
+@media (width < 64rem) {
+  .game {
+    grid-template:
+      "title" auto
+      "board" auto
+      "desk" auto
+      "intro" auto
+      / minmax(0, 1fr);
+  }
+
+  .title {
+    --column: 100cqi;
+    padding-block: 0.75rem 1.25rem;
+    font-size: min(calc((100cqi - 2 * var(--gutter)) / 3.42), 12rem);
+  }
+
+  .board {
+    padding: 1rem var(--gutter);
+  }
+
+  .field {
+    max-width: min(100%, (100svh - var(--header-height) - 22rem) * 1.4);
+  }
+
+  .desk {
+    padding: 1.25rem var(--gutter) 0;
+  }
+
+  .scores dd {
+    font-size: 3.5rem;
+  }
+
+  .intro {
+    max-width: none;
+    padding: 2rem var(--gutter) 3rem;
+  }
+}

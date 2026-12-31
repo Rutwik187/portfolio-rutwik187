@@ -18,8 +18,10 @@ import {
 } from "lucide-react"
 
 import { trackEvent } from "@/lib/events"
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { MARIGOLD_DOT } from "@/components/marigold"
+
+import styles from "./snake-game.module.css"
 
 const COLS = 21
 const ROWS = 15
@@ -113,9 +115,10 @@ function subscribeBestScore(onChange: () => void) {
 
 /**
  * Snake on a contribution graph: every bite turns that square a little more
- * saffron, so a long game paints a busy year of commits.
+ * saffron, so a long game paints a busy year of commits. It renders the board
+ * and the scores as two cells of the page's grid.
  */
-export function SnakeGame({ className }: { className?: string }) {
+export function SnakeGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -140,8 +143,9 @@ export function SnakeGame({ className }: { className?: string }) {
     const ctx = canvas?.getContext("2d")
     if (!canvas || !ctx) return
 
-    const styles = getComputedStyle(document.documentElement)
-    const color = (name: string) => styles.getPropertyValue(name).trim()
+    // The canvas sits on its own colour block, so it reads that block's inks.
+    const inks = getComputedStyle(canvas)
+    const color = (name: string) => inks.getPropertyValue(name).trim()
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const width = canvas.clientWidth
@@ -159,18 +163,14 @@ export function SnakeGame({ className }: { className?: string }) {
 
     const gap = Math.max(1.5, cell * 0.14)
     const size = cell - gap
-    const radius = Math.min(3, size / 4)
-
     const square = (x: number, y: number, fill: string, alpha = 1) => {
       ctx.globalAlpha = alpha
       ctx.fillStyle = fill
-      ctx.beginPath()
-      ctx.roundRect(x * cell + gap / 2, y * cell + gap / 2, size, size, radius)
-      ctx.fill()
+      ctx.fillRect(x * cell + gap / 2, y * cell + gap / 2, size, size)
       ctx.globalAlpha = 1
     }
 
-    const muted = color("--muted-foreground")
+    const empty = color("--paper-2")
     const brand = color("--brand")
     const foreground = color("--foreground")
 
@@ -179,18 +179,28 @@ export function SnakeGame({ className }: { className?: string }) {
       const x = index % COLS
       const y = Math.floor(index / COLS)
       if (level === 0) {
-        square(x, y, muted, 0.08)
+        square(x, y, empty)
       } else {
         square(x, y, brand, Math.min(0.2 + level * 0.18, 0.9))
       }
     })
 
     const food = foodRef.current
-    square(food.x, food.y, brand)
+    ctx.save()
+    ctx.translate(food.x * cell, food.y * cell)
+    ctx.scale(cell / 100, cell / 100)
+    ctx.fillStyle = color("--marigold")
+    ctx.fill(new Path2D(MARIGOLD_DOT), "evenodd")
+    ctx.restore()
 
-    snakeRef.current.forEach((part, index) => {
-      square(part.x, part.y, foreground, index === 0 ? 1 : 0.75)
-    })
+    snakeRef.current.forEach((part) => square(part.x, part.y, foreground))
+
+    // One eye, so the head is easy to find.
+    const [head] = snakeRef.current
+    ctx.fillStyle = color("--paper")
+    ctx.beginPath()
+    ctx.arc((head.x + 0.5) * cell, (head.y + 0.4) * cell, cell * 0.13, 0, 7)
+    ctx.fill()
   }, [])
 
   const reset = useCallback(() => {
@@ -354,99 +364,91 @@ export function SnakeGame({ className }: { className?: string }) {
 
   const statusText =
     status === "idle"
-      ? "Press Space, an arrow key, or Start."
+      ? "Press Start to play."
       : status === "paused"
         ? "Paused. Chai break?"
         : status === "over"
           ? message
-          : "Eat the saffron squares."
+          : "Eat the marigolds."
 
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
-      <div className="flex items-center justify-between gap-4 px-4 text-sm">
-        <p>
-          Score{" "}
-          <span className="font-mono text-brand-strong tabular-nums">
-            {score}
-          </span>
-        </p>
-        <p className="text-muted-foreground">
-          Best{" "}
-          <span className="font-mono text-foreground tabular-nums">
-            {bestScore}
-          </span>
-        </p>
-      </div>
-
-      <div
-        ref={containerRef}
-        tabIndex={0}
-        role="application"
-        aria-label="Snake game. Use the arrow keys to steer and Space to pause."
-        onKeyDown={handleKeyDown}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-        className="relative mx-4 touch-none rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
-      >
-        <canvas
-          ref={canvasRef}
-          className="block aspect-21/15 w-full"
-          aria-hidden
-        />
-
-        {status !== "running" && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg bg-background/70">
-            {status === "over" && (
-              <p className="font-mono text-2xl font-medium">game over</p>
-            )}
-            <Button
-              size="sm"
-              onClick={status === "paused" ? togglePause : start}
-            >
-              {status === "over" ? <RotateCcwIcon /> : <PlayIcon />}
-              {status === "over"
-                ? "Play again"
-                : status === "paused"
-                  ? "Resume"
-                  : "Start"}
-            </Button>
-          </div>
-        )}
-      </div>
-
-      <p
-        className="px-4 text-center text-sm text-muted-foreground"
-        aria-live="polite"
-      >
-        {statusText}
-      </p>
-
-      {/* On-screen controls for phones; keyboards have arrow keys. */}
-      <div className="grid grid-cols-3 gap-2 self-center pointer-fine:hidden">
-        <span />
-        <ControlButton label="Up" onPress={() => steer("up")}>
-          <ArrowUpIcon />
-        </ControlButton>
-        <span />
-        <ControlButton label="Left" onPress={() => steer("left")}>
-          <ArrowLeftIcon />
-        </ControlButton>
-        <ControlButton
-          label={status === "running" ? "Pause" : "Play"}
-          onPress={status === "running" ? togglePause : start}
+    <>
+      <div data-field="ink" className={styles.board}>
+        <div
+          ref={containerRef}
+          tabIndex={0}
+          role="application"
+          aria-label="Snake game. Use the arrow keys to steer and Space to pause."
+          onKeyDown={handleKeyDown}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          className={styles.field}
         >
-          {status === "running" ? <PauseIcon /> : <PlayIcon />}
-        </ControlButton>
-        <ControlButton label="Right" onPress={() => steer("right")}>
-          <ArrowRightIcon />
-        </ControlButton>
-        <span />
-        <ControlButton label="Down" onPress={() => steer("down")}>
-          <ArrowDownIcon />
-        </ControlButton>
-        <span />
+          <canvas ref={canvasRef} aria-hidden />
+
+          {status !== "running" && (
+            <div className={styles.cover} data-status={status}>
+              {status === "over" && (
+                <p className={`type-poster ${styles.over}`}>Game over</p>
+              )}
+              <Button
+                size="lg"
+                onClick={status === "paused" ? togglePause : start}
+              >
+                {status === "over" ? <RotateCcwIcon /> : <PlayIcon />}
+                {status === "over"
+                  ? "Play again"
+                  : status === "paused"
+                    ? "Resume"
+                    : "Start"}
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+
+      <div className={styles.desk}>
+        <p className={styles.status} aria-live="polite">
+          {statusText}
+        </p>
+        <dl className={styles.scores}>
+          <div>
+            <dt>Score</dt>
+            <dd>{score}</dd>
+          </div>
+          <div>
+            <dt>Best</dt>
+            <dd>{bestScore}</dd>
+          </div>
+        </dl>
+
+        {/* On-screen controls for phones; keyboards have arrow keys. */}
+        <div className={styles.pad}>
+          <span />
+          <ControlButton label="Up" onPress={() => steer("up")}>
+            <ArrowUpIcon />
+          </ControlButton>
+          <span />
+          <ControlButton label="Left" onPress={() => steer("left")}>
+            <ArrowLeftIcon />
+          </ControlButton>
+          <ControlButton
+            label={status === "running" ? "Pause" : "Play"}
+            onPress={status === "running" ? togglePause : start}
+          >
+            {status === "running" ? <PauseIcon /> : <PlayIcon />}
+          </ControlButton>
+          <ControlButton label="Right" onPress={() => steer("right")}>
+            <ArrowRightIcon />
+          </ControlButton>
+          <span />
+          <ControlButton label="Down" onPress={() => steer("down")}>
+            <ArrowDownIcon />
+          </ControlButton>
+          <span />
+        </div>
+      </div>
+    </>
   )
 }
 

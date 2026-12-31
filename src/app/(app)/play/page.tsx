@@ -1,12 +1,7 @@
 import type { Metadata } from "next"
 
 import { SnakeGame } from "@/components/snake-game"
-import {
-  Panel,
-  PanelContent,
-  PanelHeader,
-  PanelTitle,
-} from "@/features/portfolio/components/panel"
+import styles from "@/components/snake-game.module.css"
 
 const title = "Play Snake on a contribution graph"
 const description =
@@ -38,33 +33,19 @@ export const metadata: Metadata = {
 
 export default function PlayPage() {
   return (
-    <div className="mx-auto pt-10 sm:pt-16 md:max-w-3xl lg:max-w-5xl">
-      <Panel>
-        <PanelHeader>
-          <PanelTitle as="h1">
-            snake<span className="text-brand">.exe</span>
-          </PanelTitle>
-        </PanelHeader>
-
-        <PanelContent className="space-y-1 text-muted-foreground">
-          <p className="text-balance">
-            I built my first Snake game back in 2021. This one eats squares on a
-            contribution graph instead of apples.
-          </p>
-          <p className="text-sm">
-            Arrow keys or WASD to steer, Space to pause. On a phone, swipe or
-            use the buttons.
-          </p>
-        </PanelContent>
-      </Panel>
-
-      <Panel className="py-4">
-        <h2 className="sr-only">Game</h2>
-        {/* The page column is wide; keep the whole board on a laptop screen. */}
-        <div className="mx-auto max-w-3xl">
-          <SnakeGame />
-        </div>
-      </Panel>
-    </div>
+    <section data-field="marigold" className={styles.game}>
+      <h1 className={`type-poster ${styles.title}`}>Snake.exe</h1>
+      <SnakeGame />
+      <div className={styles.intro}>
+        <p>
+          I built my first Snake game back in 2021. This one eats marigolds off
+          a contribution graph instead of apples.
+        </p>
+        <p>
+          Arrow keys or WASD to steer, Space to pause. On a phone, swipe or use
+          the buttons.
+        </p>
+      </div>
+    </section>
   )
 }
