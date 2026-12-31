@@ -7,7 +7,7 @@ const title = "Play Snake on a contribution graph"
 const description =
   "Play Snake on a GitHub-style contribution graph. Steer with the arrow keys or WASD on desktop, or swipe on your phone."
 
-const ogImage = `/og/simple?title=${encodeURIComponent("snake.exe")}&description=${encodeURIComponent(description)}`
+const ogImage = `/og/simple?${new URLSearchParams({ title: "Snake.exe", description, field: "marigold" })}`
 
 export const metadata: Metadata = {
   title,

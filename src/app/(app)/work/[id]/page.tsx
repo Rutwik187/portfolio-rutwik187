@@ -32,10 +32,10 @@ async function project({ params }: PageProps<"/work/[id]">) {
 export async function generateMetadata(
   props: PageProps<"/work/[id]">
 ): Promise<Metadata> {
-  const { id, title, summary, stack } = await project(props)
+  const { id, title, summary, stack, field } = await project(props)
   const url = `/work/${id}`
   const description = `${summary}. A case study by ${SITE_INFO.name} using ${stack.slice(0, 3).join(", ")}.`
-  const image = `/og/simple?${new URLSearchParams({ title, description: summary })}`
+  const image = `/og/simple?${new URLSearchParams({ title, description: summary, field })}`
   return {
     title: `${title} case study`,
     description,

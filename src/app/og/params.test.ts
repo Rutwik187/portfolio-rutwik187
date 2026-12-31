@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { clampParam } from "./params"
+import { cardField, clampParam, posterLines } from "./params"
 
 describe("clampParam", () => {
   it("returns the default fallback for null", () => {
@@ -25,5 +25,36 @@ describe("clampParam", () => {
 
   it("trims whitespace-padded values", () => {
     expect(clampParam("  hello  ", 10)).toBe("hello")
+  })
+})
+
+describe("cardField", () => {
+  it("accepts the colour of a project", () => {
+    expect(cardField("marigold")).toBe("marigold")
+  })
+
+  it("falls back to the poster for anything else", () => {
+    expect(cardField(null)).toBe("poster")
+    expect(cardField("constructor")).toBe("poster")
+  })
+})
+
+describe("posterLines", () => {
+  it("keeps a short title on one line", () => {
+    expect(posterLines("Disha")).toEqual(["Disha"])
+  })
+
+  it("breaks a long title into even lines, in order", () => {
+    expect(posterLines("Prathamesh Resorts")).toEqual(["Prathamesh", "Resorts"])
+    expect(posterLines("Freelance full-stack developer in Pune")).toEqual([
+      "Freelance",
+      "full-stack",
+      "developer",
+      "in Pune",
+    ])
+  })
+
+  it("never breaks inside a word", () => {
+    expect(posterLines("Entrepreneurialism")).toEqual(["Entrepreneurialism"])
   })
 })
