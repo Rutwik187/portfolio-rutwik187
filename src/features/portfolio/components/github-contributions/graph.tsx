@@ -6,18 +6,13 @@ import { format, parseISO } from "date-fns"
 import {
   ArrowUpRight,
   Boxes,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Flame,
-  GitCommitHorizontal,
   Grid3X3,
   Orbit,
-  Trophy,
 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { GitHubIcon } from "@/components/icons"
 import type { Activity } from "@/components/kit/contribution-graph"
 import {
   ContributionGraph,
@@ -29,6 +24,7 @@ import {
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 import { SectionHead } from "../section-head"
+import styles from "./github.module.css"
 import { getHighlights } from "./highlights"
 import { ContributionOrbit } from "./orbit"
 import { ContributionSkyline, SkylineBackdrop } from "./skyline"
@@ -60,12 +56,19 @@ export function GitHubContributionGraph({
   if (data.length === 0)
     return (
       <>
-        <SectionHead id={headingId} href="#github" title="GitHub activity" />
-        <p className="flex flex-wrap items-center gap-2 pt-6 text-sm">
-          <GitHubIcon className="size-5" aria-hidden />
-          View my work on GitHub <ProfileLink />
-        </p>
-        <div className="relative mt-5 aspect-4/1 min-h-40">
+        <div className={styles.head}>
+          <div>
+            <SectionHead
+              id={headingId}
+              href="#github"
+              title="GitHub activity"
+            />
+            <p className={styles.meta}>
+              View my work on GitHub <ProfileLink />
+            </p>
+          </div>
+        </div>
+        <div className="relative mt-5 aspect-3/1 min-h-40">
           <SkylineBackdrop />
         </div>
       </>
@@ -118,16 +121,16 @@ export function GitHubContributionGraph({
 
   return (
     <figure aria-labelledby={headingId} className="min-w-0">
-      <div className="flex flex-wrap items-center justify-between gap-5">
+      <div className={styles.head}>
         <div>
           <SectionHead id={headingId} href="#github" title="GitHub activity" />
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-muted-ink">
+          <p className={styles.meta}>
             <ProfileLink />
             <span>
               {format(parseISO(data[0].date), "d MMM yyyy")} –{" "}
               {format(parseISO(data[data.length - 1].date), "d MMM yyyy")}
             </span>
-          </div>
+          </p>
         </div>
         <ViewSwitch
           view={view}
@@ -136,11 +139,11 @@ export function GitHubContributionGraph({
         />
       </div>
       <ContributionGraph
-        className="mt-5 w-full gap-5"
+        className="w-full gap-0"
         data={data}
         blockSize={20}
         blockMargin={4}
-        blockRadius={3}
+        blockRadius={0}
         aria-label="GitHub contributions"
       >
         {view === "orbit" ? (
@@ -157,7 +160,7 @@ export function GitHubContributionGraph({
               aria-label="Contributions by day. Up and down move by day, left and right by week."
               aria-describedby={dayLineId}
               onKeyDown={onKeyDown}
-              className="rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+              className="outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring"
             >
               {view === "3d" ? (
                 <ContributionSkyline
@@ -171,7 +174,7 @@ export function GitHubContributionGraph({
                   }}
                 />
               ) : (
-                <>
+                <div className={styles.calendar}>
                   <ContributionGraphCalendar
                     className="*:h-auto *:w-full **:data-[slot=month-labels]:text-muted-foreground max-lg:hidden"
                     title="GitHub contributions"
@@ -180,53 +183,42 @@ export function GitHubContributionGraph({
                     {block}
                   </ContributionGraphCalendar>
                   <CompactCalendar>{block}</CompactCalendar>
-                </>
+                </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-between">
-              <div className="flex w-full items-center justify-between gap-2 sm:w-auto">
+            <div className={styles.day}>
+              <div className={styles.step}>
                 <button
                   type="button"
                   aria-label="Previous day"
                   disabled={selected === 0}
                   onClick={() => setSelected(selected - 1)}
-                  className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-rule-2 hover:bg-paper-3 disabled:opacity-30"
                 >
-                  <ChevronLeft className="size-4" />
+                  <ChevronLeft />
                 </button>
-                <p
-                  id={dayLineId}
-                  role="status"
-                  className="flex flex-col items-center text-sm tabular-nums sm:w-76 sm:flex-row sm:justify-center sm:gap-3"
-                >
-                  <span className="font-mono text-xs text-muted-ink">
-                    {format(parseISO(day.date), "EEE, d MMM yyyy")}
-                  </span>
-                  <span className="font-medium">
+                <p id={dayLineId} role="status">
+                  {format(parseISO(day.date), "EEE, d MMM yyyy")}{" "}
+                  <strong>
                     {day.count} contribution{day.count === 1 ? "" : "s"}
-                  </span>
+                  </strong>
                 </p>
                 <button
                   type="button"
                   aria-label="Next day"
                   disabled={selected === data.length - 1}
                   onClick={() => setSelected(selected + 1)}
-                  className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-rule-2 hover:bg-paper-3 disabled:opacity-30"
                 >
-                  <ChevronRight className="size-4" />
+                  <ChevronRight />
                 </button>
               </div>
               {view === "flat" && (
-                <ContributionGraphLegend
-                  className="mx-auto text-xs sm:mr-0"
-                  aria-hidden
-                />
+                <ContributionGraphLegend className="text-base" aria-hidden />
               )}
               {view === "3d" && (
-                <span className="text-xs text-muted-ink md:text-sm">
+                <span className={styles.hint}>
                   <span className="md:hidden">
-                    Swipe to explore · One building per day
+                    Swipe to explore. One building per day.
                   </span>
                   <span className="hidden md:inline">
                     One building per day. Taller means more contributions.
@@ -248,9 +240,9 @@ function ProfileLink() {
       href={SOCIAL.github.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-0.5 font-medium text-ink hover:underline hover:underline-offset-4"
+      className={styles.profile}
     >
-      @{SOCIAL.github.handle} <ArrowUpRight className="size-3.5" aria-hidden />
+      @{SOCIAL.github.handle} <ArrowUpRight aria-hidden />
     </a>
   )
 }
@@ -262,51 +254,29 @@ function YearStats() {
     [data]
   )
   const records = [
+    { label: "Contributions", value: formatNumber(totalCount) },
+    { label: "Active days", value: formatNumber(activeDays) },
     {
-      icon: GitCommitHorizontal,
-      label: "Contributions",
-      value: formatNumber(totalCount),
-    },
-    {
-      icon: CalendarDays,
-      label: "Active days",
-      value: formatNumber(activeDays),
-    },
-    {
-      icon: Flame,
       label: "Longest streak",
       value: longest,
       unit: longest === 1 ? "day" : "days",
     },
     {
-      icon: Trophy,
       label: "Busiest day",
       value: data[peak].count,
-      unit: totalCount ? format(parseISO(data[peak].date), "d MMM") : "",
+      unit: totalCount
+        ? `on ${format(parseISO(data[peak].date), "d MMM")}`
+        : "",
     },
   ]
   return (
-    <dl className="mt-2 grid grid-cols-2 gap-y-6 border-t pt-6 fade-rule sm:grid-cols-4">
-      {records.map(({ icon: Icon, label, value, unit }) => (
-        <div
-          key={label}
-          className="even:border-l even:border-rule-2 even:pl-5 sm:not-first:border-l sm:not-first:border-rule-2 sm:not-first:pl-[3.5vw]"
-        >
-          <dt className="flex items-center gap-1.5 text-[0.8125rem] font-medium text-muted-ink md:text-[0.9375rem]">
-            <Icon
-              className="size-4 text-brand-strong md:size-5"
-              strokeWidth={1.8}
-              aria-hidden
-            />
-            {label}
-          </dt>
-          <dd className="mt-1.5 flex items-baseline gap-2 type-display text-3xl tabular-nums md:text-4xl lg:text-5xl">
+    <dl className={styles.year}>
+      {records.map(({ label, value, unit }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>
             {value}
-            {unit && (
-              <span className="font-mono text-xs font-normal tracking-normal text-muted-ink md:text-sm">
-                {unit}
-              </span>
-            )}
+            {unit && <span>{unit}</span>}
           </dd>
         </div>
       ))}
@@ -339,7 +309,7 @@ function CompactCalendar({
           data={activities}
           blockSize={16}
           blockMargin={4}
-          blockRadius={3}
+          blockRadius={0}
           fontSize={20}
         >
           <ContributionGraphCalendar className="*:h-auto *:w-full **:data-[slot=month-labels]:text-muted-foreground sm:**:data-[slot=month-labels]:text-xs">
@@ -361,30 +331,16 @@ function ViewSwitch({
   onChange: (view: GraphView) => void
 }) {
   return (
-    <div
-      role="group"
-      aria-label="Graph view"
-      className="flex items-center rounded-full border border-rule-2 p-1 text-sm max-sm:w-full"
-    >
+    <div role="group" aria-label="Graph view" className={styles.views}>
       {VIEWS.filter(({ value }) => value !== "3d" || supportsSkyline).map(
         ({ value, label, icon: Icon }) => (
           <button
             key={value}
             type="button"
             aria-pressed={view === value}
-            className={cn(
-              "flex h-9 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 font-medium transition-colors sm:px-4",
-              view === value
-                ? "bg-ink text-paper"
-                : "text-muted-ink hover:text-ink"
-            )}
             onClick={() => onChange(value)}
           >
-            <Icon
-              className="size-4 max-[23rem]:hidden"
-              strokeWidth={1.7}
-              aria-hidden
-            />
+            <Icon className="max-[23rem]:hidden" aria-hidden />
             {label}
           </button>
         )

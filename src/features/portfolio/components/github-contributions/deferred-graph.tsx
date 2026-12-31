@@ -8,17 +8,19 @@ import type { Activity } from "@/components/kit/contribution-graph"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 import { SectionHead } from "../section-head"
+import styles from "./github.module.css"
 
 function Profile() {
   return (
-    <div className="min-h-120">
-      <SectionHead id="github-title" href="#github" title="GitHub activity" />
-      <a
-        className="mt-3 inline-block underline underline-offset-4"
-        href={SOCIAL.github.href}
-      >
-        @{SOCIAL.github.handle}
-      </a>
+    <div className={`min-h-120 ${styles.head}`}>
+      <div className="self-start">
+        <SectionHead id="github-title" href="#github" title="GitHub activity" />
+        <p className={styles.meta}>
+          <a className={styles.profile} href={SOCIAL.github.href}>
+            @{SOCIAL.github.handle}
+          </a>
+        </p>
+      </div>
     </div>
   )
 }
@@ -36,7 +38,7 @@ export function DeferredGraph({
   const ref = useRef<HTMLDivElement>(null)
   const near = useInView(ref, { once: true, margin: "800px 0px" })
   return (
-    <div id="github" ref={ref}>
+    <div id="github" ref={ref} className={styles.github}>
       {near ? <Graph contributions={contributions} /> : <Profile />}
     </div>
   )

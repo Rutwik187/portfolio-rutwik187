@@ -2,7 +2,6 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
-import valley from "@/assets/landscapes/valley.webp"
 import pune from "@/assets/pune-skyline.webp"
 import { format, parseISO } from "date-fns"
 
@@ -24,20 +23,7 @@ import styles from "./skyline.module.css"
 export function SkylineBackdrop() {
   return (
     <div className={styles.backdrop}>
-      <Image
-        src={pune}
-        alt=""
-        fill
-        unoptimized
-        className="object-cover object-[73%_84%] mix-blend-multiply dark:hidden"
-      />
-      <Image
-        src={valley}
-        alt=""
-        fill
-        unoptimized
-        className="hidden object-cover object-[center_70%] dark:block"
-      />
+      <Image src={pune} alt="" fill unoptimized className={styles.hills} />
     </div>
   )
 }
