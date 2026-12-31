@@ -28,7 +28,7 @@ export function CaseReview({
       >
         <span
           className={cn(
-            "relative max-w-full justify-self-start truncate text-xs/tight text-ink-2 lg:text-sm/tight",
+            "relative max-w-full justify-self-start truncate text-sm/tight text-ink-2 lg:text-[0.9375rem]/tight",
             replaced && "text-muted-foreground"
           )}
         >
@@ -42,7 +42,7 @@ export function CaseReview({
         </span>
         <span
           className={cn(
-            "min-w-0 rounded-md font-mono text-[0.625rem]/5 tracking-tight whitespace-nowrap lg:text-xs",
+            "min-w-0 rounded-md text-[0.8125rem]/5 font-semibold whitespace-nowrap lg:text-sm",
             !replaced && "bg-paper-2"
           )}
         >
@@ -118,7 +118,7 @@ function DecodedText({
         {text}
       </span>
       {isDecoding && (
-        <span className="absolute inset-y-0 left-0 font-mono text-brand-strong">
+        <span className="absolute inset-y-0 left-0 text-brand-strong">
           {glyphs}
         </span>
       )}

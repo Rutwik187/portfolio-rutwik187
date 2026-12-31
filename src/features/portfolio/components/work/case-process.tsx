@@ -27,9 +27,7 @@ export function CaseProcess({
     <div className={cn("@container space-y-10", className)}>
       {process.lanes.map((lane, laneIndex) => (
         <div key={lane.title}>
-          <p className="type-label text-muted-foreground">
-            {String(laneIndex + 1).padStart(2, "0")} · {lane.title}
-          </p>
+          <p className="text-xl font-bold">{lane.title}</p>
           <ol
             className="mt-4 grid gap-x-5 @3xl:auto-cols-fr @3xl:grid-flow-col"
             aria-label={lane.title}
@@ -41,14 +39,14 @@ export function CaseProcess({
                 <li
                   key={step.title}
                   className={cn(
-                    "relative grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-3 pb-6 @3xl:block @3xl:pb-0",
+                    "relative grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 pb-6 @3xl:block @3xl:pb-0",
                     isCheckpoint && "mt-8 @3xl:mt-0 @3xl:pt-0"
                   )}
                 >
                   {/* The line between stations. */}
                   {!isLast && (
                     <span
-                      className="absolute top-7 bottom-0 left-3.5 w-px -translate-x-1/2 bg-rule-2 @3xl:top-3.5 @3xl:-right-5 @3xl:bottom-auto @3xl:left-7 @3xl:h-px @3xl:w-auto @3xl:translate-x-0"
+                      className="absolute top-8 bottom-0 left-4 w-0.5 -translate-x-1/2 bg-ink @3xl:top-4 @3xl:-right-5 @3xl:bottom-auto @3xl:left-8 @3xl:h-0.5 @3xl:w-auto @3xl:translate-x-0 @3xl:-translate-y-1/2"
                       aria-hidden
                     />
                   )}
@@ -65,10 +63,10 @@ export function CaseProcess({
 
                   <span
                     className={cn(
-                      "relative z-1 flex size-7 items-center justify-center rounded-full border type-label tabular-nums",
+                      "relative z-1 flex size-8 items-center justify-center rounded-full border-2 border-ink font-semibold tabular-nums",
                       isCheckpoint
-                        ? "border-[1.5px] border-ink bg-brand text-brand-foreground"
-                        : "border-rule-2 bg-background text-muted-foreground"
+                        ? "bg-brand text-brand-foreground"
+                        : "bg-background"
                     )}
                   >
                     {stepIndex + 1}
@@ -77,7 +75,7 @@ export function CaseProcess({
                   <div className="@3xl:mt-4 @3xl:pr-2">
                     <p
                       className={cn(
-                        "text-[0.9375rem] font-semibold",
+                        "text-[1.0625rem]/snug font-semibold",
                         isLast && laneIndex === process.lanes.length - 1
                           ? "text-brand-strong"
                           : "text-foreground"
@@ -85,13 +83,13 @@ export function CaseProcess({
                     >
                       {step.title}
                       {isCheckpoint && (
-                        <span className="ml-2 inline-block rounded-full border border-ink bg-brand px-2 py-px align-[0.1em] type-label text-[0.6875rem] font-medium text-brand-foreground">
+                        <span className="ml-2 inline-block rounded-full bg-brand px-2.5 py-px align-[0.05em] text-sm font-semibold whitespace-nowrap text-brand-foreground">
                           a person
                           <XRayFileLabel file="case-process.tsx" />
                         </span>
                       )}
                     </p>
-                    <p className="mt-1 text-sm text-pretty text-muted-foreground">
+                    <p className="mt-1 text-pretty text-muted-ink">
                       {step.detail}
                     </p>
                     {/* In a stack there is room to show the step itself. */}
