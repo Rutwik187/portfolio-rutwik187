@@ -11,10 +11,17 @@ const BLOCKS = "main section[data-field], footer[data-field]"
  * The bar takes the colour of the section passing under it, so it always looks
  * printed on the page and its links keep their contrast.
  */
-export function HeaderShell({ children }: { children: ReactNode }) {
+export function HeaderShell({
+  openings,
+  children,
+}: {
+  /** The colour each page opens with, so the first paint already matches. */
+  openings: Record<string, string>
+  children: ReactNode
+}) {
   const pathname = usePathname()
   const ref = useRef<HTMLElement>(null)
-  const [field, setField] = useState(pathname === "/" ? "poster" : undefined)
+  const [field, setField] = useState<string | undefined>(openings[pathname])
   const { scrollY, scrollYProgress } = useScroll()
 
   // Sections stream in after the header, so it asks for them each time.

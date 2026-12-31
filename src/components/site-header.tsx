@@ -12,9 +12,16 @@ import { HeaderShell } from "./header-shell"
 
 const SiteMenu = dynamic(() => import("./site-menu"))
 
+const OPENINGS = {
+  "/": "poster",
+  "/hire": "poster",
+  "/play": "marigold",
+  ...Object.fromEntries(WORK.map(({ id, field }) => [`/work/${id}`, field])),
+}
+
 export function SiteHeader() {
   return (
-    <HeaderShell>
+    <HeaderShell openings={OPENINGS}>
       <div className="flex h-(--header-height) w-full items-center justify-between px-(--gutter) max-[22rem]:px-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-5 sm:pr-6">
           <Link
