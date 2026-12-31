@@ -16,10 +16,14 @@
 }
 
 .offer h1 {
-  /* Four lines, and room for the words under them on a low laptop. */
+  /* Four lines, and room for the words and buttons under them on a low laptop. */
+  --buttons: 6rem;
   font-size: clamp(
     4rem,
-    min(11.2vw, (100svh - var(--header-height) - 11rem - 7.4vw) / 3.44),
+    min(
+      11.2vw,
+      (100svh - var(--header-height) - 8.25rem - var(--buttons) - 7.4vw) / 3.44
+    ),
     17rem
   );
 }
@@ -45,6 +49,21 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1.35rem;
+}
+
+@media (width >= 75rem) {
+  .offer h1 {
+    --buttons: 2.75rem;
+  }
+
+  /* One row: it may pass the words, because the sleeve is still clear here. */
+  .offer .actions {
+    flex-wrap: nowrap;
+  }
+
+  .offer .actions > * {
+    flex: none;
+  }
 }
 
 .portrait {
