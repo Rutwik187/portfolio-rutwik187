@@ -334,6 +334,8 @@
     z-index: 4;
     display: grid;
     gap: 1.25rem;
+    /* One pixel up, over the seam where the ground would shine through. */
+    margin-top: -1px;
     padding: 1.5rem var(--gutter) 1.25rem;
     color: var(--cream);
     background: var(--oxblood);
