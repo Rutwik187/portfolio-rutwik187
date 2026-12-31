@@ -7,6 +7,26 @@
 
 @plugin "@tailwindcss/typography";
 
+/*
+ * The headlines while Anek Latin is still on its way. Next names its own
+ * stand-in “Anek Latin Fallback” and cuts it from plain Arial; this adds a
+ * narrow, heavy cut to the same family. It runs as wide as the real type and
+ * keeps its baseline, so the poster holds its lines when the font arrives.
+ */
+@font-face {
+  font-family: "Anek Latin Fallback";
+  font-weight: 700 900;
+  font-stretch: 75% 90%;
+  src:
+    local("HelveticaNeue-CondensedBlack"), local("Impact"),
+    local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"),
+    local("Arial Narrow Bold"), local("ArialNarrow-Bold");
+  size-adjust: 83%;
+  ascent-override: 108.4%;
+  descent-override: 24.1%;
+  line-gap-override: 0%;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @custom-variant pointer-fine {
