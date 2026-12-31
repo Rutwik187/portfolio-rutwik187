@@ -100,7 +100,7 @@ export function ContributionOrbit({
             onKeyDown(event)
             if (event.defaultPrevented) setHighlight(null)
           }}
-          className="mx-auto max-w-180 scroll-mt-20 rounded-full outline-none focus-visible:outline-3 focus-visible:outline-ring"
+          className="mx-auto max-w-180 scroll-mt-20 rounded-full focus-visible:outline-3"
         >
           <svg
             viewBox="-200 -200 400 400"

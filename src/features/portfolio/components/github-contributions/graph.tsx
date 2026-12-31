@@ -151,7 +151,7 @@ export function GitHubContributionGraph({
               aria-label="Contributions by day. Up and down move by day, left and right by week."
               aria-describedby={dayLineId}
               onKeyDown={onKeyDown}
-              className="outline-none focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ring"
+              className={styles.stage}
             >
               {view === "3d" ? (
                 <ContributionSkyline

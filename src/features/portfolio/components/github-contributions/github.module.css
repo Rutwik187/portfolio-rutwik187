@@ -71,6 +71,21 @@
   background: var(--ink);
 }
 
+.stage {
+  position: relative;
+  outline: none;
+}
+
+/* The skyline would cover the ring of its own box, so it lies on top. */
+.stage:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+  pointer-events: none;
+}
+
 .day {
   display: flex;
   flex-wrap: wrap;
