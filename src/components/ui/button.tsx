@@ -9,8 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        brand:
-          "bg-brand-gradient text-brand-foreground hover:brightness-[1.06] hover:saturate-[1.08]",
+        brand: "bg-brand text-brand-foreground hover:bg-ink hover:text-paper",
         outline:
           "border-rule-2 bg-transparent hover:bg-paper-2 hover:text-foreground aria-expanded:bg-paper-2 aria-expanded:text-foreground",
         secondary:

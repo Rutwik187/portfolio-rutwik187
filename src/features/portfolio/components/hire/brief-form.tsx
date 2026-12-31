@@ -134,12 +134,8 @@ export function BriefForm({
   }
 
   return (
-    <form
-      className={isInline ? styles.form : "space-y-6"}
-      noValidate
-      onSubmit={handleSubmit}
-    >
-      <div className="grid gap-4 sm:grid-cols-2">
+    <form className={styles.form} noValidate onSubmit={handleSubmit}>
+      <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Your name" htmlFor={`${ids}-name`} error={errors.name}>
           <input
             {...fieldProps("name")}
@@ -162,10 +158,8 @@ export function BriefForm({
         </Field>
       </div>
 
-      <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">
-          What would you like to discuss?
-        </legend>
+      <fieldset className="space-y-3">
+        <legend>What would you like to discuss?</legend>
         <div className="flex flex-wrap gap-2">
           {BRIEF_KINDS.map((option) => (
             <button
@@ -173,12 +167,6 @@ export function BriefForm({
               type="button"
               aria-pressed={kind === option}
               onClick={() => setKind(option)}
-              className={cn(
-                "h-11 rounded-full border px-4 text-sm transition outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[0.97] sm:h-9 sm:px-3.5",
-                kind === option
-                  ? "border-ink bg-ink text-paper"
-                  : "border-rule-2 bg-card text-ink-2 hover:border-ink hover:text-foreground"
-              )}
             >
               {option}
             </button>
@@ -198,7 +186,7 @@ export function BriefForm({
               ? "What would I work on with your team?"
               : "What are you building, and when do you need it?"
           }
-          className={cn(INPUT_CLASS, "h-auto resize-y py-3 text-base/relaxed")}
+          className={cn(INPUT_CLASS, "resize-y")}
         />
       </Field>
 
@@ -212,14 +200,11 @@ export function BriefForm({
       />
 
       <div className="space-y-3">
-        <SubmitButton
-          status={status}
-          className="h-12 w-full rounded-xl text-base"
-        />
+        <SubmitButton status={status} />
         {(!isInline || status.state === "error") && (
           <p
             className={cn(
-              "text-sm",
+              "text-base",
               !isInline && "text-center",
               status.state === "error"
                 ? "text-destructive"
@@ -242,23 +227,14 @@ export function BriefForm({
   )
 }
 
-function SubmitButton({
-  status,
-  className,
-  size = "pill",
-}: {
-  status: BriefStatus
-  className?: string
-  size?: "pill" | "lg"
-}) {
+function SubmitButton({ status }: { status: BriefStatus }) {
   const ready = useIsClient()
   const isSending = status.state === "sending"
   return (
     <Button
       type="submit"
-      variant="default"
-      size={size}
-      className={className}
+      variant="brand"
+      className="w-full"
       disabled={!ready || isSending}
     >
       {isSending ? (
@@ -272,7 +248,7 @@ function SubmitButton({
 }
 
 const INPUT_CLASS =
-  "h-11 w-full scroll-mt-[calc(var(--header-height)+3rem)] scroll-mb-14 rounded-lg border border-rule-2 bg-card px-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/40"
+  "w-full scroll-mt-[calc(var(--header-height)+3rem)] scroll-mb-14 outline-none placeholder:text-muted-foreground"
 
 function Field({
   label,
@@ -286,36 +262,18 @@ function Field({
   children: React.ReactNode
 }) {
   return (
-    <div className="space-y-2">
-      <label htmlFor={htmlFor} className="text-sm font-medium">
-        {label}
-      </label>
+    <div>
+      <label htmlFor={htmlFor}>{label}</label>
       {children}
       {error && (
         <p
           role="alert"
           id={`${htmlFor}-error`}
-          className="mt-1 text-sm text-destructive"
+          className="mt-2 text-base/snug text-destructive"
         >
           {error}
         </p>
       )}
     </div>
-  )
-}
-
-/** A tick in reviewer's ink, drawn once beside "Sent". */
-export function SentTick({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={cn(
-        "doodle size-8 fill-none stroke-ballpoint stroke-[2.2] [stroke-linecap:round] [stroke-linejoin:round]",
-        className
-      )}
-      aria-hidden
-    >
-      <path pathLength={1} d="M3 13 C6 15 8 18 9.5 21 C12 13 16 7 22 2" />
-    </svg>
   )
 }

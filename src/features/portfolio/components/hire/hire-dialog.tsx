@@ -1,6 +1,8 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
+import mailDog from "@/assets/mail-dog.webp"
 import { useAtom } from "jotai"
 
 import {
@@ -10,7 +12,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 
-import { BriefForm, SentTick, type BriefStatus } from "./brief-form"
+import { BriefForm, type BriefStatus } from "./brief-form"
 import { hireDialogOpenAtom } from "./hire-state"
 
 /**
@@ -32,33 +34,30 @@ export function HireDialog() {
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[calc(100dvh-1rem)] gap-0 overflow-y-auto p-6 sm:max-w-lg sm:p-8">
+      <DialogContent className="block max-h-[calc(100dvh-1rem)] overflow-y-auto p-0 sm:max-w-xl">
+        <div data-field="poster" className="px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
+          <DialogTitle className="pr-8 type-poster text-tile font-extrabold">
+            {status.state === "sent"
+              ? `Sent. Thanks, ${status.name}`
+              : "Let’s talk"}
+          </DialogTitle>
+          <DialogDescription className="mt-3 text-lg/snug font-medium text-pretty text-ink">
+            {status.state === "sent"
+              ? `Your brief is in my inbox. I will reply to ${status.email}.`
+              : "Tell me about the role or what you’d like to build. I’ll reply by email."}
+          </DialogDescription>
+        </div>
         {status.state === "sent" ? (
-          <div
-            className="flex flex-col items-start gap-5 py-4 pr-8"
-            aria-live="polite"
-          >
-            <SentTick className="size-11" />
-            <div className="space-y-2">
-              <DialogTitle className="type-display text-display-s">
-                Sent. Thanks, {status.name}
-              </DialogTitle>
-              <DialogDescription className="text-[0.9375rem] text-pretty">
-                Your brief is in my inbox. I will reply to {status.email}.
-              </DialogDescription>
-            </div>
+          <div className="px-6 py-10 sm:px-9" aria-live="polite">
+            <Image
+              src={mailDog}
+              alt=""
+              unoptimized
+              className="mx-auto w-56 max-w-full"
+            />
           </div>
         ) : (
-          <div className="space-y-6">
-            <div className="space-y-2 pr-8">
-              <DialogTitle className="type-display text-display-s">
-                Let’s talk
-              </DialogTitle>
-              <DialogDescription className="text-[0.9375rem] text-pretty">
-                Tell me about the role or what you’d like to build. I’ll reply
-                by email.
-              </DialogDescription>
-            </div>
+          <div className="@container px-6 pt-7 pb-8 sm:px-9">
             <BriefForm status={status} onStatusChange={setStatus} />
           </div>
         )}

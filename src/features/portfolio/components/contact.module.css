@@ -1,212 +1,171 @@
+/* The closing poster: one line as wide as the page, a drawing and a letter. */
 .contact {
+  container-type: inline-size;
+  padding-top: clamp(3.5rem, 6.6vw, 8.5rem);
+}
+
+/* “Let’s work together” is 6.56em long in the poster face. */
+.title {
+  padding-inline: var(--gutter);
+  font-size: calc((100cqi - 2 * var(--gutter)) / 6.6);
+  white-space: nowrap;
+}
+
+.body {
   display: grid;
-  grid-template-columns: 42% 52%;
-  grid-template-rows: auto auto;
-  justify-content: space-between;
-  align-items: center;
+  margin-top: clamp(1.75rem, 2.8vw, 3.25rem);
+}
+
+.pitch {
+  --measure: calc(100cqi - 2 * var(--gutter));
+  padding-inline: var(--gutter);
+}
+
+.pitch p {
+  max-width: 34em;
+  font-size: clamp(1.25rem, 1rem + 0.68vw, 1.875rem);
+  font-weight: 550;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+
+.pitch p a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.pitch p a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* The address is 9.54em long, so this fills its column. */
+.pitch .email {
+  display: block;
+  width: fit-content;
+  margin-top: clamp(1.25rem, 1.9vw, 2.25rem);
+  font-family: var(--font-display);
+  font-size: calc(var(--measure) / 9.6);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 0.045em;
+  text-underline-offset: 0.12em;
+}
+
+.pitch .email:hover {
+  text-decoration-thickness: 0.09em;
+}
+
+.pitch .email svg {
+  display: none;
+}
+
+/* The drawing has its own line of grass, which lands on the rule. */
+.delivery {
+  align-self: end;
+  width: 100%;
+  height: auto;
+  margin: clamp(1.25rem, 2.4vw, 3rem) 0 -2.6%;
+}
+
+.letter {
+  position: relative;
+  padding: clamp(1.75rem, 3.4vw, 4.5rem);
   container-type: inline-size;
 }
-.intro {
-  min-width: 0;
-  align-self: center;
-}
-.intro h2 {
-  position: relative;
-  width: max-content;
-  font:
-    var(--display-weight) 6.55cqi/1.02 var(--font-display),
-    sans-serif;
-  letter-spacing: -0.055em;
-}
-.intro h2 span {
-  margin-left: 0.015em;
-  color: var(--brand);
-}
-.flight {
-  position: absolute;
-  bottom: 4%;
-  left: 96%;
-  width: 29%;
-  pointer-events: none;
-}
-.plane {
-  transform-origin: 73% 27%;
-}
-.intro p {
-  color: var(--muted-ink);
-  font-size: clamp(1rem, 1.54cqi, 1.25rem);
-  line-height: 1.47;
-  margin-top: 1.35rem;
-  text-wrap: balance;
-  max-width: 43ch;
-}
-.delivery {
-  margin-top: clamp(1.5rem, 2.75cqi, 2.5rem);
-  width: 88%;
-  height: auto;
-}
+
 .reach {
-  align-self: start;
-  min-width: 0;
-}
-.reach .email {
-  display: inline-flex;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  font-weight: 550;
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: clamp(1rem, 1.65cqi, 1.3rem);
-  line-height: 1.45;
-  letter-spacing: -0.025em;
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
-  text-decoration-color: var(--brand);
-  gap: 0.55rem;
+  gap: 0.5rem 2rem;
+  padding: 1.1rem var(--gutter);
+  border-top: 2px solid var(--ink);
+  font-size: 1.0625rem;
 }
-.reach .email:hover {
-  text-decoration-thickness: 2px;
-}
-.reach .email svg {
-  flex-shrink: 0;
-  width: 1.04em;
-  height: 1.04em;
-}
-.local,
-.local > span,
-.links,
-.links a {
+
+.place {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  gap: 0.5rem;
 }
-.local {
-  margin-top: 1.1rem;
-  column-gap: 1.25rem;
-  row-gap: 0.5rem;
-  color: var(--muted-ink);
+
+.place svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
-.local > span,
-.local > div {
-  font-size: 0.875rem;
-  gap: 0.4rem;
-}
+
 .links {
-  margin-top: 0.7rem;
-  gap: 0 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 530;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  margin-left: auto;
 }
-.links a {
+
+.links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   min-height: 2.75rem;
-  gap: 0.35rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
 }
+
 .links a > svg {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
-.links a > svg:last-child {
-  width: 0.92rem;
-  height: 0.92rem;
-}
-.links a:hover {
+
+.links :is(a, button):hover {
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
 }
-.letter {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  min-width: 0;
-  position: relative;
-  border: 1px solid var(--rule-2);
-  border-radius: 0.9rem;
-  --airmail: repeating-linear-gradient(
-    -55deg,
-    var(--brand) 0 13px,
-    transparent 13px 25px,
-    var(--ink) 25px 38px,
-    transparent 38px 50px
-  );
-  background:
-    var(--airmail) top / 100% 0.5rem no-repeat,
-    var(--airmail) bottom / 100% 0.5rem no-repeat,
-    var(--card);
-  box-shadow:
-    0 2px 5px rgb(0 0 0 / 0.035),
-    0 18px 38px -18px rgb(48 37 22 / 0.17);
-  padding: clamp(1.5rem, 3.15cqi, 2.7rem);
-  container-type: inline-size;
-}
-:global(.dark) .letter {
-  background-color: var(--paper-2);
-  box-shadow: 0 12px 40px -16px rgb(0 0 0 / 0.6);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .plane {
-    transition: transform 400ms var(--ease-out);
+
+@media (width >= 64rem) {
+  .body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
   }
-  .contact:has(.letter:focus-within) .plane {
-    transform: translate(6px, -5px) rotate(-7deg);
+
+  .pitch {
+    --measure: calc(
+      100cqi * 7 / 12 - var(--gutter) - clamp(2rem, 3.4vw, 4.5rem)
+    );
+    padding-right: 0;
   }
-}
-@media (width < 61rem) {
-  .contact {
-    grid-template-columns: 1fr;
-    max-width: 40rem;
-    margin-inline: auto;
-    gap: 1.7rem;
-  }
-  .intro h2 {
-    font-size: min(16cqi, 5.5rem);
-  }
-  .intro p {
-    font-size: clamp(1rem, 3.6cqi, 1.2rem);
-    margin-top: 1.1rem;
-  }
-  .delivery {
-    margin-inline: auto;
-    width: min(96%, 26rem);
-  }
+
   .letter {
-    grid-column: 1;
-    grid-row: 2;
-    padding: clamp(1.1rem, 6cqi, 2rem);
-    padding-block: clamp(1.6rem, 7cqi, 2.2rem);
-  }
-  .links {
-    gap: 0 1rem;
-    font-size: 0.875rem;
-  }
-  .local {
-    margin-top: 0.95rem;
-  }
-  .links a > svg:last-child {
-    display: none;
+    grid-area: 1 / 2 / 3 / 3;
+    padding-right: var(--gutter);
   }
 }
 
-@media (width >= 61rem) {
+@media (width < 48rem) {
   .contact {
-    grid-template-rows: auto auto;
-    row-gap: 2rem;
+    padding-top: 3.25rem;
   }
+
+  /* Two lines, and “Let’s work” (3.46em) fills the first. */
+  .title {
+    font-size: calc((100cqi - 2 * var(--gutter)) / 3.5);
+    white-space: normal;
+  }
+
   .letter {
-    grid-row: 1;
-    align-self: center;
+    padding-inline: var(--gutter);
   }
-  .reach {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--rule-2);
-    border-image: var(--rule-fade) 1;
-    padding-top: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
+
+  .links {
+    gap: 0 1.4rem;
+    margin-left: 0;
   }
-  .links,
-  .local {
-    margin-top: 0;
+
+  .links a > svg:last-child {
+    display: none;
   }
 }
