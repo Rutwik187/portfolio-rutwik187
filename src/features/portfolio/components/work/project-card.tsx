@@ -18,6 +18,7 @@ import {
 
 import { useMediaQuery } from "@/hooks/use-media-query"
 
+import type { Work } from "../../types/work"
 import { usePointerMotion } from "../use-pointer-motion"
 import { useOpenWork } from "./use-open-work"
 import styles from "./work.module.css"
@@ -25,11 +26,13 @@ import styles from "./work.module.css"
 export function ProjectCard({
   id,
   title,
+  field,
   children,
   previews,
 }: {
   id: string
   title: string
+  field: Work["field"]
   children: ReactNode
   previews: { index: number; caption: string; content: ReactNode }[]
 }) {
@@ -43,8 +46,6 @@ export function ProjectCard({
   const pitch = useTransform(y, [-1, 1], [3, -3])
   const yaw = useTransform(x, [-1, 1], [-5, 5])
   const tilt = useMotionTemplate`perspective(950px) rotateX(${pitch}deg) rotateY(${yaw}deg)`
-  const lightX = useTransform(x, [-1, 1], ["-50%", "50%"])
-  const lightY = useTransform(y, [-1, 1], ["-50%", "50%"])
 
   const currentPage = useEffectEvent(() => page)
   useEffect(() => {
@@ -95,7 +96,7 @@ export function ProjectCard({
     <article
       ref={card}
       className={styles.card}
-      data-project={id}
+      data-field={field}
       id={`case-${id}`}
       aria-label={title}
       onPointerMove={enabled && !touch ? followPointer : undefined}
@@ -104,11 +105,6 @@ export function ProjectCard({
     >
       {children}
       <div className={styles.stage}>
-        <motion.div
-          aria-hidden
-          className={styles.light}
-          style={{ x: lightX, y: lightY }}
-        />
         {touch ? (
           <>
             <div ref={rail} className={styles.rail}>

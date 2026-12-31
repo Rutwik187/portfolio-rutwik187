@@ -70,7 +70,7 @@ export function WorkList({
         {visible.length} projects
       </span>
       <div
-        data-editorial={(filter === "All" && !list) || undefined}
+        data-all={filter === "All" || undefined}
         className={list ? styles.list : styles.grid}
       >
         {visible.map((project) => project.card)}

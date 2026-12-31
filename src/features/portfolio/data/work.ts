@@ -111,6 +111,7 @@ const KNOWLEDGE_HUB: Work = {
   kind: "AI",
   cover: { kind: "screen", src: qkhHome },
   year: "2025–26",
+  field: "blush",
   role: "Full stack and AI engineer",
   summary: "Private AI search with a source for every answer",
   description:
@@ -290,6 +291,7 @@ const GOVATS: Work = {
   client: "Govats seva organisation",
   kind: "Mobile",
   year: "2026",
+  field: "flame",
   summary: "QR meal passes for thousands of devotees a day",
   description:
     "An Android and iOS app for a seva organisation whose large events feed thousands of devotees a day. Devotees get events, a QR meal pass and live katha. Volunteers get a scanner for the meal counters. The office runs it all from a web admin.",
@@ -456,6 +458,7 @@ const CHRONICLES: Work = {
   kind: "Web",
   cover: { kind: "magazines", src: tecIssues },
   year: "Live in 2026",
+  field: "wine",
   summary: "A digital business magazine with around 10k daily visits",
   description:
     "The Entrepreneurial Chronicles gets around 10,000 visits a day. Readers can flip through magazine covers, search past issues by name and follow stories in their industry.",
@@ -533,6 +536,7 @@ const PRATHAMESH: Work = {
   client: "Prathamesh Group, Pune",
   kind: "Web",
   year: "2026",
+  field: "marigold",
   role: "Full stack developer",
   summary: "One booking system for four resorts",
   description:
@@ -710,6 +714,7 @@ const DISHA: Work = {
   client: "NISAU, UK",
   kind: "AI",
   year: "2026",
+  field: "ink",
   role: "Lead engineer",
   summary: "An AI guide for international students in the UK",
   description:
@@ -801,6 +806,7 @@ const PRIYAM: Work = {
   client: "Priyam IT Services, Pune",
   kind: "Mobile",
   year: "2025",
+  field: "blush",
   summary: "Wholesale ordering with customer-specific prices",
   description:
     "Businesses order printers, scanners and labels from their phone. Every account is verified with its GST number, every customer sees their own negotiated prices, and checkout handles GST line by line.",
@@ -947,6 +953,7 @@ const HIGH_OCTANE: Work = {
   client: "High Octane, Pune",
   kind: "Web",
   year: "2026",
+  field: "flame",
   role: "Full stack developer",
   summary: "Bookings and payments for an adventure park",
   description:

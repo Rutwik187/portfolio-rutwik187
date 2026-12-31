@@ -1,26 +1,28 @@
-import { ArrowUpRightIcon, ChevronDownIcon } from "lucide-react"
+import { ArrowUpRightIcon, PlusIcon } from "lucide-react"
 
 import { PROJECTS } from "../../data/projects"
 import type { Project } from "../../types/projects"
 
 export function MoreBuilds() {
   return (
-    <details id="projects" className="group/more border-t fade-rule">
-      <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden">
-        <span className="type-display text-title">
+    <details id="projects" className="group/more">
+      <summary className="flex min-h-24 cursor-pointer list-none items-center justify-between gap-6 px-(--gutter) py-[clamp(1.25rem,2.4vw,2.75rem)] hover:bg-paper-2 motion-safe:transition-colors motion-safe:duration-150 [&::-webkit-details-marker]:hidden">
+        <span className="type-display text-tile leading-[0.92]">
           {PROJECTS.length} more projects
         </span>
-        <span className="flex items-center gap-2 type-label text-muted-foreground">
-          <span className="group-open/more:hidden">Show</span>
-          <span className="hidden group-open/more:inline">Hide</span>
-          <ChevronDownIcon
-            className="size-4 transition-transform duration-150 group-open/more:rotate-180"
+        <span className="flex items-center gap-3 text-[1.0625rem] font-semibold">
+          <span className="group-open/more:hidden max-sm:sr-only">Show</span>
+          <span className="hidden group-open/more:inline max-sm:sr-only">
+            Hide
+          </span>
+          <PlusIcon
+            className="size-9 shrink-0 stroke-[2.25] transition-transform duration-200 group-open/more:rotate-45"
             aria-hidden
           />
         </span>
       </summary>
 
-      <ul>
+      <ul className="px-(--gutter) pb-[clamp(2.5rem,5vw,5rem)]">
         {PROJECTS.map((project) => (
           <BuildRow key={project.id} project={project} />
         ))}
@@ -37,25 +39,25 @@ function BuildRow({ project }: { project: Project }) {
     .replace(/[*_`]/g, "")
 
   return (
-    <li className="grid gap-x-(--gap-columns) gap-y-1 border-t border-rule py-4 md:grid-cols-8 lg:grid-cols-12">
+    <li className="grid items-baseline gap-x-(--gap-columns) gap-y-1 border-t-2 ink-rule py-5 md:grid-cols-12">
       <a
         href={project.link}
         target="_blank"
         rel="noopener"
-        className="group/build flex items-baseline gap-1.5 font-medium md:col-span-3 lg:col-span-4"
+        className="group/build flex items-baseline gap-2 md:col-span-5"
       >
-        <span className="underline decoration-rule-2 underline-offset-4 group-hover/build:decoration-brand-2">
+        <span className="type-display text-display-s decoration-2 underline-offset-4 group-hover/build:underline">
           {project.title}
         </span>
         <ArrowUpRightIcon
-          className="size-3.5 shrink-0 translate-y-0.5 text-muted-foreground"
+          className="size-5 shrink-0 stroke-[2.25]"
           aria-hidden
         />
       </a>
-      <p className="text-[0.9375rem] text-pretty text-muted-foreground md:col-span-4 lg:col-span-7">
+      <p className="text-pretty text-muted-foreground md:col-span-6">
         {detail}
       </p>
-      <p className="type-label text-muted-foreground tabular-nums md:col-span-1 md:text-right">
+      <p className="font-semibold tabular-nums md:col-span-1 md:text-right">
         {year}
       </p>
     </li>

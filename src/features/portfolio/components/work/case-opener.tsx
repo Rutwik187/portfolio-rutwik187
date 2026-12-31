@@ -27,6 +27,7 @@ export function CaseOpener({ work }: { work: Work }) {
     <ProjectCard
       id={work.id}
       title={work.title}
+      field={work.field}
       previews={shots.map((index, page) => ({
         index,
         caption: work.shots[index].caption,
@@ -36,24 +37,23 @@ export function CaseOpener({ work }: { work: Work }) {
       }))}
     >
       <div className={styles.heading}>
-        <div className={styles.meta}>
+        <p className={styles.meta}>
           {work.kind} <span aria-hidden>·</span> {work.year}
-        </div>
+        </p>
         <h3>
           <CaseOpenButton id={work.id} title={work.title} />
         </h3>
-        <p className={styles.summary}>{work.summary}</p>
-        {work.vignette.kind === "race" && (
-          <div className={styles.feature}>
-            <p>
-              {work.summary}. When {work.vignette.requests} guests try to book
-              the last room at once, only one booking goes through.
-            </p>
-            <CaseVignette data={work.vignette} className={styles.test} />
-            <span className={styles.read} aria-hidden>
-              View case study <ArrowUpRightIcon />
+        <p className={styles.summary}>
+          {work.summary}
+          {work.vignette.kind === "race" && (
+            <span className={styles.proof}>
+              . When {work.vignette.requests} guests try to book the last room
+              at once, only one booking goes through.
             </span>
-          </div>
+          )}
+        </p>
+        {work.vignette.kind === "race" && (
+          <CaseVignette data={work.vignette} className={styles.test} />
         )}
       </div>
       <div aria-hidden className={styles.arrow}>
@@ -80,7 +80,7 @@ function ProjectPreview({
       <div className={styles.magazines}>
         {["left", "middle", "right"].map((side) => (
           <div key={side}>
-            <Image src={image} alt="" sizes="(min-width: 768px) 760px, 112vw" />
+            <Image src={image} alt="" sizes="(min-width: 768px) 80vw, 160vw" />
           </div>
         ))}
       </div>
@@ -94,7 +94,7 @@ function ProjectPreview({
             <Image
               src={shot.src}
               alt=""
-              sizes="(min-width: 768px) 200px, 33vw"
+              sizes="(min-width: 768px) 19vw, 45vw"
             />
           </div>
         ))}
@@ -104,7 +104,7 @@ function ProjectPreview({
   const phone = cover && work.shots.find((shot) => shot.device === "phone")
   const alternate =
     cover && !phone && work.shots.find((shot) => shot.src !== image)
-  const sizes = "(min-width: 1280px) 700px, (min-width: 768px) 52vw, 88vw"
+  const sizes = "(min-width: 768px) 64vw, 130vw"
   return (
     <div className={styles.screen}>
       <div className={styles.window}>
@@ -120,11 +120,7 @@ function ProjectPreview({
       </div>
       {phone && (
         <div className={styles.phone}>
-          <Image
-            src={phone.src}
-            alt=""
-            sizes="(min-width: 768px) 150px, 32vw"
-          />
+          <Image src={phone.src} alt="" sizes="(min-width: 768px) 16vw, 34vw" />
         </div>
       )}
     </div>

@@ -9,7 +9,7 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-title"
-      className="page-container scroll-mt-(--header-height)"
+      className="scroll-mt-(--header-height)"
     >
       <WorkList
         projects={WORK.map((work) => ({

@@ -78,6 +78,8 @@ export type Work = {
   /** Override the default preview when the gallery opens on a different screen. */
   cover?: { kind: "magazines" | "screen"; src: StaticImageData }
   year: string
+  /** The flat colour this project is printed on: its poster and its page. */
+  field: "marigold" | "wine" | "blush" | "flame" | "ink"
   role?: string
   /** One line for the list. */
   summary: string
