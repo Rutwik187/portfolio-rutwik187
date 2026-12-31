@@ -146,6 +146,13 @@
   background: color-mix(in srgb, var(--paper) 78%, transparent);
 }
 
+/* On a small board the button would sit on the snake. */
+@media (width < 36rem) {
+  .cover[data-status="idle"] {
+    padding-top: 36%;
+  }
+}
+
 .over {
   font-size: clamp(3.25rem, 9vw, 11rem);
   text-align: center;
