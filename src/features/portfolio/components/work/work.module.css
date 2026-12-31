@@ -494,6 +494,11 @@
     padding-top: 1.75rem;
   }
 
+  /* The arrow only needs the top corner: the test runs the full column. */
+  .grid .card .test {
+    width: 100cqi;
+  }
+
   .phone,
   .phones > div {
     border-width: 0.3rem;
@@ -514,6 +519,16 @@
 
   .view button {
     width: 2.375rem;
+  }
+}
+
+@media (width < 22rem) {
+  .filters {
+    gap: 0;
+  }
+
+  .filters button {
+    padding-inline: 0.45rem;
   }
 }
 
