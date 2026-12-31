@@ -1,14 +1,21 @@
+import type { CSSProperties } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 import type { CreativeWork, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
 import { SITE_INFO } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { CaseArt } from "@/features/portfolio/components/work/case-art"
+import styles from "@/features/portfolio/components/work/case-page.module.css"
+import { CaseProcess } from "@/features/portfolio/components/work/case-process"
+import { CaseScreens } from "@/features/portfolio/components/work/case-screens"
+import { CaseVignette } from "@/features/portfolio/components/work/case-vignette"
 import { WORK } from "@/features/portfolio/data/work"
 
 export const dynamicParams = false
@@ -43,6 +50,12 @@ export async function generateMetadata(
   }
 }
 
+/** The stylesheet sizes a title by its letters, and by its longest word on phones. */
+function titleSize(title: string) {
+  const word = Math.max(...title.split(" ").map(({ length }) => length))
+  return { "--letters": title.length, "--word": word } as CSSProperties
+}
+
 export default async function ProjectPage(props: PageProps<"/work/[id]">) {
   const work = await project(props)
   const next = WORK[(WORK.indexOf(work) + 1) % WORK.length]
@@ -61,7 +74,7 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
     keywords: work.stack,
   }
   return (
-    <article className="page-container py-12 md:py-20">
+    <article>
       <JsonLdScript data={data} />
       <JsonLdScript
         data={jsonLdBreadcrumbList([
@@ -69,112 +82,153 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
           { name: work.title, href: path },
         ])}
       />
-      <div className="mx-auto max-w-4xl">
-        <Link
-          href="/#work"
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
-        >
-          <ArrowLeft aria-hidden className="size-4" />
-          Selected work
-        </Link>
-        <header className="mt-10 mb-9">
-          <p className="font-mono text-sm text-muted-ink">
+
+      <section data-field={work.field} className={styles.top}>
+        <div className={styles.bar}>
+          <Link href="/#work" className={styles.back}>
+            <ArrowLeftIcon aria-hidden />
+            Selected work
+          </Link>
+          <p>
             {work.kind} · {work.year}
             {work.role && ` · ${work.role}`}
           </p>
-          <h1 className="mt-3 font-display text-4xl/tight font-bold tracking-tight text-balance md:text-6xl">
-            {work.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-xl text-pretty text-ink-2 md:text-2xl">
-            {work.summary}
-          </p>
-        </header>
-        <figure>
-          <div className="flex justify-center gap-3 overflow-hidden rounded-2xl border border-rule bg-paper-2 p-3 sm:gap-6 sm:p-6">
-            {(shot.device === "phone"
-              ? work.shots.filter((s) => s.device === "phone").slice(0, 3)
-              : [shot]
-            ).map((item, i) => (
-              <Image
-                key={item.src.src}
-                src={item.src}
-                alt={item.alt}
-                preload={i === 0}
-                sizes={
-                  item.device === "phone"
-                    ? "(min-width: 960px) 240px, 27vw"
-                    : "(min-width: 960px) 850px, 90vw"
-                }
-                className={
-                  item.device === "phone"
-                    ? "h-auto w-[29%] self-start rounded-lg shadow-md"
-                    : "h-auto w-full rounded-lg shadow-md"
-                }
-              />
-            ))}
-          </div>
-          {shot.device === "desktop" && (
-            <figcaption className="mt-3 text-sm text-muted-ink">
-              {shot.caption}
-            </figcaption>
-          )}
-        </figure>
-        <div className="mx-auto my-12 max-w-2xl space-y-10 text-lg/relaxed text-pretty text-ink-2 [&_h2]:mb-3 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-ink">
-          <section>
-            <h2>What I built</h2>
+        </div>
+        <h1
+          className={`type-poster ${styles.title}`}
+          style={titleSize(work.title)}
+        >
+          {work.title}
+        </h1>
+        <div className={styles.lead}>
+          <p className={styles.summary}>{work.summary}</p>
+          <ProjectLinks work={work} />
+        </div>
+        <CaseArt work={work} preload />
+      </section>
+
+      <div className={styles.story}>
+        <section className={styles.row}>
+          <h2 className="type-poster">What I built</h2>
+          <div className={styles.body}>
             <p>{work.description}</p>
-          </section>
-          <section>
-            <h2>{work.checkpoint.label}</h2>
+          </div>
+        </section>
+        <section className={styles.row}>
+          <h2 className="type-poster">{work.checkpoint.label}</h2>
+          <div className={styles.body}>
             <p>{work.highlights[work.checkpoint.highlight]}</p>
+            <CaseVignette data={work.vignette} className={styles.proof} />
+          </div>
+        </section>
+        <section className={styles.row}>
+          <h2 className="type-poster">Implementation details</h2>
+          <ul className={`${styles.body} ${styles.details}`}>
+            {work.highlights.map(
+              (text, i) =>
+                i !== work.checkpoint.highlight && <li key={text}>{text}</li>
+            )}
+          </ul>
+        </section>
+        {work.process && (
+          <section className={styles.row}>
+            <h2 className={`type-poster ${styles.wide}`}>
+              {work.process.title}
+            </h2>
+            <CaseProcess process={work.process} className={styles.wide} />
           </section>
-          <section>
-            <h2>Implementation details</h2>
-            <ul className="list-disc space-y-3 pl-5 marker:text-brand">
-              {work.highlights.map(
-                (text, i) =>
-                  i !== work.checkpoint.highlight && <li key={text}>{text}</li>
-              )}
-            </ul>
-          </section>
-          <section>
-            <h2>Tools and technologies</h2>
-            <p>{work.stack.join(" · ")}</p>
-          </section>
-          <div className="flex flex-wrap gap-x-6">
-            <Link
-              href="/hire"
-              className="inline-flex min-h-11 items-center gap-1 text-base font-medium underline decoration-brand underline-offset-4"
-            >
-              Work with Rutwik <ArrowRight aria-hidden className="size-4" />
-            </Link>
-            {work.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="inline-flex min-h-11 items-center gap-1 text-base font-medium underline decoration-brand underline-offset-4"
-              >
-                {link.label}
-                <ArrowUpRight aria-hidden className="size-4" />
-              </a>
+        )}
+      </div>
+
+      <CaseScreens field={work.field}>
+        {work.shots.map(({ src, alt, caption, device }) => (
+          <figure
+            key={src.src}
+            data-device={device}
+            style={{ "--ratio": src.width / src.height } as CSSProperties}
+          >
+            <Image
+              src={src}
+              alt={alt}
+              sizes={
+                device === "phone"
+                  ? "(width < 48rem) 48vw, 15vw"
+                  : "(width < 48rem) 100vw, 50vw"
+              }
+            />
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </CaseScreens>
+
+      <div className={styles.story}>
+        <section className={styles.row}>
+          <h2 className="type-poster">Tools and technologies</h2>
+          <ul className={styles.credits}>
+            {work.stack.map((tool) => (
+              <li key={tool}>{tool}</li>
             ))}
+          </ul>
+        </section>
+        <div className={styles.row}>
+          <p className={styles.summary}>
+            I’m open to freelance projects, contracts and full-time roles.
+          </p>
+          <div className={styles.links}>
+            <Button
+              size="pill"
+              nativeButton={false}
+              render={
+                <Link href="/hire">
+                  Work with Rutwik <ArrowRightIcon />
+                </Link>
+              }
+            />
           </div>
         </div>
-        <nav aria-label="Next case study" className="border-t border-rule pt-6">
-          <Link
-            href={`/work/${next.id}`}
-            className="flex items-center justify-between gap-3 font-display text-xl font-semibold hover:underline"
-          >
-            <span>
-              <span className="mb-2 block font-mono text-xs font-normal text-muted-ink">
-                Next project
-              </span>
-              {next.title}
-            </span>
-            <ArrowRight aria-hidden className="shrink-0 text-brand-strong" />
-          </Link>
-        </nav>
       </div>
+
+      <section
+        data-field={next.field}
+        aria-label="Next case study"
+        className={styles.next}
+      >
+        <div className={styles.label}>
+          Next project
+          <span aria-hidden>
+            <ArrowRightIcon />
+          </span>
+        </div>
+        <p
+          className={`type-poster ${styles.title}`}
+          style={titleSize(next.title)}
+        >
+          <Link href={`/work/${next.id}`}>{next.title}</Link>
+        </p>
+        <div aria-hidden>
+          <CaseArt work={next} />
+        </div>
+      </section>
     </article>
+  )
+}
+
+function ProjectLinks({ work }: { work: (typeof WORK)[number] }) {
+  return (
+    <div className={styles.links}>
+      {work.links.map((link, i) => (
+        <Button
+          key={link.href}
+          size="pill"
+          variant={i === 0 ? "default" : "outline"}
+          nativeButton={false}
+          render={
+            <a href={link.href}>
+              {link.label} <ArrowUpRightIcon />
+            </a>
+          }
+        />
+      ))}
+    </div>
   )
 }

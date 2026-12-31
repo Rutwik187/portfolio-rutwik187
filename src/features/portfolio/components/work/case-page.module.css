@@ -1,0 +1,482 @@
+/* The page of one project. It opens and closes on the project's own colours. */
+
+/* ---- The opening poster ---- */
+
+.top,
+.next {
+  position: relative;
+  container-type: inline-size;
+  overflow: clip;
+}
+
+.top {
+  /* Runs up under the header, so the bar takes this colour. */
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + clamp(0.75rem, 1.6vw, 2rem));
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding-inline: var(--gutter);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  text-underline-offset: 4px;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.back svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+/*
+ * One line as wide as the page. A letter is 0.412em wide or less on average,
+ * so the count of letters gives the size; short names stop at the limit.
+ */
+.title {
+  padding: 0.09em var(--gutter) 0.12em;
+  font-size: min(
+    (100cqi - 2 * var(--gutter)) / (var(--letters) * 0.412),
+    17.5rem
+  );
+  /* Optical: the stem of the first letter lines up with the text around it. */
+  text-indent: -0.028em;
+}
+
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+  padding: 0.75rem var(--gutter) 0;
+}
+
+.summary {
+  max-width: 26em;
+  font-size: clamp(1.375rem, 1.05rem + 0.9vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---- The art runs off the foot of its block ---- */
+
+.art {
+  position: relative;
+  height: clamp(20rem, 41vw, 52rem);
+  margin-top: clamp(1.75rem, 3vw, 4rem);
+  overflow: clip;
+}
+
+.art[data-art="covers"] {
+  height: clamp(20rem, 35vw, 45rem);
+}
+
+/* Without a phone beside it, the screen takes the full width. */
+.window:only-child {
+  left: var(--gutter);
+}
+
+.window {
+  position: absolute;
+  inset: 0 0 auto calc(var(--gutter) + 14vw);
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.7rem 0 0;
+}
+
+.phone,
+.phones > div {
+  overflow: hidden;
+  border: clamp(0.3rem, 0.5vw, 0.55rem) solid #170c0e;
+  border-radius: clamp(1.2rem, 1.9vw, 2.2rem);
+  background: #170c0e;
+}
+
+.phone img,
+.phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(0.9rem, 1.5vw, 1.75rem);
+}
+
+.phone {
+  position: absolute;
+  top: 9%;
+  left: var(--gutter);
+  width: 17.5vw;
+}
+
+.phones {
+  position: absolute;
+  inset: 0 var(--gutter) auto;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.8vw;
+}
+
+.phones > div:nth-child(even) {
+  margin-top: 5vw;
+}
+
+.covers {
+  position: absolute;
+  inset: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+}
+
+/* Each cover shows one column of the real three-column archive page. */
+.covers > div {
+  position: relative;
+  aspect-ratio: 0.76;
+  overflow: hidden;
+  background: #fbf2d9;
+}
+
+.covers img {
+  position: absolute;
+  top: -46%;
+  width: 429%;
+  max-width: none;
+  height: auto;
+}
+
+.covers > div:nth-child(1) img {
+  left: -18%;
+}
+
+.covers > div:nth-child(2) img {
+  left: -164.5%;
+}
+
+.covers > div:nth-child(3) img {
+  left: -311%;
+}
+
+/* ---- The story, in ruled rows ---- */
+
+.story {
+  padding: clamp(2.5rem, 4.6vw, 6rem) var(--gutter) clamp(3.5rem, 6.6vw, 8.5rem);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 1.5rem clamp(2rem, 4vw, 5rem);
+  padding-block: clamp(1.75rem, 3vw, 4rem);
+}
+
+.row + .row {
+  border-top: 2px solid var(--ink);
+}
+
+.row h2,
+.screens h2 {
+  font-size: var(--text-tile);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.body {
+  font-size: clamp(1.1875rem, 1.02rem + 0.42vw, 1.625rem);
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.body > p {
+  max-width: 38em;
+}
+
+/* The first words of the story are set larger. */
+.row:first-child .body {
+  font-size: clamp(1.375rem, 1.05rem + 0.9vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.32;
+}
+
+.proof {
+  max-width: 34rem;
+  margin-top: 1.75rem;
+}
+
+.details li {
+  padding-block: 1.1rem;
+}
+
+.details li:first-child {
+  padding-top: 0;
+}
+
+.details li + li {
+  border-top: 2px solid var(--ink);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* The tools, set like the credits on a film poster. */
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.42em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1rem + 2vw, 4.25rem);
+  font-weight: 750;
+  font-stretch: 75%;
+  line-height: 1.14;
+}
+
+/* ---- Every screen, on one strip that runs off the page ---- */
+
+.screens {
+  --height: clamp(17rem, 31vw, 42rem);
+  padding-block: clamp(3rem, 4.6vw, 6rem) clamp(2.5rem, 3.6vw, 4.5rem);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-inline: var(--gutter);
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.strip {
+  display: flex;
+  gap: clamp(1rem, 1.8vw, 2.25rem);
+  margin-top: clamp(1.25rem, 2.2vw, 2.75rem);
+  padding: 0.25rem var(--gutter) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: -3px;
+}
+
+.strip figure {
+  flex: none;
+  width: calc(var(--height) * var(--ratio));
+  scroll-snap-align: start;
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: var(--height);
+  border-radius: 0.7rem;
+}
+
+.strip figcaption {
+  margin-top: 0.85rem;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+/* ---- The next project ---- */
+
+.next {
+  display: block;
+  padding-top: clamp(1.75rem, 2.9vw, 4rem);
+}
+
+.next a {
+  outline: none;
+}
+
+.next a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.next:has(a:focus-visible) {
+  outline: 4px solid var(--ring);
+  outline-offset: -4px;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.label span {
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 3.6vw, 4rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.label svg {
+  width: 48%;
+  height: 48%;
+}
+
+.next:hover .label span {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+/* Only the top of the next poster shows. */
+.next .art {
+  height: clamp(8rem, 15vw, 20rem);
+  margin-top: clamp(1rem, 1.6vw, 2rem);
+}
+
+/* ---- Narrow pages: the name breaks by words ---- */
+
+@media (width < 64rem) {
+  .title {
+    padding-top: 0.2em;
+    font-size: min(
+      (100cqi - 2 * var(--gutter)) / (var(--word) * 0.425),
+      7.5rem
+    );
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 48rem) {
+  .title {
+    font-size: min(
+      (100cqi - 2 * var(--gutter)) / (var(--word) * 0.425),
+      5.5rem
+    );
+  }
+
+  .art {
+    height: 78vw;
+  }
+
+  .art[data-art="covers"] {
+    height: 68vw;
+  }
+
+  .window {
+    left: var(--gutter);
+    width: 128vw;
+  }
+
+  .phone {
+    top: 26%;
+    left: auto;
+    right: var(--gutter);
+    width: 30vw;
+  }
+
+  .phones,
+  .covers {
+    right: auto;
+    width: 172vw;
+  }
+
+  .phones > div:nth-child(even) {
+    margin-top: 9vw;
+  }
+
+  .next .art {
+    height: 34vw;
+  }
+
+  .screens {
+    --height: 62vw;
+  }
+
+  /* A phone screen this small needs a wider caption than its picture. */
+  .strip figure[data-device="phone"] {
+    --height: 80vw;
+    width: 48vw;
+  }
+
+  .strip figure[data-device="phone"] img {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+
+  .label span {
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+
+  .top .art > * {
+    animation: step-in 1000ms var(--ease-out) both;
+  }
+
+  @media (hover: hover) {
+    .next .art > * {
+      transition: transform 500ms var(--ease-out);
+    }
+
+    .next:hover .art > * {
+      transform: translateY(-1.5rem);
+    }
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: translateY(14%);
+  }
+}
