@@ -1,106 +1,244 @@
+/*
+ * A poster built from the name. The first line runs behind the head and the
+ * second crosses in front of the jacket. Every size comes from one unit, --u,
+ * so the figure and the letters always meet at the same points.
+ */
 .hero {
-  display: grid;
-  grid-template-columns: 40% 60%;
-  align-items: center;
-  padding-block: clamp(3.75rem, 5.7vw, 6.25rem);
-  container-type: inline-size;
+  --ticker: 3.25rem;
+  --u: clamp(
+    32rem,
+    min(
+      100svh,
+      (100svh - var(--header-height) - 0.5rem) / 0.876,
+      (100vw - 2 * var(--gutter)) / 1.46
+    ),
+    84rem
+  );
+  /* On low screens the whole poster moves down, clear of the header. */
+  --drop: max(0px, var(--header-height) + 0.5rem - var(--u) * 0.124);
+  /* Cap height and letter size of the lettering, in units of --u. */
+  --cap: 0.291;
+  --stretch: 75%;
+  --shift: -0.0145;
+  position: relative;
+  margin-top: calc(var(--header-height) * -1);
+}
+.poster {
+  position: relative;
+  isolation: isolate;
+  height: calc(var(--u) + var(--drop) - var(--ticker));
+  overflow: clip;
 }
 
-.identity {
-  align-self: end;
+/* Wider screens get wider letters, so the name still tucks behind the head. */
+@media (min-aspect-ratio: 42/25) {
+  .hero {
+    --stretch: 81%;
+    --shift: -0.006;
+  }
 }
-.details {
-  margin-top: 1.8rem;
-  width: min(100%, 25rem);
-  align-self: start;
+@media (min-aspect-ratio: 44/25) {
+  .hero {
+    --stretch: 85%;
+    --shift: 0;
+  }
+}
+@media (min-aspect-ratio: 46/25) {
+  .hero {
+    --stretch: 88.5%;
+    --shift: 0.002;
+  }
+}
+@media (min-aspect-ratio: 48/25) {
+  .hero {
+    --stretch: 92%;
+    --shift: 0.005;
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .hero {
+    --stretch: 96%;
+    --shift: 0.009;
+  }
+}
+@media (min-aspect-ratio: 21/10) {
+  .hero {
+    --stretch: 101%;
+    --shift: 0.013;
+  }
+}
+@media (min-aspect-ratio: 22/10) {
+  .hero {
+    --stretch: 107%;
+    --shift: 0.018;
+  }
+}
+@media (min-aspect-ratio: 47/20) {
+  .hero {
+    --stretch: 114%;
+    --shift: 0.024;
+  }
+}
+@media (min-aspect-ratio: 5/2) {
+  .hero {
+    --stretch: 122%;
+    --shift: 0.03;
+  }
 }
 
 .name {
-  margin-left: -0.055em;
-  font:
-    calc(var(--display-weight) + 35) min(5.3cqi, 4.55rem)/1.04
-      var(--font-display),
-    sans-serif;
-  letter-spacing: -0.054em;
-  white-space: nowrap;
+  position: absolute;
+  inset-inline: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display), sans-serif;
+  font-size: calc(var(--u) * var(--cap) / 0.639);
+  font-weight: 800;
+  font-stretch: var(--stretch);
+  /* Anek capitals are 0.639em tall; the line box is exactly that. */
+  line-height: 0.639;
+  text-transform: uppercase;
+  color: var(--cream);
+  user-select: none;
+}
+.first {
+  top: calc(var(--u) * 0.124 + var(--drop));
+  z-index: 1;
+}
+.last {
+  top: calc(var(--u) * 0.622 + var(--drop));
+  z-index: 3;
+}
+.half {
+  display: block;
+  clip-path: inset(-4% -8%);
+}
+.half > span {
+  display: block;
+  position: relative;
+  top: -0.0305em;
+}
+/* Pull the round and straight letters out to the same optical margin. */
+.first .half:first-child {
+  margin-left: -0.036em;
+}
+.last .half:first-child {
+  margin-left: -0.012em;
+}
+.last .half:last-child {
+  margin-right: -0.026em;
 }
 
-/* Replace just the two dots with ink strokes. Keep the original letters
-   in print and high-contrast modes, where backgrounds can disappear. */
-@media screen and (forced-colors: none) {
-  .name span {
-    position: relative;
-    display: inline-block;
-    color: transparent;
-    background: linear-gradient(transparent 34%, var(--ink) 34%) text;
-  }
-  .name span::before {
-    content: "";
-    position: absolute;
-    left: 0.035em;
-    top: 0.15em;
-    width: 0.2em;
-    height: 0.14em;
-    background: var(--brand);
-    clip-path: polygon(0 100%, 31% 14%, 100% 0, 45% 91%);
-  }
+.figure {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  height: calc(var(--u) * 0.845);
+  aspect-ratio: 1740 / 1600;
+  left: calc(50% + var(--u) * var(--shift));
+  /* The head is a little left of the picture's centre. */
+  translate: -44.8% 0;
 }
-.title {
-  margin: 0.5em 0 0 -0.025em;
-  font-size: clamp(1.125rem, 1.65cqi, 1.375rem);
-  font-weight: 445;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--ink-2);
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+/* The same box again, in front of the letters, to carry the flower. */
+.front {
+  z-index: 4;
+  pointer-events: none;
+}
+/* A marigold on the lapel. */
+.pin {
+  position: absolute;
+  left: 60.1%;
+  top: 75.6%;
+  width: 7%;
+  margin: -3.5% 0 0 -3.5%;
 }
 
+.words {
+  display: contents;
+}
+.intro,
+.reach {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--u) * 0.45 + var(--drop));
+}
+.intro {
+  left: var(--gutter);
+  width: min(
+    max(29rem, var(--u) * 0.42),
+    50vw - var(--gutter) - var(--u) * 0.2
+  );
+}
+.role {
+  font-size: clamp(1.125rem, calc(var(--u) * 0.0305), 2.25rem);
+  font-weight: 750;
+  font-stretch: 88%;
+  line-height: 1.05;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+.line {
+  margin-top: 0.45em;
+  font-size: clamp(0.9375rem, calc(var(--u) * 0.0192), 1.375rem);
+  font-weight: 450;
+  line-height: 1.35;
+}
+
+.reach {
+  right: var(--gutter);
+  width: min(
+    max(25rem, var(--u) * 0.36),
+    50vw - var(--gutter) - var(--u) * 0.215
+  );
+}
 .actions,
 .actions a {
   display: flex;
   align-items: center;
 }
+/* Flush right, clear of the shoulder. */
 .actions {
-  gap: 1.7rem;
-  margin-top: 0.85rem;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  margin-top: 0.3rem;
 }
 .actions a {
-  justify-content: center;
-  height: 3rem;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 520;
-  letter-spacing: -0.014em;
-}
-.actions svg {
-  width: 1.125em;
-  height: 1.125em;
-}
-.primary svg {
-  color: var(--brand-strong);
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
 }
 .actions a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--brand);
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: 3px;
 }
-.resume {
-  color: var(--ink-2);
+.actions svg {
+  width: 1.1em;
+  height: 1.1em;
+  stroke-width: 2.4;
 }
+
 .ask {
   position: relative;
 }
 .topics {
   position: absolute;
   z-index: 5;
-  inset: auto 0 calc(100% + 0.8rem);
-  gap: 0.2rem;
-  grid-template-columns: repeat(4, auto);
+  inset: calc(100% + 0.5rem) 0 auto;
   display: none;
+  grid-template-columns: repeat(4, auto);
+  gap: 0.2rem;
   padding: 0.26rem;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-card);
+  color: var(--oxblood);
+  background: var(--cream);
+  border-radius: 1.4rem;
 }
 .ask:has(input:placeholder-shown) .topics:not([hidden]) {
   display: grid;
@@ -108,273 +246,207 @@
 .topics button {
   width: 100%;
   min-height: 2.75rem;
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  background: transparent;
-}
-@media (width >= 48rem) {
-  .topics {
-    inset-block: calc(100% + 0.7rem) auto;
-  }
-  /* Keep the links in the tab order. Leaving the prompt restores them. */
-  .details:has(input:placeholder-shown):has(.topics:not([hidden])) .actions {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-@container (width < 56rem) {
-  .topics button {
-    font-size: 0.75rem;
-  }
+  border-radius: 1.2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 .topics button:is(:hover, :focus-visible) {
-  background: var(--paper-2);
-  color: var(--brand-strong);
+  background: var(--marigold);
 }
-
-/* Keep the interactive targets aligned with the day and night illustrations. */
-.studio {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  min-width: 0;
-  position: relative;
-}
-.studio::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  mask: url("./desk-shade.svg") center / contain no-repeat;
-}
-.scene {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 1681 / 936;
-  container-type: inline-size;
-}
-.orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  color: var(--brand);
-  pointer-events: none;
-}
-.studio::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--desk-day) center / contain no-repeat;
-  mix-blend-mode: multiply;
-  filter: contrast(1.04);
-}
-:global(.dark) .studio::after {
-  background-image: var(--desk-night);
-  mix-blend-mode: screen;
-  filter: contrast(1.16);
-}
-
-.scene button {
-  cursor: pointer;
-  position: absolute;
-  border-radius: 12%;
-}
-.computer {
-  left: 12.2%;
-  top: 42.8%;
-  width: 20%;
-  height: 40%;
-}
-/* The focus ring follows the glass of the monitor. */
-@media (forced-colors: none) {
-  .computer:focus-visible {
-    outline: none;
-  }
-}
-.note {
-  position: absolute;
-  bottom: 106%;
-  left: 35%;
-  pointer-events: none;
+/* Keep the links in the tab order. Leaving the prompt restores them. */
+.reach:has(input:placeholder-shown):has(.topics:not([hidden])) .actions {
   opacity: 0;
-  font: 400 clamp(1rem, 3cqi, 1.75rem)/1 var(--font-handwritten);
-  transform: translateX(-50%) rotate(-8deg);
-  white-space: nowrap;
-}
-.note svg {
-  display: block;
-  width: 60%;
-  margin: 0.18em auto 0;
-  transform: rotate(10deg);
-}
-.scene .sun {
-  left: 36%;
-  top: 8%;
-  height: 32%;
-  width: 30%;
-  border-radius: 50%;
-}
-/* The exposed sliver of sun to the left of the headphones. */
-.sun::before {
-  content: "";
-  position: absolute;
-  left: 5%;
-  top: 65%;
-  width: 20%;
-  height: 60%;
-  border-radius: 50%;
-  rotate: -30deg;
-}
-.sun span {
-  position: absolute;
-  bottom: 65%;
-  left: 50%;
-  translate: -50% 50%;
-  width: max-content;
-  border-radius: 2rem;
-  padding: 0.48em 0.95em;
-  font-size: clamp(0.75rem, 1.7cqi, 1rem);
-  background: var(--ink);
-  color: var(--paper);
-  opacity: 0;
-}
-.dog {
-  left: 60%;
-  top: 67%;
-  width: 34%;
-  height: 23%;
-}
-.dog svg {
-  position: absolute;
-  width: 10%;
-  height: auto;
-  top: 0;
-  left: 12%;
-  fill: var(--brand);
-  stroke-width: 1.5;
-  stroke: var(--paper);
-}
-.hint {
-  opacity: 0;
-  translate: 0 -125%;
-  rotate: -12deg;
-}
-.hearts {
-  position: absolute;
-  inset: 0;
   pointer-events: none;
-  animation: flash 900ms both;
-}
-.hearts svg:nth-child(2) {
-  left: 25%;
-  top: -15%;
-  rotate: 12deg;
-}
-.hearts svg:last-child {
-  left: 36%;
-  top: 3%;
-  rotate: 22deg;
 }
 
-.computer:focus-visible .note,
-.sun:focus-visible span,
-.dog:focus-visible .hint {
-  opacity: 1;
-}
-@media (hover: hover) {
-  .computer:hover .note,
-  .sun:hover span,
-  .dog:hover .hint {
-    opacity: 1;
-  }
-}
-
-@keyframes flash {
-  0%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hearts {
-    animation: affection 1s ease-out both;
-  }
-  .note,
-  .hint,
-  .sun span {
-    transition: opacity 160ms;
-  }
-  .actions svg {
-    transition: transform 220ms var(--ease-out);
-  }
-  .actions a:hover svg {
-    transform: translateY(15%);
-  }
-}
-
-@keyframes affection {
-  from {
-    opacity: 0;
-    transform: translateY(15%) scale(0.7);
-  }
-  22%,
-  60% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-60%) rotate(-8deg);
-  }
-}
-
-@container (width < 64rem) {
-  .actions {
-    gap: 1.45rem;
-  }
-  .actions a {
-    height: 2.75rem;
-    font-size: 0.875rem;
-  }
-}
-@media (width < 48rem) {
+/*
+ * Phones and upright tablets. The name takes two full lines: the first over
+ * the hair, the second across the chest. The words move onto the jacket's ink.
+ */
+@media (width < 56rem), (max-aspect-ratio: 11/10) {
   .hero {
-    grid-template-columns: 100%;
-    justify-items: center;
-    padding-block: 2.4rem 2rem;
-    text-align: center;
+    --p: min(100vw, 60svh);
+    --line: calc(100vw - 2 * var(--gutter));
+    --first-cap: calc(var(--line) * 0.2463);
+    --last-cap: calc(var(--line) * 0.2706);
+    --figure: calc(var(--p) * 1.154);
+    --top: calc(var(--header-height) + 0.6rem);
+  }
+  .poster {
+    height: auto;
+    padding-top: calc(var(--top) + var(--first-cap));
   }
   .name {
+    display: block;
+    font-size: calc(var(--line) / 2.594);
+    font-stretch: 75%;
+    white-space: nowrap;
+  }
+  .half {
+    display: inline-block;
     margin: 0;
-    font-size: min(13.3cqi, 3.5rem);
   }
-  .title {
-    margin: 0.55em auto 0;
-    font-size: clamp(1.0625rem, 4.9cqi, 1.25rem);
+  .first .half:first-child {
+    margin-left: -0.036em;
   }
-  .studio {
-    grid-column: auto;
-    grid-row: auto;
-    width: min(calc(100% + var(--gutter)), 32rem);
-    margin-block: 1rem 0.7rem;
+  .last .half:first-child {
+    margin-left: -0.012em;
+  }
+  .first {
+    top: var(--top);
+    height: var(--first-cap);
+  }
+  .last {
+    font-size: calc(var(--line) / 2.342);
+    top: calc(
+      var(--top) + var(--first-cap) + var(--figure) * 0.9516 * 0.955 -
+        var(--last-cap)
+    );
+    height: var(--last-cap);
+  }
+  .figure {
+    position: relative;
+    bottom: auto;
+    left: 50%;
+    width: var(--figure);
+    height: auto;
+    aspect-ratio: 1240 / 1180;
+    margin-top: calc(var(--figure) * -0.036);
+    margin-bottom: 0;
+    translate: -44.6% 0;
+  }
+  .pin {
+    left: 72.6%;
+    top: 69.6%;
+    width: 8.6%;
+    margin: -4.3% 0 0 -4.3%;
+  }
+  .front {
+    position: absolute;
+    margin: 0;
+    top: calc(var(--top) + var(--first-cap) - var(--figure) * 0.036);
   }
   .actions {
-    justify-content: center;
-    margin-top: 1rem;
+    justify-content: flex-start;
   }
-  .details {
-    margin-top: 0.5rem;
+  .words {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem var(--gutter) 1.25rem;
+    color: var(--cream);
+    background: var(--oxblood);
+  }
+  .intro,
+  .reach {
+    position: static;
+    width: auto;
+  }
+  .role {
+    font-size: clamp(1.5rem, 6.6vw, 2.5rem);
+    line-height: 1;
+  }
+  .line {
+    font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+    color: color-mix(in srgb, var(--cream) 86%, transparent);
+  }
+  .topics {
+    inset: auto 0 calc(100% + 0.5rem);
+  }
+  .reach:has(input:placeholder-shown):has(.topics:not([hidden])) .actions {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (40rem <= width < 56rem),
+  (width >= 40rem) and (max-aspect-ratio: 11/10) {
+  .words {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+@media (width < 22rem) {
+  .topics button {
+    font-size: 0.8125rem;
   }
 }
 
-@media (width < 40rem) {
-  .studio::after {
-    background-image: var(--desk-day-small);
+/* The poster assembles once: letters rise, the figure steps in, the flower turns. */
+@media (prefers-reduced-motion: no-preference) {
+  .half > span {
+    animation: rise 900ms var(--ease-out) both;
   }
-  :global(.dark) .studio::after {
-    background-image: var(--desk-night-small);
+  .first .half:last-child > span {
+    animation-delay: 60ms;
+  }
+  .last .half:first-child > span {
+    animation-delay: 160ms;
+  }
+  .last .half:last-child > span {
+    animation-delay: 220ms;
+  }
+  .figure {
+    animation: step-in 1000ms var(--ease-out) both;
+  }
+  .pin {
+    animation: bloom 800ms var(--ease-out) 700ms both;
+    transition: rotate 900ms var(--ease-out);
+  }
+  .poster:has(.portrait:hover) .pin {
+    rotate: 128deg;
+  }
+
+  /* Scrolling opens the name like a curtain, a little faster at the back. */
+  @supports (animation-timeline: scroll()) {
+    .half {
+      animation: part linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    .first .half:first-child {
+      --part: -7vw;
+    }
+    .first .half:last-child {
+      --part: 7vw;
+    }
+    .last .half:first-child {
+      --part: -3.5vw;
+    }
+    .last .half:last-child {
+      --part: 3.5vw;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(112%);
+  }
+}
+@keyframes step-in {
+  from {
+    transform: translateY(9%);
+  }
+}
+@keyframes bloom {
+  from {
+    transform: rotate(-150deg) scale(0);
+  }
+}
+@keyframes part {
+  to {
+    translate: var(--part) 0;
+  }
+}
+@media (width < 56rem), (max-aspect-ratio: 11/10) {
+  .half {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .name {
+    color: CanvasText;
   }
 }

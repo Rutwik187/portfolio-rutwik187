@@ -7,7 +7,6 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { getAgentCatalog } from "@/components/agent/agent-catalog"
 import { AgentChat } from "@/components/agent/agent-chat"
-import sky from "@/components/sky/sky.module.css"
 import { XRayController } from "@/components/x-ray/x-ray-controller"
 import { XRaySection } from "@/components/x-ray/x-ray-section"
 import { Contact } from "@/features/portfolio/components/contact"
@@ -49,29 +48,27 @@ export default function HomePage() {
           </XRaySection>
         </Suspense>
         <Suspense>
-          <XRaySection id="experience" className="pt-16 md:pt-24">
+          <XRaySection id="experience">
             <Experiences />
           </XRaySection>
 
-          <XRaySection id="github" className="pt-16 md:pt-24">
-            <div className="page-container">
-              <GitHubContributions />
-            </div>
+          <XRaySection id="github">
+            <GitHubContributions />
           </XRaySection>
 
-          <XRaySection id="stack" className={`${sky.flight} pt-16 md:pt-24`}>
+          <XRaySection id="stack">
             <TechStack />
           </XRaySection>
 
           <XRaySection
-            className="pt-16 [contain-intrinsic-size:auto_36rem] [content-visibility:auto] md:pt-24"
+            className="[contain-intrinsic-size:auto_48rem] [content-visibility:auto]"
             id="about"
           >
             <Hello />
           </XRaySection>
 
           <XRaySection
-            className="pt-16 [contain-intrinsic-size:auto_40rem] [content-visibility:auto] md:pt-24"
+            className="[contain-intrinsic-size:auto_56rem] [content-visibility:auto]"
             id="contact"
           >
             <Contact />

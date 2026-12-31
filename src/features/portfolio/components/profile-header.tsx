@@ -1,109 +1,102 @@
-import type { CSSProperties } from "react"
-import { getImageProps, type StaticImageData } from "next/image"
-import day from "@/assets/pune-day.webp"
-import night from "@/assets/pune-night.webp"
+import { getImageProps } from "next/image"
+import tall from "@/assets/portrait/poster-tall.webp"
+import wide from "@/assets/portrait/poster.webp"
 import { ArrowDownIcon, DownloadIcon } from "lucide-react"
 
-import { USER } from "../data/user"
-import { DesktopAssistant } from "./desktop-assistant"
-import { HeroAsk } from "./hero-ask"
-import paper from "./paper-tear.module.css"
-import styles from "./profile-header.module.css"
+import { Marigold } from "@/components/marigold"
 
-// Let CSS select the current theme without downloading both paintings.
-function deskImage(src: StaticImageData, width: number) {
-  const { props } = getImageProps({ src, alt: "", width })
-  const candidates = props.srcSet?.split(", ").map((candidate) => {
-    const [url, density] = candidate.split(" ")
-    return `url("${url}") ${density}`
-  })
-  return {
-    srcSet: props.srcSet,
-    background: candidates
-      ? `image-set(${candidates.join(", ")})`
-      : `url("${src.src}")`,
-  }
+import { USER } from "../data/user"
+import { HeroAsk } from "./hero-ask"
+import styles from "./profile-header.module.css"
+import { Ticker } from "./ticker"
+
+// Same condition as the stacked poster in the stylesheet.
+const STACKED = "(width < 56rem), (max-aspect-ratio: 11/10)"
+
+const alt = `${USER.displayName}, smiling, in a dark suit and an open white shirt`
+const { props: poster } = getImageProps({
+  src: wide,
+  alt,
+  sizes: "min(92svh, 60vw)",
+  fetchPriority: "high",
+  loading: "eager",
+})
+const { props: stacked } = getImageProps({
+  src: tall,
+  alt,
+  sizes: "min(116vw, 60rem)",
+})
+
+/** The name splits around the head, so each line reads in two halves. */
+function halves(word: string) {
+  const middle = Math.ceil(word.length / 2)
+  return [word.slice(0, middle), word.slice(middle)]
 }
-const paintings = [
-  {
-    name: "--desk-day",
-    media: "(width >= 40rem) and (prefers-color-scheme: light)",
-    ...deskImage(day, 640),
-  },
-  {
-    name: "--desk-night",
-    media: "(width >= 40rem) and (prefers-color-scheme: dark)",
-    ...deskImage(night, 640),
-  },
-  {
-    name: "--desk-day-small",
-    media: "(width < 40rem) and (prefers-color-scheme: light)",
-    ...deskImage(day, 384),
-  },
-  {
-    name: "--desk-night-small",
-    media: "(width < 40rem) and (prefers-color-scheme: dark)",
-    ...deskImage(night, 384),
-  },
-]
-const desk = Object.fromEntries(
-  paintings.map(({ name, background }) => [name, background])
-) as CSSProperties
 
 export function ProfileHeader() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className={`page-container ${paper.opening}`}
+      data-field="poster"
+      className={styles.hero}
     >
-      {paintings.map(({ name, media, srcSet }) => (
-        <link
-          key={name}
-          rel="preload"
-          as="image"
-          imageSrcSet={srcSet}
-          media={media}
-          fetchPriority="high"
-        />
-      ))}
-      <div className={styles.hero} style={desk}>
-        <div className={styles.identity}>
-          <h1
-            id="hero-title"
-            className={styles.name}
-            aria-label={USER.displayName}
-          >
-            {USER.displayName
-              .split(/(i)/)
-              .map((part, index) =>
-                part === "i" ? <span key={index}>{part}</span> : part
-              )}
-          </h1>
-          <p className={styles.title}>{USER.jobTitle}</p>
+      <div className={styles.poster}>
+        <h1 id="hero-title" aria-label={USER.displayName}>
+          <NameLine className={styles.first} word={USER.firstName} />{" "}
+          <NameLine className={styles.last} word={USER.lastName} />
+        </h1>
+
+        <div className={styles.figure}>
+          <picture>
+            <source
+              media={STACKED}
+              srcSet={stacked.srcSet}
+              sizes={stacked.sizes}
+              width={tall.width}
+              height={tall.height}
+            />
+            <img {...poster} alt={alt} className={styles.portrait} />
+          </picture>
         </div>
-        <DesktopAssistant />
-        <div className={styles.details}>
-          <HeroAsk />
-          <div className={styles.actions}>
-            <a href="#work" className={styles.primary}>
-              View work <ArrowDownIcon aria-hidden />
-            </a>
-            <a
-              href="/rutwik-shinde-resume.pdf"
-              download
-              className={styles.resume}
-            >
-              Résumé <DownloadIcon aria-hidden />
-            </a>
+        <div className={`${styles.figure} ${styles.front}`} aria-hidden>
+          <Marigold className={styles.pin} />
+        </div>
+
+        <div className={styles.words}>
+          <div className={styles.intro}>
+            <p className={styles.role}>{USER.jobTitle} in Pune, India</p>
+            <p className={styles.line}>
+              Since {USER.buildingSince}, I’ve built apps for {USER.clientCount}{" "}
+              clients, from online shops to AI assistants that work offline.
+            </p>
+          </div>
+          <div className={styles.reach}>
+            <HeroAsk />
+            <div className={styles.actions}>
+              <a href="#work">
+                View work <ArrowDownIcon aria-hidden />
+              </a>
+              <a href="/rutwik-shinde-resume.pdf" download>
+                Résumé <DownloadIcon aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
       </div>
-      <div className={paper.seam} aria-hidden>
-        <div className={paper.tear}>
-          <div className={paper.landscape} />
-        </div>
-      </div>
+      <Ticker />
     </section>
+  )
+}
+
+function NameLine({ word, className }: { word: string; className: string }) {
+  return (
+    <span className={`${styles.name} ${className}`}>
+      {halves(word).map((part) => (
+        <span key={part} className={styles.half}>
+          <span>{part}</span>
+        </span>
+      ))}
+    </span>
   )
 }

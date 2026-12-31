@@ -38,7 +38,7 @@ export function XRaySection({
       data-x-ray-section={id}
       data-x-ray-component={source?.component}
       className={cn(
-        "relative rounded-2xl outline-offset-4 transition-[outline-color] duration-500",
+        "relative -outline-offset-4 transition-[outline-color] duration-500",
         source
           ? "outline-1 outline-brand/25 outline-dashed"
           : "outline-transparent",
@@ -51,14 +51,14 @@ export function XRaySection({
         <>
           <div
             data-x-ray-overlay
-            className="pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-2xl bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0_3px,color-mix(in_oklab,var(--brand)_5%,transparent)_3px_4px)] x-ray-mask"
+            className="pointer-events-none absolute inset-0 z-30 overflow-hidden bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0_3px,color-mix(in_oklab,var(--brand)_5%,transparent)_3px_4px)] x-ray-mask"
             aria-hidden
           >
             <XRayLensCode source={source} />
           </div>
 
           <span
-            className="pointer-events-none absolute -top-2.5 right-4 z-31 rounded-md bg-brand px-1.5 py-0.5 font-mono text-[0.6875rem]/none font-medium text-brand-foreground shadow-sm"
+            className="pointer-events-none absolute top-3 right-4 z-31 rounded-md bg-brand px-1.5 py-0.5 font-mono text-[0.6875rem]/none font-medium text-brand-foreground shadow-sm"
             aria-hidden
           >
             {`<${source.component} />`}
