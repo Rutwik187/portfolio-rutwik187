@@ -1,16 +1,22 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import portrait from "@/assets/portrait/poster.webp"
+import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon } from "lucide-react"
 import type { Service, WithContext } from "schema-dts"
 
 import { JSON_LD_ID } from "@/config/json-ld"
 import { SITE_INFO } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import { Marigold } from "@/components/marigold"
 import { HIRING_INTRO, SERVICES } from "@/features/portfolio/data/hiring"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 import { WORK } from "@/features/portfolio/data/work"
+
+import styles from "./hire.module.css"
 
 const title = "Freelance full-stack developer in Pune"
 const description =
@@ -31,8 +37,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [image] },
 }
 
-const linkStyle =
-  "inline-flex min-h-11 items-center gap-2 font-medium underline decoration-brand underline-offset-4 hover:decoration-current"
+/** The title again, broken where the poster sets a new line. */
+const HEADLINE = ["Freelance", "full-stack", "developer", "in Pune"]
 
 export default function HirePage() {
   const service: WithContext<Service> = {
@@ -45,7 +51,7 @@ export default function HirePage() {
     description,
   }
   return (
-    <article className="page-container py-12 md:py-20">
+    <article>
       <JsonLdScript data={service} />
       <JsonLdScript
         data={jsonLdBreadcrumbList([
@@ -53,73 +59,128 @@ export default function HirePage() {
           { name: "Hire me", href: "/hire" },
         ])}
       />
-      <div className="mx-auto max-w-4xl">
-        <header className="mb-10">
-          <Link
-            className="font-mono text-sm text-muted-ink hover:underline"
-            href="/"
-          >
-            {USER.displayName}
-          </Link>
-          <h1 className="mt-4 font-display text-4xl/tight font-bold tracking-tight text-balance md:text-6xl">
-            {title}
-            <span className="text-brand-strong">.</span>
-          </h1>
-          <p className="mt-5 max-w-2xl text-xl text-pretty text-ink-2">
-            {HIRING_INTRO}
-          </p>
-          <div className="mt-5 flex flex-wrap gap-x-6">
-            <Link className={linkStyle} href="/#contact">
-              Discuss a project or role{" "}
-              <ArrowRight aria-hidden className="size-4" />
-            </Link>
-            <a className={linkStyle} href="/rutwik-shinde-resume.pdf">
-              View résumé (PDF)
-            </a>
-          </div>
-        </header>
-        {SERVICES.map(({ name, description, projectId }) => {
-          const project = WORK.find(({ id }) => id === projectId)
-          if (!project) throw new Error(`Missing case study: ${projectId}`)
-          return (
-            <section
-              key={projectId}
-              className="grid gap-3 border-t border-rule py-8 md:grid-cols-3 md:gap-8"
-            >
-              <h2 className="font-display text-2xl font-semibold">{name}</h2>
-              <div className="md:col-span-2">
-                <p className="text-lg/relaxed text-ink-2">{description}</p>
-                <Link href={`/work/${projectId}`} className={linkStyle}>
-                  {project.title} case study{" "}
-                  <ArrowRight aria-hidden className="size-4" />
+      <section data-field="poster" className={styles.offer}>
+        <h1 className="type-poster" aria-label={title}>
+          {HEADLINE.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </h1>
+        <div className={styles.pitch}>
+          <p>{HIRING_INTRO}</p>
+          <div className={styles.actions}>
+            <Button
+              size="pill"
+              nativeButton={false}
+              render={
+                <Link href="/#contact">
+                  Discuss a project or role <ArrowRightIcon />
                 </Link>
-              </div>
-            </section>
-          )
-        })}
-        <section className="border-t border-rule pt-9">
-          <h2 className="font-display text-3xl font-semibold">
-            Hiring for your team?
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg/relaxed text-ink-2">
+              }
+            />
+            <Button
+              size="pill"
+              variant="outline"
+              nativeButton={false}
+              render={
+                <a href="/rutwik-shinde-resume.pdf">
+                  View résumé (PDF) <FileTextIcon />
+                </a>
+              }
+            />
+          </div>
+        </div>
+        <div className={styles.portrait}>
+          <Image
+            src={portrait}
+            alt={`${USER.displayName}, smiling, in a dark suit and an open white shirt`}
+            sizes="(width < 48rem) 112vw, 62vw"
+            preload
+          />
+          <Marigold className={styles.pin} />
+        </div>
+      </section>
+
+      {SERVICES.map(({ name, description, projectId }) => {
+        const project = WORK.find(({ id }) => id === projectId)
+        if (!project) throw new Error(`Missing case study: ${projectId}`)
+        const shot =
+          project.shots.find(({ src }) => src === project.cover?.src) ??
+          project.shots[0]
+        return (
+          <section
+            key={projectId}
+            data-field={project.field}
+            className={styles.service}
+          >
+            <h2 className="type-poster">
+              <Link href={`/work/${projectId}`}>{name}</Link>
+            </h2>
+            <div className={styles.proof}>
+              <p>{description}</p>
+              <p className={styles.more}>
+                <span aria-hidden>
+                  <ArrowUpRightIcon />
+                </span>
+                {project.title} case study
+              </p>
+            </div>
+            <div
+              className={styles.screen}
+              data-device={shot.device}
+              aria-hidden
+            >
+              <Image
+                src={shot.src}
+                alt=""
+                sizes={
+                  shot.device === "phone"
+                    ? "(width < 48rem) 45vw, 16vw"
+                    : "(width < 48rem) 110vw, 48vw"
+                }
+              />
+            </div>
+          </section>
+        )
+      })}
+
+      <section data-field="wine" className={styles.job}>
+        <h2 className="type-poster">Hiring for your team?</h2>
+        <div>
+          <p>
             I lead 12 engineers as a {USER.jobs[0].title} at{" "}
             {USER.jobs[0].company}. Since {USER.buildingSince}, I’ve built
             software for {USER.clientCount} clients. Send me the role, the
             team’s priorities and what you’d like me to build.
           </p>
-          <div className="mt-3 flex flex-wrap gap-x-6">
-            <Link className={linkStyle} href="/#experience">
-              Work experience
-            </Link>
-            <a className={linkStyle} href={SOCIAL.linkedin.href}>
-              Connect on LinkedIn
-            </a>
-            <Link className={linkStyle} href="/#contact">
-              Contact Rutwik
-            </Link>
+          <div className={styles.actions}>
+            <Button
+              size="pill"
+              nativeButton={false}
+              render={
+                <Link href="/#contact">
+                  Contact Rutwik <ArrowRightIcon />
+                </Link>
+              }
+            />
+            <Button
+              size="pill"
+              variant="outline"
+              nativeButton={false}
+              render={<Link href="/#experience">Work experience</Link>}
+            />
+            <Button
+              size="pill"
+              variant="outline"
+              nativeButton={false}
+              render={
+                <a href={SOCIAL.linkedin.href}>
+                  Connect on LinkedIn <ArrowUpRightIcon />
+                </a>
+              }
+            />
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </article>
   )
 }
