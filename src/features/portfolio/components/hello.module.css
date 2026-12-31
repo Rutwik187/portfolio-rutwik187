@@ -1,0 +1,87 @@
+/* The desk stands on the foot of the block, and the words stand beside it. */
+.about {
+  display: grid;
+  overflow: clip;
+  padding-top: clamp(3.5rem, 6.6vw, 8.5rem);
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--gutter);
+}
+
+.story {
+  margin-top: clamp(1.75rem, 2.6vw, 3rem);
+  color: var(--ink-2);
+}
+
+.story ul {
+  display: grid;
+  gap: 1rem;
+}
+
+.story li {
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.story li:first-child {
+  font-size: clamp(1.25rem, 1rem + 0.68vw, 1.875rem);
+  font-weight: 550;
+  line-height: 1.32;
+  color: var(--ink);
+}
+
+.story a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.story a:hover {
+  color: var(--saffron-ink);
+}
+
+.desk {
+  align-self: end;
+}
+
+@media (width >= 64rem) {
+  .about {
+    grid-template-columns: minmax(0, 13fr) minmax(0, 20fr);
+    min-height: min(58vw, 72rem);
+  }
+
+  .words {
+    padding-right: 0;
+    /* Clears the desk line, which runs under the words. */
+    padding-bottom: clamp(5rem, 7.4vw, 9.5rem);
+  }
+
+  /* The headline is wider than its column and runs out over the desk. */
+  .words h2 {
+    width: max-content;
+  }
+
+  .desk {
+    margin-left: -2%;
+  }
+}
+
+@media (width < 64rem) {
+  .desk {
+    width: 112%;
+    margin: 1.5rem -6% 0;
+  }
+}
+
+@media (width < 48rem) {
+  .about {
+    padding-top: 3.25rem;
+  }
+
+  .desk {
+    margin-top: 0.75rem;
+  }
+}
