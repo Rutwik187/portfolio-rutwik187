@@ -1,11 +1,13 @@
 "use client"
 
 import { useState } from "react"
+import { useAtomValue } from "jotai"
 import { ArrowUpIcon } from "lucide-react"
 import { useMotionValueEvent, useScroll } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { useIsScrolled } from "@/hooks/use-is-scrolled"
+import { agentChatOpenAtom } from "@/components/agent/agent-state"
 
 /** Sits in the page margin and shows only while the reader scrolls back up. */
 export function ScrollToTop({
@@ -14,7 +16,9 @@ export function ScrollToTop({
 }: React.ComponentProps<"button">) {
   const { scrollY } = useScroll()
 
-  const visible = useIsScrolled() === true
+  // The chat docks in the same corner.
+  const isChatOpen = useAtomValue(agentChatOpenAtom)
+  const visible = useIsScrolled() === true && !isChatOpen
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down")
 
   useMotionValueEvent(scrollY, "change", (latestValue) => {

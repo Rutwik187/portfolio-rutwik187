@@ -35,13 +35,14 @@ export function AgentStatusCard({
       exit={{ opacity: 0, y: 16, scale: 0.97 }}
       transition={SPRING}
       style={{ transformOrigin: "bottom right" }}
+      data-field="marigold"
       className={cn(
         DOCK_POSITION,
-        "z-60 rounded-3xl border border-rule-2 bg-popover px-4 py-3 shadow-card sm:w-96"
+        "z-60 border-2 border-ink px-5 py-4 sm:w-104"
       )}
     >
       <div className="flex items-center gap-2.5">
-        <AgentMark className="size-9" isBusy />
+        <AgentMark className="size-11" isBusy />
         <div className="relative min-w-0 flex-1 overflow-hidden">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.p
@@ -50,20 +51,20 @@ export function AgentStatusCard({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="truncate text-sm font-medium text-foreground"
+              className="truncate text-[1.0625rem] font-semibold"
               aria-live="polite"
             >
               {step?.label}…
             </motion.p>
           </AnimatePresence>
-          <p className="text-xs text-muted-foreground tabular-nums">
+          <p className="text-muted-ink tabular-nums">
             Step {index + 1} of {reply.steps.length}
           </p>
         </div>
         <button
           type="button"
           onClick={onStop}
-          className="h-11 shrink-0 rounded-xl bg-muted px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          className="h-11 shrink-0 cursor-pointer rounded-full bg-ink px-4.5 font-semibold text-paper"
         >
           Stop
         </button>
@@ -71,12 +72,9 @@ export function AgentStatusCard({
 
       <div className="mt-2.5 flex gap-1" aria-hidden>
         {reply.steps.map((item, itemIndex) => (
-          <span
-            key={itemIndex}
-            className="h-1 flex-1 overflow-hidden rounded-full bg-muted"
-          >
+          <span key={itemIndex} className="h-1.5 flex-1 bg-paper-3">
             <motion.span
-              className="block h-full rounded-full bg-brand"
+              className="block h-full bg-ink"
               initial={false}
               animate={{
                 width:
@@ -93,7 +91,7 @@ export function AgentStatusCard({
       </div>
 
       {words.length > 0 && (
-        <p className="mt-2.5 line-clamp-3 text-sm/relaxed text-pretty text-muted-foreground">
+        <p className="mt-3 line-clamp-3 text-[1.0625rem]/snug text-pretty">
           {words.join(" ")}
         </p>
       )}
