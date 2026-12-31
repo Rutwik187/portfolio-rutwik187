@@ -19,7 +19,7 @@ export function Contact() {
       id="contact"
       data-field="poster"
       aria-labelledby="contact-title"
-      className={styles.contact}
+      className={`scroll-mt-(--header-height) ${styles.contact}`}
     >
       <SectionHead
         id="contact-title"

@@ -3,14 +3,7 @@
 import { use, useId, useMemo, useState } from "react"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
-import {
-  ArrowUpRight,
-  Boxes,
-  ChevronLeft,
-  ChevronRight,
-  Grid3X3,
-  Orbit,
-} from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import type { Activity } from "@/components/kit/contribution-graph"
@@ -25,17 +18,15 @@ import { SOCIAL } from "@/features/portfolio/data/social-links"
 
 import { SectionHead } from "../section-head"
 import styles from "./github.module.css"
+import {
+  SkylineHint,
+  ViewSwitch,
+  YearTable,
+  type GraphView,
+} from "./graph-parts"
 import { getHighlights } from "./highlights"
 import { ContributionOrbit } from "./orbit"
 import { ContributionSkyline, SkylineBackdrop } from "./skyline"
-
-const VIEWS = [
-  { value: "3d", label: "Skyline", icon: Boxes },
-  { value: "flat", label: "Calendar", icon: Grid3X3 },
-  { value: "orbit", label: "Orbit", icon: Orbit },
-] as const
-
-type GraphView = (typeof VIEWS)[number]["value"]
 
 export function GitHubContributionGraph({
   contributions,
@@ -215,16 +206,7 @@ export function GitHubContributionGraph({
               {view === "flat" && (
                 <ContributionGraphLegend className="text-base" aria-hidden />
               )}
-              {view === "3d" && (
-                <span className={styles.hint}>
-                  <span className="md:hidden">
-                    Swipe to explore. One building per day.
-                  </span>
-                  <span className="hidden md:inline">
-                    One building per day. Taller means more contributions.
-                  </span>
-                </span>
-              )}
+              {view === "3d" && <SkylineHint />}
             </div>
             <YearStats />
           </>
@@ -269,19 +251,7 @@ function YearStats() {
         : "",
     },
   ]
-  return (
-    <dl className={styles.year}>
-      {records.map(({ label, value, unit }) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>
-            {value}
-            {unit && <span>{unit}</span>}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  )
+  return <YearTable records={records} />
 }
 
 function CompactCalendar({
@@ -317,34 +287,6 @@ function CompactCalendar({
           </ContributionGraphCalendar>
         </ContributionGraph>
       ))}
-    </div>
-  )
-}
-
-function ViewSwitch({
-  view,
-  onChange,
-  supportsSkyline,
-}: {
-  supportsSkyline: boolean
-  view: GraphView
-  onChange: (view: GraphView) => void
-}) {
-  return (
-    <div role="group" aria-label="Graph view" className={styles.views}>
-      {VIEWS.filter(({ value }) => value !== "3d" || supportsSkyline).map(
-        ({ value, label, icon: Icon }) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={view === value}
-            onClick={() => onChange(value)}
-          >
-            <Icon className="max-[23rem]:hidden" aria-hidden />
-            {label}
-          </button>
-        )
-      )}
     </div>
   )
 }

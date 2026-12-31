@@ -60,17 +60,11 @@ export default function HomePage() {
             <TechStack />
           </XRaySection>
 
-          <XRaySection
-            className="[contain-intrinsic-size:auto_48rem] [content-visibility:auto]"
-            id="about"
-          >
+          <XRaySection id="about">
             <Hello />
           </XRaySection>
 
-          <XRaySection
-            className="[contain-intrinsic-size:auto_56rem] [content-visibility:auto]"
-            id="contact"
-          >
+          <XRaySection id="contact">
             <Contact />
           </XRaySection>
         </Suspense>
