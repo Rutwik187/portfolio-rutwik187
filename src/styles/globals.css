@@ -63,7 +63,6 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-2: var(--brand-2);
-  --color-brand-deep: var(--brand-deep);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -178,6 +177,7 @@
   --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
   --text-display--line-height: 0.94;
   --text-poster: clamp(3.5rem, 1.6rem + 8.6vw, 11rem);
+  --text-tile: clamp(2.375rem, 1.1rem + 3.1vw, 5.75rem);
   --text-display-s: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
   --text-display-s--line-height: 1;
   --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
@@ -395,19 +395,6 @@
  */
 
 /*
- * The action gradient: saffron into deep amber. Buttons that act (hire,
- * send) wear it; labels and tags stay flat saffron.
- */
-@utility bg-brand-gradient {
-  background-color: var(--saffron);
-  background-image: linear-gradient(
-    135deg,
-    var(--saffron) 15%,
-    var(--brand-deep) 100%
-  );
-}
-
-/*
  * A sheen crosses a button once when the pointer arrives (after Magic UI's
  * Shiny Button). Pointer devices only; still under reduced motion.
  */
@@ -575,6 +562,32 @@
   }
 }
 
+/* Plain stock: the page itself, and a letter laid on a coloured block. */
+:root,
+[data-field="letter"] {
+  --paper: var(--cream);
+  --paper-2: #fbe6d2;
+  --paper-3: #f4d6bd;
+  --ink: var(--oxblood);
+  --ink-2: #4a2a2e;
+  --muted-ink: #77504f;
+  --rule: #f0d8c2;
+  --rule-2: #dbbaa1;
+  --card: #fffaf4;
+  --saffron: var(--flame);
+  --saffron-ink: #b53408;
+  --ballpoint: var(--ink);
+  --ruled: #efd3ba;
+  /* Field edges stay at 3:1 against the paper. */
+  --input: #a07a6c;
+  --ring: #b53408;
+  --info: oklch(0.5 0.12 250);
+  --success: oklch(0.5 0.12 155);
+  --destructive: oklch(0.52 0.19 27);
+  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
+  --brand-2: var(--flame);
+}
+
 :root {
   /*
    * Print colours. The page is a set of flat blocks: cream stock, oxblood
@@ -587,33 +600,10 @@
   --marigold: #ffb224;
   --flame: #f4500f;
 
-  --paper: var(--cream);
-  --paper-2: #fbe6d2;
-  --paper-3: #f4d6bd;
-  --ink: var(--oxblood);
-  --ink-2: #4a2a2e;
-  --muted-ink: #77504f;
-  --rule: #f0d8c2;
-  --rule-2: #dbbaa1;
-  --card: #fffaf4;
   /* Anek is set tight and narrow for titles, and at its normal width for text. */
   --display-weight: 800;
   --display-stretch: 80%;
-  --saffron: var(--flame);
-  --saffron-ink: #b53408;
-  --ballpoint: var(--ink);
-  --ruled: #efd3ba;
-  /* Field edges stay at 3:1 against the paper. */
-  --input: #a07a6c;
-  --ring: #b53408;
-  --info: oklch(0.5 0.12 250);
-  --success: oklch(0.5 0.12 155);
-  --destructive: oklch(0.52 0.19 27);
-
   --brand-foreground: var(--oxblood);
-  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
-  --brand-2: var(--flame);
-  --brand-deep: #ff7a2f;
 
   --code-number: rgb(31 6 11 / 0.42);
   --code-highlight: rgb(244 80 15 / 0.1);
@@ -663,7 +653,6 @@
   --night-info: oklch(0.76 0.1 250);
   --night-success: oklch(0.8 0.13 155);
   --night-destructive: oklch(0.72 0.16 27);
-  --night-brand-deep: #ff8a3d;
   --night-code-number: #93625f;
   --night-code-highlight: rgb(255 101 38 / 0.12);
   --night-chart-1: #fff0df;
@@ -738,7 +727,8 @@
   }
 }
 
-.dark {
+.dark,
+.dark [data-field="letter"] {
   --paper: var(--night-paper);
   --paper-2: var(--night-paper-2);
   --paper-3: var(--night-paper-3);
@@ -759,7 +749,6 @@
   --destructive: var(--night-destructive);
 
   --brand-2: var(--night-saffron);
-  --brand-deep: var(--night-brand-deep);
 
   --code-number: var(--night-code-number);
   --code-highlight: var(--night-code-highlight);
@@ -781,8 +770,9 @@
   color: var(--ink);
 }
 
-/* The two poster blocks: the opening and the closing. */
-[data-field="poster"] {
+/* Saffron: the opening, the closing, and the projects printed on it. */
+[data-field="poster"],
+[data-field="flame"] {
   --paper: var(--flame);
   --paper-2: #e4460a;
   --paper-3: #d03d06;
@@ -800,6 +790,7 @@
 }
 
 [data-field="wine"],
+[data-field="ink"],
 .dark [data-field="poster"] {
   --paper: var(--wine);
   --paper-2: #4e1420;
@@ -817,11 +808,38 @@
   --brand-2: var(--night-saffron);
 }
 
+[data-field="ink"] {
+  --paper: var(--oxblood);
+  --paper-2: #35121a;
+  --paper-3: #4a1c26;
+  --card: #35121a;
+}
+
 .dark [data-field="poster"] {
   --paper: #4a0b18;
 }
 
-[data-field="blush"] {
+/* The page is this dark already at night, so the block steps up a shade. */
+.dark [data-field="ink"] {
+  --paper: #2a0d14;
+  --paper-2: #3d1720;
+  --paper-3: #52212c;
+  --card: #3d1720;
+}
+
+/* The light stocks. They set every colour, so they also work inside a dark one. */
+[data-field="blush"],
+[data-field="desk"],
+[data-field="marigold"] {
+  --ink: var(--oxblood);
+  --card: var(--cream);
+  --input: #8a5340;
+  --saffron: var(--flame);
+  --brand-2: var(--flame);
+}
+
+[data-field="blush"],
+[data-field="desk"] {
   --paper: var(--blush);
   --paper-2: #ffbd9f;
   --paper-3: #fbab88;
@@ -829,22 +847,87 @@
   --muted-ink: #5f2f2d;
   --rule: rgb(31 6 11 / 0.14);
   --rule-2: rgb(31 6 11 / 0.32);
-  --card: var(--cream);
   --saffron-ink: #8f2604;
   --ring: #8f2604;
 }
 
-.dark [data-field="blush"] {
-  --paper: #2a0911;
-  --paper-2: #3a121b;
-  --paper-3: #4e1d28;
-  --ink-2: var(--night-ink-2);
-  --muted-ink: var(--night-muted-ink);
-  --rule: var(--night-rule-2);
-  --rule-2: #7a434c;
-  --card: #3a121b;
-  --saffron-ink: var(--night-saffron-ink);
+[data-field="marigold"] {
+  --paper: var(--marigold);
+  --paper-2: #f8a515;
+  --paper-3: #ec940a;
+  --ink-2: #3a1408;
+  --muted-ink: #55260d;
+  --rule: rgb(31 6 11 / 0.16);
+  --rule-2: rgb(31 6 11 / 0.36);
+  --saffron-ink: #7d2203;
+  --ring: var(--oxblood);
+}
+
+/* At night the light stocks turn to deep tones of the same colour. */
+.dark [data-field="blush"],
+.dark [data-field="desk"],
+.dark [data-field="marigold"],
+.dark [data-field="flame"] {
+  --paper: #54202c;
+  --paper-2: #662b38;
+  --paper-3: #7a3745;
+  --ink: var(--night-ink);
+  --ink-2: #f8dfd0;
+  --muted-ink: #e3bdb3;
+  --rule: rgb(255 240 223 / 0.18);
+  --rule-2: rgb(255 240 223 / 0.36);
+  --card: #3c131d;
+  --input: #c08d88;
+  --saffron: var(--night-saffron);
+  --saffron-ink: #ff9a6b;
+  --brand-2: var(--night-saffron);
   --ring: var(--night-ring);
+}
+
+/* The night drawing of the desk has true blacks, so its block goes nearly black. */
+.dark [data-field="desk"] {
+  --paper: #0d0205;
+  --paper-2: #2a0d14;
+  --paper-3: #3d1720;
+  --card: #2a0d14;
+}
+
+.dark [data-field="marigold"] {
+  --paper: #7d4506;
+  --paper-2: #8c5210;
+  --paper-3: #9c601c;
+  --muted-ink: #efcfa8;
+  --card: #572e02;
+  --saffron: var(--marigold);
+  --saffron-ink: #ffc966;
+}
+
+.dark [data-field="flame"] {
+  --paper: #9c2f08;
+  --paper-2: #ad3a10;
+  --paper-3: #bf4919;
+  --muted-ink: #ffd0b8;
+  --card: #6f2005;
+  --saffron: var(--marigold);
+  --saffron-ink: #ffd0b8;
+}
+
+/* The night scene at the foot of the page, dark in both themes. */
+[data-field="night"] {
+  --paper: #07080a;
+  --paper-2: #17181c;
+  --paper-3: #26272d;
+  --ink: var(--cream);
+  --ink-2: #ecdccd;
+  --muted-ink: #b7a69b;
+  --rule: rgb(255 244 230 / 0.16);
+  --rule-2: rgb(255 244 230 / 0.34);
+  --card: #17181c;
+  --input: #8c7f78;
+  --ring: var(--marigold);
+  --saffron: var(--night-saffron);
+  --saffron-ink: #ff9a6b;
+  --brand-2: var(--night-saffron);
 }
 
 /* The ticker: ink under a saffron poster, saffron under a wine one. */

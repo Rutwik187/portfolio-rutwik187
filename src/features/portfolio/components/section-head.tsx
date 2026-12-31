@@ -1,42 +1,8 @@
-import { MAIN_NAV } from "@/config/site"
 import { cn } from "@/lib/utils"
 
-export function ChapterMark({ href }: { href: `#${string}` }) {
-  const index = MAIN_NAV.findIndex((item) => item.href === `/${href}`)
-  return (
-    <span
-      aria-hidden
-      className="relative inline-grid h-[0.9em] w-[1.04em] shrink-0 place-items-center text-brand-strong"
-    >
-      <svg
-        className="absolute inset-0 size-full overflow-visible text-brand"
-        viewBox="0 0 60 48"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      >
-        <ellipse
-          cx="30"
-          cy="24"
-          rx="29"
-          ry="16"
-          strokeWidth="1.2"
-          transform="rotate(-28 30 24)"
-        />
-        <path
-          fill="currentColor"
-          stroke="none"
-          d="M49 1Q49 10 58 10Q49 10 49 19Q49 10 40 10Q49 10 49 1"
-        />
-      </svg>
-      <span className="font-mono text-[max(0.25em,0.7rem)] leading-none font-medium tracking-tight">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-    </span>
-  )
-}
+import styles from "./section-head.module.css"
 
+/** The headline of a section, set as large as a poster title. */
 export function SectionHead({
   id,
   href,
@@ -49,20 +15,8 @@ export function SectionHead({
   className?: string
 }) {
   return (
-    <h2
-      id={id}
-      className={cn(
-        "type-display text-[clamp(1.8rem,3.3vw,3rem)] leading-[1.1] text-balance",
-        className
-      )}
-    >
-      <a
-        href={href}
-        className="inline-flex items-center gap-[0.3em] align-top [&>span]:text-[0.86em]"
-      >
-        <ChapterMark href={href} />
-        {title}
-      </a>
+    <h2 id={id} className={cn("type-poster", styles.head, className)}>
+      <a href={href}>{title}</a>
     </h2>
   )
 }

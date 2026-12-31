@@ -1,53 +1,44 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
-import { motion, useScroll } from "motion/react"
+import { motion, useMotionValueEvent, useScroll } from "motion/react"
+
+/** Whole blocks only: a tile inside one never recolours the bar. */
+const BLOCKS = "main section[data-field], footer[data-field]"
 
 /**
- * The bar takes the colour of the block passing under it, so it always looks
+ * The bar takes the colour of the section passing under it, so it always looks
  * printed on the page and its links keep their contrast.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const ref = useRef<HTMLElement>(null)
   const [field, setField] = useState(pathname === "/" ? "poster" : undefined)
-  const { scrollYProgress } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
+
+  // Sections stream in after the header, so it asks for them each time.
+  const matchBlock = useCallback(() => {
+    const line = (ref.current?.offsetHeight ?? 80) / 2
+    const under = [...document.querySelectorAll<HTMLElement>(BLOCKS)].find(
+      (block) => {
+        const { top, bottom } = block.getBoundingClientRect()
+        return top <= line && bottom > line
+      }
+    )
+    setField(under?.dataset.field)
+  }, [])
+
+  useMotionValueEvent(scrollY, "change", matchBlock)
 
   useEffect(() => {
-    const blocks = [
-      ...document.querySelectorAll<HTMLElement>(
-        "main [data-field]:not([data-field=band]), footer[data-field]"
-      ),
-    ]
-    const under = new Set<Element>()
-    let observer: IntersectionObserver | undefined
-
-    // Watch one line across the middle of the bar.
-    function watch() {
-      const line = Math.round((ref.current?.offsetHeight ?? 80) / 2)
-      observer?.disconnect()
-      under.clear()
-      observer = new IntersectionObserver(
-        (entries) => {
-          for (const { isIntersecting, target } of entries) {
-            if (isIntersecting) under.add(target)
-            else under.delete(target)
-          }
-          setField(blocks.findLast((block) => under.has(block))?.dataset.field)
-        },
-        { rootMargin: `-${line}px 0px ${line + 1 - window.innerHeight}px` }
-      )
-      blocks.forEach((block) => observer?.observe(block))
-    }
-
-    watch()
-    window.addEventListener("resize", watch)
+    const frame = requestAnimationFrame(matchBlock)
+    window.addEventListener("resize", matchBlock)
     return () => {
-      observer?.disconnect()
-      window.removeEventListener("resize", watch)
+      cancelAnimationFrame(frame)
+      window.removeEventListener("resize", matchBlock)
     }
-  }, [pathname])
+  }, [pathname, matchBlock])
 
   return (
     <header

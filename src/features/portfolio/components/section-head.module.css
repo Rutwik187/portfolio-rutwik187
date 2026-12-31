@@ -1,0 +1,36 @@
+/* The headline rises from behind its own baseline as it scrolls in. */
+.head {
+  overflow: clip;
+  /* Room for the tails of p and g, which the tight leading leaves out. */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  text-wrap: balance;
+}
+
+.head a {
+  display: block;
+  width: fit-content;
+}
+
+.head a:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .head {
+      view-timeline: --head block;
+    }
+    .head a {
+      animation: rise linear both;
+      animation-timeline: --head;
+      animation-range: entry 0% entry 160%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 62%;
+  }
+}
