@@ -62,11 +62,11 @@ export default function SiteMenu({
           >
             <span
               aria-hidden
-              className="h-px w-5 bg-current group-data-popup-open:translate-y-[3.5px] group-data-popup-open:rotate-45 motion-safe:transition-transform"
+              className="h-0.5 w-5 bg-current group-data-popup-open:translate-y-1 group-data-popup-open:rotate-45 motion-safe:transition-transform"
             />
             <span
               aria-hidden
-              className="h-px w-5 bg-current group-data-popup-open:translate-y-[-3.5px] group-data-popup-open:-rotate-45 motion-safe:transition-transform"
+              className="h-0.5 w-5 bg-current group-data-popup-open:-translate-y-1 group-data-popup-open:-rotate-45 motion-safe:transition-transform"
             />
           </PopoverTrigger>
           <PopoverContent
