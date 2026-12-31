@@ -650,7 +650,7 @@ export function HeroTerminal({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "flex cursor-text flex-col overflow-hidden rounded-[10px] border border-rule bg-paper font-mono text-seam/relaxed text-ink-2",
+        "flex h-full cursor-text flex-col overflow-hidden bg-paper font-mono text-[0.9375rem]/[1.65] text-ink-2 md:text-base/[1.65]",
         className
       )}
       onClick={() => {
@@ -659,18 +659,15 @@ export function HeroTerminal({ className }: { className?: string }) {
         inputRef.current?.focus({ preventScroll: true })
       }}
     >
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule px-5 py-2.5">
-        <span className="flex items-center gap-3">
-          <span className="flex gap-1.5" aria-hidden>
-            <span className="size-2.5 rounded-full border-[1.5px] border-brand-2 bg-brand" />
-            <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
-            <span className="size-2.5 rounded-full border-[1.5px] border-rule-2" />
-          </span>
-          <span className="font-sans text-sm font-medium text-foreground">
-            Terminal
-          </span>
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-2 ink-rule px-(--gutter) py-4 lg:px-8">
+        <span className="font-sans text-[1.0625rem] font-semibold text-foreground">
+          Terminal
         </span>
-        <span className="flex gap-1.5" role="group" aria-label="Run a command">
+        <span
+          className="flex gap-1.5 font-sans"
+          role="group"
+          aria-label="Run a command"
+        >
           {QUICK_COMMANDS.map((name) => (
             <button
               key={name}
@@ -681,7 +678,7 @@ export function HeroTerminal({ className }: { className?: string }) {
                 runCommand(name)
                 setHistory((prev) => [...prev, name])
               }}
-              className="extend-touch-target h-7 rounded-[6px] border border-rule-2 px-2.5 text-xs text-foreground transition-colors duration-150 hover:border-ink hover:bg-paper-2 disabled:opacity-50"
+              className="extend-touch-target h-9 rounded-full border-2 ink-rule px-4 text-[0.9375rem] font-semibold text-foreground transition-colors duration-150 hover:bg-ink hover:text-paper disabled:opacity-50"
             >
               {name}
             </button>
@@ -695,7 +692,7 @@ export function HeroTerminal({ className }: { className?: string }) {
         aria-live="polite"
         aria-label="Terminal output"
         tabIndex={0}
-        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain p-5 focus-visible:-outline-offset-2"
+        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-(--gutter) py-6 focus-visible:-outline-offset-2 lg:px-8"
       >
         {lines.map((line) =>
           line.kind === "input" ? (
@@ -715,8 +712,8 @@ export function HeroTerminal({ className }: { className?: string }) {
 
       <label
         className={cn(
-          "flex shrink-0 items-center gap-2 border-t border-input px-5 py-3 transition-colors",
-          isFocused && "bg-brand/6"
+          "flex shrink-0 items-center gap-2 border-t-2 ink-rule px-(--gutter) py-5 transition-colors lg:px-8",
+          isFocused && "bg-paper-2"
         )}
       >
         <span className="shrink-0 text-brand-strong" aria-hidden>
