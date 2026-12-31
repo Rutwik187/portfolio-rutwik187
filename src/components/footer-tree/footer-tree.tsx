@@ -8,6 +8,7 @@ import { PauseIcon, PlayIcon } from "lucide-react"
 import { useInView } from "motion/react"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
+import { PunhaBhetu } from "@/components/marathi"
 
 import styles from "./footer-tree.module.css"
 import type { createScene } from "./scene"
@@ -107,7 +108,11 @@ export function FooterTree({ children }: { children: ReactNode }) {
   }, [allowMotion, paused, scene, visible])
 
   return (
-    <footer className={styles.footer} data-scene-visible={visible}>
+    <footer
+      className={styles.footer}
+      data-field="night"
+      data-scene-visible={visible}
+    >
       <div className={styles.stage} aria-hidden>
         <div className={styles.frame}>
           <picture>
@@ -141,7 +146,8 @@ export function FooterTree({ children }: { children: ReactNode }) {
           />
         </div>
       </div>
-      <div className={`page-container ${styles.content}`}>
+      <PunhaBhetu className={styles.farewell} />
+      <div className={styles.content}>
         {children}
         <div className={styles.player}>
           {scene && (
