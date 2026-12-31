@@ -51,14 +51,14 @@ export function XRaySection({
         <>
           <div
             data-x-ray-overlay
-            className="pointer-events-none absolute inset-0 z-30 overflow-hidden bg-background bg-[repeating-linear-gradient(to_bottom,transparent_0_3px,color-mix(in_oklab,var(--brand)_5%,transparent)_3px_4px)] x-ray-mask"
+            className="pointer-events-none absolute inset-0 z-30 overflow-clip bg-background x-ray-mask [[data-x-ray-section]_[data-x-ray-section]>&]:z-31"
             aria-hidden
           >
             <XRayLensCode source={source} />
           </div>
 
           <span
-            className="pointer-events-none absolute top-3 right-4 z-31 rounded-md bg-brand px-1.5 py-0.5 font-mono text-[0.6875rem]/none font-medium text-brand-foreground shadow-sm"
+            className="pointer-events-none absolute top-4.5 right-(--gutter) z-32 bg-ink px-2 py-1.5 font-mono text-sm/none text-paper max-sm:hidden"
             aria-hidden
           >
             {`<${source.component} />`}
