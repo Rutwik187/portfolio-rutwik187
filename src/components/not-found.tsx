@@ -1,52 +1,89 @@
+import type { CSSProperties } from "react"
 import Link from "next/link"
 import { ArrowRightIcon, Gamepad2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { RutwikMark } from "@/components/rutwik-mark"
-import { Sky } from "@/components/sky/sky"
+import { Marigold } from "@/components/marigold"
+import { RutwikLogo } from "@/components/rutwik-mark"
+
+import styles from "./not-found.module.css"
+
+const SNAKE_LENGTH = 13
+
+/** Squares missing from the last digit, counted from its top left corner. */
+const BITES = [
+  { x: 3.37, y: -0.03 },
+  { x: 4.37, y: -0.03 },
+  { x: 4.37, y: 0.97 },
+]
 
 export function NotFound() {
   return (
-    <div className="relative isolate grid min-h-svh place-items-center px-4 py-6">
-      <Sky />
-      <section className="flex max-w-md flex-col items-center gap-6 text-center">
-        <RutwikMark className="size-12" blink />
+    <main data-field="poster" className={styles.page}>
+      <Link href="/" aria-label="Rutwik Shinde, home" className={styles.logo}>
+        <RutwikLogo />
+      </Link>
 
-        <div className="space-y-2">
-          <h1 className="font-mono text-7xl font-medium tracking-tight">
-            4<span className="text-brand">0</span>4
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            <samp className="font-mono">zsh: no such file or directory</samp>
-          </p>
-        </div>
+      <h1 aria-label="404" className={styles.number}>
+        <span className={styles.digit}>
+          <b>4</b>
+        </span>
+        <Marigold
+          className={styles.flower}
+          line="var(--paper)"
+          petals={["var(--marigold)", "var(--cream)"]}
+        />
+        <span className={styles.digit}>
+          <b>4</b>
+          {BITES.map(({ x, y }) => (
+            <span
+              key={`${x}-${y}`}
+              className={styles.bite}
+              style={{
+                left: `calc(var(--cell) * ${x})`,
+                top: `calc(var(--cell) * ${y})`,
+              }}
+            />
+          ))}
+          <span className={styles.loop}>
+            {Array.from({ length: SNAKE_LENGTH }, (_, i) => (
+              <i key={i} style={{ "--i": i } as CSSProperties} />
+            ))}
+          </span>
+        </span>
+      </h1>
 
-        <p className="text-balance text-muted-foreground">
-          This page got eaten by the snake. Want revenge?
+      <div className={styles.foot}>
+        <p className={`type-poster ${styles.line}`}>
+          This page got eaten by the snake.
         </p>
-
-        <div className="flex flex-wrap justify-center gap-2">
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={
-              <Link href="/">
-                Go home
-                <ArrowRightIcon />
-              </Link>
-            }
-          />
-          <Button
-            nativeButton={false}
-            render={
-              <Link href="/play">
-                <Gamepad2Icon />
-                Play Snake
-              </Link>
-            }
-          />
+        <div className={styles.revenge}>
+          <p>Want revenge?</p>
+          <div className={styles.actions}>
+            <Button
+              size="lg"
+              nativeButton={false}
+              render={
+                <Link href="/play">
+                  <Gamepad2Icon />
+                  Play Snake
+                </Link>
+              }
+            />
+            <Button
+              size="lg"
+              variant="outline"
+              nativeButton={false}
+              render={
+                <Link href="/">
+                  Go home
+                  <ArrowRightIcon />
+                </Link>
+              }
+            />
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </main>
   )
 }

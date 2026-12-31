@@ -42,14 +42,15 @@ export function Marigold({
   )
 }
 
-/** The same flower for small sizes: one ring and an open centre. */
+/** One ring of petals and an open centre, on a 100 unit square. */
+export const MARIGOLD_DOT =
+  "M88.4 56.8A13.3 13.3 0 0 1 75.1 79.9A13.3 13.3 0 0 1 50 89A13.3 13.3 0 0 1 24.9 79.9A13.3 13.3 0 0 1 11.6 56.8A13.3 13.3 0 0 1 16.2 30.5A13.3 13.3 0 0 1 36.7 13.4A13.3 13.3 0 0 1 63.3 13.4A13.3 13.3 0 0 1 83.8 30.5A13.3 13.3 0 0 1 88.4 56.8ZM68 50A7.8 7.8 0 0 1 61.2 64.1A7.8 7.8 0 0 1 46 67.5A7.8 7.8 0 0 1 33.8 57.8A7.8 7.8 0 0 1 33.8 42.2A7.8 7.8 0 0 1 46 32.5A7.8 7.8 0 0 1 61.2 35.9A7.8 7.8 0 0 1 68 50Z"
+
+/** The same flower for small sizes. */
 export function MarigoldDot(props: React.ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 100 100" aria-hidden fill="currentColor" {...props}>
-      <path
-        fillRule="evenodd"
-        d="M88.4 56.8A13.3 13.3 0 0 1 75.1 79.9A13.3 13.3 0 0 1 50 89A13.3 13.3 0 0 1 24.9 79.9A13.3 13.3 0 0 1 11.6 56.8A13.3 13.3 0 0 1 16.2 30.5A13.3 13.3 0 0 1 36.7 13.4A13.3 13.3 0 0 1 63.3 13.4A13.3 13.3 0 0 1 83.8 30.5A13.3 13.3 0 0 1 88.4 56.8ZM68 50A7.8 7.8 0 0 1 61.2 64.1A7.8 7.8 0 0 1 46 67.5A7.8 7.8 0 0 1 33.8 57.8A7.8 7.8 0 0 1 33.8 42.2A7.8 7.8 0 0 1 46 32.5A7.8 7.8 0 0 1 61.2 35.9A7.8 7.8 0 0 1 68 50Z"
-      />
+      <path fillRule="evenodd" d={MARIGOLD_DOT} />
     </svg>
   )
 }
