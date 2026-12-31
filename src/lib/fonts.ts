@@ -1,14 +1,20 @@
-import { Geist, Geist_Mono, Kalam, Space_Grotesk } from "next/font/google"
+import { Anek_Latin, Geist_Mono, Kalam } from "next/font/google"
 
 import { cn } from "@/lib/utils"
 
-const fontSans = Geist({
+/*
+ * One family for everything, by Ek Type in Mumbai. Its width axis does the
+ * work of a second typeface: titles are narrow and heavy, text is normal.
+ */
+const fontText = Anek_Latin({
   subsets: ["latin"],
-  variable: "--font-geist-sans",
+  axes: ["wdth"],
+  variable: "--font-anek",
   display: "swap",
 })
 
-// A proportional fallback can rewrap the mono labels when the font arrives.
+// The terminal and code. A proportional fallback can rewrap mono text when
+// the font arrives.
 const fontMono = Geist_Mono({
   subsets: ["latin"],
   preload: false,
@@ -24,14 +30,8 @@ const fontMono = Geist_Mono({
   ],
 })
 
-const fontDisplay = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-})
-
-// Reviewer's ink: a hand used only for short marks a person would make on a
-// proof. Never preloaded; nothing a visitor must read is set in it.
+// A hand used only for short marks a person would make. Never preloaded;
+// nothing a visitor must read is set in it.
 const fontHand = Kalam({
   weight: "400",
   subsets: ["latin", "devanagari"],
@@ -41,9 +41,8 @@ const fontHand = Kalam({
 })
 
 export const fontVariables = cn(
-  fontSans.variable,
+  fontText.variable,
   fontMono.variable,
   fontHand.variable,
-  fontDisplay.variable,
-  "[--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-geist-sans)]"
+  "[--font-display:var(--font-anek)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-anek)]"
 )

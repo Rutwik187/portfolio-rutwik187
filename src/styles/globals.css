@@ -176,25 +176,26 @@
   --text-marquee: clamp(3rem, 2.2rem + 4vw, 7.5rem);
   --text-marquee--line-height: 0.9;
   --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
-  --text-display--line-height: 0.98;
+  --text-display--line-height: 0.94;
+  --text-poster: clamp(3.5rem, 1.6rem + 8.6vw, 11rem);
   --text-display-s: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
-  --text-display-s--line-height: 1.05;
+  --text-display-s--line-height: 1;
   --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-title--line-height: 1.2;
+  --text-title--line-height: 1.12;
   --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
   --text-lead--line-height: 1.45;
   --text-figure: clamp(4rem, 3rem + 5vw, 9rem);
   --text-figure--line-height: 0.85;
   --text-hand: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
   --text-hand--line-height: 1.15;
-  --text-seam: 0.8125rem;
+  --text-seam: 0.875rem;
   --text-seam--line-height: 1.3;
 
-  --tracking-display: -0.04em;
+  --tracking-display: -0.01em;
   --tracking-marquee: -0.035em;
 
   /* One lifted surface: the floating chat and dialogs, never a glow. */
-  --shadow-card: 0 28px 64px -30px oklch(0.1 0.02 60 / 0.45);
+  --shadow-card: 0 28px 64px -30px rgb(31 6 11 / 0.5);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -253,50 +254,6 @@
   }
 }
 
-@utility section-spark {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: turn-spark both var(--ease-out);
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
-  }
-}
-
-@keyframes turn-spark {
-  from {
-    transform: rotate(-135deg) scale(0.9);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@utility section-rule {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: var(--rule);
-    transform-origin: left;
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: draw-rule both var(--ease-out);
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-      }
-    }
-  }
-}
-@keyframes draw-rule {
-  from {
-    transform: scaleX(0.1);
-    opacity: 0;
-  }
-}
-
 /* The page container: the gutters grow past it. */
 @utility page-container {
   width: 100%;
@@ -308,11 +265,23 @@
 @utility type-display {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
+  font-stretch: var(--display-stretch);
   letter-spacing: var(--tracking-display);
 }
 
-@utility fade-rule {
-  border-image: var(--rule-fade) 1;
+/* The headline of a block. Set huge, so it takes the poster's tight leading. */
+@utility type-poster {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: var(--text-poster);
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+}
+
+/* A full-strength rule: the page is flat, so its lines are plain ink. */
+@utility ink-rule {
+  border-color: var(--ink);
 }
 
 @utility type-marquee {
@@ -372,13 +341,11 @@
   }
 }
 
-/* Small mono labels: seam tabs, proof captions, metadata. */
+/* Small labels: captions and metadata. */
 @utility type-label {
-  font-family: var(--font-mono);
   font-size: var(--text-seam);
   line-height: var(--text-seam--line-height);
-  letter-spacing: 0.01em;
-  font-weight: 500;
+  font-weight: 550;
 }
 
 /*
@@ -469,44 +436,6 @@
       translate: 110% 0;
       transition: translate 0.7s var(--ease-out);
     }
-  }
-}
-
-/*
- * The lamp behind the hero field (after React Bits' Aurora and Aceternity's
- * Spotlight): two soft pools of colour that fade up once, then drift very
- * slowly. Plain gradients on their own layer: no blur filter, no paint per
- * frame, and it never sits behind the name.
- */
-@utility hero-aurora {
-  background:
-    radial-gradient(46% 52% at 42% 46%, var(--aurora-saffron), transparent 72%),
-    radial-gradient(
-      38% 46% at 70% 62%,
-      var(--aurora-ballpoint),
-      transparent 72%
-    );
-  will-change: transform;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation:
-      aurora-in 1.8s var(--ease-out) 0.2s both,
-      aurora-drift 22s ease-in-out 2s infinite alternate;
-  }
-}
-
-@keyframes aurora-in {
-  from {
-    opacity: 0;
-    scale: 0.85;
-  }
-}
-
-@keyframes aurora-drift {
-  to {
-    translate: 4% -3%;
-    scale: 1.06;
-    rotate: 4deg;
   }
 }
 
@@ -647,89 +576,49 @@
 }
 
 :root {
-  /* Warm white, near-black type and saffron details from the desktop. */
-  --paper: #fbfaf7;
-  --paper-2: #f1f1ef;
-  --paper-3: #e7e8e9;
-  --ink: #1a1c25;
-  --ink-2: #393b47;
-  --muted-ink: #5a5e69;
-  --rule: #e1e1e3;
-  --rule-2: #cbccd2;
-  --rule-fade: linear-gradient(
-    90deg,
-    transparent,
-    var(--rule-2) 9% 91%,
-    transparent
-  );
-  --display-weight: 610;
-  --saffron: #ff5912;
-  --saffron-ink: #b03c06;
-  --ballpoint: oklch(0.45 0.17 262);
-  --ruled: oklch(0.88 0.035 235);
-
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-2);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-2);
-  --muted-foreground: var(--muted-ink);
-  --card: oklch(0.988 0.004 85);
-  --card-foreground: var(--ink);
-  --popover: oklch(0.988 0.004 85);
-  --popover-foreground: var(--ink);
-  --accent: var(--paper-2);
-  --accent-muted: color-mix(in oklab, var(--paper-2) 60%, transparent);
-  --accent-foreground: var(--ink);
-  --border: var(--rule);
-  --line: var(--rule);
-  /* Field edges stay at 3:1 against the paper. */
-  --input: oklch(0.62 0.015 70);
-  --ring: oklch(0.5 0.13 50);
-  --info: oklch(0.52 0.12 250);
-  --success: oklch(0.52 0.13 155);
-  --destructive: oklch(0.55 0.19 27);
-  --link: var(--saffron-ink);
-
-  --brand: var(--saffron);
-  --brand-strong: var(--saffron-ink);
-  --brand-foreground: var(--ink);
-  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
-  --brand-2: oklch(0.62 0.17 50);
   /*
-   * Deep amber, the far end of the action gradient. Ink on it is still
-   * above 5:1, so the gradient never costs a button its contrast.
+   * Print colours. The page is a set of flat blocks: cream stock, oxblood
+   * ink, saffron, and two softer tints of the same family.
    */
-  --brand-deep: oklch(0.7 0.17 48);
-  /* The lights that cross the name: deeper on paper, so they still read. */
-  --name-light: oklch(0.68 0.17 55);
-  --name-light-2: oklch(0.6 0.16 45);
+  --cream: #fff4e6;
+  --oxblood: #1f060b;
+  --wine: #3b0a14;
+  --blush: #ffcdb4;
+  --marigold: #ffb224;
+  --flame: #f4500f;
 
-  /* The light behind the field: a lamp of saffron, a wash of ballpoint. */
-  --aurora-saffron: oklch(0.86 0.13 68 / 0.42);
-  --aurora-ballpoint: oklch(0.74 0.11 262 / 0.2);
+  --paper: var(--cream);
+  --paper-2: #fbe6d2;
+  --paper-3: #f4d6bd;
+  --ink: var(--oxblood);
+  --ink-2: #4a2a2e;
+  --muted-ink: #77504f;
+  --rule: #f0d8c2;
+  --rule-2: #dbbaa1;
+  --card: #fffaf4;
+  /* Anek is set tight and narrow for titles, and at its normal width for text. */
+  --display-weight: 800;
+  --display-stretch: 80%;
+  --saffron: var(--flame);
+  --saffron-ink: #b53408;
+  --ballpoint: var(--ink);
+  --ruled: #efd3ba;
+  /* Field edges stay at 3:1 against the paper. */
+  --input: #a07a6c;
+  --ring: #b53408;
+  --info: oklch(0.5 0.12 250);
+  --success: oklch(0.5 0.12 155);
+  --destructive: oklch(0.52 0.19 27);
 
-  --surface: var(--paper-2);
-  --surface-foreground: var(--ink);
+  --brand-foreground: var(--oxblood);
+  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
+  --brand-2: var(--flame);
+  --brand-deep: #ff7a2f;
 
-  --code: var(--background);
-  --code-foreground: var(--foreground);
-  --code-number: oklch(0.24 0.01 60 / 0.35);
-  --code-highlight: oklch(0.774 0.163 60.3 / 0.1);
-
-  --selection: oklch(0.774 0.163 60.3 / 0.28);
-  --selection-foreground: var(--ink);
-
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--paper-2);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--rule);
-  --sidebar-ring: var(--ring);
+  --code-number: rgb(31 6 11 / 0.42);
+  --code-highlight: rgb(244 80 15 / 0.1);
+  --selection: var(--marigold);
+  --selection-foreground: var(--oxblood);
 
   --expo-out: linear(
     0 0%,
@@ -750,68 +639,51 @@
     1 100%
   );
 
-  --chart-1: oklch(0.32 0.008 70);
-  --chart-2: oklch(0.41 0.008 70);
-  --chart-3: oklch(0.54 0.008 70);
-  --chart-4: oklch(0.71 0.008 70);
-  --chart-5: oklch(0.89 0.008 70);
-  --chart-background: var(--card);
-  --chart-foreground: var(--ink);
-  --chart-foreground-muted: var(--muted-ink);
-  --chart-line-primary: var(--chart-1);
-  --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: var(--rule-2);
-  --chart-grid: var(--rule);
-  --chart-tooltip-background: var(--card);
-  --chart-tooltip-foreground: var(--ink);
-  --chart-tooltip-muted: var(--muted-ink);
-  --chart-marker-background: var(--paper-2);
-  --chart-marker-border: var(--rule-2);
-  --chart-marker-foreground: var(--ink-2);
-  --chart-ring-background: oklch(0.9 0.01 80 / 0.25);
-  --chart-label: var(--muted-ink);
+  --chart-1: #4a2a2e;
+  --chart-2: #6b4446;
+  --chart-3: #94706c;
+  --chart-4: #c79f8e;
+  --chart-5: #ecd0ba;
+  --chart-ring-background: rgb(219 186 161 / 0.25);
 
-  /* Night sky and warm highlights. The .dark block uses these. */
-  --night-paper: #0e1018;
-  --night-paper-2: #171a24;
-  --night-paper-3: #232735;
-  --night-ink: oklch(0.95 0.008 85);
-  --night-ink-2: oklch(0.84 0.01 85);
-  --night-muted-ink: #b1b5c3;
-  --night-rule: #2a2e3a;
-  --night-rule-2: #414657;
-  --night-saffron: oklch(0.78 0.16 62);
-  --night-saffron-ink: oklch(0.8 0.15 62);
-  --night-ballpoint: oklch(0.76 0.11 255);
-  --night-ruled: oklch(0.27 0.025 245);
-  --night-input: oklch(0.5 0.015 70);
-  --night-ring: oklch(0.86 0.11 75);
-  --night-info: oklch(0.74 0.11 250);
+  /* The same print on dark stock. The .dark block and the footer use these. */
+  --night-paper: #19060b;
+  --night-paper-2: #2a0d14;
+  --night-paper-3: #3d1720;
+  --night-ink: #fff0df;
+  --night-ink-2: #efd3c4;
+  --night-muted-ink: #cba39b;
+  --night-rule: #3b1820;
+  --night-rule-2: #5f3039;
+  --night-saffron: #ff6526;
+  --night-saffron-ink: #ff8a56;
+  --night-ruled: #36141c;
+  --night-input: #93625f;
+  --night-ring: #ffb224;
+  --night-info: oklch(0.76 0.1 250);
   --night-success: oklch(0.8 0.13 155);
-  --night-destructive: oklch(0.7 0.16 27);
-  --night-brand-foreground: oklch(0.17 0.02 60);
-  --night-brand-2: oklch(0.78 0.16 62);
-  --night-brand-deep: oklch(0.7 0.17 46);
-  --night-aurora-saffron: oklch(0.62 0.15 55 / 0.2);
-  --night-aurora-ballpoint: oklch(0.55 0.15 262 / 0.2);
-  --night-code-number: oklch(0.5 0.012 70);
-  --night-code-highlight: oklch(0.78 0.16 62 / 0.08);
-  --night-selection: oklch(0.78 0.16 62 / 0.3);
-  --night-chart-1: oklch(0.95 0.01 75);
-  --night-chart-2: oklch(0.73 0.01 75);
-  --night-chart-3: oklch(0.51 0.01 75);
-  --night-chart-4: oklch(0.39 0.01 75);
-  --night-chart-5: oklch(0.32 0.01 75);
-  --night-chart-ring-background: oklch(0.35 0.01 70 / 0.25);
+  --night-destructive: oklch(0.72 0.16 27);
+  --night-brand-deep: #ff8a3d;
+  --night-code-number: #93625f;
+  --night-code-highlight: rgb(255 101 38 / 0.12);
+  --night-chart-1: #fff0df;
+  --night-chart-2: #d9b3a8;
+  --night-chart-3: #a0726f;
+  --night-chart-4: #6d4046;
+  --night-chart-5: #4d262e;
+  --night-chart-ring-background: rgb(95 48 57 / 0.3);
 
   /* The highlighter behind a marked phrase in long text. */
   --highlight: oklch(0.86 0.17 95);
 
   --font-outlier: "Geist Mono", ui-monospace, monospace;
 
+  /* Anek has a small x-height, so the whole rem scale steps up a little. */
+  font-size: 106.25%;
+
   /* The page grid: one container, capped and centred. */
-  --container: calc(82rem + 2 * var(--gutter));
-  --gutter: 6vw;
+  --container: 2000px;
+  --gutter: 4.2vw;
   --gap-columns: 32px;
 
   /* Ruled paper: the line pitch, so text set on it sits on the lines. */
@@ -824,7 +696,7 @@
 
 @media (max-width: 79.99rem) {
   :root {
-    --gutter: 48px;
+    --gutter: 44px;
   }
 }
 
@@ -845,7 +717,7 @@
 
 @media (min-width: 120rem) {
   :root {
-    --container: 1568px;
+    --container: 2000px;
     --header-height: --spacing(18);
     --gutter: 64px;
     --gap-columns: 40px;
@@ -855,19 +727,18 @@
 /*
  * Very wide monitors (2560px and up) read from further away: the whole rem
  * scale steps up by an eighth and the frame widens, so the page fills the
- * screen at the same proportions instead of floating in a band of paper.
+ * screen at the same proportions instead of floating in the middle.
  */
 @media (min-width: 160rem) {
   :root {
-    font-size: 112.5%;
-    --container: 1830px;
+    font-size: 118.75%;
+    --container: 2240px;
     --gutter: 96px;
     --gap-columns: 48px;
   }
 }
 
 .dark {
-  /* Night palette. */
   --paper: var(--night-paper);
   --paper-2: var(--night-paper-2);
   --paper-3: var(--night-paper-3);
@@ -876,35 +747,22 @@
   --muted-ink: var(--night-muted-ink);
   --rule: var(--night-rule);
   --rule-2: var(--night-rule-2);
-  /* Light letters look heavier against the night sky. */
-  --display-weight: 585;
+  --card: var(--night-paper-2);
   --saffron: var(--night-saffron);
   --saffron-ink: var(--night-saffron-ink);
-  --ballpoint: var(--night-ballpoint);
+  --ballpoint: var(--ink);
   --ruled: var(--night-ruled);
-
-  --card: var(--paper-2);
-  --popover: var(--paper-2);
-  --secondary: var(--paper-3);
-  --accent: var(--paper-3);
-  --accent-muted: color-mix(in oklab, var(--paper-3) 50%, transparent);
   --input: var(--night-input);
   --ring: var(--night-ring);
   --info: var(--night-info);
   --success: var(--night-success);
   --destructive: var(--night-destructive);
 
-  --brand-foreground: var(--night-brand-foreground);
-  --brand-2: var(--night-brand-2);
+  --brand-2: var(--night-saffron);
   --brand-deep: var(--night-brand-deep);
-  --name-light: var(--night-saffron);
-  --name-light-2: oklch(0.7 0.17 48);
-  --aurora-saffron: var(--night-aurora-saffron);
-  --aurora-ballpoint: var(--night-aurora-ballpoint);
 
   --code-number: var(--night-code-number);
   --code-highlight: var(--night-code-highlight);
-  --selection: var(--night-selection);
 
   --chart-1: var(--night-chart-1);
   --chart-2: var(--night-chart-2);
@@ -912,6 +770,147 @@
   --chart-4: var(--night-chart-4);
   --chart-5: var(--night-chart-5);
   --chart-ring-background: var(--night-chart-ring-background);
+}
+
+/*
+ * A block of flat colour. It re-inks the base tokens, so everything inside
+ * keeps its contrast without knowing which block it sits on.
+ */
+[data-field] {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* The two poster blocks: the opening and the closing. */
+[data-field="poster"] {
+  --paper: var(--flame);
+  --paper-2: #e4460a;
+  --paper-3: #d03d06;
+  --ink: var(--oxblood);
+  --ink-2: #33090c;
+  --muted-ink: #3d0f0d;
+  --rule: rgb(31 6 11 / 0.2);
+  --rule-2: rgb(31 6 11 / 0.42);
+  --card: var(--cream);
+  --input: #7a2408;
+  --ring: var(--oxblood);
+  --saffron: var(--cream);
+  --saffron-ink: var(--oxblood);
+  --brand-2: var(--cream);
+}
+
+[data-field="wine"],
+.dark [data-field="poster"] {
+  --paper: var(--wine);
+  --paper-2: #4e1420;
+  --paper-3: #64202d;
+  --ink: var(--cream);
+  --ink-2: #f6dccb;
+  --muted-ink: #ddb3a6;
+  --rule: rgb(255 244 230 / 0.16);
+  --rule-2: rgb(255 244 230 / 0.34);
+  --card: #4e1420;
+  --input: #a9736f;
+  --ring: var(--marigold);
+  --saffron: var(--night-saffron);
+  --saffron-ink: #ff9a6b;
+  --brand-2: var(--night-saffron);
+}
+
+.dark [data-field="poster"] {
+  --paper: #4a0b18;
+}
+
+[data-field="blush"] {
+  --paper: var(--blush);
+  --paper-2: #ffbd9f;
+  --paper-3: #fbab88;
+  --ink-2: #44181c;
+  --muted-ink: #5f2f2d;
+  --rule: rgb(31 6 11 / 0.14);
+  --rule-2: rgb(31 6 11 / 0.32);
+  --card: var(--cream);
+  --saffron-ink: #8f2604;
+  --ring: #8f2604;
+}
+
+.dark [data-field="blush"] {
+  --paper: #2a0911;
+  --paper-2: #3a121b;
+  --paper-3: #4e1d28;
+  --ink-2: var(--night-ink-2);
+  --muted-ink: var(--night-muted-ink);
+  --rule: var(--night-rule-2);
+  --rule-2: #7a434c;
+  --card: #3a121b;
+  --saffron-ink: var(--night-saffron-ink);
+  --ring: var(--night-ring);
+}
+
+/* The ticker: ink under a saffron poster, saffron under a wine one. */
+[data-field="band"] {
+  --paper: var(--oxblood);
+  --ink: var(--cream);
+  --saffron: var(--flame);
+  --ring: var(--marigold);
+}
+
+.dark [data-field="band"] {
+  --paper: var(--night-saffron);
+  --ink: var(--oxblood);
+  --saffron: var(--oxblood);
+  --ring: var(--oxblood);
+}
+
+/* These follow the base tokens, so each block works them out again. */
+:root,
+.dark,
+[data-field] {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--muted-ink);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --accent: var(--paper-2);
+  --accent-muted: color-mix(in oklab, var(--paper-2) 60%, transparent);
+  --accent-foreground: var(--ink);
+  --border: var(--rule);
+  --line: var(--rule);
+  --link: var(--saffron-ink);
+  --brand: var(--saffron);
+  --brand-strong: var(--saffron-ink);
+  --surface: var(--paper-2);
+  --surface-foreground: var(--ink);
+  --code: var(--paper);
+  --code-foreground: var(--ink);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-2);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--ring);
+  --chart-background: var(--card);
+  --chart-foreground: var(--ink);
+  --chart-foreground-muted: var(--muted-ink);
+  --chart-line-primary: var(--chart-1);
+  --chart-line-secondary: var(--chart-2);
+  --chart-crosshair: var(--rule-2);
+  --chart-grid: var(--rule);
+  --chart-tooltip-background: var(--card);
+  --chart-tooltip-foreground: var(--ink);
+  --chart-tooltip-muted: var(--muted-ink);
+  --chart-marker-background: var(--paper-2);
+  --chart-marker-border: var(--rule-2);
+  --chart-marker-foreground: var(--ink-2);
+  --chart-label: var(--muted-ink);
 }
 
 @layer base {
