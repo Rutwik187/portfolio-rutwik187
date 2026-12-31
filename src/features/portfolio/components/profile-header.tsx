@@ -21,10 +21,12 @@ const { props: poster } = getImageProps({
   fetchPriority: "high",
   loading: "eager",
 })
+// A little under the true width of 116vw: nobody can see it on a phone at 3x,
+// and the file is half the size.
 const { props: stacked } = getImageProps({
   src: tall,
   alt,
-  sizes: "min(116vw, 60rem)",
+  sizes: "min(92vw, 60rem)",
 })
 
 /** The name splits around the head, so each line reads in two halves. */

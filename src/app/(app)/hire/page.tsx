@@ -93,8 +93,11 @@ export default function HirePage() {
           <Image
             src={portrait}
             alt={`${USER.displayName}, smiling, in a dark suit and an open white shirt`}
-            sizes="(width < 48rem) 112vw, 62vw"
-            preload
+            // On phones a little under the true width: nobody can see it at 3x,
+            // and the file is a quarter of the size.
+            sizes="(width < 48rem) 90vw, 62vw"
+            loading="eager"
+            fetchPriority="high"
           />
           <Marigold className={styles.pin} />
         </div>

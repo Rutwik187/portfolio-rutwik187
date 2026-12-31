@@ -9,12 +9,15 @@ import styles from "./case-page.module.css"
  */
 export function CaseArt({
   work,
-  preload = false,
+  opening = false,
 }: {
   work: Work
   /** Set on the opening poster, where this is the largest picture. */
-  preload?: boolean
+  opening?: boolean
 }) {
+  const first = opening
+    ? ({ loading: "eager", fetchPriority: "high" } as const)
+    : undefined
   const shot =
     work.shots.find(({ src }) => src === work.cover?.src) ?? work.shots[0]
   const phones = work.shots.filter(({ device }) => device === "phone")
@@ -29,7 +32,7 @@ export function CaseArt({
                 src={shot.src}
                 alt=""
                 sizes="(width < 48rem) 230vw, 128vw"
-                preload={preload && i === 0}
+                {...(i === 0 && first)}
               />
             </div>
           ))}
@@ -48,7 +51,7 @@ export function CaseArt({
                 src={src}
                 alt={alt}
                 sizes="(width < 48rem) 33vw, 18vw"
-                preload={preload && i < 2}
+                {...(i < 2 && first)}
               />
             </div>
           ))}
@@ -63,9 +66,9 @@ export function CaseArt({
         <Image
           src={shot.src}
           alt={shot.alt}
-          sizes="(width < 48rem) 128vw, 88vw"
+          sizes="(width < 48rem) 100vw, 88vw"
           placeholder="blur"
-          preload={preload}
+          {...first}
         />
       </div>
       {phones[0] && (

@@ -104,7 +104,7 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
           <p className={styles.summary}>{work.summary}</p>
           <ProjectLinks work={work} />
         </div>
-        <CaseArt work={work} preload />
+        <CaseArt work={work} opening />
       </section>
 
       <div className={styles.story}>
