@@ -34,7 +34,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <HireButton
             source="header"
-            className="h-10 rounded-full bg-ink px-4.5 text-[0.9375rem] font-bold text-paper hover:bg-ink/85 max-md:h-9 max-md:px-3.5 max-md:text-sm"
+            className="px-4.5 max-md:h-9 max-md:px-3.5 max-md:text-[0.9375rem]"
           >
             Let’s talk
           </HireButton>

@@ -19,7 +19,8 @@ export function XRayToggle({ onToggle }: { onToggle: () => void }) {
   return (
     <Button
       variant="ghost"
-      className="h-11 gap-2 px-3 font-normal aria-pressed:text-brand-strong"
+      size="lg"
+      className="px-3"
       aria-pressed={isOn}
       onClick={() => {
         onToggle()

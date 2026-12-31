@@ -43,23 +43,13 @@ function CommandDialog({
     <Dialog {...props}>
       <DialogContent
         data-slot="command-dialog-content"
-        className="top-[min(16dvh,8rem)] translate-y-0 rounded-2xl bg-surface p-0 outline-none *:data-[slot=dialog-close]:top-2 *:data-[slot=dialog-close]:right-2 sm:max-w-lg"
+        className="top-[min(14dvh,8rem)] translate-y-0 p-0 *:data-[slot=dialog-close]:top-3 *:data-[slot=dialog-close]:right-3 sm:max-w-xl"
       >
         <DialogHeader className="sr-only">
           <DialogTitle render={<span />}>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
-        <Command
-          className={cn(
-            "px-1 outline-none",
-            "**:data-[slot=command-input-wrapper]:h-12 **:data-[slot=command-input-wrapper]:pr-10 [&_[cmdk-input-wrapper]_svg]:size-5 **:[[cmdk-input]]:h-10",
-            "**:[[cmdk-group]]:px-1",
-            "**:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
-            "[&_[cmdk-item]_svg]:size-5 **:[[cmdk-item]]:p-2"
-          )}
-        >
-          {children}
-        </Command>
+        <Command className="outline-none">{children}</Command>
       </DialogContent>
     </Dialog>
   )
@@ -72,13 +62,13 @@ function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="flex h-10 items-center gap-2 px-3"
+      className="flex h-16 items-center gap-3 border-b-2 border-ink pr-16 pl-6"
     >
-      <SearchIcon className="size-4 shrink-0 opacity-50" />
+      <SearchIcon className="size-6 shrink-0" />
       <CommandPrimitive.Input
         data-slot="command-input"
         className={cn(
-          "flex h-10 w-full rounded-lg bg-transparent py-2 text-base outline-hidden placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+          "flex size-full bg-transparent text-xl font-medium outline-hidden placeholder:font-normal placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 max-sm:text-lg",
           className
         )}
         {...props}
@@ -109,7 +99,7 @@ function CommandEmpty({
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className="py-8 text-center font-mono text-sm"
+      className="px-6 py-10 text-center text-lg"
       {...props}
     />
   )
@@ -123,8 +113,8 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "mt-2 mb-1 overflow-hidden px-2 text-foreground",
-        "**:[[cmdk-group-heading]]:p-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden pb-2 text-foreground",
+        "**:[[cmdk-group-heading]]:px-6 **:[[cmdk-group-heading]]:pt-4 **:[[cmdk-group-heading]]:pb-1.5 **:[[cmdk-group-heading]]:text-base **:[[cmdk-group-heading]]:text-muted-foreground",
         className
       )}
       {...props}
@@ -153,7 +143,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-lg p-2 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class^='text-'])]:text-muted-foreground",
+        "relative flex min-h-11 cursor-default items-center gap-3 px-6 text-[1.0625rem] font-semibold outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-ink data-[selected=true]:text-paper [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
         className
       )}
       {...props}
@@ -168,7 +158,7 @@ function CommandShortcut({
   return (
     <span
       data-slot="command-shortcut"
-      className={cn("ml-auto text-xs text-muted-foreground", className)}
+      className={cn("ml-auto text-base font-medium opacity-70", className)}
       {...props}
     />
   )

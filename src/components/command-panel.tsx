@@ -53,7 +53,6 @@ import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
 import { RutwikMark } from "./rutwik-mark"
-import { Kbd } from "./ui/kbd"
 
 type CommandKind = "command" | "page" | "link"
 
@@ -299,8 +298,8 @@ export default function CommandPanel({
     <CommandDialog open={open} onOpenChange={setOpen}>
       <CommandInput placeholder="Type a command or search…" />
 
-      <div className="rounded-xl bg-background ring-1 ring-border">
-        <CommandList className="max-h-[min(20rem,calc(100dvh-12rem))] scroll-fade">
+      <div>
+        <CommandList className="max-h-[min(25rem,calc(100dvh-13rem))]">
           <CommandEmpty>No results. Maybe try “chai”?</CommandEmpty>
 
           <CommandLinkGroup
@@ -486,7 +485,7 @@ function CommandLinkGroup({
           <p className="line-clamp-1">{link.title}</p>
 
           {link.shortcut && (
-            <CommandShortcut className="font-mono tracking-[0.2em] max-sm:hidden">
+            <CommandShortcut className="tracking-[0.2em] max-sm:hidden">
               {link.shortcut}
             </CommandShortcut>
           )}
@@ -508,19 +507,13 @@ function CommandMenuFooter({
   selectedCommandKind: CommandKind | null
 }) {
   return (
-    <>
-      <div className="flex h-10" />
+    <div className="flex h-13 items-center justify-between gap-2 border-t-2 border-ink px-6 font-semibold">
+      <RutwikMark className="size-6" />
 
-      <div className="absolute inset-x-0 bottom-0 flex h-10 items-center justify-between gap-2 rounded-b-2xl px-4 text-xs font-medium">
-        <RutwikMark className="size-5 text-muted-foreground" />
-
-        <div className="flex items-center gap-2 max-sm:hidden">
-          <span>{ENTER_ACTION_LABELS[selectedCommandKind ?? "page"]}</span>
-          <Kbd>
-            <CornerDownLeftIcon />
-          </Kbd>
-        </div>
+      <div className="flex items-center gap-2 max-sm:hidden">
+        <span>{ENTER_ACTION_LABELS[selectedCommandKind ?? "page"]}</span>
+        <CornerDownLeftIcon className="size-5" aria-hidden />
       </div>
-    </>
+    </div>
   )
 }

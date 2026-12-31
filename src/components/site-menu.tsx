@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/popover"
 
 import { CommandMenu } from "./command-menu"
+import { MarigoldDot } from "./marigold"
 import { PuneClock } from "./pune-clock"
 import { XRayToggle } from "./x-ray/x-ray-toggle"
 
@@ -56,7 +57,7 @@ export default function SiteMenu({
               <Button
                 variant="ghost"
                 size="icon-lg"
-                className="group -mr-3 flex-col gap-1.5 rounded-full hover:bg-ink/5"
+                className="group -mr-3 flex-col gap-1.5"
               />
             }
           >
@@ -69,74 +70,71 @@ export default function SiteMenu({
               className="h-0.5 w-5 bg-current group-data-popup-open:-translate-y-1 group-data-popup-open:-rotate-45 motion-safe:transition-transform"
             />
           </PopoverTrigger>
+          {/* A block of ink that hangs from the header, flush with the page edge. */}
           <PopoverContent
             aria-label="Site menu"
+            data-field="ink"
+            anchor={() => document.querySelector("header")}
             align="end"
-            sideOffset={6}
-            className="max-h-[min(var(--available-height),calc(100dvh-1rem))] w-[min(22.5rem,calc(100vw-1.5rem))] gap-2 overflow-y-auto overscroll-contain rounded-2xl p-3 sm:w-76"
+            sideOffset={0}
+            collisionPadding={0}
+            className="max-h-(--available-height) w-screen gap-0 overflow-y-auto overscroll-contain p-0 max-sm:min-h-(--available-height) sm:w-104"
           >
-            <Button
-              variant="ghost"
-              className="h-11 justify-start gap-3 text-muted-ink"
+            <button
+              type="button"
+              className="flex h-14 shrink-0 cursor-pointer items-center gap-3 border-b-2 border-ink px-5 font-semibold hover:bg-ink hover:text-paper focus-visible:-outline-offset-4 sm:px-8"
               onClick={() => openSearch()}
             >
-              <SearchIcon aria-hidden />
+              <SearchIcon aria-hidden className="size-5" />
               Search
               <kbd
                 aria-hidden
-                className="ml-auto font-mono text-xs pointer-coarse:hidden"
+                className="ml-auto font-sans pointer-coarse:hidden"
               >
                 /
               </kbd>
-            </Button>
+            </button>
 
-            <nav
-              aria-label="All sections"
-              className="border-y border-rule py-2"
-            >
-              {items.map((link, index) => (
+            <nav aria-label="All sections" className="grid p-5 sm:px-8">
+              {items.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active === link.href ? "location" : undefined}
-                  className="flex min-h-11 items-center gap-4 rounded-lg px-3 text-[0.9375rem] hover:bg-ink/5 aria-[current=location]:bg-ink/5 aria-[current=location]:font-medium"
+                  className="group/link flex items-center gap-4 type-poster text-[clamp(3rem,2.6rem+1vw,3.75rem)] leading-[1.06] hover:text-brand aria-[current=location]:text-brand"
                   onClick={() => changeMenu(false)}
                 >
-                  <span
-                    aria-hidden
-                    className="font-mono text-xs text-brand-strong"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   {link.title}
+                  <MarigoldDot className="size-[0.42em] scale-0 group-hover/link:scale-100 group-aria-[current=location]/link:scale-100 motion-safe:-rotate-90 motion-safe:transition-[scale,rotate] motion-safe:duration-300 motion-safe:group-hover/link:rotate-0 motion-safe:group-aria-[current=location]/link:rotate-0" />
                 </Link>
               ))}
             </nav>
 
-            <div className="flex items-center justify-between">
+            <div className="grid grid-cols-2 items-center justify-items-start border-t-2 border-ink p-2 sm:px-5">
               <XRayToggle onToggle={() => changeMenu(false)} />
-              <Link
-                className="flex h-11 items-center gap-2 rounded-lg px-3 text-sm hover:bg-ink/5"
-                href="/play"
-                onClick={() => changeMenu(false)}
+              <Button
+                variant="ghost"
+                size="lg"
+                className="px-3"
+                nativeButton={false}
+                render={<Link href="/play" onClick={() => changeMenu(false)} />}
               >
-                <Gamepad2Icon aria-hidden className="size-4" />
+                <Gamepad2Icon aria-hidden />
                 Play snake
-              </Link>
-            </div>
-            <div className="flex items-center justify-between border-t border-rule pt-1 text-xs text-muted-ink">
-              <PuneClock className="pl-3" />
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="ghost"
+                size="lg"
+                className="px-3"
                 role="switch"
                 aria-checked={sound}
                 aria-label="Sound effects"
-                className="flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-ink/5 hover:text-ink"
                 onClick={() => setSound(!sound)}
               >
-                <VolumeIcon aria-hidden className="size-4" />
+                <VolumeIcon aria-hidden />
                 Sound {sound ? "on" : "off"}
-              </button>
+              </Button>
+              <PuneClock className="px-3 text-muted-ink" />
             </div>
           </PopoverContent>
         </Popover>

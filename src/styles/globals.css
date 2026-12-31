@@ -130,18 +130,6 @@
     }
   }
 
-  /* A light sweeps left to right across text, for "thinking" states. */
-  --animate-shimmer: shimmer 1.8s linear infinite;
-
-  @keyframes shimmer {
-    from {
-      background-position: 150% 0;
-    }
-    to {
-      background-position: -50% 0;
-    }
-  }
-
   /* The bar under the hero form on show; the index sets the duration. */
   --animate-field-progress: field-progress 7s linear forwards;
 
