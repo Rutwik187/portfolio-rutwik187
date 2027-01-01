@@ -41,11 +41,30 @@ export function WorkStage({ children }: { children: ReactNode }) {
     ...(stage.current?.querySelectorAll<HTMLElement>("[data-step]") ?? []),
   ]
 
+  function bring(item: HTMLElement, behavior: ScrollBehavior) {
+    if (!track.current) return
+    const items = readItems()
+    const { step, at } = readSteps(track.current, items.length)
+    window.scrollBy({
+      top: (items.indexOf(item) + 0.06 - at) * step,
+      behavior,
+    })
+  }
+
+  /** A turned phone has other heights, and the same project on stage. */
+  const keep = useEffectEvent((item: HTMLElement) => {
+    if (isPinned()) bring(item, "instant")
+    else item.scrollIntoView({ behavior: "instant" })
+  })
+
   useEffect(() => {
     const element = track.current
     if (!element) return
     const items = readItems()
     const names = [...element.querySelectorAll<HTMLElement>("nav a")]
+    const readSize = () => `${element.offsetWidth} ${element.offsetHeight}`
+    let size = readSize()
+    let onStage: HTMLElement | null = null
     let frame = 0
 
     function update() {
@@ -76,6 +95,7 @@ export function WorkStage({ children }: { children: ReactNode }) {
       }
       const { top, bottom } = element.getBoundingClientRect()
       const isSeen = top < 0.7 * window.innerHeight && bottom > 0
+      onStage = top <= 0 && bottom >= window.innerHeight ? items[active] : null
       items.forEach((item, i) => {
         item.toggleAttribute("data-active", i === active)
         item.toggleAttribute("data-playing", i === active && isSeen)
@@ -86,6 +106,14 @@ export function WorkStage({ children }: { children: ReactNode }) {
     }
     const schedule = () => {
       frame ||= requestAnimationFrame(update)
+    }
+
+    function resize() {
+      // The bar of a phone browser also resizes the window, but not the track.
+      const isTurned = readSize() !== size
+      size = readSize()
+      if (isTurned && onStage) keep(onStage)
+      schedule()
     }
 
     /** The eyes and the depth of a scene follow the mouse. */
@@ -100,25 +128,15 @@ export function WorkStage({ children }: { children: ReactNode }) {
 
     update()
     window.addEventListener("scroll", schedule, { passive: true })
-    window.addEventListener("resize", schedule)
+    window.addEventListener("resize", resize)
     element.addEventListener("pointermove", look, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener("scroll", schedule)
-      window.removeEventListener("resize", schedule)
+      window.removeEventListener("resize", resize)
       element.removeEventListener("pointermove", look)
     }
   }, [])
-
-  function bring(item: HTMLElement, behavior: ScrollBehavior) {
-    if (!track.current) return
-    const items = readItems()
-    const { step, at } = readSteps(track.current, items.length)
-    window.scrollBy({
-      top: (items.indexOf(item) + 0.06 - at) * step,
-      behavior,
-    })
-  }
 
   /** Brings a project on stage, unless it is there or nothing is pinned. */
   function show(target: EventTarget, behavior: ScrollBehavior) {
