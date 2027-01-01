@@ -109,13 +109,15 @@
   text-underline-offset: 0.25em;
 }
 
-/* Every picture takes the same box, a screen or the top of a phone. */
+/* Every picture takes the same box, a screen or the top of a phone. It lies
+   over the link of its row, so clicks go through it. */
 .screen {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: clamp(0.6rem, 1vw, 1.1rem);
   background: var(--paper-2);
+  pointer-events: none;
 }
 
 .screen img {
