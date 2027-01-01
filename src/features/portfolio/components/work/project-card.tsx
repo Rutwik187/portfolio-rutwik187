@@ -10,15 +10,16 @@ import { useOpenWork } from "./use-open-work"
  */
 export function ProjectCard({
   id,
+  isPicture = false,
   className,
   children,
 }: {
   id: string
+  isPicture?: boolean
   className: string
   children: ReactNode
 }) {
   const open = useOpenWork()
-  const isPicture = typeof children !== "string" && !Array.isArray(children)
   return (
     <button
       type="button"

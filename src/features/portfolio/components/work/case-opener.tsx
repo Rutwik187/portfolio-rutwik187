@@ -22,7 +22,7 @@ export function CaseOpener({
       data-active={isFirst || undefined}
       className={styles.item}
     >
-      <ProjectCard id={id} className={styles.picture}>
+      <ProjectCard id={id} isPicture className={styles.picture}>
         <ProjectPicture work={work} />
       </ProjectCard>
 
