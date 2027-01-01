@@ -58,7 +58,10 @@ export default function HirePage() {
       <section data-scene data-ground data-field="day">
         <div className={styles.offer}>
           <div>
-            <h1 className="type-display">{title}</h1>
+            <h1 className="type-display">
+              Freelance <span className="whitespace-nowrap">full-stack</span>{" "}
+              developer in Pune
+            </h1>
             <p className={styles.pitch}>{HIRING_INTRO}</p>
             <div className={styles.actions}>
               <Button

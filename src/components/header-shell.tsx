@@ -54,7 +54,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       parts.forEach((part, i) => setField(part, grounds[i] ?? own))
       setField(header, own)
       header.toggleAttribute("data-open", isSkyOpening() && !isOnePiece)
-      header.toggleAttribute("data-still", isStageStill())
+      header.toggleAttribute("data-still", isStill())
       header.toggleAttribute("data-menu", isMenu)
 
       const color = getComputedStyle(header).getPropertyValue("--paper")
@@ -97,10 +97,13 @@ function setField(element: HTMLElement, field: string) {
   if (element.dataset.field !== field) element.dataset.field = field
 }
 
-/** A pinned screen does not scroll, so nothing has to fade out under the bar. */
-function isStageStill() {
-  return [...document.querySelectorAll("[data-stage], [data-pinned]")].some(
-    (stage) => Math.abs(stage.getBoundingClientRect().top) < 1
+/** At the top, and on a pinned screen, no text goes under the bar. */
+function isStill() {
+  return (
+    window.scrollY < 1 ||
+    [...document.querySelectorAll("[data-stage], [data-pinned]")].some(
+      (stage) => Math.abs(stage.getBoundingClientRect().top) < 1
+    )
   )
 }
 
