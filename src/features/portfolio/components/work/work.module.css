@@ -1,772 +1,359 @@
-/* ---- The headline and its controls ---- */
+/*
+ * Selected work. The plain list comes first: phones, small windows and less
+ * motion. The stage at the end of this file pins it on large screens.
+ */
 
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 3rem;
-  padding: clamp(3.5rem, 6.6vw, 8.5rem) var(--gutter)
-    clamp(1.75rem, 2.8vw, 3rem);
+.track {
+  padding: clamp(5rem, 12vw, 9rem) var(--gutter) clamp(4rem, 10vw, 8rem);
 }
-
-.controls,
-.filters,
-.view,
-.view button {
-  display: flex;
-  align-items: center;
-}
-
-.controls {
-  gap: 1.25rem;
-  /* Optical: sits on the baseline of the headline beside it. */
-  margin-bottom: 0.35rem;
-}
-
-.filters {
-  gap: 0.25rem;
-}
-
-.filters button,
-.view button {
-  height: 2.75rem;
-  border-radius: 2rem;
-  color: var(--ink);
-  transition:
-    background-color 160ms,
-    color 160ms;
-}
-
-.filters button {
-  padding-inline: 1.05rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.filters button span {
-  margin-left: 0.3em;
-  font-size: 0.7em;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  vertical-align: 0.42em;
-}
-
-.view {
-  gap: 0.125rem;
-}
-
-.view button {
-  width: 2.75rem;
-  justify-content: center;
-}
-
-.view svg {
-  width: 1.3rem;
-  height: 1.3rem;
-}
-
-.filters button:hover,
-.view button:hover,
-.view button[aria-pressed="true"] {
-  background: var(--paper-3);
-}
-
-.filters button[aria-pressed="true"] {
-  color: var(--paper);
-  background: var(--ink);
-}
-
-/* ---- The posters: flat colour blocks set edge to edge ---- */
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-}
-
-.card {
-  --side: var(--gutter);
-  container-type: inline-size;
-  position: relative;
-  isolation: isolate;
-}
-
-.grid .card {
-  grid-column: span 6;
-  display: grid;
-  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
-  gap: clamp(1.5rem, 2.4vw, 3.25rem) 1.25rem;
-  min-height: clamp(32rem, 46vw, 64rem);
-  padding: clamp(1.75rem, 2.9vw, 4rem) var(--side) 0;
-  overflow: clip;
-}
-
-.meta {
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.meta span {
-  margin-inline: 0.1em;
-}
-
-.heading h3 {
-  margin-top: 0.4rem;
-  font-family: var(--font-display);
-  font-size: var(--text-tile);
-  font-weight: 800;
-  font-stretch: 78%;
-  line-height: 0.92;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-.heading h3 a {
-  outline: none;
-}
-
-/* The whole poster opens the case study. */
-.heading h3 a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-}
-
-.card:has(h3 :focus-visible) {
-  outline: 4px solid var(--ring);
-  outline-offset: -4px;
-}
-
-.summary {
-  max-width: 30ch;
-  margin-top: 0.85rem;
-  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.375rem);
-  line-height: 1.38;
-  color: var(--ink-2);
-}
-
-.arrow {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(2.75rem, 3.6vw, 4rem);
-  aspect-ratio: 1;
-  overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-}
-
-.arrow svg {
-  grid-area: 1 / 1;
-  width: 48%;
-  height: 48%;
-}
-
-.arrow svg + svg {
-  transform: translate(-220%, 220%);
-}
-
-/* ---- The art: it runs off the edge of its poster ---- */
 
 .stage {
-  grid-column: 1 / -1;
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.projects {
   position: relative;
-  min-height: 0;
-  margin-inline: calc(var(--side) * -1);
-  overflow: clip;
+  margin-top: clamp(4rem, 15vw, 7rem);
 }
 
-/* The swipe surface has its own links above the stretched case link. */
-.stage:has(.rail) {
-  z-index: 3;
+.projects > ol {
+  display: grid;
+  gap: clamp(4.5rem, 16vw, 7rem);
 }
 
-.art {
+.moon {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
+  top: -12vw;
+  right: 3vw;
+  width: 38vw;
 }
 
-.screen,
-.magazines,
-.phones {
-  position: absolute;
-  inset: 0 -5% 0 var(--side);
-}
-
-.window {
+.item {
   position: relative;
-  height: 107%;
-  border-radius: 0.7rem;
-  overflow: hidden;
 }
 
-.window img {
+/* ---- One picture: a screen with a phone in front of it, or three phones ---- */
+
+.picture {
+  position: relative;
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-
-.window .alternate,
-.screen .phone {
-  opacity: 0;
-}
-
-.window .alternate {
-  position: absolute;
-  inset: 0;
-  transform: translateY(12%);
-}
-
-.phones,
-.magazines {
-  display: flex;
-  align-items: flex-start;
-}
-
-.phones {
-  gap: 3cqi;
-}
-
-.phone,
-.phones > div {
-  flex: none;
-  overflow: hidden;
-  border: 0.4rem solid #170c0e;
-  border-radius: 1.6rem;
-  background: #170c0e;
-}
-
-.phones > div {
-  height: 128%;
-  aspect-ratio: 640 / 1385;
-}
-
-.phones > div:nth-child(1) {
-  margin-top: 6%;
-}
-
-.phones > div:nth-child(2) {
-  margin-top: 3%;
-}
-
-.phone img,
-.phones img {
-  width: 100%;
-  height: auto;
-  border-radius: 1.2rem;
-}
-
-.screen .phone {
-  position: absolute;
-  right: 9%;
-  bottom: -14%;
-  width: 24%;
-  transform: translateY(18%);
-}
-
-.magazines {
-  gap: 2.4cqi;
-}
-
-/* Each cover shows one column of the real three-column archive page. */
-.magazines > div {
-  position: relative;
-  flex: none;
-  height: 108%;
-  aspect-ratio: 0.76;
-  overflow: hidden;
-  background: #fbf2d9;
-}
-
-.magazines img {
-  position: absolute;
-  top: -46%;
-  width: 429%;
-  max-width: none;
-  height: auto;
-}
-
-.magazines > div:nth-child(1) img {
-  left: -18%;
-}
-
-.magazines > div:nth-child(2) img {
-  left: -164.5%;
-}
-
-.magazines > div:nth-child(3) img {
-  left: -311%;
-}
-
-/* ---- The lead poster, with a test that runs by itself ---- */
-
-.test {
-  position: relative;
-  z-index: 3;
-  max-width: 26rem;
-  margin-top: 1.75rem;
-  border: 0;
-  border-radius: 0.7rem;
-}
-
-.grid .card:has(.test) {
-  grid-column: 1 / -1;
-}
-
-/* ---- Swiping on touch screens ---- */
-
-.rail {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  overflow: auto hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.rail::-webkit-scrollbar {
-  display: none;
-}
-
-.slide {
-  position: relative;
-  flex: 0 0 100%;
-  overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.slide button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
+  margin-bottom: 1.75rem;
+  aspect-ratio: 16 / 10;
+  text-align: left;
   cursor: pointer;
 }
 
-.pager {
+.window {
   position: absolute;
-  right: var(--side);
-  bottom: 0;
-  z-index: 4;
-  height: 3.5rem;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.25vw, 1.25rem);
+  background: #1b1a19;
 }
 
-.pager span {
+.window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* A dark screen on the night needs an edge. */
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(241 238 232 / 0.14);
+  border-radius: inherit;
+}
+
+.app {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 1.75rem;
-  padding: 0 0.35rem 0 0.65rem;
-  color: var(--paper);
-  background: var(--ink);
-  border-radius: 1rem;
+  justify-content: center;
+  gap: 4.5%;
 }
 
-.pager i {
-  width: 4px;
-  height: 4px;
-  border-radius: 1rem;
-  background: currentColor;
-  opacity: 0.55;
+.app img {
+  width: 24%;
+  height: auto;
+  aspect-ratio: 640 / 1385;
+  border-radius: 9% / 4.2%;
 }
 
-.pager i[data-active="true"] {
-  width: 12px;
-  opacity: 1;
+.phone {
+  position: absolute;
+  right: 4%;
+  bottom: -7%;
+  width: 21%;
+  overflow: hidden;
+  border: 0.25rem solid #0e0e0e;
+  border-radius: 17% / 7.9%;
+  background: #0e0e0e;
 }
 
-.pager svg {
-  width: 16px;
-  height: 16px;
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14% / 6.5%;
 }
 
-/* ---- Layouts by width ---- */
+/* ---- The words ---- */
 
-@media (width >= 64rem) {
-  /* The seam between posters moves from row to row. */
-  .grid[data-all] .card:nth-child(2),
-  .grid[data-all] .card:nth-child(5),
-  .grid[data-all] .card:nth-child(6) {
-    grid-column: span 7;
-  }
+.heading {
+  display: flex;
+  flex-direction: column-reverse;
+}
 
-  .grid[data-all] .card:nth-child(3),
-  .grid[data-all] .card:nth-child(4),
-  .grid[data-all] .card:nth-child(7) {
-    grid-column: span 5;
-  }
+.heading h3 {
+  font-size: var(--text-display-s);
+  line-height: 1.15;
+}
+
+.heading p {
+  flex: none;
+  color: var(--muted-ink);
+}
+
+.brief {
+  margin-top: 0.6rem;
+  color: var(--ink-2);
+}
+
+.rule {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  color: var(--muted-ink);
+}
+
+.rule strong {
+  display: block;
+  font-weight: 560;
+  color: var(--ink);
+}
+
+/* Every project has one rule it cannot break. The dot marks it. */
+.rule::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.6rem;
+}
+
+.links > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.links > :hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.links svg {
+  width: 1.1em;
+  height: 1.1em;
 }
 
 @media (width >= 48rem) {
-  .grid .card:has(.test) {
-    grid-template: auto minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 14fr);
-    column-gap: clamp(1.5rem, 3vw, 4rem);
-    min-height: clamp(34rem, 47vw, 66rem);
+  .item {
+    display: grid;
+    grid-template: 1fr auto auto 1fr / 1.35fr 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
   }
 
-  .grid .card:has(.test) .heading {
-    grid-area: 1 / 1 / 3 / 2;
+  .picture {
+    grid-row: 1 / -1;
+    align-self: center;
+    margin: 0;
+  }
+
+  .heading {
+    grid-row: 2;
+  }
+
+  .more {
+    grid-row: 3;
+  }
+
+  .moon {
+    top: -5vw;
+    right: 44%;
+    width: 22vw;
+  }
+}
+
+/* ---- The stage ---- */
+
+@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .track {
+    /* Seven projects, and a rest for the last one. */
+    height: calc(100svh + 6.35 * 72svh);
+    padding: 0;
+  }
+
+  .stage {
+    --page: min(100vw, var(--container));
+    --w: min(
+      var(--page) - 2 * var(--gutter) - var(--rail) - 7.5vw,
+      (100svh - var(--header-height) - 10.5rem) * 1.6
+    );
+    --top: calc((100svh + 0.6 * var(--header-height) - 0.625 * var(--w)) / 2);
+    --right: calc(var(--gutter) + 0.045 * var(--w));
+
+    position: sticky;
+    top: 0;
     display: flex;
     flex-direction: column;
-    padding-bottom: clamp(1.75rem, 2.9vw, 4rem);
-  }
-
-  .grid .card:has(.test) h3 {
-    font-size: clamp(3rem, 6.5vw, 9rem);
-    line-height: 0.88;
-  }
-
-  .grid .card:has(.test) .summary {
-    max-width: 34ch;
-    margin-top: 1.25rem;
-  }
-
-  .grid .card:has(.test) .test {
-    width: 100%;
-    margin-top: auto;
-  }
-
-  .grid .card:has(.test) .arrow {
-    grid-area: 1 / 2;
-    justify-self: end;
-  }
-
-  .grid .card:has(.test) .stage {
-    grid-area: 2 / 2;
-    margin-left: 0;
-    overflow: visible;
-  }
-
-  .grid .card:has(.test) .screen {
-    left: 8%;
-  }
-
-  /* Stands clear of the headline in the screenshot behind it. */
-  .grid .card:has(.test) .phone {
-    right: auto;
-    left: -13%;
-    bottom: -9%;
-    width: 21%;
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (width < 48rem) {
-  .bar {
-    padding-block: 3.25rem 1.25rem;
-  }
-
-  .controls {
-    width: 100%;
-    justify-content: space-between;
-    gap: 0;
-  }
-
-  .filters {
-    margin-left: -0.35rem;
-  }
-
-  .filters button {
-    padding-inline: 0.75rem;
-    font-size: 1rem;
-  }
-
-  .view {
-    gap: 0;
-    margin-right: -0.5rem;
-  }
-
-  .view button {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  .grid .card {
-    grid-column: 1 / -1;
-    grid-template-rows: auto clamp(14rem, 70vw, 30rem);
-    min-height: 0;
-    padding-top: 1.75rem;
-  }
-
-  /* The arrow only needs the top corner: the test runs the full column. */
-  .grid .card .test {
-    width: 100cqi;
-  }
-
-  .phone,
-  .phones > div {
-    border-width: 0.3rem;
-    border-radius: 1.2rem;
-  }
-
-  .phone img,
-  .phones img {
-    border-radius: 0.9rem;
-  }
-}
-
-@media (width < 24rem) {
-  .filters button {
-    padding-inline: 0.65rem;
-    font-size: 0.9375rem;
-  }
-
-  .view button {
-    width: 2.375rem;
-  }
-}
-
-@media (width < 22rem) {
-  .filters {
-    gap: 0;
-  }
-
-  .filters button {
-    padding-inline: 0.45rem;
-  }
-}
-
-/* ---- List view: one line per project, printed in its colour on hover ---- */
-
-.list {
-  /* Kept here so a row can wear the page until the pointer reaches it. */
-  --page-paper: var(--paper);
-  --page-ink: var(--ink);
-  --page-ink-2: var(--ink-2);
-  --page-ring: var(--ring);
-  border-bottom: 2px solid var(--ink);
-}
-
-.list .card {
-  --side: 0px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: clamp(1rem, 1.5vw, 1.75rem) var(--gutter);
-  border-top: 2px solid var(--page-ink);
-}
-
-@media (hover: none) {
-  .list .card {
-    --paper: var(--page-paper);
-    --ink: var(--page-ink);
-    --ink-2: var(--page-ink-2);
-    --ring: var(--page-ring);
-  }
-}
-
-@media (hover: hover) {
-  .list .card:not(:hover, :focus-within) {
-    --paper: var(--page-paper);
-    --ink: var(--page-ink);
-    --ink-2: var(--page-ink-2);
-    --ring: var(--page-ring);
-  }
-}
-
-.list .heading h3 {
-  margin-top: 0.15rem;
-}
-
-.list .summary {
-  max-width: none;
-  margin-top: 0.4rem;
-}
-
-.list .test,
-.list .proof,
-.list .stage {
-  display: none;
-}
-
-@media (width >= 64rem) {
-  .list .heading {
-    display: grid;
-    grid-template-columns: 9rem minmax(0, 1fr);
-    align-items: baseline;
-    column-gap: var(--gap-columns);
-  }
-
-  .list .heading h3 {
-    margin-top: 0;
-    font-size: clamp(2.75rem, 4.6vw, 6.5rem);
-  }
-
-  .list .summary {
-    grid-column: 2;
-  }
-}
-
-/* The preview has the right side of the row to itself. */
-@media (width >= 80rem) and (hover: hover) {
-  .list .heading {
-    padding-right: 24rem;
-  }
-
-  .list .stage {
-    display: block;
-    position: absolute;
-    top: 50%;
-    right: 9rem;
-    z-index: 3;
-    width: 20rem;
-    margin: 0;
-    aspect-ratio: 1.5;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-50%) rotate(3deg) scale(0.92);
-  }
-
-  .list .screen,
-  .list .phones,
-  .list .magazines {
-    inset: 0;
-  }
-
-  .list .window {
-    height: 100%;
-  }
-
-  .list .phones,
-  .list .magazines {
     justify-content: center;
+    width: var(--page);
+    max-width: none;
+    height: 100svh;
+    padding: calc(var(--header-height) + 1rem) var(--gutter) 2rem;
+    overflow-y: clip;
   }
 
-  .list .card:hover {
+  .title {
+    font-size: var(--text-tile);
+  }
+
+  .projects {
+    position: static;
+    width: var(--rail);
+    margin-top: clamp(1.25rem, 4svh, 3rem);
+  }
+
+  .projects > ol {
+    display: block;
+  }
+
+  .moon {
+    top: calc(var(--top) - 0.15 * var(--w));
+    right: calc(var(--right) - 0.045 * var(--w));
+    width: calc(0.4 * var(--w));
+  }
+
+  .item {
+    --open: 0;
+    --leave: 0;
+    position: static;
+    display: block;
+  }
+
+  .item:first-child {
+    --open: 1;
+  }
+
+  .picture {
+    position: absolute;
+    top: var(--top);
+    right: var(--right);
     z-index: 1;
+    width: var(--w);
+    pointer-events: none;
   }
 
-  .list .card:hover .stage {
-    opacity: 1;
-    transform: translateY(-50%) rotate(-4deg);
-  }
-}
-
-/* ---- Motion ---- */
-
-@media (hover: hover) and (pointer: fine) {
-  .card:hover .arrow,
-  .card:has(h3 :focus-visible) .arrow {
-    color: var(--paper);
-    background: var(--ink);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card {
-    transition: opacity 200ms ease;
+  .item[data-active] .picture {
+    pointer-events: auto;
   }
 
-  @starting-style {
-    .card {
-      opacity: 0.35;
-    }
+  /* The next picture opens out of the middle of the moon, over the last one. */
+  .window {
+    clip-path: circle(calc(var(--open) * 127%) at 84.5% 8%);
   }
 
-  .list .card {
-    transition: background-color 160ms ease;
+  /* One phone goes down, then the next one comes up. */
+  .phone {
+    left: -4.5%;
+    translate: 0
+      calc(
+        (
+            1 - clamp(0, (var(--open) - 0.45) / 0.55, 1) +
+              clamp(0, var(--leave) / 0.5, 1)
+          ) *
+          150%
+      );
   }
 
-  .rail {
-    scroll-behavior: smooth;
+  .heading {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: clamp(0.25rem, 0.7svh, 0.45rem);
   }
 
-  .pager span {
-    transition: transform 160ms var(--ease-out);
+  .heading h3 {
+    font-size: clamp(1.1875rem, 0.72vw + 0.9svh + 0.2rem, 1.75rem);
   }
 
-  .pager:active span {
-    transform: scale(0.94);
+  .heading h3 a {
+    display: block;
+    color: var(--muted-ink);
+    transition: color 200ms;
   }
 
-  /* The words hold still while the art climbs out of the foot of the poster. */
-  @supports (animation-timeline: view()) {
-    .grid .card {
-      view-timeline-name: --poster;
-    }
-
-    .grid .screen,
-    .grid :is(.phones, .magazines) > div {
-      animation: climb linear both;
-      animation-timeline: --poster;
-      animation-range: entry 15% entry 105%;
-    }
-
-    .grid :is(.phones, .magazines) > div:nth-child(2) {
-      --from: 34%;
-    }
-
-    .grid :is(.phones, .magazines) > div:nth-child(3) {
-      --from: 46%;
-    }
+  .heading h3 a:hover,
+  .item[data-active] h3 a {
+    color: var(--ink);
   }
-}
 
-@keyframes climb {
-  from {
-    translate: 0 var(--from, 22%);
+  .year {
+    display: none;
   }
-}
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .arrow {
+  .more {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
     transition:
-      background-color 160ms,
-      color 160ms;
+      grid-template-rows 500ms var(--ease-out),
+      visibility 500ms;
   }
 
-  .arrow svg {
-    transition: transform 300ms var(--ease-out);
+  .more > div {
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 250ms;
   }
 
-  .card:hover .arrow svg:first-child {
-    transform: translate(220%, -220%);
+  .item[data-active] .more {
+    grid-template-rows: 1fr;
+    visibility: visible;
   }
 
-  .card:hover .arrow svg + svg {
-    transform: none;
-  }
-
-  .window,
-  .phone,
-  .alternate,
-  .list .stage,
-  :is(.phones, .magazines) > div {
-    transition:
-      transform 500ms var(--ease-out),
-      opacity 200ms ease;
-  }
-
-  .grid .card:hover .window {
-    transform: translate(-1.2%, -2.5%);
-  }
-
-  .grid .card:hover .phone,
-  .grid .card:hover .alternate {
+  .item[data-active] .more > div {
     opacity: 1;
-    transform: none;
+    transition-delay: 120ms;
   }
 
-  .grid .card:has(.test):hover .phone {
-    transform: translateY(-5%) rotate(-3deg);
+  .brief {
+    margin-top: 0.2rem;
   }
 
-  .grid .card:hover :is(.phones, .magazines) > div:nth-child(1) {
-    transform: translateY(-3%) rotate(-2deg);
-  }
-
-  .grid .card:hover :is(.phones, .magazines) > div:nth-child(2) {
-    transform: translateY(-5%);
-  }
-
-  .grid .card:hover :is(.phones, .magazines) > div:nth-child(3) {
-    transform: translateY(-3%) rotate(2deg);
+  .links {
+    padding-bottom: clamp(0.5rem, 1.6svh, 1.25rem);
   }
 }

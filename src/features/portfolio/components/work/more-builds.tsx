@@ -1,33 +1,22 @@
-import { ArrowUpRightIcon, PlusIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import { PROJECTS } from "../../data/projects"
 import type { Project } from "../../types/projects"
 
+/** Smaller builds, one line each. */
 export function MoreBuilds() {
   return (
-    <details id="projects" className="group/more">
-      <summary className="flex min-h-24 cursor-pointer list-none items-center justify-between gap-6 px-(--gutter) py-[clamp(1.25rem,2.4vw,2.75rem)] hover:bg-paper-2 motion-safe:transition-colors motion-safe:duration-150 [&::-webkit-details-marker]:hidden">
-        <span className="type-display text-tile leading-[0.92]">
-          {PROJECTS.length} more projects
-        </span>
-        <span className="flex items-center gap-3 text-[1.0625rem] font-semibold">
-          <span className="group-open/more:hidden max-sm:sr-only">Show</span>
-          <span className="hidden group-open/more:inline max-sm:sr-only">
-            Hide
-          </span>
-          <PlusIcon
-            className="size-9 shrink-0 stroke-[2.25] transition-transform duration-200 group-open/more:rotate-45"
-            aria-hidden
-          />
-        </span>
-      </summary>
-
-      <ul className="px-(--gutter) pb-[clamp(2.5rem,5vw,5rem)]">
+    <div
+      id="projects"
+      className="rail pt-[clamp(1rem,4vw,4rem)] pb-[clamp(5rem,12vw,11rem)]"
+    >
+      <h3 className="rail-title">{PROJECTS.length} more projects</h3>
+      <ul className="border-b border-rule">
         {PROJECTS.map((project) => (
           <BuildRow key={project.id} project={project} />
         ))}
       </ul>
-    </details>
+    </div>
   )
 }
 
@@ -39,27 +28,25 @@ function BuildRow({ project }: { project: Project }) {
     .replace(/[*_`]/g, "")
 
   return (
-    <li className="grid items-baseline gap-x-(--gap-columns) gap-y-1 border-t-2 ink-rule py-5 md:grid-cols-12">
+    <li className="border-t border-rule">
       <a
         href={project.link}
         target="_blank"
         rel="noopener"
-        className="group/build flex items-baseline gap-2 md:col-span-5"
+        className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 py-4.5 focus-visible:-outline-offset-2 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)_auto]"
       >
-        <span className="type-display text-display-s decoration-2 underline-offset-4 group-hover/build:underline">
+        <span className="flex items-baseline gap-1.5 type-name text-title">
           {project.title}
+          <ArrowUpRightIcon
+            className="size-[0.8em] shrink-0 self-center text-brand-strong opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 motion-safe:-translate-x-1.5 motion-safe:transition motion-safe:duration-300 motion-safe:group-hover:translate-x-0"
+            aria-hidden
+          />
         </span>
-        <ArrowUpRightIcon
-          className="size-5 shrink-0 stroke-[2.25]"
-          aria-hidden
-        />
+        <span className="text-pretty text-muted-ink max-md:col-span-2 max-md:row-start-2 md:transition-colors md:group-hover:text-ink">
+          {detail}
+        </span>
+        <span className="text-muted-ink tabular-nums">{year}</span>
       </a>
-      <p className="text-pretty text-muted-foreground md:col-span-6">
-        {detail}
-      </p>
-      <p className="font-semibold tabular-nums md:col-span-1 md:text-right">
-        {year}
-      </p>
     </li>
   )
 }
