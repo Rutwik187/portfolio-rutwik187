@@ -1,39 +1,32 @@
-import { PlusIcon } from "lucide-react"
+import Image, { type StaticImageData } from "next/image"
 
 import { Markdown } from "@/components/markdown"
 import type { Education } from "@/features/portfolio/types/education"
 
 import styles from "../experiences/experience.module.css"
 
-export function EducationItem({ item }: { item: Education }) {
+export function EducationItem({
+  item,
+  scene,
+}: {
+  item: Education
+  scene: StaticImageData
+}) {
   return (
-    <li className={styles.stop}>
-      <details className={styles.job}>
-        <summary id={`education-${item.id}`} className={styles.summary}>
-          <span className={styles.year} aria-hidden>
-            {item.period.start}
-          </span>
-          <span className={styles.info}>
-            <span className={styles.company}>{item.degree}</span>
-            <span className={styles.title}>
-              {item.school}
-              <span className={styles.dates}>
-                {item.period.start} – {item.period.end ?? "Present"}
-              </span>
-            </span>
-          </span>
-          <span className={styles.toggle} aria-hidden>
-            <PlusIcon />
-          </span>
-        </summary>
-        {item.description && (
-          <div className={styles.panel}>
-            <div className={`${styles.role} ${styles.story}`}>
-              <Markdown>{item.description}</Markdown>
-            </div>
-          </div>
-        )}
-      </details>
-    </li>
+    <div id={`education-${item.id}`} data-stop className={styles.stop}>
+      <Image src={scene} alt="" sizes="86vw" className={styles.drawing} />
+      <div className={styles.name}>
+        <h3 className="type-display text-tile">{item.degree}</h3>
+        <p>
+          {item.period.start} – {item.period.end ?? "now"}
+        </p>
+      </div>
+      <p className={styles.title}>{item.school}</p>
+      {item.description && (
+        <div className={styles.story}>
+          <Markdown>{item.description}</Markdown>
+        </div>
+      )}
+    </div>
   )
 }
