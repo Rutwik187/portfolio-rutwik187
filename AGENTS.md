@@ -44,6 +44,7 @@ Next.js 16 (App Router) personal portfolio for Rutwik Shinde.
 - **Portrait**: one cut-out on a clear ground, `src/assets/portrait/sun.webp`. Its head rises out of the disc. A new photo also replaces `src/assets/og/portrait.png`.
 - **Focus**: one `:focus-visible` ring in `globals.css` serves every control. In Tailwind 4 `outline-none` also cancels `focus-visible:outline-*`, so keep it for places where another mark shows the focus.
 - **Late content**: a part that loads later holds its final height from the start, as `Outline` does in `github-contributions/deferred-graph.tsx`. Give `dynamic()` a `loading: () => null`. Without it, React hides the whole section while the part loads, and the page jumps.
+- **Sections in the HTML**: split the home page for React with `<Activity>`, not with `<Suspense>`. React sends a large Suspense block hidden behind the footer, and a script puts it in place. On a slow phone that is too late for a link such as `/#about`, and without script the block never shows.
 - **Pictures**: leave them lazy, also inside a layer that is still closed. `daylight/pictures.ts` loads each one a screen ahead.
 
 ## Commands

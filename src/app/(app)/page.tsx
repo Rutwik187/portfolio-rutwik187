@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Activity } from "react"
 import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
@@ -42,13 +42,18 @@ export default function HomePage() {
           <ProfileHeader />
         </XRaySection>
 
-        {/* Let React hydrate the hero independently of the project gallery and lower sections. */}
-        <Suspense>
+        {/*
+          React hydrates each part on its own, the first screen first. Suspense
+          would do that too, but it sends a large part hidden and lets a script
+          put it in place. Then a link to a section can come too early, and the
+          page is almost empty without script.
+        */}
+        <Activity>
           <XRaySection id="work">
             <Work />
           </XRaySection>
-        </Suspense>
-        <Suspense>
+        </Activity>
+        <Activity>
           <XRaySection id="about">
             <Hello />
           </XRaySection>
@@ -68,7 +73,7 @@ export default function HomePage() {
           <XRaySection id="contact">
             <Contact />
           </XRaySection>
-        </Suspense>
+        </Activity>
       </div>
     </>
   )
