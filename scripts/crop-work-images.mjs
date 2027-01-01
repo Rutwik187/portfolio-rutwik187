@@ -1,11 +1,11 @@
 /**
- * Cuts the smaller images the home page hero shows out of the full product
- * captures, so a phone never downloads a whole desktop frame to show a part
- * of it. Run it again after a capture changes:
+ * Cuts the small image the Knowledge Hub's page shows out of the full product
+ * capture, so a phone never downloads a whole desktop frame to show a part
+ * of it. Run it again after the capture changes:
  *
  *   node scripts/crop-work-images.mjs
  *
- * The boxes are in pixels on the 1600 × 1000 originals.
+ * The box is in pixels on the 1600 × 1000 original.
  */
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -15,35 +15,6 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..")
 const hub = path.join(root, "src/assets/work/knowledge-hub")
 
 const CROPS = [
-  // The answer card and its "Sources 1 2 3 4" row.
-  {
-    from: "chat.webp",
-    to: "answer.webp",
-    left: 590,
-    top: 257,
-    width: 695,
-    height: 483,
-  },
-  // The answer's "Sources 1 2 3 4" row on its own, shown enlarged beside the
-  // card on wide screens and under the typeset heading on phones.
-  {
-    from: "chat.webp",
-    to: "sources.webp",
-    left: 604,
-    top: 694,
-    width: 177,
-    height: 38,
-  },
-  // Phones: the library's totals and categories, readable at phone width,
-  // in place of the whole dashboard frame.
-  {
-    from: "documents.webp",
-    to: "library-phone.webp",
-    left: 100,
-    top: 90,
-    width: 470,
-    height: 450,
-  },
   // The anonymised text, ready for a person to check.
   {
     from: "anonymised.webp",

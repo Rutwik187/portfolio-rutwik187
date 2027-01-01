@@ -131,18 +131,6 @@
     }
   }
 
-  /* The bar under the hero form on show; the index sets the duration. */
-  --animate-field-progress: field-progress 7s linear forwards;
-
-  @keyframes field-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   --animate-spinner-opacity: spinner-opacity
     var(--tw-animation-duration, var(--tw-duration, 1s)) linear infinite;
 
@@ -286,70 +274,6 @@
   letter-spacing: -0.025em;
 }
 
-@utility type-marquee {
-  font-family: var(--font-display);
-  font-size: min(23cqi, 9rem);
-  line-height: 0.95;
-  font-weight: 560;
-  letter-spacing: var(--tracking-display);
-}
-
-/*
- * The name forms out of ash. A mask uncovers it from left to right as the
- * page paints, and the hero's ash script sends grains to the edge it is
- * uncovering. On a mouse, a soft hole follows the pointer; the letters under
- * it break into ash and close again when the pointer rests. Both are masks,
- * so they never move layout. No mask under reduced motion or forced colours.
- */
-@property --name-reveal {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 120%;
-}
-
-@utility name-ash {
-  --name-hole-x: 50%;
-  --name-hole-y: 50%;
-  --name-hole-r: 0px;
-
-  @media (prefers-reduced-motion: no-preference) {
-    mask-image:
-      linear-gradient(
-        to right,
-        #000 calc(var(--name-reveal) - 8%),
-        transparent var(--name-reveal)
-      ),
-      radial-gradient(
-        circle max(var(--name-hole-r), 1px) at var(--name-hole-x)
-          var(--name-hole-y),
-        transparent 35%,
-        #000 100%
-      );
-    mask-composite: intersect;
-    animation: name-reveal 1.25s cubic-bezier(0.55, 0, 0.25, 1) 0.1s both;
-  }
-
-  @media (forced-colors: active) {
-    mask-image: none;
-  }
-}
-
-@keyframes name-reveal {
-  from {
-    --name-reveal: 0%;
-  }
-  to {
-    --name-reveal: 120%;
-  }
-}
-
-/* Small labels: captions and metadata. */
-@utility type-label {
-  font-size: var(--text-seam);
-  line-height: var(--text-seam--line-height);
-  font-weight: 500;
-}
-
 /*
  * Ruled paper, for the request side only: what a person brings. Text set on
  * it uses the same 28px line height, so it sits on the lines.
@@ -471,33 +395,10 @@
 
 /* In forced colours, the seam and its tabs keep a visible system colour. */
 @media (forced-colors: active) {
-  .bg-brand-2,
   .bg-brand {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
-  }
-}
-
-/* Doodles draw themselves once, as they scroll into view. */
-.doodle > * {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .doodle > * {
-      animation: draw-stroke both linear;
-      animation-timeline: view();
-      animation-range: entry 20% cover 35%;
-    }
-  }
-}
-
-@keyframes draw-stroke {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 
@@ -670,7 +571,6 @@
   --container: 2000px;
   --gutter: clamp(44px, 3.4vw, 64px);
   --rail: clamp(18.5rem, 27vw, 31rem);
-  --gap-columns: 24px;
 
   /* Ruled paper: the line pitch, so text set on it sits on the lines. */
   --ruled-pitch: 28px;
@@ -690,7 +590,6 @@
   :root {
     --gutter: 20px;
     --header-height: 4rem;
-    --gap-columns: 16px;
   }
 }
 
@@ -704,7 +603,6 @@
     font-size: 112.5%;
     --container: 2240px;
     --gutter: 96px;
-    --gap-columns: 40px;
   }
 }
 
