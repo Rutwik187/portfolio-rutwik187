@@ -152,7 +152,7 @@
 }
 
 /* On a small board the button would sit on the snake. */
-@media (width < 36rem) {
+@media (width < 36rem), (height < 30rem) {
   .cover[data-status="idle"] {
     padding-top: 36%;
   }
@@ -194,5 +194,103 @@
   .intro {
     max-width: none;
     padding-top: 2.5rem;
+  }
+}
+
+/* A phone. The board, the score and the buttons share one screen, so nobody
+   has to scroll in the middle of a game. */
+@media (width < 40rem), (height < 30rem) and (width < 64rem) {
+  .title {
+    padding-block: 0 1rem;
+    font-size: min(100cqi / 4.66, 16svh - 2.2rem);
+  }
+
+  .field {
+    max-width: min(100%, (84svh - var(--header-height) - 14.25rem) * 1.4);
+  }
+
+  .desk {
+    display: grid;
+    grid-template:
+      "status status" auto
+      "scores pad" auto
+      / minmax(0, 1fr) auto;
+    gap: 0.75rem 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .status {
+    grid-area: status;
+  }
+
+  .scores {
+    grid-area: scores;
+    grid-template-columns: 1fr;
+    align-content: start;
+    margin: 0;
+  }
+
+  .scores > div {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .scores dd {
+    font-size: 2rem;
+  }
+
+  .pad {
+    grid-area: pad;
+    margin: 0;
+  }
+
+  .pad button {
+    height: 2.875rem;
+  }
+}
+
+/* A phone on its side: the board on the right, the buttons on the left. */
+@media (height < 30rem) and (width < 64rem) and (min-aspect-ratio: 11/10) {
+  .game {
+    grid-template:
+      "title board" auto
+      "desk board" 1fr
+      "intro intro" auto
+      / minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .title {
+    padding-bottom: 0;
+    font-size: 2.375rem;
+  }
+
+  .board {
+    padding: 0.75rem;
+  }
+
+  .field {
+    width: calc((100svh - var(--header-height) - 2.5rem) * 1.4);
+    max-width: none;
+  }
+
+  .desk {
+    row-gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .pad button {
+    height: 2.75rem;
+  }
+}
+
+@media (width < 22rem) {
+  .pad {
+    grid-template-columns: repeat(3, 3.25rem);
   }
 }

@@ -34,7 +34,8 @@
 .sky {
   position: relative;
   width: 0.72em;
-  height: 1em;
+  /* High enough for the sun where its way down begins. */
+  height: 0.82em;
   margin-inline: 0.055em 0.015em;
   overflow: clip;
   overflow-clip-margin: content-box;
@@ -71,6 +72,28 @@
   .number {
     flex: none;
     padding-top: clamp(4rem, 20svh, 12rem);
+  }
+}
+
+/* A phone on its side: one low line under a large number. */
+@media (height < 30rem) and (min-aspect-ratio: 11/10) {
+  .number {
+    --size: min((100vw - 2 * var(--gutter)) / 2.02, (100svh - 10.5rem) / 0.82);
+    flex: 1;
+    padding-top: 0;
+  }
+
+  .foot {
+    flex-wrap: nowrap;
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .foot > p {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    flex: none;
   }
 }
 
