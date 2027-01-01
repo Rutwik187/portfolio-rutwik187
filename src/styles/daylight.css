@@ -31,14 +31,19 @@ html[data-sky] :is([data-ground], [data-before], [data-after][data-done]) {
 /* A turn holds one screen still while the sun opens the next ground on it. */
 [data-stage] {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100svh;
-  overflow: clip;
+  overflow-x: clip;
 }
 
-/* The layers run on under the browser's bar, which can slide away. */
-:is([data-before], [data-after]) {
-  position: absolute;
-  inset: 0 0 calc(100svh - 100lvh);
+/* Both layers fill the stage, and it grows with the longer one. They run on
+   under the browser's bar, which can slide away. */
+[data-stage] > :is([data-before], [data-after]) {
+  position: relative;
+  grid-area: 1 / 1;
+  margin-bottom: calc(100svh - 100lvh);
+  overflow: clip;
 }
 
 @layer components {
@@ -55,14 +60,16 @@ html[data-sky] :is([data-ground], [data-before], [data-after][data-done]) {
 }
 
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-turn] {
-    height: calc(100svh + var(--travel, 110svh));
+  /* The way the page scrolls while the stage stands still. */
+  [data-turn]::after {
+    content: "";
+    display: block;
+    height: var(--travel, 110svh);
   }
 
   [data-stage] {
     position: sticky;
     top: 0;
-    height: 100svh;
   }
 
   /* Closed, but still there for a screen reader. */

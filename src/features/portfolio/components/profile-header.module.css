@@ -11,7 +11,7 @@
 
 /* By night the drawing is lit from the start, so there is nothing to turn. */
 :global(.dark) .hero {
-  height: auto;
+  --travel: 0svh;
 }
 
 .desk {
@@ -113,19 +113,28 @@
   height: 1.1em;
 }
 
-/* One column: the name, the role, the drawing and the chat. */
-@media (width < 56rem), (max-aspect-ratio: 11/10) {
+/* One column: the name, the role, the drawing and the chat. A phone that is too
+   short for them all gets a longer screen. */
+@media (width < 56rem) and (height >= 30rem), (max-aspect-ratio: 11/10) {
   .hero {
-    /* Clear of the fade under the header. */
-    --top: calc(var(--header-height) + 2.25rem);
-    --name: min(25.4vw, 15svh);
-    --foot: 5.75rem;
-    --words: calc(1.76 * var(--name) + 7rem);
-    --height: max(
-      14rem,
-      calc(100svh - var(--top) - var(--words) - var(--foot))
+    --screen: max(100svh, 33rem);
+    --lines: 3;
+    /* Clear of the fade under the header, where there is room. */
+    --top: calc(
+      var(--header-height) + clamp(1rem, 0.07 * var(--screen) - 1.4rem, 2.25rem)
     );
+    --name: min(25.4vw, 0.145 * var(--screen));
+    --foot: 5.5rem;
+    --words: calc(
+      1.76 * var(--name) + 1.1rem + var(--lines) * 1.4rem +
+        clamp(0rem, 0.16 * var(--screen) - 6.5rem, 1.7rem)
+    );
+    --height: calc(var(--screen) - var(--top) - var(--words) - var(--foot));
     --desk: calc(var(--height) * 1681 / 936);
+  }
+
+  .hero [data-stage] {
+    min-height: var(--screen);
   }
 
   .desk {
@@ -162,6 +171,38 @@
     width: auto;
     max-width: 34rem;
     margin-inline: auto;
+  }
+}
+
+@media (width < 22rem) {
+  .hero {
+    --lines: 4;
+  }
+}
+
+/* A phone on its side: the words go left and right of a small drawing. */
+@media (height < 30rem) and (min-aspect-ratio: 11/10) {
+  .hero {
+    --top: calc(var(--header-height) + 0.75rem);
+    --desk: min(58vw, 145svh);
+  }
+
+  .desk {
+    left: 46%;
+  }
+
+  .side p {
+    min-height: 0;
+    font-size: 1rem;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .ask {
+    top: auto;
+    bottom: 1rem;
   }
 }
 

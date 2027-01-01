@@ -7,6 +7,7 @@
   --travel: 90svh;
   --moon: min(66svh, 46vw);
   --horizon: 53svh;
+  --word: min((100vw - 2 * var(--gutter) - var(--moon)) * 0.285, 33svh);
 }
 
 :global(.dark) .footer,
@@ -43,13 +44,13 @@
 }
 
 .farewell svg {
-  height: calc((100vw - 2 * var(--gutter) - var(--moon)) * 0.285);
+  height: var(--word);
   width: auto;
 }
 
 .meaning {
   position: absolute;
-  top: calc(var(--horizon) + (100vw - 2 * var(--gutter) - var(--moon)) * 0.17);
+  top: calc(var(--horizon) + 0.6 * var(--word));
   left: var(--gutter);
   color: var(--muted-ink);
   font-size: var(--text-seam);
@@ -92,10 +93,11 @@
    stay clear of the header when the last line has come up. */
 @media (max-aspect-ratio: 1/1) {
   .footer {
-    --moon: min(77vw, 42svh);
-    --horizon: 63svh;
-    --word: min(33vw, 19svh);
     --sky: calc(var(--header-height) + 9rem);
+    --word: clamp(4rem, 24svh - 4.6rem, 33vw);
+    --above: calc(var(--sky) + var(--word) + 2.25rem);
+    --moon: min(77vw, 38svh, 100svh - var(--above));
+    --horizon: max(var(--above) + var(--moon) / 2, 100svh - 1.04 * var(--moon));
   }
 
   .farewell {
@@ -103,11 +105,16 @@
     translate: none;
   }
 
-  .farewell svg {
-    height: var(--word);
-  }
-
   .meaning {
     top: calc(var(--sky) + var(--word) + 0.6rem);
+  }
+}
+
+/* On a phone on its side, the last line takes a third of the screen. */
+@media (height < 30rem) and (min-aspect-ratio: 1/1) {
+  .footer {
+    --moon: min(62svh, 46vw);
+    --horizon: 65svh;
+    --word: 25svh;
   }
 }

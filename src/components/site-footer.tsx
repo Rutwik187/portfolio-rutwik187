@@ -36,7 +36,7 @@ export function SiteFooter() {
           <Image
             src={pair}
             alt={`${USER.displayName} and a golden retriever sit side by side and look at the moon.`}
-            sizes="(max-aspect-ratio: 1/1) 74vw, min(62svh, 41vw)"
+            sizes="(max-aspect-ratio: 1/1) min(70vw, 35vh), min(60vh, 42vw)"
             className={styles.pair}
           />
         </div>
