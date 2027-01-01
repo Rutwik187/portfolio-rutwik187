@@ -5,17 +5,10 @@ import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
-import type { Work } from "../../types/work"
 import styles from "./case-page.module.css"
 
 /** The strip of screens, with buttons for people who scroll with a wheel. */
-export function CaseScreens({
-  field,
-  children,
-}: {
-  field: Work["field"]
-  children: ReactNode
-}) {
+export function CaseScreens({ children }: { children: ReactNode }) {
   const strip = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState<"start" | "end" | null>("start")
 
@@ -32,13 +25,9 @@ export function CaseScreens({
   }
 
   return (
-    <section
-      data-field={field}
-      aria-labelledby="screens-title"
-      className={styles.screens}
-    >
-      <div className={styles.head}>
-        <h2 id="screens-title" className="type-poster">
+    <section aria-labelledby="screens-title" className={styles.screens}>
+      <div className={`page-container ${styles.head}`}>
+        <h2 id="screens-title" className="type-display text-tile">
           The screens
         </h2>
         <div className={styles.arrows}>

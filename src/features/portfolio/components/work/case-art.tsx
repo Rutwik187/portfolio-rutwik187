@@ -1,23 +1,17 @@
 import Image from "next/image"
 
+import { SunOrMoon } from "@/components/daylight/sun"
+
 import type { Work } from "../../types/work"
 import styles from "./case-page.module.css"
 
+const FIRST = { loading: "eager", fetchPriority: "high" } as const
+
 /**
- * The picture of a project at the size of the page: five phones for an app,
- * magazine covers for the magazine, and the real screen for everything else.
+ * The picture of a project at the size of the page, with the sun behind it:
+ * phones for an app, covers for the magazine, a screen for everything else.
  */
-export function CaseArt({
-  work,
-  opening = false,
-}: {
-  work: Work
-  /** Set on the opening poster, where this is the largest picture. */
-  opening?: boolean
-}) {
-  const first = opening
-    ? ({ loading: "eager", fetchPriority: "high" } as const)
-    : undefined
+export function CaseArt({ work }: { work: Work }) {
   const shot =
     work.shots.find(({ src }) => src === work.cover?.src) ?? work.shots[0]
   const phones = work.shots.filter(({ device }) => device === "phone")
@@ -25,14 +19,15 @@ export function CaseArt({
   if (work.cover?.kind === "magazines") {
     return (
       <div className={styles.art} data-art="covers">
+        <SunOrMoon className={styles.sun} />
         <div className={styles.covers} role="img" aria-label={shot.alt}>
           {["left", "middle", "right"].map((side, i) => (
             <div key={side}>
               <Image
                 src={shot.src}
                 alt=""
-                sizes="(width < 48rem) 230vw, 128vw"
-                {...(i === 0 && first)}
+                sizes="130vw"
+                {...(i === 0 && FIRST)}
               />
             </div>
           ))}
@@ -44,14 +39,15 @@ export function CaseArt({
   if (shot.device === "phone") {
     return (
       <div className={styles.art} data-art="phones">
+        <SunOrMoon className={styles.sun} />
         <div className={styles.phones}>
           {phones.slice(0, 5).map(({ src, alt }, i) => (
             <div key={src.src}>
               <Image
                 src={src}
                 alt={alt}
-                sizes="(width < 48rem) 33vw, 18vw"
-                {...(i < 2 && first)}
+                sizes="(width < 48rem) 30vw, 18vw"
+                {...(i < 2 && FIRST)}
               />
             </div>
           ))}
@@ -62,13 +58,14 @@ export function CaseArt({
 
   return (
     <div className={styles.art} data-art="screen">
+      <SunOrMoon className={styles.sun} />
       <div className={styles.window}>
         <Image
           src={shot.src}
           alt={shot.alt}
-          sizes="(width < 48rem) 100vw, 88vw"
+          sizes="94vw"
           placeholder="blur"
-          {...first}
+          {...FIRST}
         />
       </div>
       {phones[0] && (
@@ -76,7 +73,7 @@ export function CaseArt({
           <Image
             src={phones[0].src}
             alt={phones[0].alt}
-            sizes="(width < 48rem) 30vw, 18vw"
+            sizes="(width < 48rem) 24vw, 16vw"
           />
         </div>
       )}

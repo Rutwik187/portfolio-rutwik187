@@ -28,7 +28,7 @@ export function CaseReview({
       >
         <span
           className={cn(
-            "relative max-w-full justify-self-start truncate text-sm/tight text-ink-2 lg:text-[0.9375rem]/tight",
+            "relative max-w-full justify-self-start truncate text-sm/tight text-ink-2 lg:text-seam/tight",
             replaced && "text-muted-foreground"
           )}
         >

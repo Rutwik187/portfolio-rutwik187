@@ -104,12 +104,12 @@ function WorkDetails({
         </DialogClose>
       </div>
 
-      <div data-field={work.field}>
-        <header className="px-5 pt-5 pr-20 sm:px-9 sm:pt-7 sm:pr-24">
-          <p className="font-medium">
+      <div>
+        <header className="px-5 pt-6 pr-20 sm:px-9 sm:pt-8 sm:pr-24">
+          <p className="text-muted-ink">
             {work.client} · {work.year}
           </p>
-          <DialogTitle className="mt-2 type-poster text-tile font-extrabold text-balance">
+          <DialogTitle className="mt-2 type-display text-tile text-balance">
             {work.title}
           </DialogTitle>
         </header>
@@ -170,7 +170,7 @@ function WorkDetails({
         ) : (
           <div
             className={cn(
-              "relative flex h-(--stage-height) touch-pan-y items-center justify-center overflow-hidden px-5 py-7 [--stage-height:min(54dvh,34rem)] sm:px-24",
+              "relative flex h-(--stage-height) touch-pan-y items-center justify-center overflow-hidden px-5 py-7 [--stage-height:min(56dvh,36rem)] sm:px-9",
               shot.device === "desktop" && "max-sm:aspect-4/3 max-sm:h-auto"
             )}
             onPointerDown={(event) => {
@@ -228,7 +228,7 @@ function WorkDetails({
               <ArrowRightIcon />
             </Button>
             <p
-              className="mx-2 flex-1 text-[1.0625rem]/snug font-semibold text-pretty"
+              className="mx-2 flex-1 text-[1.0625rem]/snug font-medium text-pretty"
               aria-live="polite"
             >
               {shot.caption}
@@ -253,7 +253,7 @@ function WorkDetails({
                     "relative block h-15 cursor-pointer overflow-hidden rounded-md",
                     item.device === "desktop" ? "aspect-16/10" : "aspect-9/19",
                     itemIndex === index
-                      ? "ring-3 ring-ink"
+                      ? "ring-2 ring-ink"
                       : "opacity-60 hover:opacity-100"
                   )}
                 >
@@ -277,11 +277,11 @@ function WorkDetails({
           </DialogDescription>
 
           <CaseVignette data={work.vignette} />
-          <ul className="border-b-2 border-ink">
+          <ul className="border-b border-rule">
             {work.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="border-t-2 border-ink py-3.5 text-[1.0625rem]/normal text-pretty"
+                className="border-t border-rule py-3.5 text-[1.0625rem]/normal text-pretty"
               >
                 {highlight}
               </li>
@@ -292,26 +292,26 @@ function WorkDetails({
         <dl className="space-y-6 text-[1.0625rem]/normal">
           {work.role && (
             <div>
-              <dt className="font-semibold">Role</dt>
+              <dt className="font-medium">Role</dt>
               <dd className="text-muted-ink">{work.role}</dd>
             </div>
           )}
           <div>
-            <dt className="font-semibold">Tools used</dt>
+            <dt className="font-medium">Tools used</dt>
             <dd className="text-pretty text-muted-ink">
               {work.stack.join(", ")}
             </dd>
           </div>
           {work.links.length > 1 && (
             <div>
-              <dt className="font-semibold">More links</dt>
+              <dt className="font-medium">More links</dt>
               {work.links.slice(1).map((link) => (
                 <dd key={link.href}>
                   <a
                     href={addQueryParams(link.href, UTM_PARAMS)}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex min-h-9 items-center gap-1 underline decoration-2 underline-offset-4 hover:decoration-4"
+                    className="inline-flex min-h-9 items-center gap-1 underline decoration-1 underline-offset-4 hover:text-brand-strong"
                   >
                     {link.label}
                     <ArrowUpRightIcon aria-hidden className="size-[1.1em]" />
@@ -334,9 +334,9 @@ function Process({ process }: { process: NonNullable<Work["process"]> }) {
   return (
     <section
       aria-labelledby={titleId}
-      className="space-y-6 border-t-2 border-ink pt-7 sm:col-span-2"
+      className="space-y-6 border-t border-rule pt-9 sm:col-span-2"
     >
-      <h3 id={titleId} className="type-display text-display">
+      <h3 id={titleId} className="type-display text-tile">
         {process.title}
       </h3>
       <CaseProcess process={process} />
