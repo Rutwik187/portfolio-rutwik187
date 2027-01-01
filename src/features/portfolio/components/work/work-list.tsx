@@ -2,12 +2,14 @@
 
 import {
   useEffect,
+  useEffectEvent,
   useRef,
   type FocusEvent,
   type MouseEvent,
   type ReactNode,
 } from "react"
 
+import { SHOW_PROJECT } from "./work-state"
 import styles from "./work.module.css"
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
@@ -67,18 +69,47 @@ export function WorkList({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  function bring(item: Element, behavior: ScrollBehavior) {
+    if (!track.current) return
+    const items = [...track.current.querySelectorAll("[data-step]")]
+    const { step, at } = readSteps(track.current)
+    window.scrollBy({
+      top: (items.indexOf(item) + 0.08 - at) * step,
+      behavior,
+    })
+  }
+
   /** Brings a project on stage, unless it is there or nothing is pinned. */
   function show(target: EventTarget, behavior: ScrollBehavior) {
     const item = (target as HTMLElement).closest("[data-step]")
-    if (!track.current || !item || !isPinned()) return false
-    if (item.hasAttribute("data-active")) return false
-    const index = [...track.current.querySelectorAll("[data-step]")].indexOf(
-      item
-    )
-    const { step, at } = readSteps(track.current)
-    window.scrollBy({ top: (index + 0.08 - at) * step, behavior })
+    if (!item || item.hasAttribute("data-active") || !isPinned()) return false
+    bring(item, behavior)
     return true
   }
+
+  const showFromChat = useEffectEvent(({ target }: Event) => {
+    if (target) show(target, "smooth")
+  })
+
+  /** An address such as `/#case-disha` names a project on the stage. */
+  const showFromAddress = useEffectEvent(() => {
+    const item = document.getElementById(location.hash.slice(1))
+    if (item?.matches("[data-step]") && isPinned()) bring(item, "instant")
+  })
+
+  useEffect(() => {
+    const element = track.current
+    if (!element) return
+    // The browser and the router scroll to the address first.
+    const timer = setTimeout(showFromAddress, 60)
+    element.addEventListener(SHOW_PROJECT, showFromChat)
+    window.addEventListener("hashchange", showFromAddress)
+    return () => {
+      clearTimeout(timer)
+      element.removeEventListener(SHOW_PROJECT, showFromChat)
+      window.removeEventListener("hashchange", showFromAddress)
+    }
+  }, [])
 
   return (
     <div

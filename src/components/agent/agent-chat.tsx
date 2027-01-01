@@ -24,6 +24,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
 import { xRayPhaseAtom, xRayViewAtom } from "@/components/x-ray/x-ray-state"
+import { SHOW_PROJECT } from "@/features/portfolio/components/work/work-state"
 
 import { AgentCursor, AgentHighlight } from "./agent-cursor"
 import {
@@ -321,6 +322,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
           case "click": {
             const element = document.querySelector<HTMLElement>(step.target)
             if (!element) return false
+            element.dispatchEvent(new Event(SHOW_PROJECT, { bubbles: true }))
+            await waitForScrollEnd()
             if (!isInView(element)) {
               element.scrollIntoView({
                 behavior: reduceMotion ? "auto" : "smooth",

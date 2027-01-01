@@ -98,7 +98,7 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
       <section data-scene data-ground data-field="day" className={styles.top}>
         <div className="page-container">
           <div className={styles.bar}>
-            <Link href="/#work" className={styles.back}>
+            <Link href={`/#case-${work.id}`} className={styles.back}>
               <ArrowLeftIcon aria-hidden />
               Selected work
             </Link>

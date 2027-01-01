@@ -13,3 +13,9 @@ export const workDialogAtom = atom<{
   id: null,
   open: false,
 })
+
+/**
+ * Sent to an element of a project, it brings that project on stage. The chat
+ * uses it before it points at one.
+ */
+export const SHOW_PROJECT = "show-project"
