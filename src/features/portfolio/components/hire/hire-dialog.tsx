@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import mailDog from "@/assets/mail-dog.webp"
 import { useAtom } from "jotai"
@@ -24,6 +24,13 @@ import { hireDialogOpenAtom } from "./hire-state"
 export function HireDialog() {
   const [open, setOpen] = useAtom(hireDialogOpenAtom)
   const [status, setStatus] = useState<BriefStatus>({ state: "idle" })
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const isSent = status.state === "sent"
+
+  // The send button had the focus and is gone now.
+  useEffect(() => {
+    if (isSent) titleRef.current?.focus()
+  }, [isSent])
 
   const handleOpenChange = (next: boolean) => {
     setOpen(next)
@@ -37,7 +44,11 @@ export function HireDialog() {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="block max-h-[calc(100dvh-1rem)] overflow-y-auto p-0 sm:max-w-xl">
         <div className="px-6 pt-7 sm:px-9 sm:pt-9">
-          <DialogTitle className="pr-8 type-display text-tile">
+          <DialogTitle
+            ref={titleRef}
+            tabIndex={-1}
+            className="pr-8 type-display text-tile outline-none"
+          >
             {status.state === "sent" ? (
               `Sent. Thanks, ${status.name}`
             ) : (
@@ -47,14 +58,17 @@ export function HireDialog() {
               </>
             )}
           </DialogTitle>
-          <DialogDescription className="mt-3 text-lg/snug text-pretty text-ink">
+          <DialogDescription
+            aria-live="polite"
+            className="mt-3 text-lg/snug text-pretty text-ink"
+          >
             {status.state === "sent"
               ? `Your brief is in my inbox. I will reply to ${status.email}.`
               : "Tell me about the role or what you’d like to build. I’ll reply by email."}
           </DialogDescription>
         </div>
         {status.state === "sent" ? (
-          <div className="px-6 py-10 sm:px-9" aria-live="polite">
+          <div className="px-6 py-10 sm:px-9">
             <Image
               src={mailDog}
               alt=""
