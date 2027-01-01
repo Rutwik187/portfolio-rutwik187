@@ -8,8 +8,9 @@
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
+/* The glass is black by day too, so the ring takes the sun. */
 button:focus-visible .screen rect {
-  stroke: var(--ring);
+  stroke: var(--sun);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }
