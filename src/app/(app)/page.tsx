@@ -48,20 +48,20 @@ export default function HomePage() {
           </XRaySection>
         </Suspense>
         <Suspense>
-          <XRaySection id="experience">
-            <Experiences />
+          <XRaySection id="about">
+            <Hello />
           </XRaySection>
 
-          <XRaySection id="github">
-            <GitHubContributions />
+          <XRaySection id="experience">
+            <Experiences />
           </XRaySection>
 
           <XRaySection id="stack">
             <TechStack />
           </XRaySection>
 
-          <XRaySection id="about">
-            <Hello />
+          <XRaySection id="github">
+            <GitHubContributions />
           </XRaySection>
 
           <XRaySection id="contact">

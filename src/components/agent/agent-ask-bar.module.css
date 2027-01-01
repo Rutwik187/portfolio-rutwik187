@@ -12,34 +12,35 @@
   border-radius: 2rem;
 }
 .bar:has(input:focus) {
-  outline: 3px solid var(--marigold);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
-/* On the poster the bar is a flat strip of cream stock in both themes. */
+/* In the opening the bar lies over day and night, so it is white on both. */
 .desk {
-  --card: var(--cream);
-  --ink: var(--oxblood);
-  --muted-ink: #77504f;
-  --brand-strong: #b53408;
-  --portrait: 4.25rem;
-  height: 3.875rem;
-  padding-inline: 0.9rem 0.5rem;
-  gap: 0.85rem;
+  --card: #fff;
+  --ink: #141312;
+  --paper: #fff;
+  --muted-ink: #5d5952;
+  --brand-strong: #b03800;
+  --portrait: 3.6rem;
+  height: 3.625rem;
+  padding-inline: 0.85rem 0.4rem;
+  gap: 0.75rem;
   border: 0;
   border-radius: 2rem;
   background: var(--card);
+  box-shadow: 0 10px 40px -18px rgb(0 0 0 / 0.35);
 }
 .desk .pup {
   bottom: -0.28rem;
 }
 .desk .send span {
-  width: 2.875rem;
-  height: 2.875rem;
-  color: var(--oxblood);
-  background: var(--flame);
+  width: 2.75rem;
+  height: 2.75rem;
 }
 .desk .send svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 .desk .send {
   width: 2.75rem;
@@ -100,8 +101,8 @@
 }
 .bar:has(input:not(:placeholder-shown)) .send span,
 .send:focus-visible span {
-  background: var(--marigold);
-  color: var(--oxblood);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 .dock .send span {
   width: 1.9rem;
@@ -187,8 +188,8 @@
     opacity: 1;
   }
   .send:hover span {
-    background: var(--marigold);
-    color: var(--oxblood);
+    background: var(--brand);
+    color: var(--brand-foreground);
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

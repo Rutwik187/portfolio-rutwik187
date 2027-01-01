@@ -8,7 +8,7 @@ import { AgentAskBar } from "@/components/agent/agent-ask-bar"
 import { STARTER_QUESTIONS } from "@/components/agent/agent-questions"
 import { agentChatOpenAtom, askAgentAtom } from "@/components/agent/agent-state"
 
-import styles from "./profile-header.module.css"
+import styles from "./hero-ask.module.css"
 
 const TOPICS: { label: string; question: string }[] = [
   { label: "AI work", question: STARTER_QUESTIONS.ai },

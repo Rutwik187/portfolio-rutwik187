@@ -1,104 +1,112 @@
-import { getImageProps } from "next/image"
-import tall from "@/assets/portrait/poster-tall.webp"
-import wide from "@/assets/portrait/poster.webp"
+import Image from "next/image"
+import day from "@/assets/desk/day.webp"
+import night from "@/assets/desk/night.webp"
 import { ArrowDownIcon, DownloadIcon } from "lucide-react"
 
-import { Marigold } from "@/components/marigold"
+import { Sun } from "@/components/daylight/sun"
 
 import { USER } from "../data/user"
+import { DeskSpots } from "./desk-spots"
 import { HeroAsk } from "./hero-ask"
 import styles from "./profile-header.module.css"
-import { Ticker } from "./ticker"
 
-// Same condition as the stacked poster in the stylesheet.
-const STACKED = "(width < 56rem), (max-aspect-ratio: 11/10)"
+const SIZES = "(width < 56rem) 104vh, (max-aspect-ratio: 11/10) 104vh, 96vw"
 
-const alt = `${USER.displayName}, smiling, in a dark suit and an open white shirt`
-const { props: poster } = getImageProps({
-  src: wide,
-  alt,
-  sizes: "min(92svh, 60vw)",
-  fetchPriority: "high",
-  loading: "eager",
-})
-// A little under the true width of 116vw: nobody can see it on a phone at 3x,
-// and the file is half the size.
-const { props: stacked } = getImageProps({
-  src: tall,
-  alt,
-  sizes: "min(92vw, 60rem)",
-})
-
-/** The name splits around the head, so each line reads in two halves. */
-function halves(word: string) {
-  const middle = Math.ceil(word.length / 2)
-  return [word.slice(0, middle), word.slice(middle)]
-}
-
+/**
+ * The opening: one drawing of the desk in Pune, as wide as the screen. On the
+ * first scroll the night opens out of its sun, line for line over the day.
+ */
 export function ProfileHeader() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      data-field="poster"
+      data-scene
+      data-ground
+      data-field="day"
+      data-turn="night"
+      data-rest="before"
       className={styles.hero}
+      suppressHydrationWarning
     >
-      <div className={styles.poster}>
-        <h1 id="hero-title" aria-label={USER.displayName}>
-          <NameLine className={styles.first} word={USER.firstName} />{" "}
-          <NameLine className={styles.last} word={USER.lastName} />
-        </h1>
-
-        <div className={styles.figure}>
-          <picture>
-            <source
-              media={STACKED}
-              srcSet={stacked.srcSet}
-              sizes={stacked.sizes}
-              width={tall.width}
-              height={tall.height}
+      <div data-stage>
+        <div data-before data-field="day" suppressHydrationWarning>
+          <div className={styles.desk}>
+            <Sun className={`${styles.sun} dark:hidden`} />
+            <Sun isMoon className={`${styles.sun} hidden dark:block`} />
+            <Image
+              src={day}
+              alt={`A drawing of ${USER.displayName} at the desk, with headphones, an old computer and a sleeping golden retriever. Behind, the hills of Pune.`}
+              sizes={SIZES}
+              loading="eager"
+              fetchPriority="high"
+              className="dark:hidden"
             />
-            <img {...poster} alt={alt} className={styles.portrait} />
-          </picture>
-        </div>
-        <div className={`${styles.figure} ${styles.front}`} aria-hidden>
-          <Marigold className={styles.pin} />
+            <Image
+              src={night}
+              alt=""
+              sizes={SIZES}
+              className="hidden dark:block"
+            />
+          </div>
+          <Words />
         </div>
 
-        <div className={styles.words}>
-          <div className={styles.intro}>
-            <p className={styles.role}>{USER.jobTitle} in Pune, India</p>
-            <p className={styles.line}>
-              Since {USER.buildingSince}, I’ve built apps for {USER.clientCount}{" "}
-              clients, from online shops to AI assistants that work offline.
-            </p>
+        <div
+          data-after
+          data-field="night"
+          aria-hidden
+          className="dark:hidden"
+          suppressHydrationWarning
+        >
+          <div className={styles.desk}>
+            <Sun isMoon className={styles.sun} />
+            <Image src={night} alt="" sizes={SIZES} />
           </div>
-          <div className={styles.reach}>
-            <HeroAsk />
-            <div className={styles.actions}>
-              <a href="#work">
-                View work <ArrowDownIcon aria-hidden />
-              </a>
-              <a href="/rutwik-shinde-resume.pdf" download>
-                Résumé <DownloadIcon aria-hidden />
-              </a>
-            </div>
-          </div>
+          <Words isCopy />
+        </div>
+
+        <DeskSpots className={`${styles.desk} ${styles.front}`} />
+        <div className={styles.ask}>
+          <HeroAsk />
         </div>
       </div>
-      <Ticker />
     </section>
   )
 }
 
-function NameLine({ word, className }: { word: string; className: string }) {
+/** The night shows the same words, so the circle can pass through them. */
+function Words({ isCopy = false }: { isCopy?: boolean }) {
+  const Name = isCopy ? "p" : "h1"
+  const tabIndex = isCopy ? -1 : undefined
   return (
-    <span className={`${styles.name} ${className}`}>
-      {halves(word).map((part) => (
-        <span key={part} className={styles.half}>
-          <span>{part}</span>
+    <div className={styles.words}>
+      <Name
+        id={isCopy ? undefined : "hero-title"}
+        className={`type-display ${styles.name}`}
+      >
+        <span>
+          <span>{USER.firstName}</span>
+        </span>{" "}
+        <span>
+          <span>{USER.lastName}</span>
         </span>
-      ))}
-    </span>
+      </Name>
+      <div className={styles.side}>
+        <p>
+          {isCopy
+            ? "Next.js by day, LLMs by night. And the dog sleeps through both."
+            : `${USER.jobTitle} in Pune, India. I build web apps, mobile apps and AI tools, and I lead a team of 12.`}
+        </p>
+        <div className={styles.links}>
+          <a href="#work" tabIndex={tabIndex}>
+            See the work <ArrowDownIcon aria-hidden />
+          </a>
+          <a href="/rutwik-shinde-resume.pdf" download tabIndex={tabIndex}>
+            Résumé <DownloadIcon aria-hidden />
+          </a>
+        </div>
+      </div>
+    </div>
   )
 }

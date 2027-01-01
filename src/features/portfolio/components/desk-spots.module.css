@@ -1,0 +1,152 @@
+/* The computer opens the chat, the sun switches the theme, the dog likes it. */
+.spots {
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.spots button {
+  position: absolute;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.spots .computer {
+  top: 42.8%;
+  left: 12.2%;
+  width: 20%;
+  height: 40%;
+}
+
+/* The focus ring follows the glass of the monitor. */
+@media (forced-colors: none) {
+  .spots .computer:focus-visible {
+    outline: none;
+  }
+}
+
+.spots .sun {
+  top: 8%;
+  left: 36%;
+  width: 30%;
+  height: 32%;
+  border-radius: 50%;
+}
+
+/* The sliver of sun to the left of the headphones. */
+.sun::before {
+  content: "";
+  position: absolute;
+  top: 65%;
+  left: 5%;
+  width: 20%;
+  height: 60%;
+  border-radius: 50%;
+  rotate: -30deg;
+}
+
+.spots .dog {
+  top: 67%;
+  left: 60%;
+  width: 34%;
+  height: 23%;
+  border-radius: 1rem;
+}
+
+.hint {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  padding: 0.55em 1em;
+  border-radius: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #141312;
+  background: #fff;
+  box-shadow: 0 6px 24px -6px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0;
+}
+
+.sun .hint {
+  top: 12%;
+  bottom: auto;
+}
+
+.spots button:focus-visible .hint {
+  opacity: 1;
+}
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: flash 900ms both;
+}
+
+.hearts svg {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 10%;
+  height: auto;
+  fill: var(--sun);
+  stroke: #141312;
+  stroke-width: 1.5;
+}
+
+.hearts svg:nth-child(2) {
+  top: -15%;
+  left: 25%;
+  rotate: 12deg;
+}
+
+.hearts svg:last-child {
+  top: 3%;
+  left: 36%;
+  rotate: 22deg;
+}
+
+@media (hover: hover) {
+  .spots button:hover .hint {
+    opacity: 1;
+  }
+}
+
+@keyframes flash {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hearts {
+    animation: affection 1s ease-out both;
+  }
+
+  .hint {
+    transition: opacity 160ms;
+  }
+}
+
+@keyframes affection {
+  from {
+    opacity: 0;
+    transform: translateY(15%) scale(0.7);
+  }
+  22%,
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-60%) rotate(-8deg);
+  }
+}
