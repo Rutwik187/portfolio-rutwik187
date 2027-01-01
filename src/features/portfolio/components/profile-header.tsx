@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import day from "@/assets/desk/day.webp"
 import night from "@/assets/desk/night.webp"
 import { ArrowDownIcon, DownloadIcon } from "lucide-react"
@@ -10,7 +10,10 @@ import { DeskSpots } from "./desk-spots"
 import { HeroAsk } from "./hero-ask"
 import styles from "./profile-header.module.css"
 
-const SIZES = "(width < 56rem) 104vh, (max-aspect-ratio: 11/10) 104vh, 96vw"
+// Phones get fewer pixels than their screens have: the drawing is the first
+// thing they wait for, and it stays sharp at 1.7 times its size.
+const SIZES =
+  "(width < 40rem) 88vw, (width < 56rem) 104vh, (max-aspect-ratio: 11/10) 104vh, 96vw"
 
 /**
  * The opening: one drawing of the desk in Pune, as wide as the screen. On the
@@ -29,6 +32,9 @@ export function ProfileHeader() {
       className={styles.hero}
       suppressHydrationWarning
     >
+      <Preload src={day} theme="light" />
+      <Preload src={night} theme="dark" />
+
       <div data-stage>
         <div data-before data-field="day" suppressHydrationWarning>
           <div className={styles.desk}>
@@ -38,7 +44,6 @@ export function ProfileHeader() {
               src={day}
               alt={`A drawing of ${USER.displayName} at the desk, with headphones, an old computer and a sleeping golden retriever. Behind, the hills of Pune.`}
               sizes={SIZES}
-              loading="eager"
               fetchPriority="high"
               className="dark:hidden"
             />
@@ -46,6 +51,7 @@ export function ProfileHeader() {
               src={night}
               alt=""
               sizes={SIZES}
+              fetchPriority="high"
               className="hidden dark:block"
             />
           </div>
@@ -61,7 +67,7 @@ export function ProfileHeader() {
         >
           <div className={styles.desk}>
             <Sun isMoon className={styles.sun} />
-            <Image src={night} alt="" sizes={SIZES} />
+            <Image src={night} alt="" sizes={SIZES} fetchPriority="low" />
           </div>
           <Words isCopy />
         </div>
@@ -72,6 +78,24 @@ export function ProfileHeader() {
         </div>
       </div>
     </section>
+  )
+}
+
+/**
+ * Both drawings are in the page, and eager loading would fetch the hidden one
+ * too. So they load lazily, and this fetches the right one from the start.
+ */
+function Preload({ src, theme }: { src: typeof day; theme: "light" | "dark" }) {
+  const { props } = getImageProps({ src, alt: "", sizes: SIZES })
+  return (
+    <link
+      rel="preload"
+      as="image"
+      imageSrcSet={props.srcSet}
+      imageSizes={SIZES}
+      media={`(prefers-color-scheme: ${theme})`}
+      fetchPriority="high"
+    />
   )
 }
 

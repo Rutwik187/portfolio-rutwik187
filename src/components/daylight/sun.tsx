@@ -3,6 +3,9 @@ import moon from "@/assets/night/moon.webp"
 
 import { cn } from "@/lib/utils"
 
+/** Every moon asks for the same file, so the page loads it once. */
+export const MOON_SIZES = "(width < 48rem) 80vw, 60vh"
+
 /** One place where the sun rests. At night a large one shows its craters. */
 export function Sun({
   isMoon = false,
@@ -19,7 +22,7 @@ export function Sun({
       // The engine can mark it before React reaches this part of the page.
       suppressHydrationWarning
     >
-      {isMoon && <Image src={moon} alt="" sizes="(width < 48rem) 80vw, 60vh" />}
+      {isMoon && <Image src={moon} alt="" sizes={MOON_SIZES} />}
     </span>
   )
 }
