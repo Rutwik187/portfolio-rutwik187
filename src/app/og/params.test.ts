@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { cardField, clampParam, posterLines } from "./params"
+import { clampParam, titleLines } from "./params"
 
 describe("clampParam", () => {
   it("returns the default fallback for null", () => {
@@ -28,25 +28,14 @@ describe("clampParam", () => {
   })
 })
 
-describe("cardField", () => {
-  it("accepts the colour of a project", () => {
-    expect(cardField("marigold")).toBe("marigold")
-  })
-
-  it("falls back to the poster for anything else", () => {
-    expect(cardField(null)).toBe("poster")
-    expect(cardField("constructor")).toBe("poster")
-  })
-})
-
-describe("posterLines", () => {
+describe("titleLines", () => {
   it("keeps a short title on one line", () => {
-    expect(posterLines("Disha")).toEqual(["Disha"])
+    expect(titleLines("Disha")).toEqual(["Disha"])
   })
 
   it("breaks a long title into even lines, in order", () => {
-    expect(posterLines("Prathamesh Resorts")).toEqual(["Prathamesh", "Resorts"])
-    expect(posterLines("Freelance full-stack developer in Pune")).toEqual([
+    expect(titleLines("Prathamesh Resorts")).toEqual(["Prathamesh", "Resorts"])
+    expect(titleLines("Freelance full-stack developer in Pune")).toEqual([
       "Freelance",
       "full-stack",
       "developer",
@@ -55,6 +44,6 @@ describe("posterLines", () => {
   })
 
   it("never breaks inside a word", () => {
-    expect(posterLines("Entrepreneurialism")).toEqual(["Entrepreneurialism"])
+    expect(titleLines("Entrepreneurialism")).toEqual(["Entrepreneurialism"])
   })
 })

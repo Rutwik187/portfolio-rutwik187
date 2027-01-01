@@ -14,27 +14,17 @@ export function clampParam(
 
 /**
  * The colours of a share card. Satori has no CSS variables, so these repeat
- * the day colours of the same blocks in globals.css.
+ * the day colours in globals.css.
  */
 export const CARD_COLORS = {
-  poster: { paper: "#f4500f", ink: "#1f060b", accent: "#fff4e6" },
-  flame: { paper: "#f4500f", ink: "#1f060b", accent: "#fff4e6" },
-  marigold: { paper: "#ffb224", ink: "#1f060b", accent: "#f4500f" },
-  blush: { paper: "#ffcdb4", ink: "#1f060b", accent: "#f4500f" },
-  wine: { paper: "#3b0a14", ink: "#fff4e6", accent: "#ff6526" },
-  ink: { paper: "#1f060b", ink: "#fff4e6", accent: "#ff6526" },
+  paper: "#efeeeb",
+  ink: "#141312",
+  muted: "#5d5952",
+  sun: "#fd5403",
 }
 
-export type CardField = keyof typeof CARD_COLORS
-
-export function cardField(value: string | null): CardField {
-  return value && Object.hasOwn(CARD_COLORS, value)
-    ? (value as CardField)
-    : "poster"
-}
-
-/** Breaks a title into lines of nearly the same length, like a poster. */
-export function posterLines(title: string) {
+/** Breaks a title into lines of nearly the same length. */
+export function titleLines(title: string) {
   const words = title.split(/\s+/)
   const count = Math.min(
     words.length,
