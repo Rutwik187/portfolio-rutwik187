@@ -99,7 +99,7 @@ export function WorkList({ children }: { children: ReactNode }) {
         }
       }}
     >
-      <div ref={stage} className={styles.stage}>
+      <div ref={stage} data-pinned className={styles.stage}>
         {children}
       </div>
     </div>

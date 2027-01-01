@@ -207,7 +207,7 @@
 
 /* ---- The stage ---- */
 
-@media (width >= 64rem) and (height >= 40rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (width >= 64rem) and (height >= 36rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .track {
     /* Seven projects, and a rest for the last one. */
     height: calc(100svh + 6.35 * 72svh);
@@ -355,5 +355,34 @@
 
   .links {
     padding-bottom: clamp(0.5rem, 1.6svh, 1.25rem);
+  }
+}
+
+/* On a small laptop the picture is short, so the list takes the free width
+   beside it and sits a little tighter. */
+@media (width >= 64rem) and (36rem <= height < 44rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage {
+    --rail: clamp(18.5rem, 35vw, 31rem);
+    --w: min(
+      var(--page) - 2 * var(--gutter) - var(--rail) - 7.5vw,
+      (100svh - var(--header-height) - 9rem) * 1.6
+    );
+    padding-block: calc(var(--header-height) + 0.5rem) 1rem;
+  }
+
+  .projects {
+    margin-top: 1rem;
+  }
+
+  .heading {
+    padding-block: 0.15rem;
+  }
+
+  .rule {
+    margin-top: 0.6rem;
+  }
+
+  .links {
+    margin-top: 0.25rem;
   }
 }

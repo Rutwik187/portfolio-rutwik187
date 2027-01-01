@@ -54,6 +54,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
       parts.forEach((part, i) => setField(part, grounds[i] ?? own))
       setField(header, own)
       header.toggleAttribute("data-open", isSkyOpening() && !isOnePiece)
+      header.toggleAttribute("data-still", isStageStill())
       header.toggleAttribute("data-menu", isMenu)
 
       const color = getComputedStyle(header).getPropertyValue("--paper")
@@ -85,7 +86,7 @@ export function HeaderShell({ children }: { children: ReactNode }) {
     <header
       ref={ref}
       data-field="day"
-      className="sticky top-0 z-50 bg-transparent! text-ink before:pointer-events-none before:absolute before:inset-0 before:-bottom-7 before:-z-1 before:bg-linear-to-b before:from-paper before:from-55% before:to-transparent data-menu:bg-paper! data-menu:before:hidden forced-colors:bg-[Canvas]! data-open:before:hidden"
+      className="sticky top-0 z-50 bg-transparent! text-ink before:pointer-events-none before:absolute before:inset-0 before:-bottom-7 before:-z-1 before:bg-linear-to-b before:from-paper before:from-55% before:to-transparent before:transition-opacity before:duration-300 data-menu:bg-paper! data-menu:before:hidden data-still:before:opacity-0 forced-colors:bg-[Canvas]! data-open:before:hidden"
     >
       {children}
     </header>
@@ -94,6 +95,13 @@ export function HeaderShell({ children }: { children: ReactNode }) {
 
 function setField(element: HTMLElement, field: string) {
   if (element.dataset.field !== field) element.dataset.field = field
+}
+
+/** A pinned screen does not scroll, so nothing has to fade out under the bar. */
+function isStageStill() {
+  return [...document.querySelectorAll("[data-stage], [data-pinned]")].some(
+    (stage) => Math.abs(stage.getBoundingClientRect().top) < 1
+  )
 }
 
 /** The ground of the section that crosses this height of the screen. */
