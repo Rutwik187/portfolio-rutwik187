@@ -300,6 +300,10 @@
     --d: min(40vw, (100svh - var(--header-height) - 1.5rem) / 1.23);
     --column: calc(var(--middle) - 0.5 * var(--d) - var(--gutter) - 3rem);
     --clear-of-words: linear-gradient(to right, transparent 34%, #000 41%);
+    /* Where the names end, seen from the left edge of the hills. */
+    --after-names: calc(
+      var(--gutter) + 15.5rem - var(--middle) + 1.25 * var(--d)
+    );
   }
 
   .title {

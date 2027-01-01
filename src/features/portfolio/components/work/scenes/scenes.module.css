@@ -100,6 +100,7 @@
 /* ---- Prathamesh Resorts: four resorts on one line ---- */
 
 .hills {
+  --start: var(--after-names, 2%);
   --fade: 30%;
   --w: 2.5;
   --x: 0;
@@ -111,7 +112,13 @@
 .hills img,
 .hill > img:first-child {
   mask-image:
-    linear-gradient(to right, transparent 2%, #000 24%, #000 90%, transparent),
+    linear-gradient(
+      to right,
+      transparent var(--start, 2%),
+      #000 calc(var(--start, 2%) + 22%),
+      #000 90%,
+      transparent
+    ),
     linear-gradient(to top, transparent, #000 var(--fade, 10%));
   mask-composite: intersect;
 }
@@ -161,6 +168,11 @@
   width: calc(0.58 * var(--d));
   translate: calc((0.6 - var(--i) * 0.75) * var(--d))
     calc((var(--i) * 0.75 - 0.6) * var(--fall) * var(--d));
+}
+
+/* The picture has room for two. The others come by when the line runs. */
+.cabin:nth-child(n + 4) {
+  visibility: hidden;
 }
 
 .cabin svg {
@@ -529,6 +541,7 @@
   }
 
   [data-playing] .cabin {
+    visibility: visible;
     animation: ride 30s linear infinite;
     animation-delay: calc(var(--i) * -7.5s - 9s);
   }
