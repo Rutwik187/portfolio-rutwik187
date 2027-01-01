@@ -23,13 +23,20 @@ type Turn = {
   sun?: DOMRect
 }
 
+type Place = { sun: HTMLElement; box: DOMRect }
+
 type Scene = {
   top: number
-  place: HTMLElement
-  places: HTMLElement[]
-  box: DOMRect
-  /** The sun falls straight to this place instead of along the margin. */
-  isStraight: boolean
+  suns: HTMLElement[]
+  /** Where the sun arrives, and where it leaves. They differ in a list. */
+  first: Place
+  last: Place
+  /**
+   * How the sun gets here. By default it flies along the margin. `straight`:
+   * it falls right to its place. `still`: it hangs in the sky, and only the
+   * page moves. That needs room beside the text, so a phone has the default.
+   */
+  route?: string
 }
 
 /**
@@ -80,18 +87,21 @@ export function startDaylight(flier: HTMLElement) {
   function readScenes(): Scene[] {
     return [...document.querySelectorAll<HTMLElement>("[data-scene]")].flatMap(
       (scene) => {
-        const places = [...scene.querySelectorAll<HTMLElement>("[data-sun]")]
-        const shown = places.filter((sun) => sun.getClientRects().length > 0)
+        const suns = [...scene.querySelectorAll<HTMLElement>("[data-sun]")]
+        const shown = suns
+          .filter((sun) => sun.getClientRects().length > 0)
+          .map((sun) => ({ sun, box: sun.getBoundingClientRect() }))
+        if (shown.length === 0) return []
         // Each layer of a turn has its own place: the sun first, then the moon.
-        const isOpen = scene.querySelector("[data-after][data-done]")
-        const place = isOpen ? shown.at(-1) : shown[0]
-        if (!place) return []
+        const next = scene.querySelector("[data-after]")
+        const isOpen = next?.hasAttribute("data-done")
+        const last = shown[shown.length - 1]
         return {
           top: scene.getBoundingClientRect().top,
-          place,
-          places,
-          box: place.getBoundingClientRect(),
-          isStraight: scene.dataset.route === "straight",
+          suns,
+          first: isOpen ? last : shown[0],
+          last: next && !isOpen ? shown[0] : last,
+          route: scene.dataset.route,
         }
       }
     )
@@ -140,32 +150,42 @@ export function startDaylight(flier: HTMLElement) {
   function carrySun(scenes: Scene[], width: number, height: number) {
     let resting = 0
     let flight: { from: Scene; to: Scene; t: number } | undefined
+    /** How far up the next scene has come since its flight began. */
+    let risen = 0
+    const isStill = ({ route }: Scene) => route === "still" && width > height
     for (let i = scenes.length - 1; i > 0; i--) {
       // A short scene has to be reached before the next one begins.
       const room = (scenes[i + 1]?.top ?? Infinity) - scenes[i].top
-      const t = clamp(
-        (height * 0.87 - scenes[i].top) / Math.min(height * 0.81, room)
-      )
+      const way = isStill(scenes[i]) ? 0.87 : 0.81
+      risen = height * 0.87 - scenes[i].top
+      const t = clamp(risen / Math.min(height * way, room))
       if (t <= 0) continue
       if (t >= 1) resting = i
       else flight = { from: scenes[i - 1], to: scenes[i], t }
       break
     }
 
-    scenes.forEach(({ places }, i) => {
-      const isLit = !flight && i === resting
-      places.forEach((place) => place.toggleAttribute("data-away", !isLit))
+    scenes.forEach((scene, i) => {
+      const isLit = flight
+        ? scene === flight.from || scene === flight.to
+        : i === resting
+      scene.suns.forEach((sun) => {
+        const isFlying =
+          sun === flight?.from.last.sun || sun === flight?.to.first.sun
+        sun.toggleAttribute("data-away", !isLit || isFlying)
+      })
     })
 
     if (!flight) {
       flier.style.visibility = "hidden"
       return
     }
-    const a = flight.from.box
-    const b = flight.to.box
+    const { sun: from, box: a } = flight.from.last
+    const { sun: to, box: b } = flight.to.first
     const t = ease(flight.t)
+    const hangs = isStill(flight.to)
     // On its way the sun is a small dot in the margin, so it hides no text.
-    const away = Math.sin(Math.PI * t) ** 0.6
+    const away = hangs ? 0 : Math.sin(Math.PI * t) ** 0.6
     const margin = Math.min(64, Math.max(20, 0.034 * width))
     const dot = Math.min(
       Math.max(a.width, b.width),
@@ -174,26 +194,31 @@ export function startDaylight(flier: HTMLElement) {
     const size = Math.exp(
       mix(mix(Math.log(a.width), Math.log(b.width), t), Math.log(dot), away)
     )
-    const from = a.left + a.width / 2
-    const to = b.left + b.width / 2
+    const start = a.left + a.width / 2
+    const end = b.left + b.width / 2
     // The margin beside the new place, or the near one if that is central.
-    const isCentral = Math.abs(to - width / 2) < 0.1 * width
-    const isRight = (isCentral ? from : to) > width / 2
+    const isCentral = Math.abs(end - width / 2) < 0.1 * width
+    const isRight = (isCentral ? start : end) > width / 2
     const side = isRight ? width - margin / 2 : margin / 2
-    const x = mix(mix(from, to, t), side, flight.to.isStraight ? 0 : away)
-    // A place far up the page would make the sun fall too fast, so it waits
-    // just above the screen.
-    const y = mix(
-      Math.max(a.top + a.height / 2, -0.3 * height),
-      b.top + b.height / 2,
-      t
+    const x = mix(
+      mix(start, end, t),
+      side,
+      flight.to.route === "straight" ? 0 : away
     )
+    const old = a.top + a.height / 2
+    const next = b.top + b.height / 2
+    const y = hangs
+      ? // From where it hung when the page began to move to where it will rest.
+        mix(old + risen, next - flight.to.top, t)
+      : // A place far up the page would make the sun fall too fast, so it waits
+        // just above the screen.
+        mix(Math.max(old, -0.3 * height), next, t)
     flier.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(size / FLIER_SIZE).toFixed(4)})`
     flier.style.visibility = "visible"
     if (moon) {
       const night = mix(
-        Number(flight.from.place.dataset.sun === "moon"),
-        Number(flight.to.place.dataset.sun === "moon"),
+        Number(from.dataset.sun === "moon"),
+        Number(to.dataset.sun === "moon"),
         flight.t
       )
       // A dot is too small for craters.
