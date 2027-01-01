@@ -52,9 +52,9 @@ export function ContributionSkyline({
   const currentDate = useEffectEvent(() => day.date)
 
   // On phones the buildings pan horizontally. Keep a day chosen with the
-  // keyboard or the previous/next buttons in view without moving the page.
-  useEffect(() => {
-    sceneRef.current?.select(day.date)
+  // keyboard or the previous/next buttons in view without moving the page,
+  // also after the phone was turned.
+  const showDay = useEffectEvent(() => {
     const viewport = scrollRef.current
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return
     const index = weeks.findIndex((week) =>
@@ -67,6 +67,11 @@ export function ContributionSkyline({
     ) {
       viewport.scrollLeft = x - viewport.clientWidth / 2
     }
+  })
+
+  useEffect(() => {
+    sceneRef.current?.select(day.date)
+    showDay()
   }, [day.date, weeks])
 
   useEffect(() => {
@@ -100,9 +105,10 @@ export function ContributionSkyline({
 
       sceneRef.current = scene
       scene.select(currentDate())
-      const resizeObserver = new ResizeObserver(([entry]) =>
+      const resizeObserver = new ResizeObserver(([entry]) => {
         scene.resize(entry.contentRect.width, entry.contentRect.height)
-      )
+        showDay()
+      })
       resizeObserver.observe(canvas)
 
       const growObserver = new IntersectionObserver(
