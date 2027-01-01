@@ -393,7 +393,7 @@
   --x: 0.5;
   --y: 0.93;
   rotate: 12deg;
-  translate: calc((1 - var(--in)) * 2.1 * var(--d)) 0;
+  translate: calc((1 - var(--in)) * 1.5 * var(--d)) 0;
 }
 
 .issue + .issue {
