@@ -1,19 +1,25 @@
+/* The letter. It stands in the contact section and in the dialog. */
+.letter {
+  container-type: inline-size;
+}
+
 .salutation {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: clamp(1.25rem, 5.2cqi, 2.25rem);
+  margin-bottom: clamp(1.75rem, 5cqi, 2.75rem);
 }
-.salutation h3 {
-  font: 400 clamp(1.625rem, 8cqi, 3.25rem)/1.25 var(--font-handwritten);
+
+.salutation p {
+  font: 400 clamp(1.75rem, 7cqi, 3rem)/1.25 var(--font-handwritten);
   rotate: -3deg;
 }
 
 .postage {
   position: relative;
   width: 34%;
-  max-width: 12rem;
+  max-width: 10.5rem;
   aspect-ratio: 1.75;
   user-select: none;
 }
@@ -25,7 +31,7 @@
   right: 0;
   rotate: 6deg;
   padding: 5%;
-  background: var(--marigold);
+  background: #fbfaf8;
   mask:
     radial-gradient(circle at top, transparent 1.8px, #000 2.1px) top / 8px 100%
       repeat-x,
@@ -41,7 +47,7 @@
   position: relative;
   height: 100%;
   overflow: hidden;
-  background: var(--flame);
+  background: var(--sun);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -49,9 +55,8 @@
 }
 .stamp span {
   margin-top: 9%;
-  color: var(--cream);
-  font: 800 clamp(0.75rem, 4.4cqi, 1.5rem)/0.86 var(--font-display);
-  font-stretch: 78%;
+  color: #141312;
+  font: 650 clamp(0.6875rem, 2.3cqi, 1rem)/1 var(--font-display);
 }
 .stamp img {
   width: 140%;
@@ -65,82 +70,86 @@
   left: -11%;
   bottom: 5%;
   rotate: -12deg;
-  color: var(--ink);
+  color: var(--muted-ink);
   font-family: var(--font-sans);
 }
 
 .form {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 .form label,
 .form legend {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--ink);
+  color: var(--muted-ink);
+  font-size: var(--text-seam);
+  line-height: var(--text-seam--line-height);
 }
 
-/* Lines to write on, in the same ink as every other rule. */
+/* Lines to write on. */
 .form input:not([aria-hidden]),
 .form textarea {
   display: block;
   min-width: 0;
   padding: 0;
   border: 0;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--input);
   border-radius: 0;
   background-color: transparent;
   box-shadow: none;
-  font-size: 1.125rem;
-  caret-color: var(--saffron-ink);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 450;
+  caret-color: var(--sun-ink);
 }
 .form input:not([aria-hidden]) {
-  height: 2.5rem;
+  height: 2.75rem;
 }
 .form :is(input:not([aria-hidden]), textarea):focus {
-  border-color: var(--saffron-ink);
-  box-shadow: 0 2px var(--saffron-ink);
+  border-color: var(--sun-ink);
+  box-shadow: 0 1px var(--sun-ink);
 }
 .form :is(input:not([aria-hidden]), textarea)[aria-invalid="true"] {
   border-color: var(--destructive);
 }
 .form textarea {
-  --leading: 2.25rem;
+  --leading: 2.375rem;
   line-height: var(--leading);
-  min-height: calc(3 * var(--leading) + 2px);
+  min-height: calc(3 * var(--leading) + 1px);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0 calc(var(--leading) - 1px),
-    var(--rule-2) calc(var(--leading) - 1px) var(--leading)
+    var(--rule) calc(var(--leading) - 1px) var(--leading)
   );
   background-attachment: local;
 }
 
 .form fieldset button {
   height: 2.75rem;
-  padding-inline: 1.05rem;
-  border: 2px solid var(--ink);
+  padding-inline: 1.15rem;
+  border: 1px solid var(--input);
   border-radius: 2rem;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
 .form fieldset button:hover {
-  background: var(--paper-3);
+  border-color: var(--ink);
 }
 .form fieldset button[aria-pressed="true"] {
   color: var(--paper);
   background: var(--ink);
+  border-color: var(--ink);
 }
 
 .form button[type="submit"] {
   gap: 0.6rem;
   height: 3.5rem;
+  padding-inline: 2rem;
   border-radius: 2rem;
-  font-size: 1.1875rem;
-  font-weight: 650;
+  font-size: 1.125rem;
+  font-weight: 600;
   color: var(--brand-foreground);
   background-color: var(--brand);
 }
@@ -149,21 +158,19 @@
   background-color: var(--ink);
 }
 .form button[type="submit"] svg {
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .sent {
-  padding-block: 2rem;
-  text-align: center;
+  padding-block: 1rem 2rem;
   overflow-wrap: anywhere;
 }
 .sent img {
   width: 13rem;
-  margin-inline: auto;
 }
 .sent h3 {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 @container (width < 25rem) {
@@ -171,12 +178,12 @@
     gap: 0.35rem;
   }
   .form fieldset button {
-    padding-inline: 0.72rem;
+    padding-inline: 0.8rem;
     font-size: 0.9375rem;
   }
   .form > div:first-child {
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 }
 

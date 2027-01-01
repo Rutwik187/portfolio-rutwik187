@@ -1,171 +1,268 @@
-/* The closing poster: one line as wide as the page, a drawing and a letter. */
+/* Contact. One line as wide as the page, and its full stop is the sun. */
 .contact {
+  --travel: 110svh;
+  scroll-margin-top: 0;
   container-type: inline-size;
-  padding-top: clamp(3.5rem, 6.6vw, 8.5rem);
 }
 
-/* “Let’s work together” is 6.56em long in the poster face. */
-.title {
-  padding-inline: var(--gutter);
-  font-size: calc((100cqi - 2 * var(--gutter)) / 6.6);
-  white-space: nowrap;
+/* In the dark theme the night is there already, so nothing has to open. */
+:global(.dark) .contact {
+  --travel: 0svh;
 }
 
-.body {
+/* A jump from the header lands on the address, not on the day before it. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .contact {
+    scroll-margin-top: calc(-1 * var(--travel));
+  }
+}
+
+.contact [data-stage] > div {
   display: grid;
-  margin-top: clamp(1.75rem, 2.8vw, 3.25rem);
+  grid-template-rows: 57svh auto;
+  align-content: start;
 }
 
-.pitch {
-  --measure: calc(100cqi - 2 * var(--gutter));
-  padding-inline: var(--gutter);
-}
-
-.pitch p {
-  max-width: 34em;
-  font-size: clamp(1.25rem, 1rem + 0.68vw, 1.875rem);
-  font-weight: 550;
-  line-height: 1.32;
-  text-wrap: balance;
-}
-
-.pitch p a {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.pitch p a:hover {
-  text-decoration-thickness: 4px;
-}
-
-/* The address is 9.54em long, so this fills its column. */
-.pitch .email {
-  display: block;
-  width: fit-content;
-  margin-top: clamp(1.25rem, 1.9vw, 2.25rem);
-  font-family: var(--font-display);
-  font-size: calc(var(--measure) / 9.6);
-  font-weight: 800;
-  font-stretch: 78%;
-  line-height: 1.12;
-  letter-spacing: -0.012em;
-  white-space: nowrap;
-  text-decoration: underline;
-  text-decoration-thickness: 0.045em;
-  text-underline-offset: 0.12em;
-}
-
-.pitch .email:hover {
-  text-decoration-thickness: 0.09em;
-}
-
-.pitch .email svg {
+.contact [data-rest="after"] [data-before] {
   display: none;
 }
 
-/* The drawing has its own line of grass, which lands on the rule. */
-.delivery {
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .contact [data-rest="after"] [data-before] {
+    display: grid;
+  }
+}
+
+/* “Let’s talk” is 3.82em long. The sun takes the rest of the line. */
+.title {
   align-self: end;
   width: 100%;
-  height: auto;
-  margin: clamp(1.25rem, 2.4vw, 3rem) 0 -2.6%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-size: min(
+    (min(100cqi, var(--container)) - 2 * var(--gutter)) / 4.14,
+    52svh
+  );
+  line-height: 0.8;
+  white-space: nowrap;
 }
 
-.letter {
-  position: relative;
-  padding: clamp(1.75rem, 3.4vw, 4.5rem);
-  container-type: inline-size;
+.title span {
+  white-space: nowrap;
 }
 
-.reach {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
+/* The L starts a little late, so it moves out to the edge of the text. */
+.title span:first-child {
+  margin-left: -0.062em;
+}
+
+.title .stop {
+  display: inline-block;
+  width: 0.215em;
+  margin-left: 0.065em;
+}
+
+.details {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 6vw, 7rem);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 6.5svh, 4.5rem) var(--gutter) 0;
+}
+
+.pitch {
+  max-width: 27em;
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.pitch a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.pitch a:hover {
+  color: var(--sun-ink);
+}
+
+/* ---- Where to find me ---- */
+
+.reach > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   align-items: center;
-  gap: 0.5rem 2rem;
-  padding: 1.1rem var(--gutter);
-  border-top: 2px solid var(--ink);
-  font-size: 1.0625rem;
+  min-height: 3.5rem;
+  border-top: 1px solid var(--rule);
 }
 
-.place {
-  display: flex;
+.reach > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.reach dt {
+  color: var(--muted-ink);
+  font-size: var(--text-seam);
+}
+
+.reach dd {
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  font-weight: 500;
+}
+
+.reach dd :is(a, button) {
+  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
-.place svg {
-  width: 1.15rem;
-  height: 1.15rem;
+.reach dd :is(a, button):hover {
+  color: var(--sun-ink);
+  text-decoration: underline;
+}
+
+.reach dd div {
+  gap: 0;
+  font-size: inherit;
+}
+
+.reach :is(.email svg, [data-slot="icon-tile"]) {
+  display: none;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.75rem;
-  margin-left: auto;
+  column-gap: 1.5rem;
 }
 
-.links :is(a, button) {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.75rem;
-  font-weight: 600;
-  text-underline-offset: 4px;
+.links a svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-ink);
 }
 
-.links a > svg {
-  width: 1.2rem;
-  height: 1.2rem;
+/*
+ * ---- The dog brings the letter ----
+ *
+ * Both drawings come from one picture, so one unit (--u) keeps them in scale.
+ * The dog leaps with the scroll and always lands at the slot of the box.
+ */
+.run {
+  --u: calc(14vw / 539);
+  --box: max(var(--gutter), 9vw);
+  position: relative;
+  height: calc(960 * var(--u));
+  margin-top: clamp(3rem, 8vw, 8rem);
+  border-bottom: 1px solid var(--ink);
+  overflow: clip;
 }
 
-.links :is(a, button):hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+.box {
+  position: absolute;
+  right: var(--box);
+  bottom: -1px;
+  width: calc(415 * var(--u));
+  height: auto;
+}
+
+.dog {
+  position: absolute;
+  right: calc(var(--box) + 385 * var(--u));
+  bottom: calc(56 * var(--u));
+  width: calc(1321 * var(--u));
+}
+
+.dog img {
+  width: 100%;
+  height: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .run {
+      view-timeline: --run;
+    }
+
+    .dog,
+    .dog img {
+      animation: run linear both;
+      animation-timeline: --run;
+      animation-range: entry 20% contain 62%;
+    }
+
+    .dog img {
+      animation-name: leap;
+    }
+  }
+}
+
+@keyframes run {
+  from {
+    translate: -100vw;
+  }
+}
+
+@keyframes leap {
+  from {
+    transform: translateY(12%) rotate(-13deg);
+  }
+  55% {
+    transform: translateY(-32%) rotate(-3deg);
+    animation-timing-function: ease-in;
+  }
+  88% {
+    transform: translateY(1%) rotate(4deg);
+  }
+}
+
+/* ---- The letter ---- */
+
+.letter {
+  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(5rem, 11vw, 11rem);
 }
 
 @media (width >= 64rem) {
-  .body {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: auto 1fr;
-  }
-
-  .pitch {
-    --measure: calc(
-      100cqi * 7 / 12 - var(--gutter) - clamp(2rem, 3.4vw, 4.5rem)
-    );
-    padding-right: 0;
-  }
-
-  .letter {
-    grid-area: 1 / 2 / 3 / 3;
-    padding-right: var(--gutter);
+  .details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
+/* Two lines. “Let’s” fills the first and “talk” with the sun the second. */
 @media (width < 48rem) {
-  .contact {
-    padding-top: 3.25rem;
+  .contact [data-stage] > div {
+    grid-template-rows: auto auto;
   }
 
-  /* Two lines, and “Let’s work” (3.46em) fills the first. */
   .title {
-    font-size: calc((100cqi - 2 * var(--gutter)) / 3.5);
-    white-space: normal;
+    margin-top: calc(var(--header-height) + clamp(1.5rem, 7svh, 5rem));
+    font-size: min((100cqi - 2 * var(--gutter)) / 2.02, 24svh);
+    line-height: 0.84;
   }
 
-  .letter {
-    padding-inline: var(--gutter);
+  .title span {
+    display: block;
   }
 
-  .links {
-    gap: 0 1.4rem;
-    margin-left: 0;
+  .details {
+    gap: 1.5rem;
   }
 
-  .links a > svg:last-child {
-    display: none;
+  .reach > div {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    min-height: 3rem;
+  }
+
+  .run {
+    --u: calc(25vw / 539);
+    --box: var(--gutter);
   }
 }

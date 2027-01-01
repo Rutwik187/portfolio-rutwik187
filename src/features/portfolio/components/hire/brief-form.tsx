@@ -180,7 +180,7 @@ export function BriefForm({
           required
           minLength={10}
           maxLength={3000}
-          rows={isInline ? 3 : 5}
+          rows={isInline ? 3 : 4}
           placeholder={
             kind === "Full-time role"
               ? "What would I work on with your team?"
@@ -200,7 +200,10 @@ export function BriefForm({
       />
 
       <div className="space-y-3">
-        <SubmitButton status={status} />
+        <SubmitButton
+          status={status}
+          className={cn("w-full", isInline && "sm:w-auto")}
+        />
         {(!isInline || status.state === "error") && (
           <p
             className={cn(
@@ -227,14 +230,20 @@ export function BriefForm({
   )
 }
 
-function SubmitButton({ status }: { status: BriefStatus }) {
+function SubmitButton({
+  status,
+  className,
+}: {
+  status: BriefStatus
+  className?: string
+}) {
   const ready = useIsClient()
   const isSending = status.state === "sending"
   return (
     <Button
       type="submit"
       variant="brand"
-      className="w-full"
+      className={className}
       disabled={!ready || isSending}
     >
       {isSending ? (
