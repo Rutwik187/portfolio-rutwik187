@@ -439,6 +439,15 @@
 /* ---- A narrow screen ends at the edge of the moon ---- */
 
 @media (width < 60rem), (max-aspect-ratio: 11/10) {
+  /* The links stand right above the moon. */
+  .ropeway {
+    --cable: 1.14;
+  }
+
+  .zipLine {
+    --cable: 1.07;
+  }
+
   .sheet {
     --card-x: 0;
   }
