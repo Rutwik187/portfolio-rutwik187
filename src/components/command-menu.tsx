@@ -9,7 +9,9 @@ import { trackEvent } from "@/lib/events"
 import { SearchIcon } from "./icons"
 import { Button } from "./ui/button"
 
-const CommandPanel = dynamic(() => import("./command-panel"))
+const CommandPanel = dynamic(() => import("./command-panel"), {
+  loading: () => null,
+})
 
 export function CommandMenu({
   enabledHotkeys = false,

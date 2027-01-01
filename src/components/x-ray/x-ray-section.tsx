@@ -8,12 +8,15 @@ import { cn } from "@/lib/utils"
 
 import { xRayDataAtom, xRayPhaseAtom } from "./x-ray-state"
 
-// The code renderer and the reader only load once X-ray mode is on.
-const XRayLensCode = dynamic(() =>
-  import("./x-ray-code-view").then((mod) => mod.XRayLensCode)
+// The code renderer and the reader only load once X-ray mode is on. Without
+// `loading` React would hide the sections for that moment.
+const XRayLensCode = dynamic(
+  () => import("./x-ray-code-view").then((mod) => mod.XRayLensCode),
+  { loading: () => null }
 )
-const XRaySourceDialog = dynamic(() =>
-  import("./x-ray-source-dialog").then((mod) => mod.XRaySourceDialog)
+const XRaySourceDialog = dynamic(
+  () => import("./x-ray-source-dialog").then((mod) => mod.XRaySourceDialog),
+  { loading: () => null }
 )
 
 /**
