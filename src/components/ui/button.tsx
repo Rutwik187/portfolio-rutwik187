@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-transparent text-base font-semibold whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 ease-out select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1.1em]",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-transparent text-base font-medium whitespace-nowrap transition-[color,background-color,border-color,scale] duration-150 ease-out select-none active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1.1em]",
   {
     variants: {
       variant: {
@@ -17,14 +17,14 @@ const buttonVariants = cva(
           "text-ink hover:bg-paper-3 aria-expanded:bg-paper-3 aria-pressed:bg-paper-3",
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20",
-        link: "text-ink decoration-2 underline-offset-4 hover:underline active:scale-none",
+        link: "text-ink decoration-1 underline-offset-4 hover:underline active:scale-none",
       },
       size: {
         default: "h-10 gap-1.5 px-4",
         xs: "h-7 gap-1 px-2.5 text-sm",
         sm: "h-9 gap-1.5 px-3.5 text-[0.9375rem]",
         lg: "h-11 gap-2 px-5",
-        pill: "h-11 gap-2 px-4.5 text-[1.0625rem]",
+        pill: "h-12 gap-2 px-5.5 text-[1.0625rem]",
         icon: "size-10",
         "icon-xs": "size-7 text-sm",
         "icon-sm": "size-9",

@@ -1,15 +1,15 @@
-import { Anek_Latin, Geist_Mono, Kalam } from "next/font/google"
+import { Geist_Mono, Kalam, Mona_Sans } from "next/font/google"
 
 import { cn } from "@/lib/utils"
 
 /*
- * One family for everything, by Ek Type in Mumbai. Its width axis does the
- * work of a second typeface: titles are narrow and heavy, text is normal.
+ * One family for everything. Its width axis lets a headline run a little
+ * wider than the text, so the two never look like the same line made bigger.
  */
-const fontText = Anek_Latin({
+const fontText = Mona_Sans({
   subsets: ["latin"],
   axes: ["wdth"],
-  variable: "--font-anek",
+  variable: "--font-mona",
   display: "swap",
 })
 
@@ -44,5 +44,5 @@ export const fontVariables = cn(
   fontText.variable,
   fontMono.variable,
   fontHand.variable,
-  "[--font-display:var(--font-anek)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-anek)]"
+  "[--font-display:var(--font-mona)] [--font-handwritten:var(--font-kalam)] [--font-mono:var(--font-geist-mono)] [--font-sans:var(--font-mona)]"
 )

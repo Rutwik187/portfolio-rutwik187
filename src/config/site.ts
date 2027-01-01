@@ -13,14 +13,14 @@ export const SITE_INFO = {
   keywords: USER.keywords,
 }
 
-/** The saffron and the ink of the page, for places CSS cannot reach. */
-export const BRAND_COLOR = "#f4500f"
-export const INK_COLOR = "#1f060b"
+/** The sun and the ink of the page, for places CSS cannot reach. */
+export const BRAND_COLOR = "#fd5403"
+export const INK_COLOR = "#141312"
 
-/** The opening block by day and by night. The header updates it on scroll. */
+/** The ground by day and by night. The header updates it on scroll. */
 export const META_THEME_COLORS = {
-  light: BRAND_COLOR,
-  dark: "#4a0b18",
+  light: "#efeeeb",
+  dark: "#0e0e0e",
 }
 
 /** Sections on the home page; the header links jump to them. */
@@ -30,15 +30,15 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#work",
   },
   {
-    title: "Experience",
-    href: "/#experience",
-  },
-  { title: "GitHub", href: "/#github" },
-  { title: "Skills", href: "/#stack" },
-  {
     title: "About",
     href: "/#about",
   },
+  {
+    title: "Experience",
+    href: "/#experience",
+  },
+  { title: "Skills", href: "/#stack" },
+  { title: "GitHub", href: "/#github" },
   {
     title: "Contact",
     href: "/#contact",

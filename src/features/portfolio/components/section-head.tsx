@@ -1,8 +1,6 @@
 import { cn } from "@/lib/utils"
 
-import styles from "./section-head.module.css"
-
-/** The headline of a section, set as large as a poster title. */
+/** The name of a section. Every section opens with this same line. */
 export function SectionHead({
   id,
   href,
@@ -15,7 +13,7 @@ export function SectionHead({
   className?: string
 }) {
   return (
-    <h2 id={id} className={cn("type-poster", styles.head, className)}>
+    <h2 id={id} className={cn("type-display text-display", className)}>
       <a href={href}>{title}</a>
     </h2>
   )

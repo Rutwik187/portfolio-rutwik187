@@ -4,28 +4,9 @@
 
 @import "./typeset.css";
 @import "./scroll-fade-effect.css";
+@import "./daylight.css";
 
 @plugin "@tailwindcss/typography";
-
-/*
- * The headlines while Anek Latin is still on its way. Next names its own
- * stand-in “Anek Latin Fallback” and cuts it from plain Arial; this adds a
- * narrow, heavy cut to the same family. It runs as wide as the real type and
- * keeps its baseline, so the poster holds its lines when the font arrives.
- */
-@font-face {
-  font-family: "Anek Latin Fallback";
-  font-weight: 700 900;
-  font-stretch: 75% 90%;
-  src:
-    local("HelveticaNeue-CondensedBlack"), local("Impact"),
-    local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"),
-    local("Arial Narrow Bold"), local("ArialNarrow-Bold");
-  size-adjust: 83%;
-  ascent-override: 108.4%;
-  descent-override: 24.1%;
-  line-gap-override: 0%;
-}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -179,31 +160,26 @@
   /* Wide desktops: the grid moves to 16 columns. */
   --breakpoint-3xl: 120rem;
 
-  /* Sizes for utility headings, dialogue titles and figures. */
-  --text-marquee: clamp(3rem, 2.2rem + 4vw, 7.5rem);
-  --text-marquee--line-height: 0.9;
-  --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
-  --text-display--line-height: 0.94;
-  --text-poster: clamp(3.5rem, 1.6rem + 8.6vw, 11rem);
-  --text-tile: clamp(2.375rem, 1.1rem + 3.1vw, 5.75rem);
-  --text-display-s: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
-  --text-display-s--line-height: 1;
-  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
-  --text-title--line-height: 1.12;
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --text-lead--line-height: 1.45;
-  --text-figure: clamp(4rem, 3rem + 5vw, 9rem);
-  --text-figure--line-height: 0.85;
+  /* One scale: section titles, large names, dialogue titles, lead text. */
+  --text-display: clamp(2.75rem, 1.35rem + 4.3vw, 6rem);
+  --text-display--line-height: 0.96;
+  --text-tile: clamp(2rem, 1.45rem + 1.9vw, 3.5rem);
+  --text-tile--line-height: 1;
+  --text-display-s: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem);
+  --text-display-s--line-height: 1.08;
+  --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
+  --text-title--line-height: 1.2;
+  --text-lead: clamp(1.375rem, 1rem + 1.3vw, 2.125rem);
+  --text-lead--line-height: 1.26;
   --text-hand: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
   --text-hand--line-height: 1.15;
-  --text-seam: 0.875rem;
-  --text-seam--line-height: 1.3;
+  --text-seam: 0.9375rem;
+  --text-seam--line-height: 1.35;
 
-  --tracking-display: -0.01em;
-  --tracking-marquee: -0.035em;
+  --tracking-display: -0.045em;
 
   /* One lifted surface: the floating chat and dialogs, never a glow. */
-  --shadow-card: 0 28px 64px -30px rgb(31 6 11 / 0.5);
+  --shadow-card: 0 28px 64px -24px rgb(0 0 0 / 0.45);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -270,34 +246,52 @@
   padding-inline: var(--gutter);
 }
 
+/* A section: its name in the rail on the left, its content on the right. */
+@utility rail {
+  display: grid;
+  gap: clamp(2rem, 6vw, 3.5rem) clamp(2rem, 4vw, 5rem);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @media (width >= 64rem) {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+  }
+}
+
+/* The name stays beside its content while the content scrolls. */
+@utility rail-title {
+  @apply type-display text-tile;
+
+  @media (width >= 64rem) {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    align-self: start;
+  }
+}
+
+/* Every headline: one weight, a little wide, set tight. */
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-stretch: var(--display-stretch);
+  font-weight: 560;
+  font-stretch: 104%;
   letter-spacing: var(--tracking-display);
 }
 
-/* The headline of a block. Set huge, so it takes the poster's tight leading. */
-@utility type-poster {
+/* Names inside a section: a company, a project, a dialogue part. */
+@utility type-name {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 78%;
-  font-size: var(--text-poster);
-  line-height: 0.86;
-  letter-spacing: -0.012em;
-}
-
-/* A full-strength rule: the page is flat, so its lines are plain ink. */
-@utility ink-rule {
-  border-color: var(--ink);
+  font-weight: 560;
+  letter-spacing: -0.025em;
 }
 
 @utility type-marquee {
   font-family: var(--font-display);
   font-size: min(23cqi, 9rem);
   line-height: 0.95;
-  font-weight: 800;
-  letter-spacing: var(--tracking-marquee);
+  font-weight: 560;
+  letter-spacing: var(--tracking-display);
 }
 
 /*
@@ -353,7 +347,7 @@
 @utility type-label {
   font-size: var(--text-seam);
   line-height: var(--text-seam--line-height);
-  font-weight: 550;
+  font-weight: 500;
 }
 
 /*
@@ -441,8 +435,8 @@
 @utility highlighter {
   background-image: linear-gradient(
     100deg,
-    color-mix(in oklab, var(--saffron) 30%, transparent) 0%,
-    color-mix(in oklab, var(--saffron) 42%, transparent) 100%
+    color-mix(in oklab, var(--sun) 30%, transparent) 0%,
+    color-mix(in oklab, var(--sun) 42%, transparent) 100%
   );
   background-repeat: no-repeat;
   background-size: 0% 58%;
@@ -460,8 +454,8 @@
   &:where(.dark *) {
     background-image: linear-gradient(
       100deg,
-      color-mix(in oklab, var(--saffron) 34%, transparent),
-      color-mix(in oklab, var(--saffron) 46%, transparent)
+      color-mix(in oklab, var(--sun) 34%, transparent),
+      color-mix(in oklab, var(--sun) 46%, transparent)
     );
     background-position: 0 100%;
   }
@@ -570,53 +564,83 @@
   }
 }
 
-/* Plain stock: the page itself, and a letter laid on a coloured block. */
+/*
+ * The page has two grounds and one accent: day, night, and the sun. A field
+ * sets its own ground, so everything inside keeps its contrast by itself.
+ */
 :root,
-[data-field="letter"] {
-  --paper: var(--cream);
-  --paper-2: #fbe6d2;
-  --paper-3: #f4d6bd;
-  --ink: var(--oxblood);
-  --ink-2: #4a2a2e;
-  --muted-ink: #77504f;
-  --rule: #f0d8c2;
-  --rule-2: #dbbaa1;
-  --card: #fffaf4;
-  --saffron: var(--flame);
-  --saffron-ink: #b53408;
-  --ballpoint: var(--ink);
-  --ruled: #efd3ba;
-  /* Field edges stay at 3:1 against the paper. */
-  --input: #a07a6c;
-  --ring: #b53408;
-  --info: oklch(0.5 0.12 250);
-  --success: oklch(0.5 0.12 155);
-  --destructive: oklch(0.52 0.19 27);
-  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
-  --brand-2: var(--flame);
+[data-field="day"] {
+  color-scheme: light;
+  --paper: var(--ground-day);
+  --paper-2: #e3e1dc;
+  --paper-3: #d5d2cb;
+  --ink: #141312;
+  --ink-2: #34312d;
+  --muted-ink: #5d5952;
+  --rule: rgb(20 19 18 / 0.14);
+  --rule-2: rgb(20 19 18 / 0.3);
+  --card: #fbfaf8;
+  /* Orange text needs a deeper tone than the sun itself. */
+  --sun-ink: #b03800;
+  --ballpoint: var(--sun-ink);
+  --ruled: rgb(20 19 18 / 0.1);
+  /* Field edges stay at 3:1 against the ground. */
+  --input: #827d74;
+  --ring: var(--ink);
+  --info: #1f5fa8;
+  --success: #1b7141;
+  --destructive: #b4232a;
+  --code-number: rgb(20 19 18 / 0.45);
+  --code-highlight: rgb(253 84 3 / 0.1);
+  --chart-1: #141312;
+  --chart-2: #4a463f;
+  --chart-3: #7a756c;
+  --chart-4: #b3aea4;
+  --chart-5: #dbd8d1;
+  --chart-ring-background: rgb(20 19 18 / 0.1);
+}
+
+.dark,
+.dark [data-field="day"],
+[data-field="night"] {
+  color-scheme: dark;
+  --paper: var(--ground-night);
+  --paper-2: #1b1a19;
+  --paper-3: #2a2826;
+  --ink: #f1eee8;
+  --ink-2: #dbd7cf;
+  --muted-ink: #a39f97;
+  --rule: rgb(241 238 232 / 0.16);
+  --rule-2: rgb(241 238 232 / 0.34);
+  --card: #1b1a19;
+  --sun-ink: #ff6a24;
+  --ballpoint: var(--sun-ink);
+  --ruled: rgb(241 238 232 / 0.1);
+  --input: #827d76;
+  --ring: var(--ink);
+  --info: #8db8f0;
+  --success: #6bd08f;
+  --destructive: #ff8a80;
+  --code-number: #827d76;
+  --code-highlight: rgb(253 84 3 / 0.14);
+  --chart-1: #f1eee8;
+  --chart-2: #c3beb5;
+  --chart-3: #8b867e;
+  --chart-4: #57534d;
+  --chart-5: #2f2c29;
+  --chart-ring-background: rgb(241 238 232 / 0.14);
 }
 
 :root {
-  /*
-   * Print colours. The page is a set of flat blocks: cream stock, oxblood
-   * ink, saffron, and two softer tints of the same family.
-   */
-  --cream: #fff4e6;
-  --oxblood: #1f060b;
-  --wine: #3b0a14;
-  --blush: #ffcdb4;
-  --marigold: #ffb224;
-  --flame: #f4500f;
+  --ground-day: #efeeeb;
+  /* The night drawings are made on exactly this black. */
+  --ground-night: #0e0e0e;
+  /* The orange of every drawing. It is the same by day and by night. */
+  --sun: #fd5403;
+  --brand-foreground: #141312;
 
-  /* Anek is set tight and narrow for titles, and at its normal width for text. */
-  --display-weight: 800;
-  --display-stretch: 80%;
-  --brand-foreground: var(--oxblood);
-
-  --code-number: rgb(31 6 11 / 0.42);
-  --code-highlight: rgb(244 80 15 / 0.1);
-  --selection: var(--marigold);
-  --selection-foreground: var(--oxblood);
+  --selection: var(--sun);
+  --selection-foreground: #141312;
 
   --expo-out: linear(
     0 0%,
@@ -637,51 +661,16 @@
     1 100%
   );
 
-  --chart-1: #4a2a2e;
-  --chart-2: #6b4446;
-  --chart-3: #94706c;
-  --chart-4: #c79f8e;
-  --chart-5: #ecd0ba;
-  --chart-ring-background: rgb(219 186 161 / 0.25);
-
-  /* The same print on dark stock. The .dark block and the footer use these. */
-  --night-paper: #19060b;
-  --night-paper-2: #2a0d14;
-  --night-paper-3: #3d1720;
-  --night-ink: #fff0df;
-  --night-ink-2: #efd3c4;
-  --night-muted-ink: #cba39b;
-  --night-rule: #3b1820;
-  --night-rule-2: #5f3039;
-  --night-saffron: #ff6526;
-  --night-saffron-ink: #ff8a56;
-  --night-ruled: #36141c;
-  --night-input: #93625f;
-  --night-ring: #ffb224;
-  --night-info: oklch(0.76 0.1 250);
-  --night-success: oklch(0.8 0.13 155);
-  --night-destructive: oklch(0.72 0.16 27);
-  --night-code-number: #93625f;
-  --night-code-highlight: rgb(255 101 38 / 0.12);
-  --night-chart-1: #fff0df;
-  --night-chart-2: #d9b3a8;
-  --night-chart-3: #a0726f;
-  --night-chart-4: #6d4046;
-  --night-chart-5: #4d262e;
-  --night-chart-ring-background: rgb(95 48 57 / 0.3);
-
   /* The highlighter behind a marked phrase in long text. */
   --highlight: oklch(0.86 0.17 95);
 
   --font-outlier: "Geist Mono", ui-monospace, monospace;
 
-  /* Anek has a small x-height, so the whole rem scale steps up a little. */
-  font-size: 106.25%;
-
   /* The page grid: one container, capped and centred. */
   --container: 2000px;
-  --gutter: 4.2vw;
-  --gap-columns: 32px;
+  --gutter: clamp(44px, 3.4vw, 64px);
+  --rail: clamp(18.5rem, 27vw, 31rem);
+  --gap-columns: 24px;
 
   /* Ruled paper: the line pitch, so text set on it sits on the lines. */
   --ruled-pitch: 28px;
@@ -691,33 +680,17 @@
   --fade-bottom-height: --spacing(24);
 }
 
-@media (max-width: 79.99rem) {
-  :root {
-    --gutter: 44px;
-  }
-}
-
 @media (max-width: 63.99rem) {
   :root {
     --gutter: 24px;
-    --gap-columns: 24px;
   }
 }
 
 @media (max-width: 39.99rem) {
   :root {
     --gutter: 20px;
-    --header-height: 3.625rem;
+    --header-height: 4rem;
     --gap-columns: 16px;
-  }
-}
-
-@media (min-width: 120rem) {
-  :root {
-    --container: 2000px;
-    --header-height: --spacing(18);
-    --gutter: 64px;
-    --gap-columns: 40px;
   }
 }
 
@@ -728,229 +701,16 @@
  */
 @media (min-width: 160rem) {
   :root {
-    font-size: 118.75%;
+    font-size: 112.5%;
     --container: 2240px;
     --gutter: 96px;
-    --gap-columns: 48px;
+    --gap-columns: 40px;
   }
 }
 
-.dark,
-.dark [data-field="letter"] {
-  --paper: var(--night-paper);
-  --paper-2: var(--night-paper-2);
-  --paper-3: var(--night-paper-3);
-  --ink: var(--night-ink);
-  --ink-2: var(--night-ink-2);
-  --muted-ink: var(--night-muted-ink);
-  --rule: var(--night-rule);
-  --rule-2: var(--night-rule-2);
-  --card: var(--night-paper-2);
-  --saffron: var(--night-saffron);
-  --saffron-ink: var(--night-saffron-ink);
-  --ballpoint: var(--ink);
-  --ruled: var(--night-ruled);
-  --input: var(--night-input);
-  --ring: var(--night-ring);
-  --info: var(--night-info);
-  --success: var(--night-success);
-  --destructive: var(--night-destructive);
-
-  --brand-2: var(--night-saffron);
-
-  --code-number: var(--night-code-number);
-  --code-highlight: var(--night-code-highlight);
-
-  --chart-1: var(--night-chart-1);
-  --chart-2: var(--night-chart-2);
-  --chart-3: var(--night-chart-3);
-  --chart-4: var(--night-chart-4);
-  --chart-5: var(--night-chart-5);
-  --chart-ring-background: var(--night-chart-ring-background);
-}
-
-/*
- * A block of flat colour. It re-inks the base tokens, so everything inside
- * keeps its contrast without knowing which block it sits on.
- */
 [data-field] {
   background-color: var(--paper);
   color: var(--ink);
-}
-
-/* Saffron: the opening, the closing, and the projects printed on it. */
-[data-field="poster"],
-[data-field="flame"] {
-  --paper: var(--flame);
-  --paper-2: #e4460a;
-  --paper-3: #d03d06;
-  --ink: var(--oxblood);
-  --ink-2: #33090c;
-  --muted-ink: #3d0f0d;
-  --rule: rgb(31 6 11 / 0.2);
-  --rule-2: rgb(31 6 11 / 0.42);
-  --card: var(--cream);
-  --input: #7a2408;
-  --ring: var(--oxblood);
-  --saffron: var(--cream);
-  --saffron-ink: var(--oxblood);
-  --brand-2: var(--cream);
-}
-
-[data-field="wine"],
-[data-field="ink"],
-.dark [data-field="poster"] {
-  --paper: var(--wine);
-  --paper-2: #4e1420;
-  --paper-3: #64202d;
-  --ink: var(--cream);
-  --ink-2: #f6dccb;
-  --muted-ink: #ddb3a6;
-  --rule: rgb(255 244 230 / 0.16);
-  --rule-2: rgb(255 244 230 / 0.34);
-  --card: #4e1420;
-  --input: #a9736f;
-  --ring: var(--marigold);
-  --saffron: var(--night-saffron);
-  --saffron-ink: #ff9a6b;
-  --brand-2: var(--night-saffron);
-}
-
-[data-field="ink"] {
-  --paper: var(--oxblood);
-  --paper-2: #35121a;
-  --paper-3: #4a1c26;
-  --card: #35121a;
-}
-
-.dark [data-field="poster"] {
-  --paper: #4a0b18;
-}
-
-/* The page is this dark already at night, so the block steps up a shade. */
-.dark [data-field="ink"] {
-  --paper: #2a0d14;
-  --paper-2: #3d1720;
-  --paper-3: #52212c;
-  --card: #3d1720;
-}
-
-/* The light stocks. They set every colour, so they also work inside a dark one. */
-[data-field="blush"],
-[data-field="desk"],
-[data-field="marigold"] {
-  --ink: var(--oxblood);
-  --card: var(--cream);
-  --input: #8a5340;
-  --saffron: var(--flame);
-  --brand-2: var(--flame);
-}
-
-[data-field="blush"],
-[data-field="desk"] {
-  --paper: var(--blush);
-  --paper-2: #ffbd9f;
-  --paper-3: #fbab88;
-  --ink-2: #44181c;
-  --muted-ink: #5f2f2d;
-  --rule: rgb(31 6 11 / 0.14);
-  --rule-2: rgb(31 6 11 / 0.32);
-  --saffron-ink: #8f2604;
-  --ring: #8f2604;
-}
-
-[data-field="marigold"] {
-  --paper: var(--marigold);
-  --paper-2: #f8a515;
-  --paper-3: #ec940a;
-  --ink-2: #3a1408;
-  --muted-ink: #55260d;
-  --rule: rgb(31 6 11 / 0.16);
-  --rule-2: rgb(31 6 11 / 0.36);
-  --saffron-ink: #7d2203;
-  --ring: var(--oxblood);
-}
-
-/* At night the light stocks turn to deep tones of the same colour. */
-.dark [data-field="blush"],
-.dark [data-field="desk"],
-.dark [data-field="marigold"],
-.dark [data-field="flame"] {
-  --paper: #54202c;
-  --paper-2: #662b38;
-  --paper-3: #7a3745;
-  --ink: var(--night-ink);
-  --ink-2: #f8dfd0;
-  --muted-ink: #e3bdb3;
-  --rule: rgb(255 240 223 / 0.18);
-  --rule-2: rgb(255 240 223 / 0.36);
-  --card: #3c131d;
-  --input: #c08d88;
-  --saffron: var(--night-saffron);
-  --saffron-ink: #ff9a6b;
-  --brand-2: var(--night-saffron);
-  --ring: var(--night-ring);
-}
-
-/* The night drawing of the desk has true blacks, so its block goes nearly black. */
-.dark [data-field="desk"] {
-  --paper: #0d0205;
-  --paper-2: #2a0d14;
-  --paper-3: #3d1720;
-  --card: #2a0d14;
-}
-
-.dark [data-field="marigold"] {
-  --paper: #7d4506;
-  --paper-2: #8c5210;
-  --paper-3: #9c601c;
-  --muted-ink: #efcfa8;
-  --card: #572e02;
-  --saffron: var(--marigold);
-  --saffron-ink: #ffc966;
-}
-
-.dark [data-field="flame"] {
-  --paper: #9c2f08;
-  --paper-2: #ad3a10;
-  --paper-3: #bf4919;
-  --muted-ink: #ffd0b8;
-  --card: #6f2005;
-  --saffron: var(--marigold);
-  --saffron-ink: #ffd0b8;
-}
-
-/* The night scene at the foot of the page, dark in both themes. */
-[data-field="night"] {
-  --paper: #07080a;
-  --paper-2: #17181c;
-  --paper-3: #26272d;
-  --ink: var(--cream);
-  --ink-2: #ecdccd;
-  --muted-ink: #b7a69b;
-  --rule: rgb(255 244 230 / 0.16);
-  --rule-2: rgb(255 244 230 / 0.34);
-  --card: #17181c;
-  --input: #8c7f78;
-  --ring: var(--marigold);
-  --saffron: var(--night-saffron);
-  --saffron-ink: #ff9a6b;
-  --brand-2: var(--night-saffron);
-}
-
-/* The ticker: ink under a saffron poster, saffron under a wine one. */
-[data-field="band"] {
-  --paper: var(--oxblood);
-  --ink: var(--cream);
-  --saffron: var(--flame);
-  --ring: var(--marigold);
-}
-
-.dark [data-field="band"] {
-  --paper: var(--night-saffron);
-  --ink: var(--oxblood);
-  --saffron: var(--oxblood);
-  --ring: var(--oxblood);
 }
 
 /* These follow the base tokens, so each block works them out again. */
@@ -973,9 +733,10 @@
   --accent-foreground: var(--ink);
   --border: var(--rule);
   --line: var(--rule);
-  --link: var(--saffron-ink);
-  --brand: var(--saffron);
-  --brand-strong: var(--saffron-ink);
+  --link: var(--sun-ink);
+  --brand: var(--sun);
+  --brand-2: var(--sun);
+  --brand-strong: var(--sun-ink);
   --surface: var(--paper-2);
   --surface-foreground: var(--ink);
   --code: var(--paper);
@@ -1037,7 +798,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.5;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     caret-color: var(--brand);
