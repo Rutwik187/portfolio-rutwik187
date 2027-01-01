@@ -1,8 +1,16 @@
 "use client"
 
+import type { ReactNode } from "react"
+
 import { useOpenWork } from "./use-open-work"
 
-export function CaseOpenButton({ id, title }: { id: string; title: string }) {
+export function CaseOpenButton({
+  id,
+  children,
+}: {
+  id: string
+  children: ReactNode
+}) {
   const openWork = useOpenWork()
   return (
     <a
@@ -17,7 +25,7 @@ export function CaseOpenButton({ id, title }: { id: string; title: string }) {
       }}
     >
       <span className="sr-only">View case study for </span>
-      {title}
+      {children}
     </a>
   )
 }

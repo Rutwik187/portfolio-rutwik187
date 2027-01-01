@@ -1,9 +1,14 @@
 /*
- * Selected work. The plain list comes first: phones, small windows and less
- * motion. The stage at the end of this file pins it on large screens.
+ * Selected work. One moon, and five short scenes in front of it.
+ *
+ * Every scene is measured in moons: `--d` is the width of the moon, and the
+ * scene stands on the foot of its box, right below the moon. So it keeps its
+ * composition on every screen. The plain list comes first; the stage at the
+ * end of this file pins it.
  */
 
 .track {
+  --foot: 0.73;
   padding: clamp(5rem, 12vw, 9rem) var(--gutter) clamp(4rem, 10vw, 8rem);
 }
 
@@ -12,149 +17,67 @@
   margin-inline: auto;
 }
 
-.projects {
-  position: relative;
-  margin-top: clamp(4rem, 15vw, 7rem);
+.title {
+  font-size: var(--text-title);
+  font-weight: 560;
+  letter-spacing: -0.02em;
 }
 
-.projects > ol {
+.items {
   display: grid;
-  gap: clamp(4.5rem, 16vw, 7rem);
-}
-
-.moon {
-  position: absolute;
-  top: -12vw;
-  right: 3vw;
-  width: 38vw;
+  gap: clamp(4rem, 14vw, 8rem);
+  margin-top: clamp(2rem, 6vw, 4rem);
 }
 
 .item {
-  position: relative;
+  --in: 1;
+  --out: 0;
+  --t: 0.5;
+  --d: min(66vw, 22rem);
+  --column: calc(100vw - 2 * var(--gutter));
+  --card: min(100vw - 2 * var(--gutter), 27rem);
 }
 
-/* ---- One picture: a screen with a phone in front of it, or three phones ---- */
-
-.picture {
-  position: relative;
-  display: block;
-  width: 100%;
-  margin-bottom: 1.75rem;
-  aspect-ratio: 16 / 10;
-  text-align: left;
-  cursor: pointer;
-}
-
-.window {
-  position: absolute;
-  inset: 0;
-  display: block;
-  overflow: hidden;
-  border-radius: clamp(0.75rem, 1.25vw, 1.25rem);
-  background: #1b1a19;
-}
-
-.window img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
-
-/* A dark screen on the night needs an edge. */
-.window::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgb(241 238 232 / 0.14);
-  border-radius: inherit;
-}
-
-.app {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4.5%;
-}
-
-.app img {
-  width: 24%;
-  height: auto;
-  aspect-ratio: 640 / 1385;
-  border-radius: 9% / 4.2%;
-}
-
-.phone {
-  position: absolute;
-  right: 4%;
-  bottom: -7%;
-  width: 21%;
-  overflow: hidden;
-  border: 0.25rem solid #0e0e0e;
-  border-radius: 17% / 7.9%;
-  background: #0e0e0e;
-}
-
-.phone img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 14% / 6.5%;
+.moon,
+.names,
+.place {
+  display: none;
 }
 
 /* ---- The words ---- */
 
-.heading {
-  display: flex;
-  flex-direction: column-reverse;
+.name {
+  font-size: min(var(--name, 15vw), 6rem, var(--column) / var(--length));
+  line-height: 0.95;
 }
 
-.heading h3 {
-  font-size: var(--text-display-s);
-  line-height: 1.15;
-}
-
-.heading p {
-  flex: none;
-  color: var(--muted-ink);
-}
-
-.brief {
-  margin-top: 0.6rem;
-  color: var(--ink-2);
-}
-
-.rule {
-  position: relative;
-  margin-top: 1rem;
-  padding-left: 1.25rem;
-  color: var(--muted-ink);
-}
-
-.rule strong {
+.line {
   display: block;
-  font-weight: 560;
-  color: var(--ink);
+  /* Room for the letters, which are taller than the tight line. */
+  margin: -0.12em -0.06em;
+  padding: 0.12em 0.06em;
+  overflow: clip;
 }
 
-/* Every project has one rule it cannot break. The dot marks it. */
-.rule::before {
-  content: "";
-  position: absolute;
-  top: 0.5em;
-  left: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--sun);
+.line > span {
+  display: block;
+}
+
+.summary {
+  max-width: 24ch;
+  margin-top: 0.75rem;
+  font-size: clamp(1.0625rem, 0.85rem + 0.75vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.5rem;
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 
 .links > * {
@@ -177,212 +100,273 @@
   height: 1.1em;
 }
 
+/* ---- The box of a scene ---- */
+
+/* The glow of the moon needs the room above it. */
+.scene {
+  position: relative;
+  height: calc(1.5 * var(--d));
+  margin: calc(1.25rem - 0.2 * var(--d)) calc(-1 * var(--gutter)) 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.set {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 0;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.still {
+  position: absolute;
+  bottom: calc((var(--foot) - 0.5) * var(--d));
+  left: calc(-0.5 * var(--d));
+  width: var(--d);
+}
+
 @media (width >= 48rem) {
   .item {
+    --d: min(36vw, 30rem);
+    --column: 40vw;
+    --card: calc(1.1 * var(--d));
+    --card-left: -0.36;
     display: grid;
-    grid-template: 1fr auto auto 1fr / 1.35fr 1fr;
-    column-gap: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: 1fr 1.25fr;
+    align-items: center;
   }
 
-  .picture {
-    grid-row: 1 / -1;
-    align-self: center;
-    margin: 0;
-  }
-
-  .heading {
-    grid-row: 2;
-  }
-
-  .more {
-    grid-row: 3;
-  }
-
-  .moon {
-    top: -5vw;
-    right: 44%;
-    width: 22vw;
+  .scene {
+    margin: calc(-0.2 * var(--d)) calc(-1 * var(--gutter)) 0 0;
+    mask-image: linear-gradient(to right, transparent, #000 15%);
   }
 }
 
 /* ---- The stage ---- */
 
-@media (width >= 64rem) and (height >= 36rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+@media (height >= 30rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .track {
-    /* Seven projects, and a rest for the last one. */
-    height: calc(100svh + 6.35 * 72svh);
+    /* Five projects, and a rest for the last one. */
+    height: calc(100svh + 4.45 * 92svh);
     padding: 0;
   }
 
   .stage {
-    --page: min(100vw, var(--container));
-    --w: min(
-      var(--page) - 2 * var(--gutter) - var(--rail) - 7.5vw,
-      (100svh - var(--header-height) - 10.5rem) * 1.6
-    );
-    --top: calc((100svh + 0.6 * var(--header-height) - 0.625 * var(--w)) / 2);
-    --right: calc(var(--gutter) + 0.045 * var(--w));
+    --top: calc(var(--header-height) + clamp(0.5rem, 2svh, 2rem));
+    --name: min(15vw, 8.6svh);
+    --column: calc(100vw - 2 * var(--gutter));
+    --words: calc(1.9 * var(--name) + 8.4rem);
+    --d: min(72vw, (100svh - var(--top) - var(--words)) / 1.23);
+    --middle: 50%;
 
     position: sticky;
     top: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    width: var(--page);
     max-width: none;
     height: 100svh;
-    padding: calc(var(--header-height) + 1rem) var(--gutter) 2rem;
-    overflow-y: clip;
-  }
-
-  .title {
-    font-size: var(--text-tile);
-  }
-
-  .projects {
-    position: static;
-    width: var(--rail);
-    margin-top: clamp(1.25rem, 4svh, 3rem);
-  }
-
-  .projects > ol {
-    display: block;
   }
 
   .moon {
-    top: calc(var(--top) - 0.15 * var(--w));
-    right: calc(var(--right) - 0.045 * var(--w));
-    width: calc(0.4 * var(--w));
+    position: absolute;
+    bottom: calc((var(--foot) - 0.5) * var(--d));
+    left: calc(var(--middle) - var(--d) / 2);
+    display: block;
+    width: var(--d);
+  }
+
+  .title {
+    position: absolute;
+    top: var(--top);
+    left: var(--gutter);
+    z-index: 2;
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+
+  .items {
+    display: block;
+    margin: 0;
   }
 
   .item {
-    --open: 0;
-    --leave: 0;
-    position: static;
+    --d: inherit;
+    --column: inherit;
+    --card: min(100vw - 2 * var(--gutter), 27rem);
+    --card-left: -0.5;
     display: block;
   }
 
-  .item:first-child {
-    --open: 1;
+  .item:not(:first-child) {
+    --in: 0;
   }
 
-  .picture {
+  /* The box runs on under the browser's bar, which can slide away. */
+  .scene {
     position: absolute;
-    top: var(--top);
-    right: var(--right);
+    inset: 0 0 calc(100svh - 100lvh);
     z-index: 1;
-    width: var(--w);
+    height: auto;
+    margin: 0;
+    mask: none;
+  }
+
+  .set {
+    bottom: calc(100lvh - 100svh);
+    left: var(--middle);
     pointer-events: none;
   }
 
-  .item[data-active] .picture {
+  .item[data-active] .set {
     pointer-events: auto;
   }
 
-  /* The next picture opens out of the middle of the moon, over the last one. */
-  .window {
-    clip-path: circle(calc(var(--open) * 127%) at 84.5% 8%);
+  .item[data-off] .scene {
+    visibility: hidden;
   }
 
-  /* One phone goes down, then the next one comes up. */
-  .phone {
-    left: -4.5%;
-    translate: 0
-      calc(
-        (
-            1 - clamp(0, (var(--open) - 0.45) / 0.55, 1) +
-              clamp(0, var(--leave) / 0.5, 1)
-          ) *
-          150%
-      );
+  .still {
+    display: none;
   }
 
-  .heading {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: clamp(0.25rem, 0.7svh, 0.45rem);
+  .words {
+    position: absolute;
+    top: calc(var(--top) + 1.5rem);
+    right: var(--gutter);
+    left: var(--gutter);
+    z-index: 2;
+    pointer-events: none;
   }
 
-  .heading h3 {
-    font-size: clamp(1.1875rem, 0.72vw + 0.9svh + 0.2rem, 1.75rem);
+  .item[data-active] .words {
+    pointer-events: auto;
   }
 
-  .heading h3 a {
+  .place {
+    position: absolute;
+    top: -1.5rem;
+    right: 0;
     display: block;
+    line-height: 1.5rem;
+    color: var(--muted-ink);
+  }
+
+  .name {
+    padding-top: 0.35rem;
+  }
+
+  .summary {
+    margin-top: 0.5rem;
+  }
+
+  .links {
+    margin-top: 0.15rem;
+  }
+
+  /* The old words go at once, and the new name rises line by line. */
+  .line > span {
+    translate: 0 108%;
+    transition: translate 200ms var(--ease-in);
+  }
+
+  .item[data-active] .line > span {
+    translate: none;
+    transition: translate 700ms var(--ease-out) 120ms;
+  }
+
+  .item[data-active] .line + .line > span {
+    transition-delay: 190ms;
+  }
+
+  .item :is(.place, .summary, .links) {
+    opacity: 0;
+    transition: opacity 160ms;
+  }
+
+  .item[data-active] :is(.place, .summary, .links) {
+    opacity: 1;
+    transition: opacity 400ms 260ms;
+  }
+}
+
+/* On a wide screen the words stand left of the moon. */
+@media (width >= 60rem) and (min-aspect-ratio: 11/10) and (height >= 30rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage {
+    --top: max(calc(var(--header-height) + 1rem), 15svh);
+    --name: min(7.2vw, 12.5svh);
+    --middle: 64vw;
+    --d: min(40vw, (100svh - var(--header-height) - 1.5rem) / 1.23);
+    --column: calc(var(--middle) - 0.5 * var(--d) - var(--gutter) - 3rem);
+    --clear-of-words: linear-gradient(to right, transparent 34%, #000 41%);
+  }
+
+  .title {
+    font-size: var(--text-title);
+    line-height: 1.75rem;
+  }
+
+  .words {
+    top: calc(var(--top) + clamp(2rem, 5svh, 3.25rem));
+    right: auto;
+    width: var(--column);
+  }
+
+  .place {
+    display: none;
+  }
+
+  .name {
+    padding-top: 0;
+  }
+
+  .summary {
+    margin-top: clamp(0.75rem, 2svh, 1.25rem);
+  }
+
+  .links {
+    margin-top: clamp(0.25rem, 1svh, 0.75rem);
+  }
+
+  .names {
+    position: absolute;
+    bottom: clamp(1rem, 4svh, 2.5rem);
+    left: var(--gutter);
+    z-index: 2;
+    display: grid;
+    justify-items: start;
+  }
+
+  .names a {
+    display: flex;
+    align-items: center;
+    padding-block: clamp(0.15rem, 0.5svh, 0.3rem);
     color: var(--muted-ink);
     transition: color 200ms;
   }
 
-  .heading h3 a:hover,
-  .item[data-active] h3 a {
+  /* A short line marks the project on stage. */
+  .names a::before {
+    content: "";
+    width: 1.5rem;
+    height: 1.5px;
+    margin-left: -1.5rem;
+    background: currentcolor;
+    scale: 0 1;
+    transform-origin: left;
+    transition:
+      margin 500ms var(--ease-out),
+      scale 500ms var(--ease-out);
+  }
+
+  .names a:hover,
+  .names a[aria-current="true"] {
     color: var(--ink);
   }
 
-  .year {
-    display: none;
-  }
-
-  .more {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition:
-      grid-template-rows 500ms var(--ease-out),
-      visibility 500ms;
-  }
-
-  .more > div {
-    overflow: hidden;
-    opacity: 0;
-    transition: opacity 250ms;
-  }
-
-  .item[data-active] .more {
-    grid-template-rows: 1fr;
-    visibility: visible;
-  }
-
-  .item[data-active] .more > div {
-    opacity: 1;
-    transition-delay: 120ms;
-  }
-
-  .brief {
-    margin-top: 0.2rem;
-  }
-
-  .links {
-    padding-bottom: clamp(0.5rem, 1.6svh, 1.25rem);
-  }
-}
-
-/* On a small laptop the picture is short, so the list takes the free width
-   beside it and sits a little tighter. */
-@media (width >= 64rem) and (36rem <= height < 44rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .stage {
-    --rail: clamp(18.5rem, 35vw, 31rem);
-    --w: min(
-      var(--page) - 2 * var(--gutter) - var(--rail) - 7.5vw,
-      (100svh - var(--header-height) - 9rem) * 1.6
-    );
-    padding-block: calc(var(--header-height) + 0.5rem) 1rem;
-  }
-
-  .projects {
-    margin-top: 1rem;
-  }
-
-  .heading {
-    padding-block: 0.15rem;
-  }
-
-  .rule {
-    margin-top: 0.6rem;
-  }
-
-  .links {
-    margin-top: 0.25rem;
+  .names a[aria-current="true"]::before {
+    margin: 0 0.75rem 0 0;
+    scale: none;
   }
 }

@@ -9,11 +9,14 @@ export type AgentCatalog = {
   work: {
     id: string
     title: string
-    client: string
+    /** Left out for his own products. */
+    client?: string
     kind: string
     year: string
     summary: string
     stack: string[]
+    /** It is one of the projects on the home page, so the agent can point at it. */
+    isOnPage: boolean
   }[]
   tech: { key: string; title: string }[]
   currentRole: { title: string; company: string }
@@ -25,6 +28,8 @@ export type AgentStep =
   | { kind: "scroll"; target: string; label: string }
   | { kind: "point"; target: string; label: string }
   | { kind: "click"; target: string; label: string }
+  /** Opens a project that has no place on the page. */
+  | { kind: "open"; id: string; label: string }
   /** Puts the cursor in a form field, such as the brief's first field. */
   | { kind: "focus"; target: string; label: string }
   | { kind: "xray"; label: string }
@@ -103,6 +108,7 @@ const WORDS = {
     "storefront",
     "dashboard",
   ],
+  Extension: ["extension", "extensions", "chrome", "plugin", "plugins"],
   skills: [
     "skills",
     "tech stack",
@@ -138,7 +144,7 @@ const WORDS = {
   about: ["who", "about", "introduce", "yourself", "bio", "rutwik"],
 }
 
-const KINDS = ["AI", "Mobile", "Web"] as const
+const KINDS = ["AI", "Mobile", "Web", "Extension"] as const
 
 export function planFor(question: string, catalog: AgentCatalog): AgentPlan {
   const query = normalize(question)
@@ -217,15 +223,10 @@ export function planFor(question: string, catalog: AgentCatalog): AgentPlan {
 function openProject(work: AgentCatalog["work"][number]): AgentPlan {
   return {
     intent: `open_project("${work.id}")`,
-    steps: [
-      scrollTo("work", "Selected work"),
-      {
-        kind: "click",
-        target: AGENT_TARGET.work(work.id),
-        label: `Open ${work.title}`,
-      },
-    ],
-    answer: `${work.title}, for ${work.client.split(",")[0]} (${work.year}). ${work.summary}.`,
+    steps: work.isOnPage
+      ? [scrollTo("work", "Selected work"), openStep(work)]
+      : [openStep(work)],
+    answer: `${work.title}, ${work.client ? `for ${work.client.split(",")[0]}` : "his own product"} (${work.year}). ${work.summary}.`,
   }
 }
 
@@ -246,11 +247,12 @@ function checkSkill(
       label: `Find ${tech.title}`,
     },
   ]
-  if (shippedIn.length > 0) {
+  const proof = shippedIn.find((work) => work.isOnPage)
+  if (proof) {
     steps.push(scrollTo("work", "Selected work"), {
       kind: "point",
-      target: AGENT_TARGET.work(shippedIn[0].id),
-      label: `Show ${shippedIn[0].title}`,
+      target: AGENT_TARGET.work(proof.id),
+      label: `Show ${proof.title}`,
     })
   }
 
@@ -294,24 +296,21 @@ function showWorkOfKinds(
   catalog: AgentCatalog
 ): AgentPlan {
   const matches = catalog.work.filter((work) => kinds.includes(work.kind))
-  const [first] = matches
+  const onPage = matches.filter((work) => work.isOnPage)
+  const first = onPage[0] ?? matches[0]
 
   return {
     intent: `filter_work(kind: ${kinds.map((kind) => `"${kind}"`).join(" | ")})`,
     steps: [
       scrollTo("work", "Selected work"),
-      ...matches.map(
+      ...onPage.map(
         (work): AgentStep => ({
           kind: "point",
           target: AGENT_TARGET.work(work.id),
           label: `Find ${work.title}`,
         })
       ),
-      {
-        kind: "click",
-        target: AGENT_TARGET.work(first.id),
-        label: `Open ${first.title}`,
-      },
+      openStep(first),
     ],
     answer: `${matches.length} ${list([...kinds])} ${matches.length === 1 ? "project" : "projects"}: ${list(matches.map((work) => work.title))}. Opening ${first.title}.`,
   }
@@ -321,15 +320,8 @@ function showAllWork(catalog: AgentCatalog): AgentPlan {
   const [first] = catalog.work
   return {
     intent: "list_work()",
-    steps: [
-      scrollTo("work", "Selected work"),
-      {
-        kind: "click",
-        target: AGENT_TARGET.work(first.id),
-        label: `Open ${first.title}`,
-      },
-    ],
-    answer: `${catalog.work.length} client products, all shipped. Opening the first: ${first.title}.`,
+    steps: [scrollTo("work", "Selected work"), openStep(first)],
+    answer: `${catalog.work.length} projects, all shipped. Opening the first: ${first.title}.`,
   }
 }
 
@@ -339,6 +331,18 @@ function showExperience(catalog: AgentCatalog): AgentPlan {
     steps: [scrollTo("experience", "Experience")],
     answer: `${catalog.roleCount} roles since ${catalog.firstYear}. Today he is ${article(catalog.currentRole.title)} ${catalog.currentRole.title} at ${catalog.currentRole.company}.`,
   }
+}
+
+/** A project on the page is opened there, so the visitor sees where it is. */
+export function openStep({
+  id,
+  title,
+  isOnPage,
+}: Pick<AgentCatalog["work"][number], "id" | "title" | "isOnPage">): AgentStep {
+  const label = `Open ${title}`
+  return isOnPage
+    ? { kind: "click", target: AGENT_TARGET.work(id), label }
+    : { kind: "open", id, label }
 }
 
 function scrollTo(id: string, title: string): AgentStep {
@@ -351,7 +355,7 @@ function scrollTo(id: string, title: string): AgentStep {
 
 function projectAliases(work: AgentCatalog["work"][number]) {
   const title = work.title.toLowerCase()
-  const client = work.client.split(",")[0].toLowerCase()
+  const client = (work.client ?? title).split(",")[0].toLowerCase()
   // A first word only counts if it is distinctive, so "high" alone does not
   // open High Octane.
   const firstWords = [title, client]

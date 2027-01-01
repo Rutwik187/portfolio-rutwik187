@@ -16,7 +16,7 @@ export function ProjectCard({
 }: {
   id: string
   isPicture?: boolean
-  className: string
+  className?: string
   children: ReactNode
 }) {
   const open = useOpenWork()

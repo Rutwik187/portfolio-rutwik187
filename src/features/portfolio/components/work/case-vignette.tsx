@@ -5,6 +5,7 @@ import {
   ArrowRightIcon,
   CheckIcon,
   CreditCardIcon,
+  EyeIcon,
   FileTextIcon,
   KeyRoundIcon,
   QrCodeIcon,
@@ -25,6 +26,7 @@ const FINISHED = STEP_TIMES.length
 
 const ICONS = {
   archive: FileTextIcon,
+  disguise: EyeIcon,
   review: FileTextIcon,
   scan: QrCodeIcon,
   race: KeyRoundIcon,

@@ -24,6 +24,7 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
 import { xRayPhaseAtom, xRayViewAtom } from "@/components/x-ray/x-ray-state"
+import { useOpenWork } from "@/features/portfolio/components/work/use-open-work"
 import { SHOW_PROJECT } from "@/features/portfolio/components/work/work-state"
 
 import { AgentCursor, AgentHighlight } from "./agent-cursor"
@@ -72,6 +73,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const setXRayView = useSetAtom(xRayViewAtom)
   const { resolvedTheme, setTheme } = useTheme()
   const router = useRouter()
+  const openWork = useOpenWork()
 
   const [draft, setDraft] = useAtom(agentDraftAtom)
   const [expanded, setExpanded] = useState(false)
@@ -341,6 +343,10 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
             }
             return
           }
+          case "open": {
+            openWork(step.id, "agent")
+            return
+          }
           case "focus": {
             const element = document.querySelector<HTMLElement>(step.target)
             if (!element) return false
@@ -427,6 +433,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
       catalog,
       cursorX,
       cursorY,
+      openWork,
       resolvedTheme,
       router,
       setMessages,

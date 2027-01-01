@@ -17,7 +17,8 @@ import styles from "@/features/portfolio/components/work/case-page.module.css"
 import { CaseProcess } from "@/features/portfolio/components/work/case-process"
 import { CaseScreens } from "@/features/portfolio/components/work/case-screens"
 import { CaseVignette } from "@/features/portfolio/components/work/case-vignette"
-import { WORK } from "@/features/portfolio/data/work"
+import { lengthOf } from "@/features/portfolio/components/work/title-size"
+import { SELECTED_WORK, WORK } from "@/features/portfolio/data/work"
 
 export const dynamicParams = false
 
@@ -49,16 +50,6 @@ export async function generateMetadata(
     },
     twitter: { card: "summary_large_image", images: [image] },
   }
-}
-
-/** A rough length of a name in em, so the stylesheet can fill a line with it. */
-function lengthOf(text: string) {
-  const sum = [...text].reduce((total, letter) => {
-    if (/[iltfrjI ]/.test(letter)) return total + 0.3
-    if (/[mwMWQ]/.test(letter)) return total + 0.8
-    return total + (/[A-Z]/.test(letter) ? 0.65 : 0.56)
-  }, 0)
-  return Number((sum * 1.05).toFixed(2))
 }
 
 function titleSize(title: string) {
@@ -98,7 +89,12 @@ export default async function ProjectPage(props: PageProps<"/work/[id]">) {
       <section data-scene data-ground data-field="day" className={styles.top}>
         <div className="page-container">
           <div className={styles.bar}>
-            <Link href={`/#case-${work.id}`} className={styles.back}>
+            <Link
+              href={
+                SELECTED_WORK.includes(work) ? `/#case-${work.id}` : "/#work"
+              }
+              className={styles.back}
+            >
               <ArrowLeftIcon aria-hidden />
               Selected work
             </Link>

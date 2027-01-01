@@ -1,11 +1,9 @@
 import { Sun } from "@/components/daylight/sun"
 
-import { WORK } from "../../data/work"
-import { SectionHead } from "../section-head"
+import { SELECTED_WORK } from "../../data/work"
 import { CaseOpener } from "./case-opener"
-import { MoreBuilds } from "./more-builds"
 import { WorkDialogLoader } from "./work-dialog-loader"
-import { WorkList } from "./work-list"
+import { WorkStage } from "./work-stage"
 import styles from "./work.module.css"
 
 export function Work() {
@@ -14,27 +12,34 @@ export function Work() {
       id="work"
       aria-labelledby="work-title"
       data-scene
+      data-route="still"
       data-ground
       data-field="night"
       className="scroll-mt-0"
     >
-      <WorkList>
-        <SectionHead
-          id="work-title"
-          href="#work"
-          title="Selected work"
-          className={styles.title}
-        />
-        <div className={styles.projects}>
-          <Sun isMoon className={styles.moon} />
-          <ol>
-            {WORK.map((work, i) => (
-              <CaseOpener key={work.id} work={work} isFirst={i === 0} />
-            ))}
-          </ol>
-        </div>
-      </WorkList>
-      <MoreBuilds />
+      <WorkStage>
+        <Sun isMoon className={styles.moon} />
+        <h2 id="work-title" className={styles.title}>
+          <a href="#work">Selected work</a>
+        </h2>
+        <ol className={styles.items}>
+          {SELECTED_WORK.map((work, i) => (
+            <CaseOpener
+              key={work.id}
+              work={work}
+              place={i + 1}
+              count={SELECTED_WORK.length}
+            />
+          ))}
+        </ol>
+        <nav aria-label="Projects" className={styles.names}>
+          {SELECTED_WORK.map(({ id, title }) => (
+            <a key={id} href={`#case-${id}`}>
+              {title}
+            </a>
+          ))}
+        </nav>
+      </WorkStage>
       <WorkDialogLoader />
     </section>
   )

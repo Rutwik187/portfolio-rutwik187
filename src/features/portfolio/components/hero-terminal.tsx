@@ -52,7 +52,6 @@ const SECTIONS = [
   "work",
   "experience",
   "stack",
-  "projects",
   "github",
   "education",
   "contact",
@@ -187,7 +186,7 @@ const COMMANDS: Record<string, Command> = {
     },
   },
   work: {
-    description: "client work, with screenshots",
+    description: "my best work, with screenshots",
     run: ({ openWork }) => (
       <div className="space-y-0.5">
         {WORK.map((item) => (
@@ -210,16 +209,15 @@ const COMMANDS: Record<string, Command> = {
     ),
   },
   projects: {
-    description: "the rest of what I shipped",
+    description: "smaller things I shipped",
     run: () => (
       <div className="space-y-0.5">
-        {PROJECTS.slice(0, 5).map((project) => (
+        {PROJECTS.map((project) => (
           <div key={project.id}>
             <Accent>→</Accent>{" "}
             <ExternalLink href={project.link}>{project.title}</ExternalLink>
           </div>
         ))}
-        <Muted>…and {PROJECTS.length - 5} more. Run `cd projects`.</Muted>
       </div>
     ),
   },

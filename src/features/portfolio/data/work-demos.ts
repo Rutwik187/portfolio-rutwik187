@@ -1,3 +1,13 @@
+import cfSiteChat from "@/assets/work/camofeed/site-chat.webp"
+import cfSiteFeed from "@/assets/work/camofeed/site-feed.webp"
+import cfSiteGame from "@/assets/work/camofeed/site-game.webp"
+import cfSiteHome from "@/assets/work/camofeed/site-home.webp"
+import cfSiteKey from "@/assets/work/camofeed/site-key.webp"
+import cfSheet from "@/assets/work/camofeed/x-excel.webp"
+import cfReview from "@/assets/work/camofeed/x-github.webp"
+import cfFeed from "@/assets/work/camofeed/x-normal.webp"
+import cfMail from "@/assets/work/camofeed/x-outlook.webp"
+import cfChat from "@/assets/work/camofeed/x-slack.webp"
 import tecBlogsPhone from "@/assets/work/chronicles/blogs-phone.webp"
 import tecBlogs from "@/assets/work/chronicles/blogs.webp"
 import tecHomePhone from "@/assets/work/chronicles/home-phone.webp"
@@ -76,6 +86,50 @@ function frame(
 }
 
 export const WORK_DEMOS = {
+  // The eye at the right edge of each page is the real button of Camofeed.
+  camofeed: {
+    flows: [
+      {
+        device: "desktop",
+        host: "x.com",
+        frames: [
+          frame("home", "X, as it is", cfFeed, [
+            ["review", "Turn X into a code review", 98.9, 50],
+          ]),
+          frame("review", "Code review", cfReview, [
+            ["chat", "Turn X into a team chat", 98.9, 50],
+          ]),
+          frame("chat", "Team chat", cfChat, [
+            ["mail", "Turn X into an inbox", 98.9, 50],
+          ]),
+          frame("mail", "Email", cfMail, [
+            ["sheet", "Turn X into a spreadsheet", 98.9, 50],
+          ]),
+          frame("sheet", "Spreadsheet", cfSheet, [
+            ["home", "Go back to X", 98.9, 50],
+          ]),
+        ],
+      },
+      {
+        device: "phone",
+        frames: [
+          frame("website", "Its website", cfSiteHome, [
+            ["feed", "Scroll down", 91.5, 94],
+          ]),
+          frame("feed", "This is X", cfSiteFeed, [
+            ["chat", "See X as a team chat", 60, 44.5],
+          ]),
+          frame("chat", "Team chat", cfSiteChat, [
+            ["key", "See how to switch", 62, 30],
+          ]),
+          frame("key", "One key", cfSiteKey, [
+            ["game", "Press the key", 78, 51],
+          ]),
+          frame("game", "The boss game", cfSiteGame),
+        ],
+      },
+    ],
+  },
   quantum: {
     flows: [
       {

@@ -1,6 +1,6 @@
 import { EXPERIENCES } from "@/features/portfolio/data/experiences"
 import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
-import { WORK } from "@/features/portfolio/data/work"
+import { SELECTED_WORK, WORK } from "@/features/portfolio/data/work"
 
 import type { AgentCatalog } from "./agent-plan"
 
@@ -24,6 +24,7 @@ export function getAgentCatalog(): AgentCatalog {
       year: work.year,
       summary: work.summary,
       stack: work.stack,
+      isOnPage: SELECTED_WORK.includes(work),
     })),
     tech: TECH_STACK.map((item) => ({ key: item.key, title: item.title })),
     currentRole: {

@@ -107,7 +107,7 @@ function WorkDetails({
       <div>
         <header className="px-5 pt-6 pr-20 sm:px-9 sm:pt-8 sm:pr-24">
           <p className="text-muted-ink">
-            {work.client} · {work.year}
+            {work.client ?? "My own product"} · {work.year}
           </p>
           <DialogTitle className="mt-2 type-display text-tile text-balance">
             {work.title}

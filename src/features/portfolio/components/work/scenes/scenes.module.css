@@ -1,0 +1,797 @@
+/*
+ * The five scenes. Lengths are in moons (`--d`), from the foot of the scene
+ * right below the moon: `--x` to the middle of a thing, `--y` to its foot, and
+ * `--w` for its width. `--in` and `--out` follow the scroll. Small loops run
+ * only while their project is on stage (`data-playing`).
+ */
+
+.thing {
+  position: absolute;
+  bottom: calc(var(--y) * var(--d));
+  left: calc((var(--x) - var(--w) / 2) * var(--d));
+  display: block;
+  width: calc(var(--w) * var(--d));
+}
+
+.thing img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+/* ---- Camofeed: caught at work ---- */
+
+.computer {
+  --w: 1.25;
+  --x: 0.045;
+  --y: 0.05;
+  aspect-ratio: 1040 / 888;
+  translate: 0 calc(var(--out) * 122%);
+}
+
+/* The front of the computer, over the head and the screen behind it. */
+.computer > img {
+  position: absolute;
+  inset: 0;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  left: 18.75%;
+  width: 48.08%;
+}
+
+.eye {
+  position: absolute;
+  top: 83.01%;
+  left: 39.69%;
+  width: 3.6%;
+  aspect-ratio: 1;
+  margin: -1.8%;
+  border-radius: 50%;
+  background: #0e0e0e;
+  translate: calc(var(--look-x, 0) * 90%) calc(var(--look-y, 0) * 30%);
+}
+
+.eye + .eye {
+  top: 81.84%;
+  left: 61.35%;
+}
+
+.dogEye {
+  top: 68.5%;
+  left: 84.59%;
+  width: 1.72%;
+  margin: -0.86%;
+}
+
+.screen {
+  position: absolute;
+  top: 42.5%;
+  left: 11.7%;
+  width: 61.7%;
+  height: 40%;
+  overflow: hidden;
+  background: #0e0e0e;
+}
+
+.screen img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Without motion the screen shows the same posts twice: as they are, and in
+   their disguise. */
+.disguise {
+  visibility: hidden;
+}
+
+.screen img + .disguise:nth-child(2) {
+  visibility: visible;
+  clip-path: inset(0 50% 0 0);
+  translate: 50% 0;
+}
+
+/* ---- Prathamesh Resorts: four resorts on one line ---- */
+
+.hills {
+  --fade: 30%;
+  --w: 2.5;
+  --x: 0;
+  --y: -0.02;
+  translate: 0 calc((1 - var(--in) + var(--out)) * 105%);
+}
+
+/* What is cut at its foot fades into the night. */
+.hills img,
+.hill > img:first-child {
+  mask-image:
+    linear-gradient(to right, transparent 2%, #000 24%, #000 90%, transparent),
+    linear-gradient(to top, transparent, #000 var(--fade, 10%));
+  mask-composite: intersect;
+}
+
+/* The cables come down from above and go up again. On a wide screen they end
+   before the words. */
+.ropeway,
+.zipLine {
+  --w: 4;
+  --x: 0;
+  --y: 0;
+  --fall: 0.105;
+  height: calc(1.7 * var(--d));
+  translate: 0 calc((var(--in) - 1 - var(--out)) * 110svh);
+}
+
+.ropeway {
+  --cable: 1.2;
+  mask-image: var(--clear-of-words);
+}
+
+.zipLine {
+  --cable: 1.13;
+}
+
+.rope {
+  position: absolute;
+  bottom: calc(var(--cable) * var(--d));
+  left: 0;
+  width: 100%;
+  height: max(1.5px, 0.004 * var(--d));
+  background: #f1eee8;
+  mask-image: var(--clear-of-words);
+  rotate: -6deg;
+}
+
+.ropeway .rope {
+  mask: none;
+  height: max(1px, 0.002 * var(--d));
+  opacity: 0.6;
+}
+
+.cabin {
+  position: absolute;
+  top: calc((1.7 - var(--cable) - 0.012) * var(--d));
+  left: calc(50% - 0.29 * var(--d));
+  width: calc(0.58 * var(--d));
+  translate: calc((0.6 - var(--i) * 0.75) * var(--d))
+    calc((var(--i) * 0.75 - 0.6) * var(--fall) * var(--d));
+}
+
+.cabin svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: #f1eee8;
+}
+
+.cabin svg path {
+  stroke: currentcolor;
+  stroke-width: 0.5;
+}
+
+.cabin svg circle {
+  fill: #0e0e0e;
+  stroke: currentcolor;
+  stroke-width: 0.9;
+}
+
+.cabin img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: calc(0.014 * var(--d));
+  outline: 1px solid rgb(241 238 232 / 0.3);
+  outline-offset: -1px;
+}
+
+/* He comes in from the right, down the cable. */
+.rider {
+  position: absolute;
+  top: calc((1.7 - var(--cable) - 0.014) * var(--d));
+  left: calc(50% - 0.585 * var(--d));
+  width: calc(0.77 * var(--d));
+  translate: calc((1 - var(--in)) * 1.9 * var(--d))
+    calc((var(--in) - 1) * 1.9 * var(--fall) * var(--d));
+}
+
+.rider img {
+  scale: -1 1;
+  transform-origin: 50% 3%;
+}
+
+/* ---- Quantum Knowledge Hub: one answer out of a mountain of paper ---- */
+
+.hill {
+  --w: 1.846;
+  --x: 0;
+  --y: 0;
+  translate: 0 calc((1 - var(--in) + var(--out)) * 103%);
+}
+
+.sheet {
+  --card-x: 0.36;
+  --card-y: 0.2;
+}
+
+/* A sheet hangs at `--sheet-x` and `--sheet-y`, and lands in the card. */
+.hill .sheet {
+  --sheet-x: -0.5;
+  --sheet-y: 1.08;
+  --size: 0.2;
+  position: absolute;
+  bottom: calc(var(--sheet-y) * var(--d));
+  left: calc(50% + (var(--sheet-x) - var(--size) / 2) * var(--d));
+  width: calc(var(--size) * var(--d));
+}
+
+.hill .sheet:nth-child(3) {
+  --sheet-x: -0.713;
+  --sheet-y: 0.642;
+  --size: 0.26;
+}
+
+.hill .sheet:nth-child(4) {
+  --sheet-x: 0.394;
+  --sheet-y: 0.803;
+  --size: 0.201;
+}
+
+.hill .sheet:nth-child(5) {
+  --sheet-x: 0.499;
+  --sheet-y: 0.519;
+  --size: 0.308;
+}
+
+.answer {
+  --w: 0.94;
+  --x: 0.36;
+  --y: 0.07;
+  padding: clamp(0.875rem, 0.05 * var(--d), 1.75rem);
+  border: 1px solid rgb(241 238 232 / 0.16);
+  border-radius: clamp(0.75rem, 0.028 * var(--d), 1.25rem);
+  background: #141414;
+  color: #f1eee8;
+  font-size: clamp(0.9375rem, 0.029 * var(--d), 1.25rem);
+  line-height: 1.45;
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.5);
+  translate: 0 calc((1 - var(--in)) * 60% + var(--out) * 140%);
+  opacity: calc(3 * var(--in) - 2);
+}
+
+.answer b {
+  display: block;
+  font-size: 1.3em;
+  font-weight: 620;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.passage {
+  display: block;
+  margin-top: 0.5em;
+  color: rgb(241 238 232 / 0.86);
+}
+
+.sources {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.9em;
+  padding-top: 0.7em;
+  border-top: 1px solid rgb(241 238 232 / 0.12);
+  color: rgb(241 238 232 / 0.68);
+}
+
+.sources i {
+  display: grid;
+  place-items: center;
+  min-width: 1.75em;
+  height: 1.75em;
+  border-radius: 0.4em;
+  background: #f1eee8;
+  color: #0e0e0e;
+  font-style: normal;
+}
+
+.sources i:first-of-type {
+  margin-left: 0.3em;
+}
+
+/* ---- Govats: one scan, one meal ---- */
+
+.dog {
+  --w: 1.06;
+  --x: -0.22;
+  --y: 0.02;
+  translate: 0 calc((1 - var(--in) + var(--out)) * 106%);
+}
+
+.hand {
+  --w: 0.8;
+  --x: 0.56;
+  --y: -0.02;
+  translate: calc((1 - var(--in) + var(--out)) * 60%)
+    calc((1 - var(--in) + var(--out)) * 108%);
+}
+
+.hand > img {
+  position: relative;
+  mask-image:
+    linear-gradient(to left, transparent, #000 16%),
+    linear-gradient(to top, transparent, #000 8%);
+  mask-composite: intersect;
+}
+
+.phone {
+  position: absolute;
+  top: 1%;
+  left: 13.9%;
+  width: 49%;
+  height: 68.6%;
+  overflow: hidden;
+  border-radius: 12% / 5.6%;
+  background: #0e0e0e;
+}
+
+.phone img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- The Entrepreneurial Chronicles: night delivery ---- */
+
+.bicycle {
+  --w: 1.31;
+  --x: 0.02;
+  --y: 0.045;
+  translate: calc(((1 - var(--in)) * 2.1 - var(--t) * 0.1 + 0.05) * var(--d)) 0;
+}
+
+.bicycle img {
+  scale: -1 1;
+}
+
+.issue {
+  --w: 0.23;
+  --x: 0.5;
+  --y: 0.93;
+  rotate: 12deg;
+  translate: calc((1 - var(--in)) * 2.1 * var(--d)) 0;
+}
+
+.issue + .issue {
+  --w: 0.2;
+  --x: 0.75;
+  --y: 1.04;
+  rotate: -14deg;
+}
+
+.issue + .issue + .issue {
+  --w: 0.19;
+  --x: 0.74;
+  --y: 0.68;
+  rotate: 26deg;
+}
+
+.issue img {
+  aspect-ratio: 452 / 594;
+  object-fit: cover;
+  border-radius: 2%;
+}
+
+.road {
+  --w: 1.8;
+  --x: 0;
+  --y: 0.045;
+  height: max(1.5px, 0.004 * var(--d));
+  background: repeating-linear-gradient(
+    to right,
+    rgb(241 238 232 / 0.55) 0 calc(0.16 * var(--d)),
+    transparent 0 calc(0.5 * var(--d))
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 30%,
+    #000 75%,
+    transparent
+  );
+  opacity: var(--in);
+}
+
+/* ---- A narrow screen ends at the edge of the moon ---- */
+
+@media (width < 60rem), (max-aspect-ratio: 11/10) {
+  .sheet {
+    --card-x: 0;
+  }
+
+  .hill .sheet:nth-child(3) {
+    --sheet-x: -0.55;
+    --size: 0.22;
+  }
+
+  .answer {
+    left: calc(var(--card-left, -0.5) * var(--card));
+    width: var(--card);
+  }
+
+  .dog {
+    --w: 1;
+    --x: -0.17;
+  }
+
+  .hand {
+    --w: 0.78;
+    --x: 0.49;
+  }
+
+  .issue {
+    --w: 0.19;
+    --x: 0.56;
+    --y: 1.03;
+  }
+
+  .issue + .issue {
+    --w: 0.16;
+    --x: 0.35;
+    --y: 1.14;
+  }
+
+  .issue + .issue + .issue {
+    --w: 0.15;
+    --x: 0.6;
+    --y: 0.82;
+  }
+}
+
+@media (width < 48rem), (height < 30rem) {
+  .answer b {
+    font-size: 1.12em;
+    text-wrap: balance;
+  }
+
+  .passage {
+    display: none;
+  }
+}
+
+/* ---- The loops ---- */
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .thing {
+    will-change: translate;
+  }
+
+  /* One disguise takes 8 seconds: he reads, someone comes, he hides. */
+  .screen img + .disguise:nth-child(2) {
+    visibility: hidden;
+    clip-path: none;
+    translate: none;
+  }
+
+  .screen::before,
+  .screen::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 49%;
+    z-index: 1;
+    background: #0e0e0e;
+    scale: 1 0;
+    transform-origin: top;
+  }
+
+  .screen::after {
+    inset: 49% 0 0;
+    transform-origin: bottom;
+  }
+
+  [data-playing] .head {
+    animation: duck 8s infinite;
+  }
+
+  [data-playing] .eye {
+    animation: glance 8s infinite;
+  }
+
+  [data-playing] .screen::before,
+  [data-playing] .screen::after {
+    animation: blink 8s infinite;
+  }
+
+  [data-playing] .screen .disguise {
+    animation: disguise 32s step-end calc(var(--i) * 8s) infinite;
+  }
+
+  [data-playing] .cabin {
+    animation: ride 30s linear infinite;
+    animation-delay: calc(var(--i) * -7.5s - 9s);
+  }
+
+  [data-playing] .rider img {
+    animation: swing 3.4s ease-in-out infinite alternate;
+  }
+
+  [data-playing] .sheet {
+    animation: land 10s 0.8s infinite both;
+  }
+
+  [data-playing] .sheet:nth-child(3) {
+    animation-delay: 2s;
+  }
+
+  [data-playing] .sheet:nth-child(4) {
+    animation-delay: 3.2s;
+  }
+
+  [data-playing] .sheet:nth-child(5) {
+    animation-delay: 4.4s;
+  }
+
+  [data-playing] .sources i {
+    animation: source 10s 0.8s infinite both;
+  }
+
+  [data-playing] .sources i:nth-of-type(2) {
+    animation-delay: 2s;
+  }
+
+  [data-playing] .sources i:nth-of-type(3) {
+    animation-delay: 3.2s;
+  }
+
+  [data-playing] .sources i:nth-of-type(4) {
+    animation-delay: 4.4s;
+  }
+
+  .result {
+    opacity: 0;
+  }
+
+  [data-playing] .result {
+    animation: serve 7s infinite;
+  }
+
+  [data-playing] .dog img {
+    animation: hop 7s infinite;
+  }
+
+  [data-playing] .bicycle img {
+    animation: bump 0.42s ease-in-out infinite alternate;
+  }
+
+  [data-playing] .road {
+    animation: road 0.55s linear infinite;
+  }
+
+  [data-playing] .issue img {
+    animation: flutter 2.6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.9s);
+  }
+
+  /* A mouse at the computer is someone coming near. */
+  @media (hover: hover) {
+    .computer:hover .head {
+      animation: none;
+      translate: 0 104%;
+      transition: translate 160ms var(--ease-in);
+    }
+
+    .computer:hover .screen::before,
+    .computer:hover .screen::after {
+      animation: wink 380ms;
+    }
+
+    .computer:hover .screen .disguise {
+      animation: none;
+    }
+
+    .computer:hover .screen .disguise:nth-child(2) {
+      visibility: visible;
+      transition: visibility 0s 130ms;
+    }
+  }
+}
+
+@keyframes duck {
+  0%,
+  39% {
+    translate: 0 0;
+  }
+  42% {
+    translate: 0 104%;
+  }
+  58% {
+    translate: 0 104%;
+  }
+  62%,
+  68% {
+    translate: 0 64%;
+  }
+  71%,
+  86% {
+    translate: 0 104%;
+  }
+  90%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes glance {
+  0%,
+  24% {
+    transform: none;
+  }
+  27%,
+  44% {
+    transform: translateX(90%);
+  }
+  56%,
+  62% {
+    transform: translateX(-90%);
+  }
+  65%,
+  84% {
+    transform: translateX(90%);
+  }
+  88%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes blink {
+  0%,
+  39.5%,
+  43.5%,
+  85%,
+  89%,
+  100% {
+    scale: 1 0;
+  }
+  41.5%,
+  87% {
+    scale: 1 1;
+  }
+}
+
+@keyframes wink {
+  from,
+  to {
+    scale: 1 0;
+  }
+  38% {
+    scale: 1 1;
+  }
+}
+
+@keyframes disguise {
+  0%,
+  21.75% {
+    visibility: hidden;
+  }
+  10.4% {
+    visibility: visible;
+  }
+}
+
+@keyframes ride {
+  from {
+    translate: calc(1.5 * var(--d)) calc(-1.5 * var(--fall) * var(--d));
+  }
+  to {
+    translate: calc(-1.5 * var(--d)) calc(1.5 * var(--fall) * var(--d));
+  }
+}
+
+@keyframes swing {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes land {
+  0% {
+    translate: none;
+    rotate: none;
+    scale: none;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+  }
+  14% {
+    translate: calc((var(--card-x) - var(--sheet-x)) * var(--d))
+      calc((var(--sheet-y) - var(--card-y)) * var(--d));
+    rotate: 70deg;
+    scale: 0.4;
+    opacity: 1;
+  }
+  15%,
+  78% {
+    translate: none;
+    rotate: none;
+    scale: none;
+    opacity: 0;
+  }
+  88%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes source {
+  0%,
+  13%,
+  82%,
+  100% {
+    background: rgb(241 238 232 / 0.12);
+    color: rgb(241 238 232 / 0.8);
+  }
+  16%,
+  78% {
+    background: #f1eee8;
+    color: #0e0e0e;
+  }
+}
+
+@keyframes serve {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  36%,
+  97% {
+    opacity: 1;
+  }
+}
+
+@keyframes hop {
+  0%,
+  36%,
+  46%,
+  100% {
+    translate: 0 0;
+  }
+  39%,
+  43% {
+    translate: 0 -2.2%;
+  }
+  41% {
+    translate: 0 0;
+  }
+}
+
+@keyframes bump {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -0.5%;
+  }
+}
+
+@keyframes road {
+  to {
+    background-position-x: calc(0.5 * var(--d));
+  }
+}
+
+@keyframes flutter {
+  from {
+    transform: rotate(-5deg) translateY(4%);
+  }
+  to {
+    transform: rotate(6deg) translateY(-5%) rotateY(28deg);
+  }
+}

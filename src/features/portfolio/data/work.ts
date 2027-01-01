@@ -1,3 +1,19 @@
+import cfBlueskyChat from "@/assets/work/camofeed/bluesky-slack.webp"
+import cfHackerSheet from "@/assets/work/camofeed/hn-excel.webp"
+import cfHacker from "@/assets/work/camofeed/hn-normal.webp"
+import cfRedditMail from "@/assets/work/camofeed/reddit-outlook.webp"
+import cfSiteChat from "@/assets/work/camofeed/site-chat.webp"
+import cfSiteGame from "@/assets/work/camofeed/site-game.webp"
+import cfSiteHome from "@/assets/work/camofeed/site-home.webp"
+import cfSiteKey from "@/assets/work/camofeed/site-key.webp"
+import cfAgent from "@/assets/work/camofeed/x-claude.webp"
+import cfDocument from "@/assets/work/camofeed/x-docs.webp"
+import cfSheet from "@/assets/work/camofeed/x-excel.webp"
+import cfReview from "@/assets/work/camofeed/x-github.webp"
+import cfFeed from "@/assets/work/camofeed/x-normal.webp"
+import cfMail from "@/assets/work/camofeed/x-outlook.webp"
+import cfSearch from "@/assets/work/camofeed/x-search.webp"
+import cfChat from "@/assets/work/camofeed/x-slack.webp"
 import tecBlogsPhone from "@/assets/work/chronicles/blogs-phone.webp"
 import tecBlogs from "@/assets/work/chronicles/blogs.webp"
 import tecHomePhone from "@/assets/work/chronicles/home-phone.webp"
@@ -43,7 +59,6 @@ import qkhChat from "@/assets/work/knowledge-hub/chat.webp"
 import qkhReviewCrop from "@/assets/work/knowledge-hub/crops/review.webp"
 import qkhDocuments from "@/assets/work/knowledge-hub/documents.webp"
 import qkhFilters from "@/assets/work/knowledge-hub/filters.webp"
-import qkhHomePhone from "@/assets/work/knowledge-hub/home-phone.webp"
 import qkhHome from "@/assets/work/knowledge-hub/home.webp"
 import qkhJargons from "@/assets/work/knowledge-hub/jargons.webp"
 import qkhMetadata from "@/assets/work/knowledge-hub/metadata.webp"
@@ -105,6 +120,154 @@ export function reviewText(passage: ReviewPart[], side: "before" | "after") {
     .join("")
 }
 
+// Camofeed keeps no numbers about its users, so none appear here.
+const CAMOFEED: Work = {
+  id: "camofeed",
+  title: "Camofeed",
+  kind: "Extension",
+  cover: { kind: "screen", src: cfReview },
+  year: "2027",
+  role: "Designer and developer",
+  summary: "A Chrome extension that makes X look like a work app",
+  description:
+    "Press one key, and your X feed turns into a code review, a team chat, an inbox or a spreadsheet. Likes, votes, replies and search still work. It does the same for Reddit, Hacker News and Bluesky. I designed it, built it, and made its website and its launch film.",
+  highlights: [
+    "Each button in a disguise presses the real button on the page. A passed check in the code review is a like on X, so nothing is fake but the look.",
+    "Seven disguises for four websites. A new disguise is one script and one style file, and a new website is one more file.",
+    "One key goes in and out, back to the same post. The title and the icon of the tab change too.",
+    "No server, no ads and no tracking. All settings stay in the browser.",
+    "The whole extension is plain JavaScript and CSS with no build step, and takes less than 100 KB in the Chrome Web Store.",
+    "The website has a pair of 3D eyes in Three.js and a small game. The launch film is made only with code.",
+  ],
+  brief:
+    "Reading X at work looks like reading X at work. Make it look like work, and keep every button alive.",
+  checkpoint: { label: "It presses the real button", highlight: 0 },
+  demo: WORK_DEMOS.camofeed,
+  vignette: {
+    kind: "disguise",
+    title: "One like, in a code review",
+    description:
+      "In the code review a like looks like a passed check. One press likes the post on X. One key goes back to the normal page.",
+    steps: [
+      { input: "Pass the check", result: "Liked on X", tone: "pass" },
+      { input: "Press the key", result: "Back on X", tone: "accent" },
+    ],
+  },
+  stack: [
+    "Chrome Extension (MV3)",
+    "JavaScript",
+    "CSS",
+    "Next.js",
+    "TypeScript",
+    "Three.js",
+  ],
+  links: [
+    {
+      label: "Add to Chrome",
+      href: "https://chromewebstore.google.com/detail/camofeed/dncadpkckbhlaondodlofaeplknhhkhg",
+    },
+    { label: "See its website", href: "https://camofeed.vercel.app" },
+  ],
+  shots: [
+    {
+      src: cfFeed,
+      alt: "A dark X feed with posts from eight people",
+      caption: "X, as it is. The small eye at the right edge puts it away.",
+      device: "desktop",
+    },
+    {
+      src: cfReview,
+      alt: "The same posts as a list of open pull requests",
+      caption: "Code review: the same posts, now pull requests. Demo posts.",
+      device: "desktop",
+    },
+    {
+      src: cfChat,
+      alt: "The same posts as messages in a team channel",
+      caption: "Team chat: the feed is the general channel.",
+      device: "desktop",
+    },
+    {
+      src: cfMail,
+      alt: "The same posts as emails in an inbox",
+      caption: "Email: a post is a mail, and a reply is a reply.",
+      device: "desktop",
+    },
+    {
+      src: cfSheet,
+      alt: "The same posts as rows in a spreadsheet",
+      caption: "Spreadsheet: replies and likes get their own columns.",
+      device: "desktop",
+    },
+    {
+      src: cfAgent,
+      alt: "The same posts as steps of an AI coding session",
+      caption: "AI coding: each post is a file that the agent has read.",
+      device: "desktop",
+    },
+    {
+      src: cfSearch,
+      alt: "The same posts as web search results",
+      caption: "Web search: one more thing to look up.",
+      device: "desktop",
+    },
+    {
+      src: cfDocument,
+      alt: "The same posts as paragraphs of a shared document",
+      caption: "Document: the feed as a long text.",
+      device: "desktop",
+    },
+    {
+      src: cfHacker,
+      alt: "The normal front page of Hacker News",
+      caption: "It knows three more websites. Hacker News, as it is…",
+      device: "desktop",
+    },
+    {
+      src: cfHackerSheet,
+      alt: "Hacker News as rows in a spreadsheet",
+      caption: "…and as a spreadsheet.",
+      device: "desktop",
+    },
+    {
+      src: cfRedditMail,
+      alt: "Reddit posts as emails in an inbox",
+      caption: "Reddit as an inbox.",
+      device: "desktop",
+    },
+    {
+      src: cfBlueskyChat,
+      alt: "Bluesky posts as messages in a team channel",
+      caption: "Bluesky as a team chat.",
+      device: "desktop",
+    },
+    {
+      src: cfSiteHome,
+      alt: "The Camofeed website: two big 3D eyes over the words Look busy",
+      caption: "Its website: the eyes follow you.",
+      device: "phone",
+    },
+    {
+      src: cfSiteChat,
+      alt: "The website shows the team chat disguise, with an angry boss in front",
+      caption: "Each disguise gets its own scene, and the boss looks in.",
+      device: "phone",
+    },
+    {
+      src: cfSiteKey,
+      alt: "Two large keys, Option and G, under the words One key, in and out",
+      caption: "One key, in and out. It works on the website too.",
+      device: "phone",
+    },
+    {
+      src: cfSiteGame,
+      alt: "A game with a big red Hold button and two bosses behind a screen",
+      caption: "A small game: read, and let go before the boss looks.",
+      device: "phone",
+    },
+  ],
+}
+
 const KNOWLEDGE_HUB: Work = {
   id: "knowledge-hub",
   title: "Quantum Knowledge Hub",
@@ -112,7 +275,6 @@ const KNOWLEDGE_HUB: Work = {
   kind: "AI",
   cover: { kind: "screen", src: qkhHome },
   year: "2025–26",
-  scene: { screen: qkhChat, phone: qkhHomePhone },
   role: "Full stack and AI engineer",
   summary: "Private AI search with a source for every answer",
   description:
@@ -292,7 +454,6 @@ const GOVATS: Work = {
   client: "Govats seva organisation",
   kind: "Mobile",
   year: "2026",
-  scene: { phones: [govatsWelcome, govatsMealPass, govatsScanResult] },
   summary: "QR meal passes for thousands of devotees a day",
   description:
     "An Android and iOS app for a seva organisation whose large events feed thousands of devotees a day. Devotees get events, a QR meal pass and live katha. Volunteers get a scanner for the meal counters. The office runs it all from a web admin.",
@@ -459,7 +620,6 @@ const CHRONICLES: Work = {
   kind: "Web",
   cover: { kind: "magazines", src: tecIssues },
   year: "Live in 2026",
-  scene: { screen: tecIssues, phone: tecHomePhone },
   summary: "A digital business magazine with around 10k daily visits",
   description:
     "The Entrepreneurial Chronicles gets around 10,000 visits a day. Readers can flip through magazine covers, search past issues by name and follow stories in their industry.",
@@ -537,7 +697,6 @@ const PRATHAMESH: Work = {
   client: "Prathamesh Group, Pune",
   kind: "Web",
   year: "2026",
-  scene: { screen: prSiteKhed, phone: prSiteKhedPhone },
   role: "Full stack developer",
   summary: "One booking system for four resorts",
   description:
@@ -715,7 +874,6 @@ const DISHA: Work = {
   client: "NISAU, UK",
   kind: "AI",
   year: "2026",
-  scene: { screen: dishaHero, phone: dishaHeroPhone },
   role: "Lead engineer",
   summary: "An AI guide for international students in the UK",
   description:
@@ -807,7 +965,6 @@ const PRIYAM: Work = {
   client: "Priyam IT Services, Pune",
   kind: "Mobile",
   year: "2025",
-  scene: { phones: [priyamHome, priyamProduct, priyamCart] },
   summary: "Wholesale ordering with customer-specific prices",
   description:
     "Businesses order printers, scanners and labels from their phone. Every account is verified with its GST number, every customer sees their own negotiated prices, and checkout handles GST line by line.",
@@ -954,7 +1111,6 @@ const HIGH_OCTANE: Work = {
   client: "High Octane, Pune",
   kind: "Web",
   year: "2026",
-  scene: { screen: hoHero, phone: hoHeroPhone },
   role: "Full stack developer",
   summary: "Bookings and payments for an adventure park",
   description:
@@ -1045,13 +1201,14 @@ const HIGH_OCTANE: Work = {
   ],
 }
 
-/** Featured client work, in the order the list shows it. */
-export const WORK: Work[] = [
+/** The five on the home page. Each one has a scene in `work/scenes`. */
+export const SELECTED_WORK: Work[] = [
+  CAMOFEED,
   PRATHAMESH,
-  CHRONICLES,
   KNOWLEDGE_HUB,
   GOVATS,
-  DISHA,
-  PRIYAM,
-  HIGH_OCTANE,
+  CHRONICLES,
 ]
+
+/** Every case study. The chat, the search and the sitemap know them all. */
+export const WORK: Work[] = [...SELECTED_WORK, DISHA, PRIYAM, HIGH_OCTANE]

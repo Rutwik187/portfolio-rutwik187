@@ -12,6 +12,7 @@ const CATALOG: AgentCatalog = {
       year: "2025–26",
       summary: "Document ingestion and RAG search",
       stack: ["Next.js 15", "Python", "Gemini"],
+      isOnPage: true,
     },
     {
       id: "govats",
@@ -21,6 +22,7 @@ const CATALOG: AgentCatalog = {
       year: "2026",
       summary: "QR meal passes",
       stack: ["Expo SDK 54", "React Native"],
+      isOnPage: true,
     },
     {
       id: "disha",
@@ -30,6 +32,7 @@ const CATALOG: AgentCatalog = {
       year: "2026",
       summary: "An AI assistant for students",
       stack: ["Next.js 16", "Claude"],
+      isOnPage: false,
     },
     {
       id: "high-octane",
@@ -39,12 +42,23 @@ const CATALOG: AgentCatalog = {
       year: "2026",
       summary: "Online booking",
       stack: ["Next.js 16"],
+      isOnPage: false,
+    },
+    {
+      id: "camofeed",
+      title: "Camofeed",
+      kind: "Extension",
+      year: "2027",
+      summary: "X that looks like a work app",
+      stack: ["JavaScript"],
+      isOnPage: true,
     },
   ],
   tech: [
     { key: "python", title: "Python" },
     { key: "nextjs", title: "Next.js" },
     { key: "docker", title: "Docker" },
+    { key: "claude", title: "Claude" },
   ],
   currentRole: { title: "Full Stack AI Developer", company: "AIEdX" },
   roleCount: 3,
@@ -65,6 +79,21 @@ describe("planFor", () => {
     })
   })
 
+  it("opens a project that is not on the page without pointing at it", () => {
+    expect(plan("Tell me about Disha").steps).toEqual([
+      { kind: "open", id: "disha", label: "Open Disha" },
+    ])
+  })
+
+  it("does not name a client for his own product", () => {
+    const result = plan("what is Camofeed?")
+    expect(result.intent).toBe('open_project("camofeed")')
+    expect(result.answer).toContain("Camofeed, his own product (2027).")
+    expect(plan("any Chrome extension?").intent).toBe(
+      'filter_work(kind: "Extension")'
+    )
+  })
+
   it("needs a distinctive word to match a project", () => {
     expect(plan("high quality work").intent).toBe("list_work()")
   })
@@ -79,6 +108,12 @@ describe("planFor", () => {
       "scroll",
       "point",
     ])
+  })
+
+  it("names a project for a skill, and points only if it is on the page", () => {
+    const result = plan("has he used Claude?")
+    expect(result.answer).toBe("Yes. He used Claude in Disha.")
+    expect(result.steps.map((step) => step.kind)).toEqual(["scroll", "point"])
   })
 
   it("opens Skills for general questions and keeps specific tools searchable", () => {
@@ -112,6 +147,18 @@ describe("planFor", () => {
     const result = plan("show me his AI work")
     expect(result.answer).toContain("2 AI projects")
     expect(result.answer).toContain("Quantum Knowledge Hub and Disha")
+    expect(result.steps.slice(1)).toEqual([
+      {
+        kind: "point",
+        target: AGENT_TARGET.work("knowledge-hub"),
+        label: "Find Quantum Knowledge Hub",
+      },
+      {
+        kind: "click",
+        target: AGENT_TARGET.work("knowledge-hub"),
+        label: "Open Quantum Knowledge Hub",
+      },
+    ])
     // "available" contains "ai" but is a hiring question.
     expect(plan("is he available?").intent).toBe("start_brief()")
   })

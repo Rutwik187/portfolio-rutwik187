@@ -18,16 +18,15 @@ export function ShippedFor() {
 
       <ul className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-3">
         {WORK.map((work) => {
-          const [name, place] = work.client
-            .split(",")
-            .map((part) => part.trim())
+          const client = work.client ?? work.title
+          const [name, place] = client.split(",").map((part) => part.trim())
 
           return (
             <li key={work.id}>
               <button
                 type="button"
                 aria-haspopup="dialog"
-                aria-label={`${work.client}: open ${work.title}`}
+                aria-label={`${client}: open ${work.title}`}
                 className="text-lg font-semibold tracking-tight text-muted-foreground transition-colors duration-200 hover:text-foreground"
                 onClick={() => openWork(work.id, "shipped_for")}
               >
