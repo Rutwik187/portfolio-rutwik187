@@ -12,7 +12,7 @@ Next.js 16 (App Router) personal portfolio for Rutwik Shinde.
 | `src/components/`                      | Shared UI: header, footer, command menu, snake game          |
 | `src/components/daylight/`             | The travelling sun and the turns between day and night       |
 | `src/components/ui/`                   | shadcn/ui primitives                                         |
-| `src/components/kit/`                  | Larger reusable pieces (contribution graph, text flip, …)    |
+| `src/components/kit/`                  | Larger reusable pieces (contribution graph, copy button, …)  |
 | `src/features/portfolio/`              | Home page sections, their data, and their types              |
 | `src/config/`                          | Site config (`site.ts`) and JSON-LD                          |
 | `src/hooks/`, `src/lib/`, `src/utils/` | Hooks, libraries, utilities                                  |

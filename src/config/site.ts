@@ -45,15 +45,6 @@ export const MAIN_NAV: NavItem<Route>[] = [
   },
 ]
 
-export const MOBILE_NAV: NavItem<Route>[] = [
-  {
-    title: "Home",
-    href: "/#top",
-  },
-  ...MAIN_NAV,
-  { title: "Play snake", href: "/play" },
-]
-
 export const GITHUB_USERNAME = SOCIAL.github.handle
 export const LINKEDIN_URL = SOCIAL.linkedin.href
 
