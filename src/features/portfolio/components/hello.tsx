@@ -1,31 +1,82 @@
 import { Markdown } from "@/components/markdown"
 import { USER } from "@/features/portfolio/data/user"
 
-import { AboutDoodles } from "./about-doodles"
-import { PortraitStack } from "./portrait-stack"
+import styles from "./hello.module.css"
 import { SectionHead } from "./section-head"
+import { SunPortrait } from "./sun-portrait"
 
-const ID = "about"
+/** The data is one Markdown list: who I am first, then three facts. */
+const [INTRO, ...FACTS] = USER.about
+  .trim()
+  .split("\n")
+  .map((line) => line.replace(/^- /, ""))
 
+/** The sun lands and grows, the day opens out of it, and I stand up in it. */
 export function Hello() {
   return (
-    <section id={ID} aria-labelledby={`${ID}-title`}>
-      <div className="page-container grid items-center gap-y-7 md:grid-cols-[38%_1fr] md:gap-x-[6%]">
-        <SectionHead
-          id="about-title"
-          href="#about"
-          title="About me"
-          className="md:col-start-2 md:self-end"
-        />
-        <PortraitStack />
-        <div className="md:col-start-2 md:self-start">
-          <div className="max-w-[60ch] space-y-5 text-base/relaxed text-ink-2 lg:text-lg/relaxed [&_a]:text-foreground [&_a]:underline [&_a]:decoration-rule-2 [&_a]:underline-offset-4 [&_a:hover]:decoration-brand-2 [&_li]:list-none [&_ul]:space-y-5 [&_ul]:p-0">
-            <Markdown>{USER.about}</Markdown>
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      data-scene
+      data-ground
+      data-field="day"
+      className={styles.about}
+    >
+      <div
+        data-turn="day"
+        data-rest="after"
+        className={styles.turn}
+        suppressHydrationWarning
+      >
+        <div data-stage className={styles.stage}>
+          <div
+            data-before
+            data-field="night"
+            aria-hidden
+            suppressHydrationWarning
+          >
+            <div className={styles.words}>
+              <p className="type-display text-display">About me</p>
+              <div className={styles.intro}>
+                <Markdown components={{ a: PlainLink }}>{INTRO}</Markdown>
+              </div>
+            </div>
+          </div>
+          <div data-after data-field="day" suppressHydrationWarning>
+            <div className={styles.words}>
+              <SectionHead id="about-title" href="#about" title="About me" />
+              <div className={styles.intro}>
+                <Markdown>{INTRO}</Markdown>
+              </div>
+            </div>
           </div>
 
-          <AboutDoodles className="mt-5 max-sm:hidden" />
+          <SunPortrait
+            className={styles.portrait}
+            sizes="(width < 64rem) 112vw, min(52vw, 84vh)"
+          />
         </div>
       </div>
+
+      {/* On small screens the words do not fit beside the sun. */}
+      <div className={styles.below}>
+        <div className={styles.intro}>
+          <Markdown>{INTRO}</Markdown>
+        </div>
+      </div>
+
+      <ul className={styles.facts}>
+        {FACTS.map((fact) => (
+          <li key={fact}>
+            <Markdown>{fact}</Markdown>
+          </li>
+        ))}
+      </ul>
     </section>
   )
+}
+
+/** The copy on the night is for the eye only, so its links are plain text. */
+function PlainLink({ children }: React.ComponentProps<"a">) {
+  return <span className={styles.link}>{children}</span>
 }

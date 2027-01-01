@@ -1,0 +1,128 @@
+/*
+ * One day runs over every page. Sections lie on one shared sky, and the engine
+ * in `components/daylight` opens it from day to night and back. Without
+ * script, or with less motion, every section stands on its own ground instead.
+ */
+
+html[data-sky] {
+  background-color: var(--ground-day);
+}
+
+html[data-sky="night"] {
+  background-color: var(--ground-night);
+  scrollbar-color: rgb(241 238 232 / 0.34) transparent;
+}
+
+html[data-sky] body,
+html[data-sky] :is([data-ground], [data-before], [data-after][data-done]) {
+  background: none;
+}
+
+/* A part of the header takes the ink for its ground, never the ground. */
+[data-part][data-field] {
+  background: none;
+}
+
+[data-ground] {
+  position: relative;
+  z-index: 1;
+}
+
+/* A turn holds one screen still while the sun opens the next ground on it. */
+[data-stage] {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+/* Both layers fill the stage, and it grows with the longer one. They run on
+   under the browser's bar, which can slide away. */
+[data-stage] > :is([data-before], [data-after]) {
+  position: relative;
+  grid-area: 1 / 1;
+  margin-bottom: calc(100svh - 100lvh);
+  overflow: clip;
+}
+
+@layer components {
+  [data-rest="before"] [data-after],
+  [data-rest="after"] [data-before] {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    [data-rest] :is([data-before], [data-after]) {
+      display: block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  /* The way the page scrolls while the stage stands still. */
+  [data-turn]::after {
+    content: "";
+    display: block;
+    height: var(--travel, 110svh);
+  }
+
+  [data-stage] {
+    position: sticky;
+    top: 0;
+  }
+
+  /* Closed, but still there for a screen reader. */
+  [data-after]:not([data-done]) {
+    clip-path: circle(0);
+  }
+}
+
+/* The sun at rest. */
+@layer components {
+  [data-sun] {
+    display: block;
+  }
+}
+
+[data-sun] {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+[data-sky] [data-sun][data-away] {
+  visibility: hidden;
+}
+
+[data-sun="moon"],
+[data-flier] [data-moon] {
+  box-shadow: 0 0 22vmin -2vmin rgb(253 84 3 / 0.5);
+}
+
+[data-sun="moon"] img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+[data-flier] {
+  position: fixed;
+  top: -300px;
+  left: -300px;
+  z-index: 0;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: var(--sun);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+[data-flier] img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0;
+}

@@ -2,6 +2,7 @@ import { z } from "zod"
 
 import {
   AGENT_TARGET,
+  openStep,
   type AgentCatalog,
   type AgentPlan,
   type AgentStep,
@@ -15,7 +16,7 @@ export const AGENT_SECTIONS = {
   stack: "Skills and tools",
   github: "GitHub activity",
   education: "Education",
-  contact: "Let's work together",
+  contact: "Let’s talk",
 } as const
 
 type SectionId = keyof typeof AGENT_SECTIONS
@@ -69,8 +70,7 @@ export function toAgentPlan(
   output: AgentOutput,
   catalog: AgentCatalog
 ): AgentPlan {
-  const titleOf = (id: string) =>
-    catalog.work.find((work) => work.id === id)?.title ?? id
+  const workOf = (id: string) => catalog.work.find((work) => work.id === id)
   const techOf = (key: string) =>
     catalog.tech.find((tech) => tech.key === key)?.title ?? key
 
@@ -86,22 +86,21 @@ export function toAgentPlan(
           },
         ]
       }
-      case "point_work":
+      case "point_work": {
+        const work = workOf(action.id)
+        if (!work?.isOnPage) return []
         return [
           {
             kind: "point",
-            target: AGENT_TARGET.work(action.id),
-            label: `Find ${titleOf(action.id)}`,
+            target: AGENT_TARGET.work(work.id),
+            label: `Find ${work.title}`,
           },
         ]
-      case "open_work":
-        return [
-          {
-            kind: "click",
-            target: AGENT_TARGET.work(action.id),
-            label: `Open ${titleOf(action.id)}`,
-          },
-        ]
+      }
+      case "open_work": {
+        const work = workOf(action.id)
+        return work ? [openStep(work)] : []
+      }
       case "point_tech":
         return [
           {

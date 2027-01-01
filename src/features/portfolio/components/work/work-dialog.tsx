@@ -23,7 +23,6 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { Tag } from "@/components/ui/tag"
 
 import { WORK } from "../../data/work"
 import type { Work } from "../../types/work"
@@ -36,8 +35,6 @@ import { workDialogAtom } from "./work-state"
 /** A touch drag shorter than this is a tap, not a swipe. */
 const SWIPE_DISTANCE = 40
 
-const pad = (value: number) => String(value).padStart(2, "0")
-
 export function WorkDialog() {
   const [state, setState] = useAtom(workDialogAtom)
   const work = WORK.find((item) => item.id === state.id)
@@ -49,7 +46,7 @@ export function WorkDialog() {
     >
       <DialogContent
         showCloseButton={false}
-        className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl"
+        className="flex max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-5xl"
       >
         {/* A new key per project resets the screenshot index. */}
         {work && (
@@ -84,264 +81,248 @@ function WorkDetails({
 
   return (
     <div
-      className="flex min-h-0 flex-col"
+      ref={scroller}
+      className="min-h-0 overflow-y-auto overscroll-contain"
       onKeyDown={(event) => {
         if (demo) return
         if (event.key === "ArrowRight") go(1)
         if (event.key === "ArrowLeft") go(-1)
       }}
     >
-      <header className="relative shrink-0 border-b border-rule py-3.5 pr-16 pl-5 sm:py-4 sm:pl-6">
-        <p className="mb-1 text-sm text-muted-foreground">
-          {work.client} · {work.year} ·{" "}
-          <a
-            className="underline decoration-brand underline-offset-4"
-            href={`/work/${work.id}`}
-          >
-            Full case study
-          </a>
-        </p>
-        <DialogTitle className="font-display text-xl font-[680] tracking-tight text-pretty sm:text-2xl">
-          {work.title}
-        </DialogTitle>
+      {/* The close button stays in reach while the story scrolls under it. */}
+      <div className="sticky top-0 z-10 h-0">
         <DialogClose
           render={
             <Button
-              variant="outline"
-              size="icon-sm"
-              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full sm:right-4"
+              size="icon-lg"
+              className="absolute top-4 right-4 sm:right-6"
             />
           }
         >
-          <XIcon />
+          <XIcon className="size-5" />
           <span className="sr-only">Close</span>
         </DialogClose>
-      </header>
-
-      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-rule px-3 py-2 sm:px-6">
-        <Button
-          variant="secondary"
-          size="sm"
-          className="h-10 gap-2 rounded-full px-3"
-          aria-pressed={demo}
-          onClick={() => {
-            setDemo(!demo)
-            scroller.current?.scrollTo({ top: 0 })
-          }}
-        >
-          {demo ? (
-            <>
-              <ImagesIcon /> Screenshots
-            </>
-          ) : (
-            <>
-              <MousePointerClickIcon /> Try demo
-            </>
-          )}
-        </Button>
-        {firstLink && (
-          <a
-            href={addQueryParams(firstLink.href, UTM_PARAMS)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-10 items-center gap-1 text-sm font-medium underline-offset-4 hover:underline"
-          >
-            Live project <ArrowUpRightIcon className="size-4" />
-          </a>
-        )}
       </div>
-      <div
-        ref={scroller}
-        className="min-h-0 overflow-y-auto overscroll-contain"
-      >
+
+      <div>
+        <header className="px-5 pt-6 pr-20 sm:px-9 sm:pt-8 sm:pr-24">
+          <p className="text-muted-ink">
+            {work.client ?? "My own product"} · {work.year}
+          </p>
+          <DialogTitle className="mt-2 type-display text-tile text-balance">
+            {work.title}
+          </DialogTitle>
+        </header>
+        <div className="mt-5 flex flex-wrap items-center gap-2 px-5 sm:px-9">
+          <Button
+            variant="outline"
+            size="pill"
+            aria-pressed={demo}
+            onClick={() => {
+              setDemo(!demo)
+              scroller.current?.scrollTo({ top: 0 })
+            }}
+          >
+            {demo ? (
+              <>
+                <ImagesIcon /> Screenshots
+              </>
+            ) : (
+              <>
+                <MousePointerClickIcon /> Try demo
+              </>
+            )}
+          </Button>
+          {firstLink && (
+            <Button
+              variant="outline"
+              size="pill"
+              nativeButton={false}
+              render={
+                <a
+                  href={addQueryParams(firstLink.href, UTM_PARAMS)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live project <ArrowUpRightIcon />
+                </a>
+              }
+            />
+          )}
+          <Button
+            variant="outline"
+            size="pill"
+            nativeButton={false}
+            render={<a href={`/work/${work.id}`}>Full case study</a>}
+          />
+        </div>
+
         {demo ? (
-          <div className="border-b border-rule bg-paper-2 p-3 sm:p-4">
-            <p className="mb-3 text-center text-sm text-muted-foreground">
+          <div className="px-3 pt-6 pb-5 sm:px-9">
+            <div className="mx-auto max-w-3xl">
+              <CaseCover demo={work.demo} />
+            </div>
+            <p className="mt-4 text-center text-pretty">
               Use the highlighted spots or arrows to explore these captured
               screens.
             </p>
-            <div className="mx-auto max-w-2xl">
-              <CaseCover demo={work.demo} />
-            </div>
           </div>
         ) : (
-          <>
-            <figure>
-              <div
-                className={cn(
-                  "relative flex h-(--stage-height) touch-pan-y items-center justify-center overflow-hidden bg-paper-2 px-9 py-6 [--stage-height:min(48dvh,28rem)] sm:px-16",
-                  shot.device === "desktop" && "max-sm:aspect-4/3 max-sm:h-auto"
-                )}
-                onPointerDown={(event) => {
-                  if (event.pointerType !== "mouse")
-                    swipeStartX.current = event.clientX
-                }}
-                onPointerUp={(event) => {
-                  if (swipeStartX.current === null) return
-                  const distance = event.clientX - swipeStartX.current
-                  swipeStartX.current = null
-                  if (Math.abs(distance) > SWIPE_DISTANCE)
-                    go(distance < 0 ? 1 : -1)
-                }}
-                onPointerCancel={() => {
-                  swipeStartX.current = null
-                }}
-              >
-                {shot.device === "desktop" ? (
-                  <BrowserFrame
-                    key={index}
-                    src={shot.src}
-                    alt={shot.alt}
-                    sizes="(min-width: 56rem) 760px, 92vw"
-                    className="w-[min(100%,calc((var(--stage-height)-4.75rem)*1.6))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
-                  />
-                ) : (
-                  <PhoneFrame
-                    key={index}
-                    src={shot.src}
-                    alt={shot.alt}
-                    sizes="240px"
-                    className="w-[min(70%,calc((var(--stage-height)-3rem)*0.44))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
-                  />
-                )}
-
-                <Button
-                  variant="outline"
-                  size="icon-sm"
-                  className="absolute top-1/2 left-2 -translate-y-1/2 rounded-full bg-background sm:left-4"
-                  onClick={() => go(-1)}
-                  aria-label="Previous screenshot"
-                >
-                  <ArrowLeftIcon />
-                </Button>
-                <Button
-                  variant="outline"
-                  size="icon-sm"
-                  className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full bg-background sm:right-4"
-                  onClick={() => go(1)}
-                  aria-label="Next screenshot"
-                >
-                  <ArrowRightIcon />
-                </Button>
-
-                <span className="absolute bottom-3 left-4 rounded-full bg-background px-2.5 py-0.5 text-xs text-muted-foreground tabular-nums">
-                  {pad(index + 1)} / {pad(count)}
-                </span>
-              </div>
-
-              <figcaption
-                className="flex min-h-11 items-center border-y border-rule px-5 py-2.5 text-sm text-pretty text-muted-foreground sm:px-6"
-                aria-live="polite"
-              >
-                {shot.caption}
-              </figcaption>
-            </figure>
-
-            <ul
-              className="no-scrollbar flex gap-2 overflow-x-auto border-b border-rule px-5 py-3 sm:px-6"
-              aria-label="Screenshots"
-            >
-              {work.shots.map((item, itemIndex) => (
-                <li key={itemIndex} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setIndex(itemIndex)}
-                    aria-label={`Screenshot ${itemIndex + 1}: ${item.alt}`}
-                    aria-current={itemIndex === index}
-                    className={cn(
-                      "relative block h-12 overflow-hidden rounded-md ring-1 ring-rule transition-[opacity,box-shadow] duration-150",
-                      item.device === "desktop"
-                        ? "aspect-16/10"
-                        : "aspect-9/19",
-                      itemIndex === index
-                        ? "ring-2 ring-brand"
-                        : "opacity-55 hover:opacity-100"
-                    )}
-                  >
-                    <Image
-                      src={item.src}
-                      alt=""
-                      sizes="80px"
-                      className="size-full object-cover object-top"
-                    />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </>
+          <div
+            className={cn(
+              "relative flex h-(--stage-height) touch-pan-y items-center justify-center overflow-hidden px-5 py-7 [--stage-height:min(56dvh,36rem)] sm:px-9",
+              shot.device === "desktop" && "max-sm:aspect-4/3 max-sm:h-auto"
+            )}
+            onPointerDown={(event) => {
+              if (event.pointerType !== "mouse")
+                swipeStartX.current = event.clientX
+            }}
+            onPointerUp={(event) => {
+              if (swipeStartX.current === null) return
+              const distance = event.clientX - swipeStartX.current
+              swipeStartX.current = null
+              if (Math.abs(distance) > SWIPE_DISTANCE) go(distance < 0 ? 1 : -1)
+            }}
+            onPointerCancel={() => {
+              swipeStartX.current = null
+            }}
+          >
+            {shot.device === "desktop" ? (
+              <BrowserFrame
+                key={index}
+                src={shot.src}
+                alt={shot.alt}
+                sizes="(min-width: 64rem) 820px, 92vw"
+                className="w-[min(100%,calc((var(--stage-height)-3.5rem)*1.6))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
+              />
+            ) : (
+              <PhoneFrame
+                key={index}
+                src={shot.src}
+                alt={shot.alt}
+                sizes="240px"
+                className="w-[min(70%,calc((var(--stage-height)-3.5rem)*0.46))] motion-safe:animate-in motion-safe:duration-300 motion-safe:fade-in-0"
+              />
+            )}
+          </div>
         )}
-        <div className="grid gap-8 p-5 sm:grid-cols-[minmax(0,1fr)_14rem] sm:gap-10 sm:p-6">
-          <div className="space-y-5">
-            <DialogDescription className="text-base/relaxed text-pretty text-muted-foreground">
-              {work.description}
-            </DialogDescription>
+      </div>
 
-            <CaseVignette data={work.vignette} />
-            <ul className="space-y-2.5">
-              {work.highlights.map((highlight) => (
-                <li
-                  key={highlight}
-                  className="relative pl-5 text-sm/relaxed text-pretty"
-                >
-                  <span
-                    className="absolute top-[0.65em] left-0.5 size-1.5 rounded-full bg-brand"
-                    aria-hidden
-                  />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
+      {!demo && (
+        <>
+          <div className="flex items-center gap-2 px-5 pt-5 sm:px-9">
+            <Button
+              variant="outline"
+              size="icon-lg"
+              onClick={() => go(-1)}
+              aria-label="Previous screenshot"
+            >
+              <ArrowLeftIcon />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-lg"
+              onClick={() => go(1)}
+              aria-label="Next screenshot"
+            >
+              <ArrowRightIcon />
+            </Button>
+            <p
+              className="mx-2 flex-1 text-[1.0625rem]/snug font-medium text-pretty"
+              aria-live="polite"
+            >
+              {shot.caption}
+            </p>
+            <span className="shrink-0 text-muted-ink tabular-nums max-sm:hidden">
+              {index + 1} of {count}
+            </span>
           </div>
 
-          <aside className="space-y-6 sm:border-l sm:border-rule sm:pl-6">
-            {work.links.length > 1 && (
-              <div className="flex flex-wrap gap-2 sm:flex-col">
-                {work.links.slice(1).map((link) => (
-                  <Button
-                    key={link.href}
-                    variant="outline"
-                    size="pill"
-                    className="sm:justify-between"
-                    nativeButton={false}
-                    render={
-                      <a
-                        href={addQueryParams(link.href, UTM_PARAMS)}
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        {link.label}
-                        <ArrowUpRightIcon data-icon="inline-end" />
-                      </a>
-                    }
+          <ul
+            className="mt-4 no-scrollbar flex gap-2 overflow-x-auto px-5 py-1 sm:px-9"
+            aria-label="Screenshots"
+          >
+            {work.shots.map((item, itemIndex) => (
+              <li key={itemIndex} className="shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIndex(itemIndex)}
+                  aria-label={`Screenshot ${itemIndex + 1}: ${item.alt}`}
+                  aria-current={itemIndex === index}
+                  className={cn(
+                    "relative block h-15 cursor-pointer overflow-hidden rounded-md",
+                    item.device === "desktop" ? "aspect-16/10" : "aspect-9/19",
+                    itemIndex === index
+                      ? "ring-2 ring-ink"
+                      : "opacity-60 hover:opacity-100"
+                  )}
+                >
+                  <Image
+                    src={item.src}
+                    alt=""
+                    sizes="100px"
+                    className="size-full object-cover object-top"
                   />
-                ))}
-              </div>
-            )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
-            <dl className="space-y-5 text-sm">
-              {work.role && (
-                <div>
-                  <dt className="type-label text-muted-foreground">Role</dt>
-                  <dd className="mt-1">{work.role}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="type-label text-muted-foreground">Tools used</dt>
-                <dd className="mt-2">
-                  <ul className="flex flex-wrap gap-1.5">
-                    {work.stack.map((item) => (
-                      <li key={item} className="flex">
-                        <Tag>{item}</Tag>
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            </dl>
-          </aside>
+      <div className="grid gap-x-12 gap-y-9 px-5 pt-8 pb-9 sm:px-9 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="space-y-7">
+          <DialogDescription className="text-xl/snug font-medium text-pretty text-ink">
+            {work.description}
+          </DialogDescription>
 
-          {work.process && <Process process={work.process} />}
+          <CaseVignette data={work.vignette} />
+          <ul className="border-b border-rule">
+            {work.highlights.map((highlight) => (
+              <li
+                key={highlight}
+                className="border-t border-rule py-3.5 text-[1.0625rem]/normal text-pretty"
+              >
+                {highlight}
+              </li>
+            ))}
+          </ul>
         </div>
+
+        <dl className="space-y-6 text-[1.0625rem]/normal">
+          {work.role && (
+            <div>
+              <dt className="font-medium">Role</dt>
+              <dd className="text-muted-ink">{work.role}</dd>
+            </div>
+          )}
+          <div>
+            <dt className="font-medium">Tools used</dt>
+            <dd className="text-pretty text-muted-ink">
+              {work.stack.join(", ")}
+            </dd>
+          </div>
+          {work.links.length > 1 && (
+            <div>
+              <dt className="font-medium">More links</dt>
+              {work.links.slice(1).map((link) => (
+                <dd key={link.href}>
+                  <a
+                    href={addQueryParams(link.href, UTM_PARAMS)}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex min-h-9 items-center gap-1 underline decoration-1 underline-offset-4 hover:text-brand-strong"
+                  >
+                    {link.label}
+                    <ArrowUpRightIcon aria-hidden className="size-[1.1em]" />
+                  </a>
+                </dd>
+              ))}
+            </div>
+          )}
+        </dl>
+
+        {work.process && <Process process={work.process} />}
       </div>
     </div>
   )
@@ -353,9 +334,9 @@ function Process({ process }: { process: NonNullable<Work["process"]> }) {
   return (
     <section
       aria-labelledby={titleId}
-      className="space-y-6 border-t border-rule pt-8 sm:col-span-2"
+      className="space-y-6 border-t border-rule pt-9 md:col-span-2"
     >
-      <h3 id={titleId} className="type-display text-title">
+      <h3 id={titleId} className="type-display text-tile">
         {process.title}
       </h3>
       <CaseProcess process={process} />

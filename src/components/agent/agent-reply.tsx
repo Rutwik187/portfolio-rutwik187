@@ -7,7 +7,6 @@ import {
   ChevronDownIcon,
   CircleDashedIcon,
   LoaderCircleIcon,
-  SparklesIcon,
   SquareIcon,
 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
@@ -32,18 +31,21 @@ export const AgentReplyView = memo(function AgentReplyView({
 
   return (
     <div className="flex gap-2.5">
-      <SparklesIcon
+      {/* The sun pulses while the agent works. */}
+      <span
         aria-hidden
         className={cn(
-          "mt-1 size-4.5 shrink-0 text-brand-strong",
+          "mt-1.5 size-3 shrink-0 rounded-full bg-brand",
           isBusy && "motion-safe:animate-pulse"
         )}
       />
-      <div className="min-w-0 flex-1 pt-0.5">
-        {reply.status === "thinking" && <Shimmer>Thinking…</Shimmer>}
+      <div className="min-w-0 flex-1">
+        {reply.status === "thinking" && (
+          <p className="text-[1.0625rem] text-muted-ink">Thinking…</p>
+        )}
 
         {words.length > 0 && (
-          <p className="text-[0.9375rem]/6 wrap-anywhere text-foreground">
+          <p className="text-[1.0625rem]/normal wrap-anywhere text-foreground">
             {words.map((word, index) => (
               // Each word fades in as it arrives, so the stream feels smooth.
               <span
@@ -57,7 +59,7 @@ export const AgentReplyView = memo(function AgentReplyView({
         )}
 
         {reply.status === "stopped" && !reply.answer && (
-          <p className="text-sm text-muted-foreground">Stopped.</p>
+          <p className="text-[1.0625rem] text-muted-foreground">Stopped.</p>
         )}
 
         {sources.length > 0 && (
@@ -67,13 +69,10 @@ export const AgentReplyView = memo(function AgentReplyView({
                 <button
                   type="button"
                   onClick={() => onRevisit(source.target)}
-                  className="group inline-flex min-h-9 max-w-full items-center gap-1.5 rounded-xl border border-rule-2 px-3 py-1 text-left text-sm wrap-anywhere text-foreground transition-colors hover:bg-paper-3 pointer-coarse:min-h-11"
+                  className="inline-flex min-h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-input px-3.5 py-1 text-left font-medium wrap-anywhere hover:bg-ink hover:text-paper pointer-coarse:min-h-11"
                 >
                   {source.label}
-                  <ArrowUpRightIcon
-                    className="size-3 text-muted-foreground transition-[color,translate] group-hover:translate-x-px group-hover:-translate-y-px group-hover:text-brand-strong"
-                    aria-hidden
-                  />
+                  <ArrowUpRightIcon className="size-4 shrink-0" aria-hidden />
                 </button>
               </li>
             ))}
@@ -85,15 +84,6 @@ export const AgentReplyView = memo(function AgentReplyView({
     </div>
   )
 })
-
-/** The agent's small badge, which pulses while it works. */
-export function Shimmer({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="w-fit animate-shimmer bg-[linear-gradient(90deg,var(--color-muted-foreground)_40%,var(--color-foreground)_50%,var(--color-muted-foreground)_60%)] bg-size-[200%_100%] bg-clip-text text-sm text-transparent motion-reduce:animate-none forced-colors:text-[CanvasText]">
-      {children}
-    </p>
-  )
-}
 
 /** A fold-out record of how the agent answered: intent, model and steps. */
 function Trace({ reply }: { reply: AgentReply }) {
@@ -121,7 +111,7 @@ function Trace({ reply }: { reply: AgentReply }) {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((open) => !open)}
-          className="-mx-1 inline-flex min-h-9 items-center gap-1.5 rounded-lg p-1 text-left text-xs text-muted-ink transition-colors hover:bg-accent hover:text-foreground pointer-coarse:min-h-11"
+          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-left text-seam text-muted-ink hover:text-foreground pointer-coarse:min-h-11"
         >
           {isWorking ? (
             <LoaderCircleIcon
@@ -166,12 +156,10 @@ function Trace({ reply }: { reply: AgentReply }) {
             transition={SPRING}
             className="overflow-hidden"
           >
-            <div className="mt-2 space-y-1.5 rounded-[10px] border border-rule bg-paper-2 p-3 text-xs">
+            <div className="mt-1 space-y-1.5 rounded-xl border border-rule p-3 text-seam">
               <p className="flex gap-2 text-muted-foreground">
                 <span>Intent</span>
-                <span className="truncate font-mono text-info">
-                  {reply.intent}
-                </span>
+                <span className="truncate text-foreground">{reply.intent}</span>
                 <span className="ml-auto shrink-0 tabular-nums">
                   {formatMs(reply.planMs)}
                 </span>

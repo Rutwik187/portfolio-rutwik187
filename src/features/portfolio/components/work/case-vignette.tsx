@@ -5,6 +5,7 @@ import {
   ArrowRightIcon,
   CheckIcon,
   CreditCardIcon,
+  EyeIcon,
   FileTextIcon,
   KeyRoundIcon,
   QrCodeIcon,
@@ -25,6 +26,7 @@ const FINISHED = STEP_TIMES.length
 
 const ICONS = {
   archive: FileTextIcon,
+  disguise: EyeIcon,
   review: FileTextIcon,
   scan: QrCodeIcon,
   race: KeyRoundIcon,
@@ -96,14 +98,14 @@ export function CaseVignette({
       data-vignette={data.kind}
       data-step={visibleStep}
       className={cn(
-        "min-w-0 overflow-hidden rounded-xl border border-rule bg-card",
+        "min-w-0 overflow-hidden rounded-2xl border border-rule-2 bg-card",
         className
       )}
     >
       <figcaption className="sr-only">
         {data.title}. {data.description}
       </figcaption>
-      <div className="flex h-10 items-center gap-2 border-b border-rule bg-paper-2/50 pl-3">
+      <div className="flex h-11 items-center gap-2 border-b border-rule pl-4">
         <span className="relative shrink-0 text-brand-strong" aria-hidden>
           <Icon className="size-4" />
           {scans && !reduceMotion && (
@@ -117,7 +119,7 @@ export function CaseVignette({
           )}
         </span>
         <span
-          className="min-w-0 flex-1 text-sm/tight font-medium text-foreground"
+          className="min-w-0 flex-1 text-base/tight font-medium text-foreground"
           aria-hidden
         >
           {data.title}
@@ -134,13 +136,13 @@ export function CaseVignette({
         </button>
       </div>
 
-      <div className="grid h-20 px-3 py-1.5" aria-hidden>
+      <div className="grid h-22 px-4 py-2" aria-hidden>
         {data.kind === "review" ? (
           <CaseReview passage={data.passage} step={visibleStep} run={run} />
         ) : data.kind === "race" ? (
           <>
             <div className="flex items-center justify-between gap-2">
-              <span className="text-sm text-ink-2">
+              <span className="text-[0.9375rem] text-ink-2">
                 {data.requests} requests
               </span>
               <span className="grid w-36 grid-cols-10 gap-[3px] lg:w-41">
@@ -202,10 +204,10 @@ function VignetteRow({
 
   return (
     <div className="flex min-w-0 items-center justify-between gap-2">
-      <span className="text-sm/tight text-ink-2">{item.input}</span>
+      <span className="text-seam/tight text-ink-2">{item.input}</span>
       <span
         className={cn(
-          "relative inline-flex min-h-6 w-36 shrink-0 items-center gap-1 rounded-md px-1.5 font-mono text-[0.6875rem] leading-tight lg:w-41 lg:px-2 lg:text-xs",
+          "relative inline-flex min-h-6 w-37 shrink-0 items-center gap-1 rounded-md px-1.5 text-[0.8125rem] leading-tight font-semibold lg:w-41 lg:px-2 lg:text-sm",
           revealed ? TONES[item.tone] : "bg-paper-2 text-muted-foreground",
           "motion-safe:transition-colors motion-safe:duration-200"
         )}

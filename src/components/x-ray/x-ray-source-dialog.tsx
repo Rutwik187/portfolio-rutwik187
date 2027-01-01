@@ -28,7 +28,7 @@ export function XRaySourceDialog({ source }: { source: XRaySource }) {
           <Button
             variant="outline"
             size="sm"
-            className="absolute -top-4 left-4 z-31 h-9 rounded-full border-ink bg-background px-3 font-mono text-xs"
+            className="absolute top-[calc(var(--x-ray-top,0px)+0.75rem)] left-(--gutter) z-32 bg-background"
           />
         }
       >
@@ -36,12 +36,12 @@ export function XRaySourceDialog({ source }: { source: XRaySource }) {
         View source
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl">
-        <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 pr-14">
+        <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 pr-16">
           <div className="min-w-0">
-            <DialogTitle className="type-display text-title">
+            <DialogTitle className="type-display text-3xl/none font-extrabold">
               {`<${source.component} />`}
             </DialogTitle>
-            <DialogDescription className="mt-1 truncate font-mono text-xs text-muted-foreground">
+            <DialogDescription className="mt-1 truncate text-base text-muted-ink">
               {source.file} · {source.lines} lines
             </DialogDescription>
           </div>

@@ -24,7 +24,8 @@ import { useHotkeys } from "react-hotkeys-hook"
 
 import { trackEvent } from "@/lib/events"
 import { xRayPhaseAtom, xRayViewAtom } from "@/components/x-ray/x-ray-state"
-import { workFilterAtom } from "@/features/portfolio/components/work/work-state"
+import { useOpenWork } from "@/features/portfolio/components/work/use-open-work"
+import { SHOW_PROJECT } from "@/features/portfolio/components/work/work-state"
 
 import { AgentCursor, AgentHighlight } from "./agent-cursor"
 import {
@@ -48,8 +49,9 @@ import {
 import { AgentLauncher, AgentStatusCard } from "./agent-status"
 
 // The chat panel loads on first open; the page never pays for it otherwise.
-const AgentChatPanel = dynamic(() =>
-  import("./agent-chat-panel").then((mod) => mod.AgentChatPanel)
+const AgentChatPanel = dynamic(
+  () => import("./agent-chat-panel").then((mod) => mod.AgentChatPanel),
+  { loading: () => null }
 )
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -71,6 +73,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   const setXRayView = useSetAtom(xRayViewAtom)
   const { resolvedTheme, setTheme } = useTheme()
   const router = useRouter()
+  const openWork = useOpenWork()
 
   const [draft, setDraft] = useAtom(agentDraftAtom)
   const [expanded, setExpanded] = useState(false)
@@ -191,35 +194,28 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
   }, [focusComposer, setDraft, setMessages, stop])
 
   /** Opens a project or the brief again, or points out anything else. */
-  const revisit = useCallback(
-    async (target: string) => {
-      if (target.startsWith('[data-agent="work-')) {
-        store.set(workFilterAtom, "All")
-        await new Promise(requestAnimationFrame)
-      }
-      const element = document.querySelector<HTMLElement>(target)
-      if (!element) return
-      if (element.matches('[data-agent^="work-"]')) {
-        element.click()
-        return
-      }
-      const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches
-      element.scrollIntoView({
-        behavior: reduceMotion ? "auto" : "smooth",
-        block: "center",
-      })
-      await waitForScrollEnd()
-      if (element.matches('[data-agent="hire"]')) {
-        element.focus({ preventScroll: true })
-        return
-      }
-      setHighlight(element.getBoundingClientRect())
-      setTimeout(() => setHighlight(null), 1600)
-    },
-    [store]
-  )
+  const revisit = useCallback(async (target: string) => {
+    const element = document.querySelector<HTMLElement>(target)
+    if (!element) return
+    if (element.matches('[data-agent^="work-"]')) {
+      element.click()
+      return
+    }
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    element.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "center",
+    })
+    await waitForScrollEnd()
+    if (element.matches('[data-agent="hire"]')) {
+      element.focus({ preventScroll: true })
+      return
+    }
+    setHighlight(element.getBoundingClientRect())
+    setTimeout(() => setHighlight(null), 1600)
+  }, [])
 
   const execute = useCallback(
     async (text: string) => {
@@ -314,15 +310,6 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
 
       /** Runs one step. False means it could not act on the page. */
       const perform = async (step: AgentStep): Promise<boolean | void> => {
-        if (
-          "target" in step &&
-          (step.target === "#work" ||
-            step.target.startsWith('[data-agent="work-')) &&
-          store.get(workFilterAtom) !== "All"
-        ) {
-          store.set(workFilterAtom, "All")
-          await new Promise(requestAnimationFrame)
-        }
         switch (step.kind) {
           case "scroll": {
             document.querySelector(step.target)?.scrollIntoView({
@@ -337,6 +324,8 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
           case "click": {
             const element = document.querySelector<HTMLElement>(step.target)
             if (!element) return false
+            element.dispatchEvent(new Event(SHOW_PROJECT, { bubbles: true }))
+            await waitForScrollEnd()
             if (!isInView(element)) {
               element.scrollIntoView({
                 behavior: reduceMotion ? "auto" : "smooth",
@@ -352,6 +341,10 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
               element.click()
               setHighlight(null)
             }
+            return
+          }
+          case "open": {
+            openWork(step.id, "agent")
             return
           }
           case "focus": {
@@ -440,6 +433,7 @@ export function AgentChat({ catalog }: { catalog: AgentCatalog }) {
       catalog,
       cursorX,
       cursorY,
+      openWork,
       resolvedTheme,
       router,
       setMessages,

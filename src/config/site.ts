@@ -13,11 +13,14 @@ export const SITE_INFO = {
   keywords: USER.keywords,
 }
 
-export const BRAND_COLOR = "#ff5912"
+/** The sun and the ink of the page, for places CSS cannot reach. */
+export const BRAND_COLOR = "#fd5403"
+export const INK_COLOR = "#141312"
 
+/** The ground by day and by night. The header updates it on scroll. */
 export const META_THEME_COLORS = {
-  light: "#FBFAF7",
-  dark: "#0E1018",
+  light: "#efeeeb",
+  dark: "#0e0e0e",
 }
 
 /** Sections on the home page; the header links jump to them. */
@@ -27,28 +30,19 @@ export const MAIN_NAV: NavItem<Route>[] = [
     href: "/#work",
   },
   {
-    title: "Experience",
-    href: "/#experience",
-  },
-  { title: "GitHub", href: "/#github" },
-  { title: "Skills", href: "/#stack" },
-  {
     title: "About",
     href: "/#about",
   },
   {
+    title: "Experience",
+    href: "/#experience",
+  },
+  { title: "Skills", href: "/#stack" },
+  { title: "GitHub", href: "/#github" },
+  {
     title: "Contact",
     href: "/#contact",
   },
-]
-
-export const MOBILE_NAV: NavItem<Route>[] = [
-  {
-    title: "Home",
-    href: "/#top",
-  },
-  ...MAIN_NAV,
-  { title: "Play snake", href: "/play" },
 ]
 
 export const GITHUB_USERNAME = SOCIAL.github.handle

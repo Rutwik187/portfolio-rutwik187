@@ -47,14 +47,7 @@ export function ComputerScreen() {
       viewBox="0 0 340 400"
     >
       <g transform="translate(170 200) skewX(13) rotate(6)">
-        <rect
-          x="-165"
-          y="-175"
-          width="330"
-          height="350"
-          rx="45"
-          fill="#090909"
-        />
+        <rect x="-165" y="-175" width="330" height="350" rx="45" fill="none" />
         <g className={styles.phosphor}>
           <motion.g style={{ x, y }}>
             <g className={styles.eyes}>

@@ -1,8 +1,10 @@
 import Image from "next/image"
-import mailRun from "@/assets/mail-run.webp"
-import { ArrowUpRightIcon, MapPinIcon } from "lucide-react"
+import dog from "@/assets/night/mail-dog.webp"
+import postBox from "@/assets/night/post-box.webp"
+import { ArrowUpRightIcon } from "lucide-react"
 
 import { AgentAskCard } from "@/components/agent/agent-ask-card"
+import { Sun } from "@/components/daylight/sun"
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
 
@@ -10,98 +12,114 @@ import styles from "./contact.module.css"
 import { EmailButton } from "./email-button"
 import { BriefInline } from "./hire/brief-inline"
 import { CurrentLocalTimeItem } from "./overview/current-local-time-item"
-import { ChapterMark } from "./section-head"
-import { SOCIAL_ICONS } from "./social-link-icons"
 
+/** The sun lands as the full stop of the title, and the night opens out of it. */
 export function Contact() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="page-container"
+      data-scene
+      data-ground
+      data-field="night"
+      className={styles.contact}
     >
-      <div className={styles.contact}>
-        <div className={styles.intro}>
-          <a
-            href="#contact"
-            className="mb-5 inline-flex items-center gap-3 text-3xl"
+      <div
+        data-turn="night"
+        data-rest="after"
+        className={styles.turn}
+        suppressHydrationWarning
+      >
+        <div data-stage>
+          <div
+            data-before
+            data-field="day"
+            aria-hidden
+            suppressHydrationWarning
           >
-            <ChapterMark href="#contact" />
-            <span className="font-mono text-xs text-muted-ink uppercase">
-              Contact
-            </span>
-          </a>
-          <h2 id="contact-title">
-            Let’s work
-            <br />
-            together<span>.</span>
-            <svg
-              className={styles.flight}
-              viewBox="0 0 160 112"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.15"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden
-            >
-              <path
-                strokeDasharray="4 6"
-                d="M2 101C36 97 72 78 57 58S14 84 57 83Q91 83 110 42"
-              />
-              <g className={styles.plane}>
-                <path fill="var(--brand)" d="M82 23 149 6 120 57 111 38Z" />
-                <path fill="var(--paper)" d="M98 32 149 6 109 39 97 48Z" />
-                <path d="M97 48 108 37 112 42Z" fill="currentColor" />
-              </g>
-            </svg>
-          </h2>
-          <p>
-            I’m open to full-time roles, freelance projects and contracts.{" "}
-            <a
-              href="/hire"
-              className="underline decoration-brand underline-offset-4"
-            >
-              See my services and experience
-            </a>
-            .
-          </p>
-          <Image
-            className={styles.delivery}
-            src={mailRun}
-            sizes="(max-width: 976px) 86vw, 480px"
-            alt="A golden retriever rushes to a postbox with your letter."
-          />
-        </div>
-        <div className={styles.reach}>
-          <EmailButton className={styles.email} />
-          <div className={styles.local}>
-            <span>
-              <MapPinIcon aria-hidden className="size-4" />
-              {USER.address}
-            </span>
-            <CurrentLocalTimeItem timeZone={USER.timeZone} />
+            <p className={`type-display ${styles.title}`}>
+              <Title />
+            </p>
           </div>
-          <div className={styles.links}>
-            {SOCIAL_LINKS.map(({ name, title, href }) => (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {SOCIAL_ICONS[name]}
-                {title}
-                <ArrowUpRightIcon aria-hidden />
+          <div data-after data-field="night" suppressHydrationWarning>
+            <h2 id="contact-title" className={`type-display ${styles.title}`}>
+              <a href="#contact">
+                <Title />
               </a>
-            ))}
-            <AgentAskCard />
+            </h2>
+            <div className={styles.details}>
+              <p className={styles.pitch}>
+                I’m open to full-time roles, freelance projects and contracts.{" "}
+                <a href="/hire">See my services and experience</a>.
+              </p>
+              <dl className={styles.reach}>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <EmailButton className={styles.email} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Pune time</dt>
+                  <dd>
+                    <CurrentLocalTimeItem timeZone={USER.timeZone} />
+                  </dd>
+                </div>
+                <div>
+                  <dt>Elsewhere</dt>
+                  <dd className={styles.links}>
+                    {SOCIAL_LINKS.map(({ name, title, href }) => (
+                      <a
+                        key={name}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {title}
+                        <ArrowUpRightIcon aria-hidden />
+                      </a>
+                    ))}
+                    <AgentAskCard />
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
-        </div>
-        <div className={styles.letter}>
-          <BriefInline />
         </div>
       </div>
+
+      <div className={styles.run}>
+        <Image
+          src={postBox}
+          alt=""
+          sizes="(width < 48rem) 26vw, 14vw"
+          className={styles.box}
+        />
+        <div className={styles.dog}>
+          <Image
+            src={dog}
+            alt="A golden retriever leaps to a post box with your letter."
+            sizes="(width < 48rem) 72vw, 40vw"
+          />
+        </div>
+      </div>
+
+      <div className={`rail ${styles.letter}`}>
+        <h3 className="rail-title">Or send a letter</h3>
+        <BriefInline />
+      </div>
     </section>
+  )
+}
+
+function Title() {
+  return (
+    <>
+      <span>Let’s</span>{" "}
+      <span>
+        talk
+        <Sun className={styles.stop} />
+      </span>
+    </>
   )
 }

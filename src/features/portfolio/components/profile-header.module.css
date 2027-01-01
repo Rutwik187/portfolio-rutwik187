@@ -1,380 +1,234 @@
+/* The opening. The drawing is 1681 × 936 and stands on the foot of the screen;
+   the words lie in its sky, left and right of the sun. */
 .hero {
-  display: grid;
-  grid-template-columns: 40% 60%;
-  align-items: center;
-  padding-block: clamp(3.75rem, 5.7vw, 6.25rem);
-  container-type: inline-size;
+  --travel: 105svh;
+  --desk: min(96vw, 150svh);
+  --top: max(calc(var(--header-height) + 1.5rem), 15svh);
+  --name: min(10vw, 17svh);
+  /* The drawing runs on under the header. */
+  margin-top: calc(-1 * var(--header-height));
 }
 
-.identity {
-  align-self: end;
+/* By night the drawing is lit from the start, so there is nothing to turn. */
+:global(.dark) .hero {
+  --travel: 0svh;
 }
-.details {
-  margin-top: 1.8rem;
-  width: min(100%, 25rem);
-  align-self: start;
+
+.desk {
+  position: absolute;
+  bottom: calc(100lvh - 100svh - 2svh);
+  left: 50%;
+  width: var(--desk);
+  aspect-ratio: 1681 / 936;
+  translate: -50% 0;
+}
+
+.front {
+  bottom: -2svh;
+}
+
+.desk > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sun {
+  position: absolute;
+  top: calc(35.14% - 27.17%);
+  left: calc(51.08% - 15.13%);
+  width: 30.26%;
 }
 
 .name {
-  margin-left: -0.055em;
-  font:
-    calc(var(--display-weight) + 35) min(5.3cqi, 4.55rem)/1.04
-      var(--font-display),
-    sans-serif;
-  letter-spacing: -0.054em;
-  white-space: nowrap;
+  position: absolute;
+  top: calc(var(--top) - 0.14em);
+  left: calc(var(--gutter) - 0.045em);
+  font-size: var(--name);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
 }
 
-/* Replace just the two dots with ink strokes. Keep the original letters
-   in print and high-contrast modes, where backgrounds can disappear. */
-@media screen and (forced-colors: none) {
-  .name span {
-    position: relative;
-    display: inline-block;
-    color: transparent;
-    background: linear-gradient(transparent 34%, var(--ink) 34%) text;
-  }
-  .name span::before {
-    content: "";
-    position: absolute;
-    left: 0.035em;
-    top: 0.15em;
-    width: 0.2em;
-    height: 0.14em;
-    background: var(--brand);
-    clip-path: polygon(0 100%, 31% 14%, 100% 0, 45% 91%);
-  }
-}
-.title {
-  margin: 0.5em 0 0 -0.025em;
-  font-size: clamp(1.125rem, 1.65cqi, 1.375rem);
-  font-weight: 445;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--ink-2);
-}
-
-.actions,
-.actions a {
-  display: flex;
-  align-items: center;
-}
-.actions {
-  gap: 1.7rem;
-  margin-top: 0.85rem;
-}
-.actions a {
-  justify-content: center;
-  height: 3rem;
-  gap: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 520;
-  letter-spacing: -0.014em;
-}
-.actions svg {
-  width: 1.125em;
-  height: 1.125em;
-}
-.primary svg {
-  color: var(--brand-strong);
-}
-.actions a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--brand);
-  text-underline-offset: 0.3em;
-}
-.resume {
-  color: var(--ink-2);
-}
-.ask {
-  position: relative;
-}
-.topics {
-  position: absolute;
-  z-index: 5;
-  inset: auto 0 calc(100% + 0.8rem);
-  gap: 0.2rem;
-  grid-template-columns: repeat(4, auto);
-  display: none;
-  padding: 0.26rem;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-card);
-}
-.ask:has(input:placeholder-shown) .topics:not([hidden]) {
-  display: grid;
-}
-.topics button {
-  width: 100%;
-  min-height: 2.75rem;
-  border-radius: 0.625rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  background: transparent;
-}
-@media (width >= 48rem) {
-  .topics {
-    inset-block: calc(100% + 0.7rem) auto;
-  }
-  /* Keep the links in the tab order. Leaving the prompt restores them. */
-  .details:has(input:placeholder-shown):has(.topics:not([hidden])) .actions {
-    opacity: 0;
-    pointer-events: none;
-  }
-}
-@container (width < 56rem) {
-  .topics button {
-    font-size: 0.75rem;
-  }
-}
-.topics button:is(:hover, :focus-visible) {
-  background: var(--paper-2);
-  color: var(--brand-strong);
-}
-
-/* Keep the interactive targets aligned with the day and night illustrations. */
-.studio {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  min-width: 0;
-  position: relative;
-}
-.studio::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--paper);
-  mask: url("./desk-shade.svg") center / contain no-repeat;
-}
-.scene {
-  position: relative;
-  z-index: 1;
-  aspect-ratio: 1681 / 936;
-  container-type: inline-size;
-}
-.orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  color: var(--brand);
-  pointer-events: none;
-}
-.studio::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--desk-day) center / contain no-repeat;
-  mix-blend-mode: multiply;
-  filter: contrast(1.04);
-}
-:global(.dark) .studio::after {
-  background-image: var(--desk-night);
-  mix-blend-mode: screen;
-  filter: contrast(1.16);
-}
-
-.scene button {
-  cursor: pointer;
-  position: absolute;
-  border-radius: 12%;
-}
-.computer {
-  left: 12.2%;
-  top: 42.8%;
-  width: 20%;
-  height: 40%;
-}
-/* The focus ring follows the glass of the monitor. */
-@media (forced-colors: none) {
-  .computer:focus-visible {
-    outline: none;
-  }
-}
-.note {
-  position: absolute;
-  bottom: 106%;
-  left: 35%;
-  pointer-events: none;
-  opacity: 0;
-  font: 400 clamp(1rem, 3cqi, 1.75rem)/1 var(--font-handwritten);
-  transform: translateX(-50%) rotate(-8deg);
-  white-space: nowrap;
-}
-.note svg {
+.name > span {
   display: block;
-  width: 60%;
-  margin: 0.18em auto 0;
-  transform: rotate(10deg);
-}
-.scene .sun {
-  left: 36%;
-  top: 8%;
-  height: 32%;
-  width: 30%;
-  border-radius: 50%;
-}
-/* The exposed sliver of sun to the left of the headphones. */
-.sun::before {
-  content: "";
-  position: absolute;
-  left: 5%;
-  top: 65%;
-  width: 20%;
-  height: 60%;
-  border-radius: 50%;
-  rotate: -30deg;
-}
-.sun span {
-  position: absolute;
-  bottom: 65%;
-  left: 50%;
-  translate: -50% 50%;
-  width: max-content;
-  border-radius: 2rem;
-  padding: 0.48em 0.95em;
-  font-size: clamp(0.75rem, 1.7cqi, 1rem);
-  background: var(--ink);
-  color: var(--paper);
-  opacity: 0;
-}
-.dog {
-  left: 60%;
-  top: 67%;
-  width: 34%;
-  height: 23%;
-}
-.dog svg {
-  position: absolute;
-  width: 10%;
-  height: auto;
-  top: 0;
-  left: 12%;
-  fill: var(--brand);
-  stroke-width: 1.5;
-  stroke: var(--paper);
-}
-.hint {
-  opacity: 0;
-  translate: 0 -125%;
-  rotate: -12deg;
-}
-.hearts {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  animation: flash 900ms both;
-}
-.hearts svg:nth-child(2) {
-  left: 25%;
-  top: -15%;
-  rotate: 12deg;
-}
-.hearts svg:last-child {
-  left: 36%;
-  top: 3%;
-  rotate: 22deg;
+  /* Room for the letters, which are taller than the tight line. */
+  margin: -0.14em -0.08em;
+  padding: 0.14em 0.08em;
+  overflow: clip;
 }
 
-.computer:focus-visible .note,
-.sun:focus-visible span,
-.dog:focus-visible .hint {
-  opacity: 1;
-}
-@media (hover: hover) {
-  .computer:hover .note,
-  .sun:hover span,
-  .dog:hover .hint {
-    opacity: 1;
-  }
+.name > span > span {
+  display: block;
 }
 
-@keyframes flash {
-  0%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hearts {
-    animation: affection 1s ease-out both;
-  }
-  .note,
-  .hint,
-  .sun span {
-    transition: opacity 160ms;
-  }
-  .actions svg {
-    transition: transform 220ms var(--ease-out);
-  }
-  .actions a:hover svg {
-    transform: translateY(15%);
-  }
+.side {
+  position: absolute;
+  top: calc(var(--top) + 0.1em);
+  right: var(--gutter);
+  width: var(--side);
+  --side: min(27vw, 27rem);
 }
 
-@keyframes affection {
-  from {
-    opacity: 0;
-    transform: translateY(15%) scale(0.7);
-  }
-  22%,
-  60% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-60%) rotate(-8deg);
-  }
+.side p {
+  min-height: calc(4 * 1.3em);
+  font-size: clamp(1.125rem, 0.6rem + 1vw, 1.625rem);
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 
-@container (width < 64rem) {
-  .actions {
-    gap: 1.45rem;
-  }
-  .actions a {
-    height: 2.75rem;
-    font-size: 0.875rem;
-  }
+.ask {
+  position: absolute;
+  top: calc(
+    var(--top) + 4 * 1.3 * clamp(1.125rem, 0.6rem + 1vw, 1.625rem) + 1.25rem
+  );
+  right: var(--gutter);
+  width: min(27vw, 27rem);
 }
-@media (width < 48rem) {
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 5.75rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  font-weight: 500;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.links svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* One column: the name, the role, the drawing and the chat. A phone that is too
+   short for them all gets a longer screen. */
+@media (width < 56rem) and (height >= 30rem), (max-aspect-ratio: 11/10) {
   .hero {
-    grid-template-columns: 100%;
-    justify-items: center;
-    padding-block: 2.4rem 2rem;
-    text-align: center;
+    --screen: max(100svh, 33rem);
+    --lines: 3;
+    /* Clear of the fade under the header, where there is room. */
+    --top: calc(
+      var(--header-height) + clamp(1rem, 0.07 * var(--screen) - 1.4rem, 2.25rem)
+    );
+    --name: min(25.4vw, 0.145 * var(--screen));
+    --foot: 5.5rem;
+    --words: calc(
+      1.76 * var(--name) + 1.1rem + var(--lines) * 1.4rem +
+        clamp(0rem, 0.16 * var(--screen) - 6.5rem, 1.7rem)
+    );
+    --height: calc(var(--screen) - var(--top) - var(--words) - var(--foot));
+    --desk: calc(var(--height) * 1681 / 936);
   }
-  .name {
-    margin: 0;
-    font-size: min(13.3cqi, 3.5rem);
+
+  .hero [data-stage] {
+    min-height: var(--screen);
   }
-  .title {
-    margin: 0.55em auto 0;
-    font-size: clamp(1.0625rem, 4.9cqi, 1.25rem);
+
+  .desk {
+    bottom: calc(100lvh - 100svh + var(--foot) - 0.03 * var(--desk));
+    left: calc(50% - 0.06 * var(--desk));
   }
-  .studio {
-    grid-column: auto;
-    grid-row: auto;
-    width: min(calc(100% + var(--gutter)), 32rem);
-    margin-block: 1rem 0.7rem;
+
+  .front {
+    bottom: calc(var(--foot) - 0.03 * var(--desk));
   }
-  .actions {
-    justify-content: center;
-    margin-top: 1rem;
+
+  .side {
+    top: calc(var(--top) + 1.76 * var(--name) + 1.1rem);
+    right: auto;
+    left: var(--gutter);
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 34rem;
   }
-  .details {
-    margin-top: 0.5rem;
+
+  .side p {
+    min-height: 0;
+    font-size: clamp(1.0625rem, 0.9rem + 0.9vw, 1.5rem);
+  }
+
+  .links {
+    display: none;
+  }
+
+  .ask {
+    top: auto;
+    right: var(--gutter);
+    bottom: max(1.125rem, env(safe-area-inset-bottom));
+    left: var(--gutter);
+    width: auto;
+    max-width: 34rem;
+    margin-inline: auto;
   }
 }
 
-@media (width < 40rem) {
-  .studio::after {
-    background-image: var(--desk-day-small);
+@media (width < 22rem) {
+  .hero {
+    --lines: 4;
   }
-  :global(.dark) .studio::after {
-    background-image: var(--desk-night-small);
+}
+
+/* A phone on its side: the words go left and right of a small drawing. */
+@media (height < 30rem) and (min-aspect-ratio: 11/10) {
+  .hero {
+    --top: calc(var(--header-height) + 0.75rem);
+    --desk: min(58vw, 145svh);
+  }
+
+  .desk {
+    left: 46%;
+  }
+
+  .side p {
+    min-height: 0;
+    font-size: 1rem;
+  }
+
+  .links {
+    display: none;
+  }
+
+  .ask {
+    top: auto;
+    bottom: 1rem;
+  }
+}
+
+/* The sun comes up once, and the name with it. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-before] .sun {
+    animation: sunrise 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  [data-before] .name > span > span {
+    animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  [data-before] .name > span + span > span {
+    animation-delay: 70ms;
+  }
+}
+
+@keyframes sunrise {
+  from {
+    translate: 0 34%;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 108%;
   }
 }

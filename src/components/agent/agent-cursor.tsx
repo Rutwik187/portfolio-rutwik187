@@ -29,18 +29,21 @@ export function AgentCursor({
       >
         <path
           d="M4 2.5 19.5 12l-6.8 1.6L9.6 20 4 2.5Z"
-          className="fill-brand stroke-background"
-          strokeWidth="1.5"
+          className="fill-brand stroke-[#0e0e0e]"
+          strokeWidth="1.8"
           strokeLinejoin="round"
         />
       </svg>
-      <span className="absolute top-5 left-4 rounded-md bg-brand px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-brand-foreground lowercase">
-        agent
+      <span
+        data-field="night"
+        className="absolute top-5 left-4 rounded-full border border-rule-2 px-2.5 py-0.5 text-sm font-medium whitespace-nowrap"
+      >
+        My AI
       </span>
       {clickId > 0 && (
         <motion.span
           key={clickId}
-          className="absolute -top-3 -left-3 size-6 rounded-full border-2 border-brand"
+          className="absolute -top-3 -left-3 size-6 rounded-full border-3 border-brand"
           initial={{ scale: 0.4, opacity: 1 }}
           animate={{ scale: 2.2, opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
@@ -50,12 +53,12 @@ export function AgentCursor({
   )
 }
 
-/** A soft ring around the element the agent is looking at. */
+/** A double ring around what the agent looks at, clear by day and by night. */
 export function AgentHighlight({ box }: { box: DOMRect }) {
   return (
     <motion.div
       // Below the chat panel (z-60), so the ring never draws over the chat.
-      className="pointer-events-none fixed top-0 left-0 z-55 rounded-lg ring-2 ring-brand"
+      className="pointer-events-none fixed top-0 left-0 z-55 rounded-lg border-3 border-brand ring-1 ring-[#0e0e0e] outline-1 outline-[#0e0e0e]"
       initial={{
         opacity: 0,
         x: box.left - 4,

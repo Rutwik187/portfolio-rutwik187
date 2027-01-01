@@ -1,14 +1,5 @@
 import { cn } from "@/lib/utils"
 
-export function SignatureUnderline(props: React.ComponentProps<"svg">) {
-  return (
-    <svg viewBox="0 0 388 30" aria-hidden fill="currentColor" {...props}>
-      <path d="M3 21C65 4 215 -10 381 19Q393 22 382 22C264 7 130 8 21 28L32 24L10 28Q-7 29 3 21Z" />
-      <path d="M70 28Q183 7 319 22C208 15 127 23 80 29Q60 32 70 28Z" />
-    </svg>
-  )
-}
-
 // The curved leg stays visible at 16px in the matching app/icon.svg.
 export const R_GLYPH =
   "M6 5H16.8C22.1 5 25 7.9 25 12.4C25 15.7 23.2 18 20.2 19L22.4 21.8C24 23.9 25.5 24.2 28.4 22.9C26.6 28.2 20.2 28.5 17 24L14 20H12V27H6ZM12 10V15H16.4C18.3 15 19.2 14 19.2 12.5C19.2 11 18.2 10 16.4 10Z"

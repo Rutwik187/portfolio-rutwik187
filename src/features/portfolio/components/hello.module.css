@@ -1,0 +1,123 @@
+/* About me. The sun is the one large shape, and the portrait stands in it. */
+.about {
+  --disc: min(64svh, 39vw);
+  --travel: 120svh;
+}
+
+/* A jump from the header lands in the morning, not in the night before it. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .about {
+    scroll-margin-top: calc(-1 * var(--travel));
+  }
+}
+
+:global(.dark) .about {
+  --travel: 70svh;
+}
+
+.words {
+  position: absolute;
+  top: calc(50% + var(--header-height) / 2);
+  right: var(--gutter);
+  left: 53vw;
+  max-width: 46rem;
+  translate: 0 -50%;
+}
+
+.intro {
+  margin-top: clamp(1.25rem, 2.4vw, 2.25rem);
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.about a,
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.about h2 a {
+  text-decoration: none;
+}
+
+.about p a:hover {
+  color: var(--sun-ink);
+}
+
+.portrait {
+  position: absolute;
+  top: calc(54% + var(--header-height) / 4 - var(--disc) / 2);
+  left: calc(27vw - var(--disc) / 2);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .portrait img {
+    --t: clamp(0, var(--progress, 1) / 0.56, 1);
+    translate: 0 calc((1 - var(--t) * var(--t) * (3 - 2 * var(--t))) * 100%);
+  }
+}
+
+.below {
+  display: none;
+}
+
+/* ---- Three facts under it ---- */
+
+.facts {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 4vw, 5rem);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 3rem) var(--gutter) clamp(4rem, 9vw, 9rem);
+}
+
+.facts li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (width >= 48rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One column: the title, the sun, then the words below the stage. */
+@media (width < 64rem) {
+  .about {
+    --disc: min(82vw, 60svh);
+  }
+
+  .words {
+    top: calc(var(--header-height) + 1.25rem);
+    left: var(--gutter);
+    translate: none;
+  }
+
+  [data-stage] .intro {
+    display: none;
+  }
+
+  .below {
+    display: block;
+    padding: 0.5rem var(--gutter) 3rem;
+  }
+
+  .below .intro {
+    max-width: 34rem;
+    margin: 0;
+  }
+
+  .portrait {
+    top: auto;
+    bottom: clamp(1.5rem, 7svh, 5rem);
+    left: calc(50% - var(--disc) / 2);
+  }
+}

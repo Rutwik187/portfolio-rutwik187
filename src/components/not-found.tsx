@@ -2,32 +2,32 @@ import Link from "next/link"
 import { ArrowRightIcon, Gamepad2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { RutwikMark } from "@/components/rutwik-mark"
-import { Sky } from "@/components/sky/sky"
+import { SunOrMoon } from "@/components/daylight/sun"
+import { RutwikLogo } from "@/components/rutwik-mark"
 
+import styles from "./not-found.module.css"
+
+/** 404, and the sun is the zero. It goes down behind the line of the page. */
 export function NotFound() {
   return (
-    <div className="relative isolate grid min-h-svh place-items-center px-4 py-6">
-      <Sky />
-      <section className="flex max-w-md flex-col items-center gap-6 text-center">
-        <RutwikMark className="size-12" blink />
+    <main data-field="day" className={styles.page}>
+      <Link href="/" aria-label="Rutwik Shinde, home" className={styles.logo}>
+        <RutwikLogo />
+      </Link>
 
-        <div className="space-y-2">
-          <h1 className="font-mono text-7xl font-medium tracking-tight">
-            4<span className="text-brand">0</span>4
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            <samp className="font-mono">zsh: no such file or directory</samp>
-          </p>
-        </div>
+      <h1 aria-label="404" className={`type-display ${styles.number}`}>
+        <span>4</span>
+        <span className={styles.sky}>
+          <SunOrMoon className={styles.sun} />
+        </span>
+        <span>4</span>
+      </h1>
 
-        <p className="text-balance text-muted-foreground">
-          This page got eaten by the snake. Want revenge?
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-2">
+      <div className={styles.foot}>
+        <p className="type-display text-tile">The sun has set on this page.</p>
+        <div className={styles.actions}>
           <Button
-            variant="outline"
+            size="pill"
             nativeButton={false}
             render={
               <Link href="/">
@@ -37,6 +37,8 @@ export function NotFound() {
             }
           />
           <Button
+            size="pill"
+            variant="outline"
             nativeButton={false}
             render={
               <Link href="/play">
@@ -46,7 +48,7 @@ export function NotFound() {
             }
           />
         </div>
-      </section>
-    </div>
+      </div>
+    </main>
   )
 }

@@ -6,32 +6,30 @@
   height: 3.125rem;
   padding-inline: 0.7rem 0.35rem;
   gap: 0.75rem;
-  background: color-mix(in srgb, var(--card) 70%, transparent);
+  background: var(--card);
   color: var(--ink);
-  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
-  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
+  border-radius: 2rem;
 }
 .bar:has(input:focus) {
-  border-color: color-mix(in srgb, var(--brand-strong) 70%, var(--rule-2));
-  outline: 3px solid color-mix(in srgb, var(--brand) 14%, transparent);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
+/* In the opening the bar lies over day and night, so it is white on both. */
 .desk {
-  --portrait: 4.25rem;
-  height: 4rem;
-  padding-inline: 0.72rem 0.55rem;
-  gap: 0.95rem;
-  border-radius: 1.35rem;
-  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
-  background:
-    radial-gradient(
-      ellipse 6rem 5rem at 6% 100%,
-      color-mix(in srgb, var(--brand) 13%, transparent),
-      transparent
-    ),
-    color-mix(in srgb, var(--card) 88%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 10px 28px -12px rgb(22 18 30 / 0.2);
+  --card: #fff;
+  --ink: #141312;
+  --paper: #fff;
+  --muted-ink: #5d5952;
+  --brand-strong: #b03800;
+  --portrait: 3.6rem;
+  height: 3.625rem;
+  padding-inline: 0.85rem 0.4rem;
+  gap: 0.75rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--card);
+  box-shadow: 0 10px 40px -18px rgb(0 0 0 / 0.35);
 }
 .desk .pup {
   bottom: -0.28rem;
@@ -39,13 +37,10 @@
 .desk .send span {
   width: 2.75rem;
   height: 2.75rem;
-  color: var(--brand-foreground);
-  background: var(--brand);
-  border-radius: 0.9rem;
 }
 .desk .send svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.3rem;
+  height: 1.3rem;
 }
 .desk .send {
   width: 2.75rem;

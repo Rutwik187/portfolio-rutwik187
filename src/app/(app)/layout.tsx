@@ -1,8 +1,9 @@
 import dynamic from "next/dynamic"
 
+import { Daylight } from "@/components/daylight/daylight"
 import { SiteFooter } from "@/components/site-footer"
 import { SiteHeader } from "@/components/site-header"
-import { Sky } from "@/components/sky/sky"
+import { SmoothScroll } from "@/components/smooth-scroll"
 import { ThemeCut } from "@/components/theme-cut"
 
 const ScrollToTop = dynamic(() =>
@@ -21,10 +22,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#portals
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     <div className="group/layout relative isolate">
+      <SmoothScroll />
       <ThemeCut />
+      <Daylight />
       <SiteHeader />
-      <main className="relative isolate -mt-(--header-height) max-w-screen overflow-x-clip pt-(--header-height) pb-[clamp(3rem,6vw,7rem)]">
-        <Sky />
+      <main className="relative isolate -mt-(--header-height) max-w-screen overflow-x-clip pt-(--header-height)">
         {children}
       </main>
       <SiteFooter />

@@ -1,109 +1,136 @@
-import type { CSSProperties } from "react"
-import { getImageProps, type StaticImageData } from "next/image"
-import day from "@/assets/pune-day.webp"
-import night from "@/assets/pune-night.webp"
+import Image, { getImageProps } from "next/image"
+import day from "@/assets/desk/day.webp"
+import night from "@/assets/desk/night.webp"
 import { ArrowDownIcon, DownloadIcon } from "lucide-react"
 
+import { Sun } from "@/components/daylight/sun"
+
 import { USER } from "../data/user"
-import { DesktopAssistant } from "./desktop-assistant"
+import { DeskSpots } from "./desk-spots"
 import { HeroAsk } from "./hero-ask"
-import paper from "./paper-tear.module.css"
 import styles from "./profile-header.module.css"
 
-// Let CSS select the current theme without downloading both paintings.
-function deskImage(src: StaticImageData, width: number) {
-  const { props } = getImageProps({ src, alt: "", width })
-  const candidates = props.srcSet?.split(", ").map((candidate) => {
-    const [url, density] = candidate.split(" ")
-    return `url("${url}") ${density}`
-  })
-  return {
-    srcSet: props.srcSet,
-    background: candidates
-      ? `image-set(${candidates.join(", ")})`
-      : `url("${src.src}")`,
-  }
-}
-const paintings = [
-  {
-    name: "--desk-day",
-    media: "(width >= 40rem) and (prefers-color-scheme: light)",
-    ...deskImage(day, 640),
-  },
-  {
-    name: "--desk-night",
-    media: "(width >= 40rem) and (prefers-color-scheme: dark)",
-    ...deskImage(night, 640),
-  },
-  {
-    name: "--desk-day-small",
-    media: "(width < 40rem) and (prefers-color-scheme: light)",
-    ...deskImage(day, 384),
-  },
-  {
-    name: "--desk-night-small",
-    media: "(width < 40rem) and (prefers-color-scheme: dark)",
-    ...deskImage(night, 384),
-  },
-]
-const desk = Object.fromEntries(
-  paintings.map(({ name, background }) => [name, background])
-) as CSSProperties
+// Phones get fewer pixels than their screens have: the drawing is the first
+// thing they wait for, and it stays sharp at 1.7 times its size.
+const SIZES =
+  "(width < 40rem) 88vw, (width < 56rem) 104vh, (max-aspect-ratio: 11/10) 104vh, 96vw"
 
+/**
+ * The opening: one drawing of the desk in Pune, as wide as the screen. On the
+ * first scroll the night opens out of its sun, line for line over the day.
+ */
 export function ProfileHeader() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className={`page-container ${paper.opening}`}
+      data-scene
+      data-ground
+      data-field="day"
+      data-turn="night"
+      data-rest="before"
+      className={styles.hero}
+      suppressHydrationWarning
     >
-      {paintings.map(({ name, media, srcSet }) => (
-        <link
-          key={name}
-          rel="preload"
-          as="image"
-          imageSrcSet={srcSet}
-          media={media}
-          fetchPriority="high"
-        />
-      ))}
-      <div className={styles.hero} style={desk}>
-        <div className={styles.identity}>
-          <h1
-            id="hero-title"
-            className={styles.name}
-            aria-label={USER.displayName}
-          >
-            {USER.displayName
-              .split(/(i)/)
-              .map((part, index) =>
-                part === "i" ? <span key={index}>{part}</span> : part
-              )}
-          </h1>
-          <p className={styles.title}>{USER.jobTitle}</p>
-        </div>
-        <DesktopAssistant />
-        <div className={styles.details}>
-          <HeroAsk />
-          <div className={styles.actions}>
-            <a href="#work" className={styles.primary}>
-              View work <ArrowDownIcon aria-hidden />
-            </a>
-            <a
-              href="/rutwik-shinde-resume.pdf"
-              download
-              className={styles.resume}
-            >
-              Résumé <DownloadIcon aria-hidden />
-            </a>
+      <Preload src={day} theme="light" />
+      <Preload src={night} theme="dark" />
+
+      <div data-stage>
+        <div data-before data-field="day" suppressHydrationWarning>
+          <div className={styles.desk}>
+            <Sun className={`${styles.sun} dark:hidden`} />
+            <Sun isMoon className={`${styles.sun} hidden dark:block`} />
+            <Image
+              src={day}
+              alt={`A drawing of ${USER.displayName} at the desk, with headphones, an old computer and a sleeping golden retriever. Behind, the hills of Pune.`}
+              sizes={SIZES}
+              fetchPriority="high"
+              className="dark:hidden"
+            />
+            <Image
+              src={night}
+              alt=""
+              sizes={SIZES}
+              fetchPriority="high"
+              className="hidden dark:block"
+            />
           </div>
+          <Words />
         </div>
-      </div>
-      <div className={paper.seam} aria-hidden>
-        <div className={paper.tear}>
-          <div className={paper.landscape} />
+
+        <div
+          data-after
+          data-field="night"
+          aria-hidden
+          className="dark:hidden"
+          suppressHydrationWarning
+        >
+          <div className={styles.desk}>
+            <Sun isMoon className={styles.sun} />
+            <Image src={night} alt="" sizes={SIZES} fetchPriority="low" />
+          </div>
+          <Words isCopy />
+        </div>
+
+        <DeskSpots className={`${styles.desk} ${styles.front}`} />
+        <div className={styles.ask}>
+          <HeroAsk />
         </div>
       </div>
     </section>
+  )
+}
+
+/**
+ * Both drawings are in the page, and eager loading would fetch the hidden one
+ * too. So they load lazily, and this fetches the right one from the start.
+ */
+function Preload({ src, theme }: { src: typeof day; theme: "light" | "dark" }) {
+  const { props } = getImageProps({ src, alt: "", sizes: SIZES })
+  return (
+    <link
+      rel="preload"
+      as="image"
+      imageSrcSet={props.srcSet}
+      imageSizes={SIZES}
+      media={`(prefers-color-scheme: ${theme})`}
+      fetchPriority="high"
+    />
+  )
+}
+
+/** The night shows the same words, so the circle can pass through them. */
+function Words({ isCopy = false }: { isCopy?: boolean }) {
+  const Name = isCopy ? "p" : "h1"
+  const tabIndex = isCopy ? -1 : undefined
+  return (
+    <div className={styles.words}>
+      <Name
+        id={isCopy ? undefined : "hero-title"}
+        className={`type-display ${styles.name}`}
+      >
+        <span>
+          <span>{USER.firstName}</span>
+        </span>{" "}
+        <span>
+          <span>{USER.lastName}</span>
+        </span>
+      </Name>
+      <div className={styles.side}>
+        <p>
+          {isCopy
+            ? "Next.js by day, LLMs by night. And the dog sleeps through both."
+            : `${USER.jobTitle} in Pune, India. I build web apps, mobile apps and AI tools, and I lead a team of 12.`}
+        </p>
+        <div className={styles.links}>
+          <a href="#work" tabIndex={tabIndex}>
+            See the work <ArrowDownIcon aria-hidden />
+          </a>
+          <a href="/rutwik-shinde-resume.pdf" download tabIndex={tabIndex}>
+            Résumé <DownloadIcon aria-hidden />
+          </a>
+        </div>
+      </div>
+    </div>
   )
 }

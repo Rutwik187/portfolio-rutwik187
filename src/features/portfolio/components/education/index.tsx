@@ -1,25 +1,16 @@
+import type { StaticImageData } from "next/image"
+
 import { EDUCATION } from "@/features/portfolio/data/education"
 
 import { EducationItem } from "./education-item"
 
-export function Education() {
+/** The last stop of the path: where it started. */
+export function Education({ scene }: { scene: StaticImageData }) {
   return (
-    <section
-      id="education"
-      aria-labelledby="education-title"
-      className="grid gap-x-4 gap-y-2 border-y py-6 fade-rule md:grid-cols-[30%_1fr] lg:py-7"
-    >
-      <h3
-        id="education-title"
-        className="type-display text-2xl lg:text-[1.75rem]"
-      >
-        Education
-      </h3>
-      <div>
-        {EDUCATION.map((item) => (
-          <EducationItem key={item.id} item={item} />
-        ))}
-      </div>
+    <section id="education" aria-label="Education">
+      {EDUCATION.map((item) => (
+        <EducationItem key={item.id} item={item} scene={scene} />
+      ))}
     </section>
   )
 }

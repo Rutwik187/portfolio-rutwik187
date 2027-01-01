@@ -30,13 +30,11 @@ export function Nav({
               : activeId?.startsWith(href))
 
         return (
-          <NavItem
-            key={href}
-            href={href}
-            aria-current={isActive ? "page" : undefined}
-          >
-            {title}
-          </NavItem>
+          <span key={href} data-part>
+            <NavItem href={href} aria-current={isActive ? "page" : undefined}>
+              {title}
+            </NavItem>
+          </span>
         )
       })}
     </nav>
@@ -50,7 +48,8 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "group relative py-2 text-[0.9375rem] font-medium tracking-[-0.015em] text-ink-2 after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-brand hover:text-ink hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100 motion-safe:after:transition-transform",
+        // A small sun rises over the section on screen.
+        "relative inline-flex h-11 items-center font-medium text-ink after:absolute after:bottom-1 after:left-[calc(50%-0.1875rem)] after:size-1.5 after:scale-0 after:rounded-full after:bg-brand hover:after:scale-100 aria-[current=page]:after:scale-100 motion-safe:after:transition-transform motion-safe:after:duration-300",
         className
       )}
       {...props}

@@ -12,7 +12,7 @@ export const SPRING = { type: "spring", bounce: 0, duration: 0.4 } as const
 
 /** Where the panel, the status card and the launcher sit on the screen. */
 export const DOCK_POSITION =
-  "fixed inset-x-2 bottom-[calc(--spacing(2)+env(safe-area-inset-bottom,0))] sm:inset-x-auto sm:right-4 sm:bottom-4 lg:right-8 lg:bottom-8"
+  "fixed right-4 bottom-4 max-sm:right-2 max-sm:bottom-2 max-sm:left-2"
 
 export function AgentMark({
   isBusy,
@@ -37,7 +37,7 @@ export function AgentMark({
         className="h-auto w-full"
       />
       {isBusy && (
-        <span className="absolute -inset-1 rounded-full border-2 border-brand/70 border-t-transparent border-r-transparent motion-safe:animate-spin" />
+        <span className="absolute -inset-1 rounded-full border border-ink border-t-transparent border-r-transparent motion-safe:animate-spin" />
       )}
     </span>
   )

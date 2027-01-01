@@ -2,33 +2,32 @@ import { TECH_STACK } from "../data/tech-stack"
 import type { TechStack as TechStackType } from "../types/tech-stack"
 import { HeroTerminal } from "./hero-terminal"
 import { SectionHead } from "./section-head"
+import styles from "./tech-stack.module.css"
 
+/** The tools in one ruled table, and a terminal to try. */
 export function TechStack() {
   return (
     <section
       id="stack"
       aria-labelledby="stack-title"
-      className="page-container"
+      data-ground
+      data-field="day"
+      className={`rail ${styles.stack}`}
     >
       <SectionHead
         id="stack-title"
         href="#stack"
         title="Skills and tools"
-        className="mb-7"
+        className="rail-title"
       />
-      <div className="grid items-center gap-6 lg:grid-cols-[1.22fr_1fr] lg:gap-14">
-        <dl className="divide-y divide-rule border-y fade-rule">
+      <div>
+        <dl className={styles.rows}>
           {Object.entries(groupByCategory(TECH_STACK)).map(
             ([category, items]) => (
-              <div
-                key={category}
-                className="flex items-baseline gap-x-2 py-2 sm:gap-x-3 sm:py-3"
-              >
-                <dt className="min-w-20 type-display text-sm sm:min-w-24 sm:text-base">
-                  {category}
-                </dt>
+              <div key={category}>
+                <dt>{category}</dt>
                 <dd>
-                  <ul className="flex flex-wrap gap-x-3 sm:gap-x-4 sm:gap-y-1">
+                  <ul>
                     {items.map((item) => (
                       <li key={item.key}>
                         <a
@@ -36,7 +35,6 @@ export function TechStack() {
                           href={item.href}
                           target="_blank"
                           rel="noopener"
-                          className="flex min-h-7 items-center gap-1.5 text-[0.8125rem] text-ink-2 transition-colors hover:text-brand-strong sm:min-h-8 sm:gap-2 sm:text-sm [&_svg]:size-4"
                         >
                           {item.icon}
                           {item.title}
@@ -49,7 +47,9 @@ export function TechStack() {
             )
           )}
         </dl>
-        <HeroTerminal className="h-64 min-w-0 bg-card shadow-sm sm:h-72" />
+        <div data-field="night" className={styles.shell}>
+          <HeroTerminal />
+        </div>
       </div>
     </section>
   )

@@ -4,6 +4,7 @@
 
 @import "./typeset.css";
 @import "./scroll-fade-effect.css";
+@import "./daylight.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -63,7 +64,6 @@
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
   --color-brand-2: var(--brand-2);
-  --color-brand-deep: var(--brand-deep);
 
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -131,30 +131,6 @@
     }
   }
 
-  /* A light sweeps left to right across text, for "thinking" states. */
-  --animate-shimmer: shimmer 1.8s linear infinite;
-
-  @keyframes shimmer {
-    from {
-      background-position: 150% 0;
-    }
-    to {
-      background-position: -50% 0;
-    }
-  }
-
-  /* The bar under the hero form on show; the index sets the duration. */
-  --animate-field-progress: field-progress 7s linear forwards;
-
-  @keyframes field-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-
   --animate-spinner-opacity: spinner-opacity
     var(--tw-animation-duration, var(--tw-duration, 1s)) linear infinite;
 
@@ -172,29 +148,26 @@
   /* Wide desktops: the grid moves to 16 columns. */
   --breakpoint-3xl: 120rem;
 
-  /* Sizes for utility headings, dialogue titles and figures. */
-  --text-marquee: clamp(3rem, 2.2rem + 4vw, 7.5rem);
-  --text-marquee--line-height: 0.9;
-  --text-display: clamp(2rem, 1.5rem + 2.2vw, 4.5rem);
-  --text-display--line-height: 0.98;
-  --text-display-s: clamp(1.5rem, 1.2rem + 1.2vw, 2.5rem);
-  --text-display-s--line-height: 1.05;
-  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  /* One scale: section titles, large names, dialogue titles, lead text. */
+  --text-display: clamp(2.75rem, 1.35rem + 4.3vw, 6rem);
+  --text-display--line-height: 0.96;
+  --text-tile: clamp(2rem, 1.45rem + 1.9vw, 3.5rem);
+  --text-tile--line-height: 1;
+  --text-display-s: clamp(1.5rem, 1.25rem + 0.9vw, 2.125rem);
+  --text-display-s--line-height: 1.08;
+  --text-title: clamp(1.25rem, 0.5vw + 1.05rem, 1.5rem);
   --text-title--line-height: 1.2;
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --text-lead--line-height: 1.45;
-  --text-figure: clamp(4rem, 3rem + 5vw, 9rem);
-  --text-figure--line-height: 0.85;
+  --text-lead: clamp(1.375rem, 1rem + 1.3vw, 2.125rem);
+  --text-lead--line-height: 1.26;
   --text-hand: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
   --text-hand--line-height: 1.15;
-  --text-seam: 0.8125rem;
-  --text-seam--line-height: 1.3;
+  --text-seam: 0.9375rem;
+  --text-seam--line-height: 1.35;
 
-  --tracking-display: -0.04em;
-  --tracking-marquee: -0.035em;
+  --tracking-display: -0.045em;
 
   /* One lifted surface: the floating chat and dialogs, never a glow. */
-  --shadow-card: 0 28px 64px -30px oklch(0.1 0.02 60 / 0.45);
+  --shadow-card: 0 28px 64px -24px rgb(0 0 0 / 0.45);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
@@ -253,50 +226,6 @@
   }
 }
 
-@utility section-spark {
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: turn-spark both var(--ease-out);
-      animation-timeline: view();
-      animation-range: entry 0% cover 38%;
-    }
-  }
-}
-
-@keyframes turn-spark {
-  from {
-    transform: rotate(-135deg) scale(0.9);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-@utility section-rule {
-  position: relative;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: 1px;
-    background: var(--rule);
-    transform-origin: left;
-    @supports (animation-timeline: view()) {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: draw-rule both var(--ease-out);
-        animation-timeline: view();
-        animation-range: entry 0% cover 28%;
-      }
-    }
-  }
-}
-@keyframes draw-rule {
-  from {
-    transform: scaleX(0.1);
-    opacity: 0;
-  }
-}
-
 /* The page container: the gutters grow past it. */
 @utility page-container {
   width: 100%;
@@ -305,80 +234,44 @@
   padding-inline: var(--gutter);
 }
 
+/* A section: its name in the rail on the left, its content on the right. */
+@utility rail {
+  display: grid;
+  gap: clamp(2rem, 6vw, 3.5rem) clamp(2rem, 4vw, 5rem);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  @media (width >= 64rem) {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+  }
+}
+
+/* The name stays beside its content while the content scrolls. */
+@utility rail-title {
+  @apply type-display text-tile;
+
+  @media (width >= 64rem) {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    align-self: start;
+  }
+}
+
+/* Every headline: one weight, a little wide, set tight. */
 @utility type-display {
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
+  font-weight: 560;
+  font-stretch: 104%;
   letter-spacing: var(--tracking-display);
 }
 
-@utility fade-rule {
-  border-image: var(--rule-fade) 1;
-}
-
-@utility type-marquee {
+/* Names inside a section: a company, a project, a dialogue part. */
+@utility type-name {
   font-family: var(--font-display);
-  font-size: min(23cqi, 9rem);
-  line-height: 0.95;
-  font-weight: 800;
-  letter-spacing: var(--tracking-marquee);
-}
-
-/*
- * The name forms out of ash. A mask uncovers it from left to right as the
- * page paints, and the hero's ash script sends grains to the edge it is
- * uncovering. On a mouse, a soft hole follows the pointer; the letters under
- * it break into ash and close again when the pointer rests. Both are masks,
- * so they never move layout. No mask under reduced motion or forced colours.
- */
-@property --name-reveal {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 120%;
-}
-
-@utility name-ash {
-  --name-hole-x: 50%;
-  --name-hole-y: 50%;
-  --name-hole-r: 0px;
-
-  @media (prefers-reduced-motion: no-preference) {
-    mask-image:
-      linear-gradient(
-        to right,
-        #000 calc(var(--name-reveal) - 8%),
-        transparent var(--name-reveal)
-      ),
-      radial-gradient(
-        circle max(var(--name-hole-r), 1px) at var(--name-hole-x)
-          var(--name-hole-y),
-        transparent 35%,
-        #000 100%
-      );
-    mask-composite: intersect;
-    animation: name-reveal 1.25s cubic-bezier(0.55, 0, 0.25, 1) 0.1s both;
-  }
-
-  @media (forced-colors: active) {
-    mask-image: none;
-  }
-}
-
-@keyframes name-reveal {
-  from {
-    --name-reveal: 0%;
-  }
-  to {
-    --name-reveal: 120%;
-  }
-}
-
-/* Small mono labels: seam tabs, proof captions, metadata. */
-@utility type-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-seam);
-  line-height: var(--text-seam--line-height);
-  letter-spacing: 0.01em;
-  font-weight: 500;
+  font-weight: 560;
+  letter-spacing: -0.025em;
 }
 
 /*
@@ -428,19 +321,6 @@
  */
 
 /*
- * The action gradient: saffron into deep amber. Buttons that act (hire,
- * send) wear it; labels and tags stay flat saffron.
- */
-@utility bg-brand-gradient {
-  background-color: var(--saffron);
-  background-image: linear-gradient(
-    135deg,
-    var(--saffron) 15%,
-    var(--brand-deep) 100%
-  );
-}
-
-/*
  * A sheen crosses a button once when the pointer arrives (after Magic UI's
  * Shiny Button). Pointer devices only; still under reduced motion.
  */
@@ -473,52 +353,14 @@
 }
 
 /*
- * The lamp behind the hero field (after React Bits' Aurora and Aceternity's
- * Spotlight): two soft pools of colour that fade up once, then drift very
- * slowly. Plain gradients on their own layer: no blur filter, no paint per
- * frame, and it never sits behind the name.
- */
-@utility hero-aurora {
-  background:
-    radial-gradient(46% 52% at 42% 46%, var(--aurora-saffron), transparent 72%),
-    radial-gradient(
-      38% 46% at 70% 62%,
-      var(--aurora-ballpoint),
-      transparent 72%
-    );
-  will-change: transform;
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation:
-      aurora-in 1.8s var(--ease-out) 0.2s both,
-      aurora-drift 22s ease-in-out 2s infinite alternate;
-  }
-}
-
-@keyframes aurora-in {
-  from {
-    opacity: 0;
-    scale: 0.85;
-  }
-}
-
-@keyframes aurora-drift {
-  to {
-    translate: 4% -3%;
-    scale: 1.06;
-    rotate: 4deg;
-  }
-}
-
-/*
  * A highlighter stroke, drawn left to right behind marked text (after
  * Rough Notation's highlight). Set `data-drawn` to draw it.
  */
 @utility highlighter {
   background-image: linear-gradient(
     100deg,
-    color-mix(in oklab, var(--saffron) 30%, transparent) 0%,
-    color-mix(in oklab, var(--saffron) 42%, transparent) 100%
+    color-mix(in oklab, var(--sun) 30%, transparent) 0%,
+    color-mix(in oklab, var(--sun) 42%, transparent) 100%
   );
   background-repeat: no-repeat;
   background-size: 0% 58%;
@@ -531,13 +373,13 @@
 
   /*
    * Under the desk lamp a see-through marker turns brown, so the stroke
-   * sinks to a low underline and the text itself takes the saffron.
+   * sinks to a low underline and the text itself takes the orange.
    */
   &:where(.dark *) {
     background-image: linear-gradient(
       100deg,
-      color-mix(in oklab, var(--saffron) 34%, transparent),
-      color-mix(in oklab, var(--saffron) 46%, transparent)
+      color-mix(in oklab, var(--sun) 34%, transparent),
+      color-mix(in oklab, var(--sun) 46%, transparent)
     );
     background-position: 0 100%;
   }
@@ -553,33 +395,10 @@
 
 /* In forced colours, the seam and its tabs keep a visible system colour. */
 @media (forced-colors: active) {
-  .bg-brand-2,
   .bg-brand {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
-  }
-}
-
-/* Doodles draw themselves once, as they scroll into view. */
-.doodle > * {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .doodle > * {
-      animation: draw-stroke both linear;
-      animation-timeline: view();
-      animation-range: entry 20% cover 35%;
-    }
-  }
-}
-
-@keyframes draw-stroke {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 
@@ -646,90 +465,83 @@
   }
 }
 
+/*
+ * The page has two grounds and one accent: day, night, and the sun. A field
+ * sets its own ground, so everything inside keeps its contrast by itself.
+ */
+:root,
+[data-field="day"] {
+  color-scheme: light;
+  --paper: var(--ground-day);
+  --paper-2: #e3e1dc;
+  --paper-3: #d5d2cb;
+  --ink: #141312;
+  --ink-2: #34312d;
+  --muted-ink: #5d5952;
+  --rule: rgb(20 19 18 / 0.14);
+  --rule-2: rgb(20 19 18 / 0.3);
+  --card: #fbfaf8;
+  /* Orange text needs a deeper tone than the sun itself. */
+  --sun-ink: #b03800;
+  --ballpoint: var(--sun-ink);
+  --ruled: rgb(20 19 18 / 0.1);
+  /* Field edges stay at 3:1 against the ground. */
+  --input: #827d74;
+  --ring: var(--ink);
+  --info: #1f5fa8;
+  --success: #1b7141;
+  --destructive: #b4232a;
+  --code-number: rgb(20 19 18 / 0.45);
+  --code-highlight: rgb(253 84 3 / 0.1);
+  --chart-1: #141312;
+  --chart-2: #4a463f;
+  --chart-3: #7a756c;
+  --chart-4: #b3aea4;
+  --chart-5: #dbd8d1;
+  --chart-ring-background: rgb(20 19 18 / 0.1);
+}
+
+.dark,
+.dark [data-field="day"],
+[data-field="night"] {
+  color-scheme: dark;
+  --paper: var(--ground-night);
+  --paper-2: #1b1a19;
+  --paper-3: #2a2826;
+  --ink: #f1eee8;
+  --ink-2: #dbd7cf;
+  --muted-ink: #a39f97;
+  --rule: rgb(241 238 232 / 0.16);
+  --rule-2: rgb(241 238 232 / 0.34);
+  --card: #1b1a19;
+  --sun-ink: #ff6a24;
+  --ballpoint: var(--sun-ink);
+  --ruled: rgb(241 238 232 / 0.1);
+  --input: #827d76;
+  --ring: var(--ink);
+  --info: #8db8f0;
+  --success: #6bd08f;
+  --destructive: #ff8a80;
+  --code-number: #827d76;
+  --code-highlight: rgb(253 84 3 / 0.14);
+  --chart-1: #f1eee8;
+  --chart-2: #c3beb5;
+  --chart-3: #8b867e;
+  --chart-4: #57534d;
+  --chart-5: #2f2c29;
+  --chart-ring-background: rgb(241 238 232 / 0.14);
+}
+
 :root {
-  /* Warm white, near-black type and saffron details from the desktop. */
-  --paper: #fbfaf7;
-  --paper-2: #f1f1ef;
-  --paper-3: #e7e8e9;
-  --ink: #1a1c25;
-  --ink-2: #393b47;
-  --muted-ink: #5a5e69;
-  --rule: #e1e1e3;
-  --rule-2: #cbccd2;
-  --rule-fade: linear-gradient(
-    90deg,
-    transparent,
-    var(--rule-2) 9% 91%,
-    transparent
-  );
-  --display-weight: 610;
-  --saffron: #ff5912;
-  --saffron-ink: #b03c06;
-  --ballpoint: oklch(0.45 0.17 262);
-  --ruled: oklch(0.88 0.035 235);
+  --ground-day: #efeeeb;
+  /* The night drawings are made on exactly this black. */
+  --ground-night: #0e0e0e;
+  /* The orange of every drawing. It is the same by day and by night. */
+  --sun: #fd5403;
+  --brand-foreground: #141312;
 
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--paper-2);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-2);
-  --muted-foreground: var(--muted-ink);
-  --card: oklch(0.988 0.004 85);
-  --card-foreground: var(--ink);
-  --popover: oklch(0.988 0.004 85);
-  --popover-foreground: var(--ink);
-  --accent: var(--paper-2);
-  --accent-muted: color-mix(in oklab, var(--paper-2) 60%, transparent);
-  --accent-foreground: var(--ink);
-  --border: var(--rule);
-  --line: var(--rule);
-  /* Field edges stay at 3:1 against the paper. */
-  --input: oklch(0.62 0.015 70);
-  --ring: oklch(0.5 0.13 50);
-  --info: oklch(0.52 0.12 250);
-  --success: oklch(0.52 0.13 155);
-  --destructive: oklch(0.55 0.19 27);
-  --link: var(--saffron-ink);
-
-  --brand: var(--saffron);
-  --brand-strong: var(--saffron-ink);
-  --brand-foreground: var(--ink);
-  /* The seam line: about 3.3:1 on paper, the non-text minimum. */
-  --brand-2: oklch(0.62 0.17 50);
-  /*
-   * Deep amber, the far end of the action gradient. Ink on it is still
-   * above 5:1, so the gradient never costs a button its contrast.
-   */
-  --brand-deep: oklch(0.7 0.17 48);
-  /* The lights that cross the name: deeper on paper, so they still read. */
-  --name-light: oklch(0.68 0.17 55);
-  --name-light-2: oklch(0.6 0.16 45);
-
-  /* The light behind the field: a lamp of saffron, a wash of ballpoint. */
-  --aurora-saffron: oklch(0.86 0.13 68 / 0.42);
-  --aurora-ballpoint: oklch(0.74 0.11 262 / 0.2);
-
-  --surface: var(--paper-2);
-  --surface-foreground: var(--ink);
-
-  --code: var(--background);
-  --code-foreground: var(--foreground);
-  --code-number: oklch(0.24 0.01 60 / 0.35);
-  --code-highlight: oklch(0.774 0.163 60.3 / 0.1);
-
-  --selection: oklch(0.774 0.163 60.3 / 0.28);
-  --selection-foreground: var(--ink);
-
-  --sidebar: var(--paper);
-  --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--ink);
-  --sidebar-primary-foreground: var(--paper);
-  --sidebar-accent: var(--paper-2);
-  --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: var(--rule);
-  --sidebar-ring: var(--ring);
+  --selection: var(--sun);
+  --selection-foreground: #141312;
 
   --expo-out: linear(
     0 0%,
@@ -750,11 +562,91 @@
     1 100%
   );
 
-  --chart-1: oklch(0.32 0.008 70);
-  --chart-2: oklch(0.41 0.008 70);
-  --chart-3: oklch(0.54 0.008 70);
-  --chart-4: oklch(0.71 0.008 70);
-  --chart-5: oklch(0.89 0.008 70);
+  /* The highlighter behind a marked phrase in long text. */
+  --highlight: oklch(0.86 0.17 95);
+
+  --font-outlier: "Geist Mono", ui-monospace, monospace;
+
+  /* The page grid: one container, capped and centred. */
+  --container: 2000px;
+  --gutter: clamp(44px, 3.4vw, 64px);
+  --rail: clamp(18.5rem, 27vw, 31rem);
+
+  /* Ruled paper: the line pitch, so text set on it sits on the lines. */
+  --ruled-pitch: 28px;
+
+  /* Layout */
+  --header-height: --spacing(20);
+  --fade-bottom-height: --spacing(24);
+}
+
+@media (max-width: 63.99rem) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  :root {
+    --gutter: 20px;
+    --header-height: 4rem;
+  }
+}
+
+/*
+ * Very wide monitors (2560px and up) read from further away: the whole rem
+ * scale steps up by an eighth and the frame widens, so the page fills the
+ * screen at the same proportions instead of floating in the middle.
+ */
+@media (min-width: 160rem) {
+  :root {
+    font-size: 112.5%;
+    --container: 2240px;
+    --gutter: 96px;
+  }
+}
+
+[data-field] {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+/* These follow the base tokens, so each block works them out again. */
+:root,
+.dark,
+[data-field] {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--muted-ink);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --accent: var(--paper-2);
+  --accent-muted: color-mix(in oklab, var(--paper-2) 60%, transparent);
+  --accent-foreground: var(--ink);
+  --border: var(--rule);
+  --line: var(--rule);
+  --link: var(--sun-ink);
+  --brand: var(--sun);
+  --brand-2: var(--sun);
+  --brand-strong: var(--sun-ink);
+  --surface: var(--paper-2);
+  --surface-foreground: var(--ink);
+  --code: var(--paper);
+  --code-foreground: var(--ink);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-2);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--ring);
   --chart-background: var(--card);
   --chart-foreground: var(--ink);
   --chart-foreground-muted: var(--muted-ink);
@@ -768,150 +660,7 @@
   --chart-marker-background: var(--paper-2);
   --chart-marker-border: var(--rule-2);
   --chart-marker-foreground: var(--ink-2);
-  --chart-ring-background: oklch(0.9 0.01 80 / 0.25);
   --chart-label: var(--muted-ink);
-
-  /* Night sky and warm highlights. The .dark block uses these. */
-  --night-paper: #0e1018;
-  --night-paper-2: #171a24;
-  --night-paper-3: #232735;
-  --night-ink: oklch(0.95 0.008 85);
-  --night-ink-2: oklch(0.84 0.01 85);
-  --night-muted-ink: #b1b5c3;
-  --night-rule: #2a2e3a;
-  --night-rule-2: #414657;
-  --night-saffron: oklch(0.78 0.16 62);
-  --night-saffron-ink: oklch(0.8 0.15 62);
-  --night-ballpoint: oklch(0.76 0.11 255);
-  --night-ruled: oklch(0.27 0.025 245);
-  --night-input: oklch(0.5 0.015 70);
-  --night-ring: oklch(0.86 0.11 75);
-  --night-info: oklch(0.74 0.11 250);
-  --night-success: oklch(0.8 0.13 155);
-  --night-destructive: oklch(0.7 0.16 27);
-  --night-brand-foreground: oklch(0.17 0.02 60);
-  --night-brand-2: oklch(0.78 0.16 62);
-  --night-brand-deep: oklch(0.7 0.17 46);
-  --night-aurora-saffron: oklch(0.62 0.15 55 / 0.2);
-  --night-aurora-ballpoint: oklch(0.55 0.15 262 / 0.2);
-  --night-code-number: oklch(0.5 0.012 70);
-  --night-code-highlight: oklch(0.78 0.16 62 / 0.08);
-  --night-selection: oklch(0.78 0.16 62 / 0.3);
-  --night-chart-1: oklch(0.95 0.01 75);
-  --night-chart-2: oklch(0.73 0.01 75);
-  --night-chart-3: oklch(0.51 0.01 75);
-  --night-chart-4: oklch(0.39 0.01 75);
-  --night-chart-5: oklch(0.32 0.01 75);
-  --night-chart-ring-background: oklch(0.35 0.01 70 / 0.25);
-
-  /* The highlighter behind a marked phrase in long text. */
-  --highlight: oklch(0.86 0.17 95);
-
-  --font-outlier: "Geist Mono", ui-monospace, monospace;
-
-  /* The page grid: one container, capped and centred. */
-  --container: calc(82rem + 2 * var(--gutter));
-  --gutter: 6vw;
-  --gap-columns: 32px;
-
-  /* Ruled paper: the line pitch, so text set on it sits on the lines. */
-  --ruled-pitch: 28px;
-
-  /* Layout */
-  --header-height: --spacing(20);
-  --fade-bottom-height: --spacing(24);
-}
-
-@media (max-width: 79.99rem) {
-  :root {
-    --gutter: 48px;
-  }
-}
-
-@media (max-width: 63.99rem) {
-  :root {
-    --gutter: 24px;
-    --gap-columns: 24px;
-  }
-}
-
-@media (max-width: 39.99rem) {
-  :root {
-    --gutter: 20px;
-    --header-height: 3.625rem;
-    --gap-columns: 16px;
-  }
-}
-
-@media (min-width: 120rem) {
-  :root {
-    --container: 1568px;
-    --header-height: --spacing(18);
-    --gutter: 64px;
-    --gap-columns: 40px;
-  }
-}
-
-/*
- * Very wide monitors (2560px and up) read from further away: the whole rem
- * scale steps up by an eighth and the frame widens, so the page fills the
- * screen at the same proportions instead of floating in a band of paper.
- */
-@media (min-width: 160rem) {
-  :root {
-    font-size: 112.5%;
-    --container: 1830px;
-    --gutter: 96px;
-    --gap-columns: 48px;
-  }
-}
-
-.dark {
-  /* Night palette. */
-  --paper: var(--night-paper);
-  --paper-2: var(--night-paper-2);
-  --paper-3: var(--night-paper-3);
-  --ink: var(--night-ink);
-  --ink-2: var(--night-ink-2);
-  --muted-ink: var(--night-muted-ink);
-  --rule: var(--night-rule);
-  --rule-2: var(--night-rule-2);
-  /* Light letters look heavier against the night sky. */
-  --display-weight: 585;
-  --saffron: var(--night-saffron);
-  --saffron-ink: var(--night-saffron-ink);
-  --ballpoint: var(--night-ballpoint);
-  --ruled: var(--night-ruled);
-
-  --card: var(--paper-2);
-  --popover: var(--paper-2);
-  --secondary: var(--paper-3);
-  --accent: var(--paper-3);
-  --accent-muted: color-mix(in oklab, var(--paper-3) 50%, transparent);
-  --input: var(--night-input);
-  --ring: var(--night-ring);
-  --info: var(--night-info);
-  --success: var(--night-success);
-  --destructive: var(--night-destructive);
-
-  --brand-foreground: var(--night-brand-foreground);
-  --brand-2: var(--night-brand-2);
-  --brand-deep: var(--night-brand-deep);
-  --name-light: var(--night-saffron);
-  --name-light-2: oklch(0.7 0.17 48);
-  --aurora-saffron: var(--night-aurora-saffron);
-  --aurora-ballpoint: var(--night-aurora-ballpoint);
-
-  --code-number: var(--night-code-number);
-  --code-highlight: var(--night-code-highlight);
-  --selection: var(--night-selection);
-
-  --chart-1: var(--night-chart-1);
-  --chart-2: var(--night-chart-2);
-  --chart-3: var(--night-chart-3);
-  --chart-4: var(--night-chart-4);
-  --chart-5: var(--night-chart-5);
-  --chart-ring-background: var(--night-chart-ring-background);
 }
 
 @layer base {
@@ -947,7 +696,7 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.5;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
     caret-color: var(--brand);

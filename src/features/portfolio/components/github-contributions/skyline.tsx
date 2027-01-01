@@ -2,10 +2,10 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
-import valley from "@/assets/landscapes/valley.webp"
-import pune from "@/assets/pune-skyline.webp"
+import hills from "@/assets/pune-hills.webp"
 import { format, parseISO } from "date-fns"
 
+import { Sun } from "@/components/daylight/sun"
 import {
   useContributionGraph,
   type Activity,
@@ -21,23 +21,14 @@ import {
 import type { SkylineScene } from "./skyline-scene"
 import styles from "./skyline.module.css"
 
+/** The hills of Pune, with the sun of the page going down behind them. */
 export function SkylineBackdrop() {
   return (
     <div className={styles.backdrop}>
-      <Image
-        src={pune}
-        alt=""
-        fill
-        unoptimized
-        className="object-cover object-[73%_84%] mix-blend-multiply dark:hidden"
-      />
-      <Image
-        src={valley}
-        alt=""
-        fill
-        unoptimized
-        className="hidden object-cover object-[center_70%] dark:block"
-      />
+      <div className={styles.panorama}>
+        <Sun className={styles.sun} />
+        <Image src={hills} alt="" unoptimized className={styles.hills} />
+      </div>
     </div>
   )
 }
@@ -61,9 +52,9 @@ export function ContributionSkyline({
   const currentDate = useEffectEvent(() => day.date)
 
   // On phones the buildings pan horizontally. Keep a day chosen with the
-  // keyboard or the previous/next buttons in view without moving the page.
-  useEffect(() => {
-    sceneRef.current?.select(day.date)
+  // keyboard or the previous/next buttons in view without moving the page,
+  // also after the phone was turned.
+  const showDay = useEffectEvent(() => {
     const viewport = scrollRef.current
     if (!viewport || viewport.scrollWidth <= viewport.clientWidth) return
     const index = weeks.findIndex((week) =>
@@ -76,6 +67,11 @@ export function ContributionSkyline({
     ) {
       viewport.scrollLeft = x - viewport.clientWidth / 2
     }
+  })
+
+  useEffect(() => {
+    sceneRef.current?.select(day.date)
+    showDay()
   }, [day.date, weeks])
 
   useEffect(() => {
@@ -109,9 +105,10 @@ export function ContributionSkyline({
 
       sceneRef.current = scene
       scene.select(currentDate())
-      const resizeObserver = new ResizeObserver(([entry]) =>
+      const resizeObserver = new ResizeObserver(([entry]) => {
         scene.resize(entry.contentRect.width, entry.contentRect.height)
-      )
+        showDay()
+      })
       resizeObserver.observe(canvas)
 
       const growObserver = new IntersectionObserver(

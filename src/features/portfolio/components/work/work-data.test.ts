@@ -2,7 +2,13 @@ import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 
-import { REVIEW_PASSAGE, reviewText, WORK } from "../../data/work"
+import {
+  REVIEW_PASSAGE,
+  reviewText,
+  SELECTED_WORK,
+  WORK,
+} from "../../data/work"
+import { SCENES } from "./scenes"
 
 describe("Knowledge Hub before and after", () => {
   it("replaces every marked detail with something else", () => {
@@ -19,6 +25,14 @@ describe("Knowledge Hub before and after", () => {
     )
     expect(reviewText(REVIEW_PASSAGE, "after")).toBe(
       "Prepared for Automotive. Lead researcher: Senior Researcher A, +XX XXX XXX XXXX."
+    )
+  })
+})
+
+describe("projects on the home page", () => {
+  it("each have their own scene", () => {
+    expect(Object.keys(SCENES).sort()).toEqual(
+      SELECTED_WORK.map(({ id }) => id).sort()
     )
   })
 })

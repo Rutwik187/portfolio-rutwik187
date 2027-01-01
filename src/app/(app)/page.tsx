@@ -1,4 +1,4 @@
-import { Suspense } from "react"
+import { Activity } from "react"
 import type { Metadata } from "next"
 import type { ProfilePage, WithContext } from "schema-dts"
 
@@ -7,7 +7,6 @@ import { JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { getAgentCatalog } from "@/components/agent/agent-catalog"
 import { AgentChat } from "@/components/agent/agent-chat"
-import sky from "@/components/sky/sky.module.css"
 import { XRayController } from "@/components/x-ray/x-ray-controller"
 import { XRaySection } from "@/components/x-ray/x-ray-section"
 import { Contact } from "@/features/portfolio/components/contact"
@@ -38,45 +37,43 @@ export default function HomePage() {
       <AgentChat catalog={getAgentCatalog()} />
 
       <div className="relative">
-        <XRaySection id="hero">
+        {/* It starts under the header, so its source button moves down. */}
+        <XRaySection id="hero" className="[--x-ray-top:var(--header-height)]">
           <ProfileHeader />
         </XRaySection>
 
-        {/* Let React hydrate the hero independently of the project gallery and lower sections. */}
-        <Suspense>
+        {/*
+          React hydrates each part on its own, the first screen first. Suspense
+          would do that too, but it sends a large part hidden and lets a script
+          put it in place. Then a link to a section can come too early, and the
+          page is almost empty without script.
+        */}
+        <Activity>
           <XRaySection id="work">
             <Work />
           </XRaySection>
-        </Suspense>
-        <Suspense>
-          <XRaySection id="experience" className="pt-16 md:pt-24">
-            <Experiences />
-          </XRaySection>
-
-          <XRaySection id="github" className="pt-16 md:pt-24">
-            <div className="page-container">
-              <GitHubContributions />
-            </div>
-          </XRaySection>
-
-          <XRaySection id="stack" className={`${sky.flight} pt-16 md:pt-24`}>
-            <TechStack />
-          </XRaySection>
-
-          <XRaySection
-            className="pt-16 [contain-intrinsic-size:auto_36rem] [content-visibility:auto] md:pt-24"
-            id="about"
-          >
+        </Activity>
+        <Activity>
+          <XRaySection id="about">
             <Hello />
           </XRaySection>
 
-          <XRaySection
-            className="pt-16 [contain-intrinsic-size:auto_40rem] [content-visibility:auto] md:pt-24"
-            id="contact"
-          >
+          <XRaySection id="experience">
+            <Experiences />
+          </XRaySection>
+
+          <XRaySection id="stack">
+            <TechStack />
+          </XRaySection>
+
+          <XRaySection id="github">
+            <GitHubContributions />
+          </XRaySection>
+
+          <XRaySection id="contact">
             <Contact />
           </XRaySection>
-        </Suspense>
+        </Activity>
       </div>
     </>
   )

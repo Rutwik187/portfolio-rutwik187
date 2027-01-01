@@ -1,0 +1,213 @@
+/* ---- The offer: the words on the left, and the portrait in the sun ---- */
+
+.offer {
+  --disc: min(38vw, 66svh);
+  position: relative;
+  display: grid;
+  align-content: center;
+  max-width: var(--container);
+  min-height: calc(min(100svh, 62vw) - var(--header-height));
+  margin-inline: auto;
+  padding: 1rem var(--gutter) clamp(3rem, 7vw, 7rem);
+}
+
+.offer h1 {
+  max-width: 10em;
+  margin-left: -0.05em;
+  font-size: clamp(2.75rem, 5.25vw, 7rem);
+  line-height: 0.98;
+}
+
+.pitch {
+  max-width: min(24em, 47vw);
+  margin-top: clamp(1.25rem, 2.2vw, 2.25rem);
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
+}
+
+.portrait {
+  position: absolute;
+  top: calc(50% - var(--disc) * 0.44);
+  right: calc(var(--gutter) + 2.5vw);
+}
+
+/* ---- What I do ---- */
+
+.services {
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(4rem, 9vw, 9rem);
+}
+
+.service {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 4vw, 5rem);
+  padding-block: clamp(1.75rem, 3vw, 3.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.service:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.service h3 {
+  font-size: var(--text-display-s);
+  line-height: var(--text-display-s--line-height);
+}
+
+/* The whole row is the link. */
+.service h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.service h3 a {
+  outline: none;
+}
+
+.service:has(h3 a:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 0.5rem;
+}
+
+.service p {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.service .more {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.more svg {
+  width: 1em;
+  height: 1em;
+}
+
+.service:hover .more {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Every picture takes the same box, a screen or the top of a phone. It lies
+   over the link of its row, so clicks go through it. */
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(0.6rem, 1vw, 1.1rem);
+  background: var(--paper-2);
+  pointer-events: none;
+}
+
+.screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  border-radius: inherit;
+}
+
+.screen[data-device="phone"] img {
+  width: 40%;
+  height: auto;
+  margin: 9% auto 0;
+  border: 0.25rem solid #0e0e0e;
+  border-radius: 17% / 7.9%;
+}
+
+/* ---- The job ---- */
+
+.job {
+  padding-bottom: clamp(5rem, 11vw, 11rem);
+}
+
+.job .pitch {
+  max-width: 30em;
+  margin-top: 0;
+}
+
+@media (width < 64rem) {
+  .offer {
+    --disc: min(84vw, 60svh);
+    display: block;
+    min-height: 0;
+    padding-top: 1.5rem;
+  }
+
+  .pitch {
+    max-width: 30em;
+  }
+
+  .portrait {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: calc(var(--disc) * 0.26) auto 0;
+  }
+}
+
+@media (width < 48rem) {
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .screen {
+    order: -1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* They come up out of the sun once. */
+  .portrait img {
+    animation: step-in 1100ms var(--ease-out) both;
+  }
+
+  @media (hover: hover) {
+    .screen img {
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .service:hover .screen img {
+      transform: scale(1.025);
+    }
+
+    .service:hover .screen[data-device="phone"] img {
+      transform: translateY(-4%);
+    }
+  }
+}
+
+@keyframes step-in {
+  from {
+    translate: 0 34%;
+  }
+}

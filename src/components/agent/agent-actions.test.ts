@@ -13,6 +13,17 @@ const CATALOG: AgentCatalog = {
       year: "2026",
       summary: "An AI assistant",
       stack: ["Claude"],
+      isOnPage: true,
+    },
+    {
+      id: "priyam",
+      title: "Priyam IT",
+      client: "Priyam IT Services, Pune",
+      kind: "Mobile",
+      year: "2025",
+      summary: "Wholesale ordering",
+      stack: ["React Native"],
+      isOnPage: false,
     },
   ],
   tech: [{ key: "python", title: "Python" }],
@@ -106,5 +117,23 @@ describe("toAgentPlan", () => {
     expect(plan.intent).toBe('check_skill("python")')
     expect(plan.answer).toBe("Yes.")
     expect(plan.followUps).toEqual(["Is he available?"])
+  })
+
+  it("never points at a project that is not on the page", () => {
+    const plan = toAgentPlan(
+      {
+        intent: "x",
+        actions: [
+          { type: "point_work", id: "priyam" },
+          { type: "open_work", id: "priyam" },
+        ],
+        answer: "x",
+        followUps: [],
+      },
+      CATALOG
+    )
+    expect(plan.steps).toEqual([
+      { kind: "open", id: "priyam", label: "Open Priyam IT" },
+    ])
   })
 })

@@ -10,15 +10,10 @@ import {
 import {
   ArrowDownIcon,
   ArrowUpRightIcon,
-  ChartNoAxesColumnIncreasingIcon,
   ChevronDownIcon,
-  CornerDownRightIcon,
-  HandshakeIcon,
   Maximize2Icon,
   Minimize2Icon,
   RotateCcwIcon,
-  SmartphoneIcon,
-  SparklesIcon,
   SquareIcon,
   SquarePenIcon,
 } from "lucide-react"
@@ -39,13 +34,10 @@ import {
 import { SendPlane } from "./send-plane"
 
 const STARTERS = [
-  { icon: SparklesIcon, text: STARTER_QUESTIONS.ai },
-  { icon: SmartphoneIcon, text: STARTER_QUESTIONS.mobile },
-  { icon: HandshakeIcon, text: STARTER_QUESTIONS.availability },
-  {
-    icon: ChartNoAxesColumnIncreasingIcon,
-    text: STARTER_QUESTIONS.github,
-  },
+  STARTER_QUESTIONS.ai,
+  STARTER_QUESTIONS.mobile,
+  STARTER_QUESTIONS.availability,
+  STARTER_QUESTIONS.github,
 ]
 
 /** Offered after a reply when the model did not suggest any follow-ups. */
@@ -182,13 +174,8 @@ export function AgentChatPanel({
       }}
       className={cn(styles.panel, hasMessages && styles.thread)}
     >
-      <div aria-hidden className={styles.sky} />
       <header className={styles.header}>
-        {hasMessages ? (
-          <AgentMark className="size-9" isBusy={isBusy} />
-        ) : (
-          <SparklesIcon className="size-5 text-brand-strong" aria-hidden />
-        )}
+        {hasMessages && <AgentMark className="size-10" isBusy={isBusy} />}
         <h2>{USER.firstName}’s AI</h2>
         <div className="flex shrink-0">
           {hasMessages && (
@@ -248,7 +235,7 @@ export function AgentChatPanel({
                 >
                   {message.role === "user" ? (
                     <div className="flex justify-end pl-8">
-                      <p className="rounded-[1.125rem] rounded-br-[0.3rem] bg-ink/7.5 px-4 py-2.5 text-[0.9375rem]/6 wrap-anywhere whitespace-pre-wrap">
+                      <p className="rounded-3xl rounded-br-none bg-ink px-4.5 py-2.5 text-[1.0625rem]/snug wrap-anywhere whitespace-pre-wrap text-paper">
                         {message.text}
                       </p>
                     </div>
@@ -261,7 +248,7 @@ export function AgentChatPanel({
             {latest?.status === "stopped" && lastQuestion && (
               <button
                 type="button"
-                className="ml-7 flex min-h-11 items-center gap-2 text-sm font-medium text-brand-strong hover:underline"
+                className="ml-5.5 flex min-h-11 cursor-pointer items-center gap-2 font-medium underline-offset-4 hover:underline"
                 onClick={() => ask(lastQuestion.text)}
               >
                 <RotateCcwIcon className="size-4" aria-hidden /> Try again
@@ -270,20 +257,20 @@ export function AgentChatPanel({
             {followUps.length > 0 && (
               <ul
                 aria-label="Suggested questions"
-                className="mt-1 ml-7 border-t border-rule pt-1"
+                className="mt-3 ml-5.5 border-t border-rule pt-1"
               >
                 {followUps.map((question) => (
                   <li key={question}>
                     <button
                       type="button"
                       onClick={() => ask(question)}
-                      className="flex min-h-10 w-full items-center gap-2 py-1.5 text-left text-sm wrap-anywhere text-ink-2 hover:text-brand-strong pointer-coarse:min-h-11"
+                      className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left font-medium wrap-anywhere hover:text-brand-strong"
                     >
-                      <CornerDownRightIcon
-                        aria-hidden
-                        className="size-4 shrink-0 text-brand-strong"
-                      />
                       {question}
+                      <ArrowUpRightIcon
+                        aria-hidden
+                        className="size-5 shrink-0"
+                      />
                     </button>
                   </li>
                 ))}
@@ -297,7 +284,7 @@ export function AgentChatPanel({
         {scrolledBack && (
           <button
             type="button"
-            className="absolute bottom-full left-1/2 z-10 mb-1 flex min-h-10 -translate-x-1/2 items-center gap-1.5 rounded-full border bg-ink px-4 text-sm font-medium text-paper shadow-md"
+            className="absolute bottom-full left-1/2 z-10 mb-2 flex min-h-10 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 font-medium text-paper"
             onClick={() => {
               const list = listRef.current
               if (list) list.scrollTop = list.scrollHeight
@@ -330,38 +317,19 @@ function Welcome({ onAsk }: { onAsk: (question: string) => void }) {
   return (
     <>
       <div className={styles.intro}>
-        <h3>
-          What can I<br />
-          show you<span>?</span>
+        <h3 className="type-display">
+          What can I
+          <br />
+          show you?
         </h3>
-        <div className={styles.illustration} aria-hidden>
-          <svg viewBox="0 0 210 135" fill="none">
-            <path
-              d="M156 36Q198 20 194 33Q190 45 151 64M64 90Q5 111 20 90Q30 78 60 64"
-              stroke="currentColor"
-              strokeWidth="1.1"
-            />
-            <path
-              d="M182 16Q182 28 194 28Q182 28 182 40Q182 28 170 28ZM26 47Q26 56 35 56Q26 56 26 65Q26 56 17 56Z"
-              fill="currentColor"
-            />
-            <path
-              d="M153 89Q166 69 176 86M155 99Q172 79 187 92"
-              stroke="currentColor"
-              strokeWidth="1.3"
-              strokeLinecap="round"
-            />
-            <circle cx="35" cy="98" r="3" fill="currentColor" />
-            <circle cx="55" cy="24" r="1.7" fill="currentColor" />
-          </svg>
+        <div className={styles.sun} aria-hidden>
           <AgentMark className={styles.puppy} />
         </div>
       </div>
       <ul className={styles.starters} aria-label="Example questions">
-        {STARTERS.map(({ icon: Icon, text }) => (
+        {STARTERS.map((text) => (
           <li key={text}>
             <button type="button" onClick={() => onAsk(text)}>
-              <Icon aria-hidden />
               {text}
               <ArrowUpRightIcon aria-hidden />
             </button>
@@ -475,7 +443,7 @@ function Composer({
       <p className={styles.footnote}>
         Based on {USER.firstName}’s portfolio
         {draft.length > QUESTION_LIMIT - 40 && (
-          <span className="shrink-0 font-mono tabular-nums">
+          <span className="ml-auto shrink-0 tabular-nums">
             {draft.length}/{QUESTION_LIMIT}
           </span>
         )}

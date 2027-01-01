@@ -1,0 +1,93 @@
+.stack {
+  padding-block: clamp(4rem, 9vw, 8rem);
+}
+
+.rows {
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows > div {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+.rows dt {
+  color: var(--muted-ink);
+}
+
+.rows ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.1rem, 1.7vw, 1.75rem);
+}
+
+.rows li {
+  font-size: var(--text-title);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+
+.rows a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* The logo is a small sun that rises on the word you point at. */
+.rows svg {
+  position: absolute;
+  right: -0.9em;
+  bottom: 58%;
+  z-index: 1;
+  width: 1.6em;
+  height: 1.6em;
+  padding: 0.35em;
+  border-radius: 50%;
+  color: var(--brand-foreground);
+  background: var(--sun);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rows a:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+
+.shell {
+  height: 27rem;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.25vw, 1.25rem);
+}
+
+/* In the night theme the window needs an edge. */
+:global(.dark) .shell {
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+
+@media (width >= 48rem) {
+  .rows > div {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rows svg {
+    translate: 0 45%;
+    scale: 0.4;
+    transition:
+      opacity 120ms,
+      translate 380ms var(--ease-out),
+      scale 380ms var(--ease-out);
+  }
+
+  .rows a:is(:hover, :focus-visible) svg {
+    translate: 0;
+    scale: 1;
+  }
+}

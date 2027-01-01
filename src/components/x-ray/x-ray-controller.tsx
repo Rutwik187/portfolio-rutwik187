@@ -110,7 +110,10 @@ export function XRayController() {
     let hovered: string | null = null
     sections.forEach((section, index) => {
       const box = boxes[index]
-      const overlay = section.querySelector<HTMLElement>("[data-x-ray-overlay]")
+      // Its own overlay: one section can hold another.
+      const overlay = section.querySelector<HTMLElement>(
+        ":scope > [data-x-ray-overlay]"
+      )
       overlay?.style.setProperty("--x-ray-x", `${pointer.x - box.left}px`)
       overlay?.style.setProperty("--x-ray-y", `${pointer.y - box.top}px`)
 
@@ -250,12 +253,12 @@ export function XRayController() {
     <>
       <div
         ref={ringRef}
-        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border border-brand opacity-0 transition-opacity duration-200"
+        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border-2 border-brand opacity-0 transition-opacity duration-200"
         aria-hidden
       >
         <span
           ref={labelRef}
-          className="absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-md bg-brand px-1.5 py-0.5 font-mono text-xs whitespace-nowrap text-brand-foreground opacity-0 transition-opacity"
+          className="absolute top-full left-1/2 mt-3 -translate-x-1/2 rounded-full bg-brand px-3 py-1.5 font-mono text-sm/none whitespace-nowrap text-brand-foreground opacity-0 transition-opacity"
         />
       </div>
 
@@ -308,14 +311,15 @@ function XRayStatusBar({
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(18)+env(safe-area-inset-bottom,0))] z-50 flex justify-center px-3 sm:bottom-6">
       <div
         role="status"
-        className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full border border-rule-2 bg-paper-2 py-1.5 pr-1.5 pl-3.5 text-sm"
+        data-field="night"
+        className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full border border-rule-2 py-1.5 pr-1.5 pl-4.5 text-base shadow-card"
       >
-        <span className="flex shrink-0 items-center gap-1.5 font-medium text-brand-strong">
+        <span className="flex shrink-0 items-center gap-2 font-medium">
           <ScanEyeIcon className="size-4" aria-hidden />
           X-ray
         </span>
 
-        <span className="truncate text-muted-foreground">
+        <span className="truncate text-ink-2">
           {data ? (
             <>
               {Object.keys(data.sections).length} components,{" "}
@@ -340,7 +344,7 @@ function XRayStatusBar({
         {loadError && !data && (
           <button
             type="button"
-            className="flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 transition-colors hover:bg-accent"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-input px-3.5 font-medium transition-colors hover:bg-ink hover:text-paper"
             onClick={onRetry}
           >
             <RotateCwIcon className="size-3.5" aria-hidden />
@@ -351,23 +355,23 @@ function XRayStatusBar({
         {canUseLens && data && (
           <button
             type="button"
-            className="shrink-0 rounded-full border px-2.5 py-1 transition-colors hover:bg-accent max-sm:hidden"
+            className="h-9 shrink-0 rounded-full border border-input px-3.5 font-medium transition-colors hover:bg-ink hover:text-paper max-sm:hidden"
             onClick={onToggleView}
           >
             {view === "lens" ? "Full view" : "Lens view"}
-            <kbd className="ml-1.5 text-muted-foreground">F</kbd>
+            <kbd className="ml-1.5 font-sans font-normal">F</kbd>
           </button>
         )}
 
         <button
           type="button"
           className={cn(
-            "flex size-7 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-accent"
+            "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-ink hover:text-paper"
           )}
           aria-label="Turn off X-ray mode"
           onClick={onClose}
         >
-          <XIcon className="size-4" aria-hidden />
+          <XIcon className="size-5" aria-hidden />
         </button>
       </div>
     </div>

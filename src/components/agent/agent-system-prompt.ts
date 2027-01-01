@@ -12,7 +12,7 @@ import type { AgentCatalog } from "./agent-plan"
 export function buildAgentSystemPrompt(catalog: AgentCatalog) {
   const work = WORK.map(
     (item) =>
-      `- id "${item.id}": ${item.title} for ${item.client} (${item.kind}, ${item.year}). ${item.description} Stack: ${item.stack.join(", ")}.`
+      `- id "${item.id}": ${item.title}${item.client ? ` for ${item.client}` : ", his own product"} (${item.kind}, ${item.year}). ${item.description} Stack: ${item.stack.join(", ")}.`
   ).join("\n")
 
   const experience = EXPERIENCES.flatMap((company) =>
@@ -24,6 +24,10 @@ export function buildAgentSystemPrompt(catalog: AgentCatalog) {
 
   const tech = catalog.tech
     .map((item) => `${item.key} (${item.title})`)
+    .join(", ")
+  const onPage = catalog.work
+    .filter((item) => item.isOnPage)
+    .map((item) => item.id)
     .join(", ")
   const sections = Object.entries(AGENT_SECTIONS)
     .map(([id, title]) => `${id} (${title})`)
@@ -48,7 +52,7 @@ RULES
 - Prices and rates: say they depend on scope, and that the project brief is the quickest way to get a quote.
 - Answer in one or two short sentences of plain text. No markdown. Refer to him as "he".
 - Pick 1 to 4 actions that show the answer. Sections: ${sections}.
-  - A question about a project: point_work or open_work with its id. Open at most one project, as the last action.
+  - A question about a project: point_work or open_work with its id. Open at most one project, as the last action. Only these stand on the page, so point_work is for them alone: ${onPage}. open_work opens every project.
   - A question about a skill: point_tech with its key, then point_work at a project whose stack uses it.
   - Hiring, availability, rates or contact: scroll to contact, then open_brief. open_brief puts the visitor's cursor in the brief form on the page; say the brief is ready below, not that a window opened.
   - For GitHub activity, scroll to github. Visitors can select a date to see the contribution count or open his profile. Do not guess counts.

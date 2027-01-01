@@ -1,0 +1,120 @@
+/*
+ * The end of every page. The day closes here: the night opens out of the sun,
+ * and the sun hangs on as the moon. A page that is at night already, such as
+ * the home page after its contact section, has nothing left to open.
+ */
+.footer {
+  --travel: 90svh;
+  --moon: min(66svh, 46vw);
+  --horizon: 53svh;
+  --word: min((100vw - 2 * var(--gutter) - var(--moon)) * 0.285, 33svh);
+}
+
+:global(.dark) .footer,
+:global(main:has(#contact)) + .footer {
+  --travel: 0svh;
+}
+
+.sun {
+  position: absolute;
+  top: calc(var(--horizon) - var(--moon) / 2);
+  left: calc(50% - var(--moon) / 2);
+  width: var(--moon);
+}
+
+/* They sit on the line under the picture, with their heads in the moon. */
+.pair {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(0.9 * var(--moon));
+  height: auto;
+  translate: -52% 0;
+}
+
+/* One word on each side of the moon. */
+.farewell {
+  position: absolute;
+  top: var(--horizon);
+  right: var(--gutter);
+  left: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  translate: 0 -50%;
+}
+
+.farewell svg {
+  height: var(--word);
+  width: auto;
+}
+
+.meaning {
+  position: absolute;
+  top: calc(var(--horizon) + 0.6 * var(--word));
+  left: var(--gutter);
+  color: var(--muted-ink);
+  font-size: var(--text-seam);
+}
+
+/* ---- The last line ---- */
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.75rem;
+  padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ink);
+  font-size: var(--text-seam);
+}
+
+.end > * {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.75rem;
+}
+
+.end a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.end a:hover {
+  color: var(--sun-ink);
+  text-decoration: underline;
+}
+
+/* On a tall screen both words stand over the moon. They start low enough to
+   stay clear of the header when the last line has come up. */
+@media (max-aspect-ratio: 1/1) {
+  .footer {
+    --sky: calc(var(--header-height) + 9rem);
+    --word: clamp(4rem, 24svh - 4.6rem, 33vw);
+    --above: calc(var(--sky) + var(--word) + 2.25rem);
+    --moon: min(77vw, 38svh, 100svh - var(--above));
+    --horizon: max(var(--above) + var(--moon) / 2, 100svh - 1.04 * var(--moon));
+  }
+
+  .farewell {
+    top: var(--sky);
+    translate: none;
+  }
+
+  .meaning {
+    top: calc(var(--sky) + var(--word) + 0.6rem);
+  }
+}
+
+/* On a phone on its side, the last line takes a third of the screen. */
+@media (height < 30rem) and (min-aspect-ratio: 1/1) {
+  .footer {
+    --moon: min(62svh, 46vw);
+    --horizon: 65svh;
+    --word: 25svh;
+  }
+}

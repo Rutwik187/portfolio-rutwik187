@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { clampParam } from "./params"
+import { clampParam, titleLines } from "./params"
 
 describe("clampParam", () => {
   it("returns the default fallback for null", () => {
@@ -25,5 +25,25 @@ describe("clampParam", () => {
 
   it("trims whitespace-padded values", () => {
     expect(clampParam("  hello  ", 10)).toBe("hello")
+  })
+})
+
+describe("titleLines", () => {
+  it("keeps a short title on one line", () => {
+    expect(titleLines("Disha")).toEqual(["Disha"])
+  })
+
+  it("breaks a long title into even lines, in order", () => {
+    expect(titleLines("Prathamesh Resorts")).toEqual(["Prathamesh", "Resorts"])
+    expect(titleLines("Freelance full-stack developer in Pune")).toEqual([
+      "Freelance",
+      "full-stack",
+      "developer",
+      "in Pune",
+    ])
+  })
+
+  it("never breaks inside a word", () => {
+    expect(titleLines("Entrepreneurialism")).toEqual(["Entrepreneurialism"])
   })
 })

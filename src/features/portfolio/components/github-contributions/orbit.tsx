@@ -2,7 +2,6 @@ import { useMemo, useRef, useState } from "react"
 import { formatNumber } from "@/utils/format"
 import { format, parseISO } from "date-fns"
 import {
-  ArrowUpRight,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -13,8 +12,8 @@ import {
 import { cn } from "@/lib/utils"
 import { useContributionGraph } from "@/components/kit/contribution-graph"
 
+import styles from "./github.module.css"
 import { getHighlights } from "./highlights"
-import { ActivityPlanet, PixelScore } from "./pixel-score"
 
 const colors = [
   "stroke-rule",
@@ -90,7 +89,7 @@ export function ContributionOrbit({
   const date = parseISO(day.date)
   const label = `${count} ${unit}${count === 1 ? "" : "s"}, ${record?.detail ?? format(date, "EEE d MMM yyyy")}`
   return (
-    <div className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+    <div className={styles.orbit}>
       <div>
         <div
           ref={dial}
@@ -101,14 +100,13 @@ export function ContributionOrbit({
             onKeyDown(event)
             if (event.defaultPrevented) setHighlight(null)
           }}
-          className="mx-auto max-w-120 scroll-mt-20 rounded-full outline-none focus-visible:outline-2 focus-visible:outline-ring"
+          className="mx-auto max-w-180 scroll-mt-20 rounded-full focus-visible:outline-3"
         >
           <svg
             viewBox="-200 -200 400 400"
             className="block w-full select-none"
             aria-hidden
           >
-            <circle r="79" className="fill-none stroke-rule" />
             {weeks.map((week, w) => (
               <g key={w} transform={`rotate(${step * (w + 0.5)})`}>
                 <path d="M0 -172v5" className="stroke-muted-foreground/50" />
@@ -156,10 +154,10 @@ export function ContributionOrbit({
                   textAnchor="middle"
                   dominantBaseline="central"
                   className={cn(
-                    "font-mono text-xs",
+                    "text-[0.8125rem] font-medium",
                     selected >= start && selected <= end
-                      ? "fill-brand"
-                      : "fill-muted-foreground"
+                      ? "fill-brand-strong"
+                      : "fill-foreground"
                   )}
                 >
                   {format(parseISO(data[start].date), "MMM")}
@@ -168,25 +166,25 @@ export function ContributionOrbit({
             })}
             <g
               textAnchor="middle"
-              className="pointer-events-none fill-foreground tabular-nums"
+              className="pointer-events-none fill-foreground"
             >
-              <text y="-40" className="fill-brand font-mono text-xs">
-                {(record?.title ?? format(date, "EEE")).toUpperCase()}
+              <text y="-38" className="fill-brand-strong text-sm font-medium">
+                {record?.title ?? format(date, "EEEE")}
               </text>
               <text
-                y="5"
+                y="10"
                 className={cn(
                   "type-display",
-                  count >= 1000 ? "text-4xl" : "text-5xl"
+                  count >= 1000 ? "text-5xl" : "text-6xl"
                 )}
               >
                 {formatNumber(count)}
               </text>
-              <text y="24" className="fill-muted-foreground text-sm">
+              <text y="30" className="text-sm font-medium">
                 {unit}
                 {count === 1 ? "" : "s"}
               </text>
-              <text y="48" className="font-mono text-xs">
+              <text y="50" className="fill-muted-foreground text-[0.8125rem]">
                 {record?.detail ?? format(date, "d MMM yyyy")}
               </text>
             </g>
@@ -195,44 +193,40 @@ export function ContributionOrbit({
             {label}
           </span>
         </div>
-        <div className="mt-2 flex items-center justify-center gap-3">
+        <div className={`mt-4 justify-center ${styles.step}`}>
           <button
             type="button"
             aria-label="Previous day"
             disabled={selected === 0}
             onClick={() => selectDay(selected - 1)}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-rule hover:bg-paper-3 disabled:opacity-30"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft />
           </button>
-          <span className="type-label text-muted-foreground">
-            One spoke per week
-          </span>
+          <span className={styles.hint}>One spoke per week</span>
           <button
             type="button"
             aria-label="Next day"
             disabled={selected === data.length - 1}
             onClick={() => selectDay(selected + 1)}
-            className="grid size-10 cursor-pointer place-items-center rounded-full border border-rule hover:bg-paper-3 disabled:opacity-30"
           >
-            <ChevronRight className="size-4" />
+            <ChevronRight />
           </button>
         </div>
       </div>
-      <div className="mx-auto w-full max-w-md">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <PixelScore total={totalCount} />
-            <p className="mt-1 text-sm text-muted-foreground">
-              Active on{" "}
-              <span className="font-mono text-foreground">{activeDays}</span> of{" "}
-              {data.length} days
-            </p>
-          </div>
-          <ActivityPlanet activeDays={activeDays} days={data.length} />
-        </div>
+      <div>
+        <h4>
+          <span className="block type-display text-display">
+            {formatNumber(totalCount)}
+          </span>
+          <span className="mt-2 block type-name text-title">
+            contributions in a year
+          </span>
+        </h4>
+        <p className="mt-1 text-lg text-muted-foreground">
+          Active on {activeDays} of {data.length} days
+        </p>
         {totalCount > 0 && (
-          <div className="mt-6 divide-y divide-rule border-y border-rule">
+          <div className={`mt-8 ${styles.records}`}>
             {records.map(({ icon: Icon, title, detail, value, index }) => (
               <button
                 type="button"
@@ -243,22 +237,17 @@ export function ContributionOrbit({
                   onSelect(index)
                   dial.current?.scrollIntoView({ block: "nearest" })
                 }}
-                className="group flex w-full cursor-pointer items-center gap-3 py-3 text-left transition-colors hover:text-brand aria-pressed:text-brand sm:gap-4"
               >
-                <Icon aria-hidden className="size-5 text-brand" />
+                <Icon aria-hidden className="size-6 shrink-0" />
                 <span className="flex-1">
-                  <span className="block text-sm font-medium">{title}</span>
-                  <span className="block font-mono text-xs text-muted-foreground">
+                  <span className="block type-name text-lg/tight">{title}</span>
+                  <span className="block text-base text-muted-foreground">
                     {detail}
                   </span>
                 </span>
-                <span className="type-display text-xl tabular-nums">
+                <span className="type-display text-3xl tabular-nums">
                   {value}
                 </span>
-                <ArrowUpRight
-                  aria-hidden
-                  className="size-4 text-muted-foreground group-hover:text-brand"
-                />
                 <span className="sr-only">Highlight on the orbit</span>
               </button>
             ))}

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
 
-import { BRAND_COLOR, META_THEME_COLORS } from "@/config/site"
+import { BRAND_COLOR, INK_COLOR } from "@/config/site"
 import { R_GLYPH } from "@/components/rutwik-mark"
 
 export const size = { width: 180, height: 180 }
@@ -18,7 +18,7 @@ export default function AppleIcon() {
       }}
     >
       <svg viewBox="0 0 32 32" width={172} height={172}>
-        <path d={R_GLYPH} fill={META_THEME_COLORS.dark} fillRule="evenodd" />
+        <path d={R_GLYPH} fill={INK_COLOR} fillRule="evenodd" />
       </svg>
     </div>,
     size

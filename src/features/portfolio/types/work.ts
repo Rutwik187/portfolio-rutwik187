@@ -65,7 +65,7 @@ export type CaseVignetteData = {
   | { kind: "review"; passage: ReviewPart[] }
   | { kind: "race"; requests: number; rooms: number; bookings: number }
   | {
-      kind: "scan" | "safety" | "pricing" | "payment" | "archive"
+      kind: "scan" | "safety" | "pricing" | "payment" | "archive" | "disguise"
       steps: VignetteStep[]
     }
 )
@@ -73,8 +73,9 @@ export type CaseVignetteData = {
 export type Work = {
   id: string
   title: string
-  client: string
-  kind: "Web" | "Mobile" | "AI"
+  /** Left out for a product of his own. */
+  client?: string
+  kind: "Web" | "Mobile" | "AI" | "Extension"
   /** Override the default preview when the gallery opens on a different screen. */
   cover?: { kind: "magazines" | "screen"; src: StaticImageData }
   year: string

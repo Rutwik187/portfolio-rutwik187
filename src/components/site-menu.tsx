@@ -56,87 +56,87 @@ export default function SiteMenu({
               <Button
                 variant="ghost"
                 size="icon-lg"
-                className="group -mr-3 flex-col gap-1.5 rounded-full hover:bg-ink/5"
+                className="group -mr-3 flex-col gap-1.5"
               />
             }
           >
             <span
               aria-hidden
-              className="h-px w-5 bg-current group-data-popup-open:translate-y-[3.5px] group-data-popup-open:rotate-45 motion-safe:transition-transform"
+              className="h-0.5 w-5 bg-current group-data-popup-open:translate-y-1 group-data-popup-open:rotate-45 motion-safe:transition-transform"
             />
             <span
               aria-hidden
-              className="h-px w-5 bg-current group-data-popup-open:translate-y-[-3.5px] group-data-popup-open:-rotate-45 motion-safe:transition-transform"
+              className="h-0.5 w-5 bg-current group-data-popup-open:-translate-y-1 group-data-popup-open:-rotate-45 motion-safe:transition-transform"
             />
           </PopoverTrigger>
+          {/* A piece of the night, hung under the header. */}
           <PopoverContent
             aria-label="Site menu"
+            data-field="night"
+            anchor={() => document.querySelector("header")}
             align="end"
-            sideOffset={6}
-            className="max-h-[min(var(--available-height),calc(100dvh-1rem))] w-[min(22.5rem,calc(100vw-1.5rem))] gap-2 overflow-y-auto overscroll-contain rounded-2xl p-3 sm:w-76"
+            sideOffset={0}
+            collisionPadding={0}
+            className="max-h-(--available-height) w-screen gap-0 overflow-y-auto overscroll-contain rounded-none p-0 shadow-card max-sm:min-h-(--available-height) sm:mr-4 sm:mb-4 sm:max-h-[calc(var(--available-height)-1rem)] sm:w-96 sm:rounded-3xl sm:border sm:border-rule"
           >
-            <Button
-              variant="ghost"
-              className="h-11 justify-start gap-3 text-muted-ink"
-              onClick={() => openSearch()}
-            >
-              <SearchIcon aria-hidden />
-              Search
-              <kbd
-                aria-hidden
-                className="ml-auto font-mono text-xs pointer-coarse:hidden"
-              >
-                /
-              </kbd>
-            </Button>
-
-            <nav
-              aria-label="All sections"
-              className="border-y border-rule py-2"
-            >
-              {items.map((link, index) => (
+            <nav aria-label="All sections" className="grid px-5 py-4 sm:p-6">
+              {items.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active === link.href ? "location" : undefined}
-                  className="flex min-h-11 items-center gap-4 rounded-lg px-3 text-[0.9375rem] hover:bg-ink/5 aria-[current=location]:bg-ink/5 aria-[current=location]:font-medium"
+                  className="group/link flex items-center justify-between gap-4 rounded-lg py-1 type-display text-[clamp(2.75rem,12vw,3.5rem)] leading-[1.12] sm:text-[2.5rem]"
                   onClick={() => changeMenu(false)}
                 >
+                  {link.title}
                   <span
                     aria-hidden
-                    className="font-mono text-xs text-brand-strong"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {link.title}
+                    className="size-[0.34em] scale-0 rounded-full bg-brand group-hover/link:scale-100 group-focus-visible/link:scale-100 group-aria-[current=location]/link:scale-100 motion-safe:transition-[scale] motion-safe:duration-300 motion-safe:ease-out"
+                  />
                 </Link>
               ))}
             </nav>
 
-            <div className="flex items-center justify-between">
-              <XRayToggle onToggle={() => changeMenu(false)} />
-              <Link
-                className="flex h-11 items-center gap-2 rounded-lg px-3 text-sm hover:bg-ink/5"
-                href="/play"
-                onClick={() => changeMenu(false)}
+            <button
+              type="button"
+              className="flex h-14 shrink-0 cursor-pointer items-center gap-3 border-t border-rule px-5 font-medium hover:bg-paper-2 focus-visible:-outline-offset-4 sm:px-6"
+              onClick={() => openSearch()}
+            >
+              <SearchIcon aria-hidden className="size-[1.1em]" />
+              Search
+              <kbd
+                aria-hidden
+                className="ml-auto font-sans text-muted-ink pointer-coarse:hidden"
               >
-                <Gamepad2Icon aria-hidden className="size-4" />
+                /
+              </kbd>
+            </button>
+
+            <div className="grid grid-cols-2 items-center justify-items-start border-t border-rule p-2 sm:px-3">
+              <XRayToggle onToggle={() => changeMenu(false)} />
+              <Button
+                variant="ghost"
+                size="lg"
+                className="px-3"
+                nativeButton={false}
+                render={<Link href="/play" onClick={() => changeMenu(false)} />}
+              >
+                <Gamepad2Icon aria-hidden />
                 Play snake
-              </Link>
-            </div>
-            <div className="flex items-center justify-between border-t border-rule pt-1 text-xs text-muted-ink">
-              <PuneClock className="pl-3" />
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="ghost"
+                size="lg"
+                className="px-3"
                 role="switch"
                 aria-checked={sound}
                 aria-label="Sound effects"
-                className="flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-ink/5 hover:text-ink"
                 onClick={() => setSound(!sound)}
               >
-                <VolumeIcon aria-hidden className="size-4" />
+                <VolumeIcon aria-hidden />
                 Sound {sound ? "on" : "off"}
-              </button>
+              </Button>
+              <PuneClock className="px-3 text-muted-ink" />
             </div>
           </PopoverContent>
         </Popover>

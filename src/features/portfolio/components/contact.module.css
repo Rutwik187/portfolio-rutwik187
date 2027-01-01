@@ -1,212 +1,331 @@
+/* Contact. One line as wide as the page, and its full stop is the sun. */
 .contact {
-  display: grid;
-  grid-template-columns: 42% 52%;
-  grid-template-rows: auto auto;
-  justify-content: space-between;
-  align-items: center;
+  --travel: 110svh;
+  scroll-margin-top: 0;
   container-type: inline-size;
 }
-.intro {
-  min-width: 0;
-  align-self: center;
+
+/* In the dark theme the night is there already, so nothing has to open. */
+:global(.dark) .contact {
+  --travel: 0svh;
 }
-.intro h2 {
-  position: relative;
-  width: max-content;
-  font:
-    var(--display-weight) 6.55cqi/1.02 var(--font-display),
-    sans-serif;
-  letter-spacing: -0.055em;
-}
-.intro h2 span {
-  margin-left: 0.015em;
-  color: var(--brand);
-}
-.flight {
-  position: absolute;
-  bottom: 4%;
-  left: 96%;
-  width: 29%;
-  pointer-events: none;
-}
-.plane {
-  transform-origin: 73% 27%;
-}
-.intro p {
-  color: var(--muted-ink);
-  font-size: clamp(1rem, 1.54cqi, 1.25rem);
-  line-height: 1.47;
-  margin-top: 1.35rem;
-  text-wrap: balance;
-  max-width: 43ch;
-}
-.delivery {
-  margin-top: clamp(1.5rem, 2.75cqi, 2.5rem);
-  width: 88%;
-  height: auto;
-}
-.reach {
-  align-self: start;
-  min-width: 0;
-}
-.reach .email {
-  display: inline-flex;
-  align-items: center;
-  font-weight: 550;
-  max-width: 100%;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  font-size: clamp(1rem, 1.65cqi, 1.3rem);
-  line-height: 1.45;
-  letter-spacing: -0.025em;
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
-  text-decoration-color: var(--brand);
-  gap: 0.55rem;
-}
-.reach .email:hover {
-  text-decoration-thickness: 2px;
-}
-.reach .email svg {
-  flex-shrink: 0;
-  width: 1.04em;
-  height: 1.04em;
-}
-.local,
-.local > span,
-.links,
-.links a {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.local {
-  margin-top: 1.1rem;
-  column-gap: 1.25rem;
-  row-gap: 0.5rem;
-  color: var(--muted-ink);
-}
-.local > span,
-.local > div {
-  font-size: 0.875rem;
-  gap: 0.4rem;
-}
-.links {
-  margin-top: 0.7rem;
-  gap: 0 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 530;
-}
-.links a {
-  min-height: 2.75rem;
-  gap: 0.35rem;
-}
-.links a > svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-.links a > svg:last-child {
-  width: 0.92rem;
-  height: 0.92rem;
-}
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.letter {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  min-width: 0;
-  position: relative;
-  border: 1px solid var(--rule-2);
-  border-radius: 0.9rem;
-  --airmail: repeating-linear-gradient(
-    -55deg,
-    var(--brand) 0 13px,
-    transparent 13px 25px,
-    var(--ink) 25px 38px,
-    transparent 38px 50px
-  );
-  background:
-    var(--airmail) top / 100% 0.5rem no-repeat,
-    var(--airmail) bottom / 100% 0.5rem no-repeat,
-    var(--card);
-  box-shadow:
-    0 2px 5px rgb(0 0 0 / 0.035),
-    0 18px 38px -18px rgb(48 37 22 / 0.17);
-  padding: clamp(1.5rem, 3.15cqi, 2.7rem);
-  container-type: inline-size;
-}
-:global(.dark) .letter {
-  background-color: var(--paper-2);
-  box-shadow: 0 12px 40px -16px rgb(0 0 0 / 0.6);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .plane {
-    transition: transform 400ms var(--ease-out);
-  }
-  .contact:has(.letter:focus-within) .plane {
-    transform: translate(6px, -5px) rotate(-7deg);
-  }
-}
-@media (width < 61rem) {
+
+/* A jump from the header lands on the address, not on the day before it. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .contact {
-    grid-template-columns: 1fr;
-    max-width: 40rem;
-    margin-inline: auto;
-    gap: 1.7rem;
-  }
-  .intro h2 {
-    font-size: min(16cqi, 5.5rem);
-  }
-  .intro p {
-    font-size: clamp(1rem, 3.6cqi, 1.2rem);
-    margin-top: 1.1rem;
-  }
-  .delivery {
-    margin-inline: auto;
-    width: min(96%, 26rem);
-  }
-  .letter {
-    grid-column: 1;
-    grid-row: 2;
-    padding: clamp(1.1rem, 6cqi, 2rem);
-    padding-block: clamp(1.6rem, 7cqi, 2.2rem);
-  }
-  .links {
-    gap: 0 1rem;
-    font-size: 0.875rem;
-  }
-  .local {
-    margin-top: 0.95rem;
-  }
-  .links a > svg:last-child {
-    display: none;
+    scroll-margin-top: calc(-1 * var(--travel));
   }
 }
 
-@media (width >= 61rem) {
+.contact [data-stage] > div {
+  display: grid;
+  grid-template-rows: 57svh auto;
+  align-content: start;
+}
+
+.contact [data-rest="after"] [data-before] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .contact [data-rest="after"] [data-before] {
+    display: grid;
+  }
+}
+
+/* “Let’s talk” is 3.82em long. The sun takes the rest of the line. */
+.title {
+  align-self: end;
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  font-size: min(
+    (min(100cqi, var(--container)) - 2 * var(--gutter)) / 4.14,
+    52svh
+  );
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.title span {
+  white-space: nowrap;
+}
+
+/* The L starts a little late, so it moves out to the edge of the text. */
+.title span:first-child {
+  margin-left: -0.062em;
+}
+
+.title .stop {
+  display: inline-block;
+  width: 0.215em;
+  margin-left: 0.065em;
+}
+
+.details {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 6vw, 7rem);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 6.5svh, 4.5rem) var(--gutter) 0;
+}
+
+.pitch {
+  max-width: 27em;
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.pitch a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.pitch a:hover {
+  color: var(--sun-ink);
+}
+
+/* ---- Where to find me ---- */
+
+.reach > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.reach > div:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.reach dt {
+  color: var(--muted-ink);
+  font-size: var(--text-seam);
+}
+
+.reach dd {
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  font-weight: 500;
+}
+
+.reach dd :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reach dd :is(a, button):hover {
+  color: var(--sun-ink);
+  text-decoration: underline;
+}
+
+.reach dd div {
+  gap: 0;
+  font-size: inherit;
+}
+
+.reach :is(.email svg, [data-slot="icon-tile"]) {
+  display: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
+.links a svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-ink);
+}
+
+/*
+ * ---- The dog brings the letter ----
+ *
+ * Both drawings come from one picture, so one unit (--u) keeps them in scale.
+ * The dog leaps with the scroll and always lands at the slot of the box.
+ */
+.run {
+  --u: calc(14vw / 539);
+  --box: max(var(--gutter), 9vw);
+  position: relative;
+  height: calc(960 * var(--u));
+  margin-top: clamp(3rem, 8vw, 8rem);
+  border-bottom: 1px solid var(--ink);
+  overflow: clip;
+}
+
+.box {
+  position: absolute;
+  right: var(--box);
+  bottom: -1px;
+  width: calc(415 * var(--u));
+  height: auto;
+}
+
+.dog {
+  position: absolute;
+  right: calc(var(--box) + 385 * var(--u));
+  bottom: calc(56 * var(--u));
+  width: calc(1321 * var(--u));
+}
+
+.dog img {
+  width: 100%;
+  height: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .run {
+      view-timeline: --run;
+    }
+
+    .dog,
+    .dog img {
+      animation: run linear both;
+      animation-timeline: --run;
+      animation-range: entry 20% contain 62%;
+    }
+
+    .dog img {
+      animation-name: leap;
+    }
+  }
+}
+
+@keyframes run {
+  from {
+    translate: -100vw;
+  }
+}
+
+@keyframes leap {
+  from {
+    transform: translateY(12%) rotate(-13deg);
+  }
+  55% {
+    transform: translateY(-32%) rotate(-3deg);
+    animation-timing-function: ease-in;
+  }
+  88% {
+    transform: translateY(1%) rotate(4deg);
+  }
+}
+
+/* ---- The letter ---- */
+
+.letter {
+  padding-block: clamp(3rem, 6vw, 6.5rem) clamp(5rem, 11vw, 11rem);
+}
+
+@media (width >= 64rem) {
+  .details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Two lines. “Let’s” fills the first and “talk” with the sun the second. They
+   leave room for the address below, so the whole part fits on a phone. */
+@media (width < 48rem) {
   .contact {
+    --lead-in: clamp(1.25rem, 13svh - 4.2rem, 5rem);
+  }
+
+  .contact [data-stage] > div {
     grid-template-rows: auto auto;
-    row-gap: 2rem;
   }
-  .letter {
-    grid-row: 1;
-    align-self: center;
+
+  .title {
+    margin-top: calc(var(--header-height) + var(--lead-in));
+    font-size: clamp(
+      4rem,
+      (100svh - var(--header-height) - var(--lead-in) - 18.25rem) / 1.68,
+      (100cqi - 2 * var(--gutter)) / 2.02
+    );
+    line-height: 0.84;
   }
-  .reach {
-    grid-column: 1/-1;
-    border-top: 1px solid var(--rule-2);
-    border-image: var(--rule-fade) 1;
-    padding-top: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
+
+  .title span {
+    display: block;
   }
-  .links,
-  .local {
-    margin-top: 0;
+
+  .details {
+    gap: 1.25rem;
+    padding-block: clamp(1.25rem, 4svh, 2.5rem) 1rem;
+  }
+
+  .reach > div {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    min-height: 3rem;
+  }
+
+  /* The names of the links say enough, so they get the whole line. */
+  .reach > div:last-child {
+    display: block;
+  }
+
+  .reach > div:last-child dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .links {
+    column-gap: 1rem;
+  }
+
+  .run {
+    --u: calc(25vw / 539);
+    --box: var(--gutter);
+  }
+}
+
+/* The whole address has to fit beside its label. */
+@media (width < 22rem) {
+  .reach > div {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+  }
+
+  .reach dd {
+    font-size: 0.9375rem;
+  }
+}
+
+/* A phone on its side. */
+@media (height < 30rem) and (width >= 48rem) {
+  .contact [data-stage] > div {
+    grid-template-rows: auto auto;
+  }
+
+  .title {
+    margin-top: calc(var(--header-height) + 1rem);
+    font-size: clamp(
+      6rem,
+      100svh - var(--header-height) - 14rem,
+      (100cqi - 2 * var(--gutter)) / 4.14
+    );
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 1.25rem 1rem;
+  }
+
+  .reach > div {
+    min-height: 2.75rem;
   }
 }

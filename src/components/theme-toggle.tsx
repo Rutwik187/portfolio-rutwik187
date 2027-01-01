@@ -97,7 +97,7 @@ export function ThemeToggle() {
           </Button>
         }
       />
-      <TooltipContent className="pr-2 pl-3">
+      <TooltipContent className="pr-2">
         <div className="flex items-center gap-3">
           Toggle mode
           <Kbd>D</Kbd>

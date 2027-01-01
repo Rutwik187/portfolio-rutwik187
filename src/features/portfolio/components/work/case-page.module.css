@@ -1,0 +1,502 @@
+/* The page of one project. */
+
+/* ---- The opening: a name as wide as the page, and the work in the sun ---- */
+
+.top {
+  padding-top: clamp(0.5rem, 2.4vw, 2.5rem);
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  color: var(--muted-ink);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.back:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.back svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+/* --length is the length of the name in em, --word that of its longest word. */
+.title {
+  margin-top: 0.14em;
+  /* The first letter starts a little late, so it moves out to the edge. */
+  margin-left: -0.05em;
+  font-size: min(
+    (min(100cqi, var(--container)) - 2 * var(--gutter)) / var(--length),
+    13rem
+  );
+  line-height: 0.96;
+}
+
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-top: clamp(1.25rem, 2.4vw, 2.5rem);
+}
+
+.summary {
+  max-width: 24em;
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ---- The picture, with the sun behind it ---- */
+
+.art {
+  position: relative;
+  margin-top: clamp(4rem, 9vw, 10rem);
+}
+
+/* Percentages of a margin count from the width, so the sun keeps its place. */
+.sun {
+  position: absolute;
+  top: 0;
+  right: -2.2%;
+  width: 29%;
+  margin-top: -9%;
+}
+
+.window {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 1.4vw, 1.5rem);
+  background: #1b1a19;
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  border-radius: inherit;
+}
+
+.phone,
+.phones > div {
+  overflow: hidden;
+  border: clamp(0.2rem, 0.4vw, 0.4rem) solid #0e0e0e;
+  border-radius: 17% / 7.9%;
+  background: #0e0e0e;
+}
+
+.phone img,
+.phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14% / 6.5%;
+}
+
+.phone {
+  position: absolute;
+  bottom: -5%;
+  left: 3.5%;
+  width: 17%;
+}
+
+/* By night the phone needs an edge on the night behind it. */
+:global(.dark) :is(.phone, .phones > div) {
+  outline: 1px solid var(--rule-2);
+}
+
+.phones {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: start;
+  gap: 2.2%;
+}
+
+.phones > div:nth-child(even) {
+  margin-top: 24%;
+}
+
+.art[data-art="phones"] .sun {
+  right: 27%;
+  width: 46%;
+  margin-top: -7%;
+}
+
+.covers {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2%;
+}
+
+/* Each cover shows one column of the real three-column archive page. */
+.covers > div {
+  position: relative;
+  aspect-ratio: 0.76;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: #fbf2d9;
+}
+
+.covers img {
+  position: absolute;
+  top: -46%;
+  width: 429%;
+  max-width: none;
+  height: auto;
+}
+
+.covers > div:nth-child(1) img {
+  left: -18%;
+}
+
+.covers > div:nth-child(2) img {
+  left: -164.5%;
+}
+
+.covers > div:nth-child(3) img {
+  left: -311%;
+}
+
+/* ---- The story ---- */
+
+.story {
+  display: grid;
+  gap: clamp(4rem, 9vw, 9rem);
+  padding-top: clamp(5rem, 11vw, 11rem);
+}
+
+.body {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.4375rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.body > p {
+  max-width: 36em;
+}
+
+.proof {
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+.details {
+  border-bottom: 1px solid var(--rule);
+}
+
+.details li {
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+h2.wide {
+  position: static;
+}
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1em;
+  font-size: var(--text-display-s);
+  line-height: 1.3;
+}
+
+.credits + p {
+  margin-top: 2.5rem;
+}
+
+.body a,
+.credits + p a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.credits + p a:hover {
+  color: var(--sun-ink);
+}
+
+/* ---- Every screen, on one strip that runs off the page ---- */
+
+.screens {
+  --height: clamp(17rem, 34vw, 44rem);
+  padding-top: clamp(4rem, 9vw, 9rem);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.strip {
+  --edge: max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter));
+  display: flex;
+  gap: clamp(1rem, 1.8vw, 2.25rem);
+  margin-top: clamp(1.5rem, 2.6vw, 3rem);
+  padding: 0.25rem var(--edge) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip:focus-visible {
+  outline-offset: -2px;
+}
+
+.strip figure {
+  flex: none;
+  width: calc(var(--height) * var(--ratio));
+  scroll-snap-align: start;
+}
+
+.strip img {
+  display: block;
+  width: 100%;
+  height: var(--height);
+  border-radius: clamp(0.6rem, 0.9vw, 1rem);
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+}
+
+.strip figure[data-device="phone"] img {
+  border-radius: 9% / 4.2%;
+}
+
+.strip figcaption {
+  margin-top: 0.9rem;
+  color: var(--muted-ink);
+  text-wrap: pretty;
+}
+
+/* ---- The next project. The sun comes down and is its arrow. ---- */
+
+.next {
+  --disc: clamp(4.5rem, 9.5vw, 11rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(4rem, 9vw, 9rem);
+  padding-top: clamp(1.5rem, 2.4vw, 2.5rem);
+  padding-bottom: clamp(4rem, 9vw, 9rem);
+  border-top: 1px solid var(--rule);
+  container-type: inline-size;
+}
+
+.label {
+  color: var(--muted-ink);
+}
+
+.next .title {
+  grid-column: 1;
+  margin-top: 0;
+  font-size: min(
+    (100cqi - var(--disc) - clamp(1.5rem, 4vw, 4rem)) / var(--length),
+    9rem
+  );
+}
+
+.next a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.next a {
+  outline: none;
+}
+
+.next:has(a:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 0.5rem;
+}
+
+.arrow {
+  position: relative;
+  grid-row: 1 / 3;
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  width: var(--disc);
+  aspect-ratio: 1;
+}
+
+.arrow [data-sun] {
+  position: absolute;
+  inset: 0;
+}
+
+.arrow svg {
+  position: relative;
+  width: 40%;
+  height: 40%;
+  color: #141312;
+}
+
+/* ---- Narrow pages: the name breaks by words ---- */
+
+@media (width < 64rem) {
+  .title,
+  .next .title {
+    font-size: min(
+      (min(100cqi, 100vw) - 2 * var(--gutter)) / var(--word),
+      7rem
+    );
+  }
+
+  .next .title {
+    grid-column: 1 / -1;
+    font-size: min((100cqi - 1rem) / var(--word), 5rem);
+  }
+
+  .next {
+    align-items: center;
+  }
+
+  .arrow {
+    grid-row: 1;
+  }
+}
+
+@media (width < 48rem) {
+  .title {
+    font-size: min(
+      (min(100cqi, 100vw) - 2 * var(--gutter)) / var(--word),
+      4.75rem
+    );
+  }
+
+  .art {
+    margin-top: 5.5rem;
+  }
+
+  .sun {
+    width: 40%;
+    margin-top: -14%;
+  }
+
+  .phone {
+    width: 24%;
+    bottom: -12%;
+  }
+
+  /* Three phones are enough on a phone. */
+  .phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3%;
+  }
+
+  .phones > div:nth-child(n + 4) {
+    display: none;
+  }
+
+  .art[data-art="phones"] .sun {
+    right: 17%;
+    width: 66%;
+    margin-top: -14%;
+  }
+
+  .screens {
+    --height: 62vw;
+  }
+
+  /* A phone screen this small needs a wider caption than its picture. */
+  .strip figure[data-device="phone"] {
+    --height: 92vw;
+    width: 52vw;
+  }
+
+  .strip figure[data-device="phone"] img {
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    scroll-behavior: smooth;
+  }
+
+  .arrow {
+    transition: translate 300ms var(--ease-out);
+  }
+
+  .next:hover .arrow svg {
+    translate: 12% 0;
+  }
+
+  .arrow svg {
+    transition: translate 300ms var(--ease-out);
+  }
+
+  .top .art > :not([data-sun]) {
+    animation: step-in 1000ms var(--ease-out) both;
+  }
+
+  .top .sun {
+    animation: sunrise 1500ms var(--ease-out) both;
+  }
+}
+
+@keyframes step-in {
+  from {
+    transform: translateY(9%);
+  }
+}
+
+@keyframes sunrise {
+  from {
+    translate: 0 40%;
+  }
+}

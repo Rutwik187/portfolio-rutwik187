@@ -1,0 +1,122 @@
+/* Both digits stand on the horizon, and the sun between them goes down. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  height: var(--header-height);
+  margin-inline: var(--gutter);
+}
+
+.number {
+  --size: min((100vw - 2 * var(--gutter)) / 2.02, (100svh - 19rem) / 0.78);
+  display: flex;
+  flex: 1;
+  align-items: end;
+  justify-content: center;
+  border-bottom: 1px solid var(--ink);
+  font-size: var(--size);
+  line-height: 0.72;
+  user-select: none;
+}
+
+/* The digits are 0.72em tall and end a little under the foot of their line. */
+.number > span:not(.sky) {
+  translate: 0 -0.0215em;
+}
+
+.sky {
+  position: relative;
+  width: 0.72em;
+  /* High enough for the sun where its way down begins. */
+  height: 0.82em;
+  margin-inline: 0.055em 0.015em;
+  overflow: clip;
+  overflow-clip-margin: content-box;
+}
+
+.sun {
+  position: absolute;
+  bottom: -0.16em;
+  left: 0;
+  width: 0.72em;
+}
+
+/* The glow of the moon would show the edge of its box. */
+.sun[data-sun="moon"] {
+  box-shadow: none;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) clamp(2rem, 4vw, 4rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media (width < 48rem) {
+  .number {
+    flex: none;
+    padding-top: clamp(4rem, 20svh, 12rem);
+  }
+}
+
+/* A phone on its side: one low line under a large number. */
+@media (height < 30rem) and (min-aspect-ratio: 11/10) {
+  .number {
+    --size: min((100vw - 2 * var(--gutter)) / 2.02, (100svh - 10.5rem) / 0.82);
+    flex: 1;
+    padding-top: 0;
+  }
+
+  .foot {
+    flex-wrap: nowrap;
+    padding-block: 1.25rem 1.5rem;
+  }
+
+  .foot > p {
+    font-size: 1.5rem;
+  }
+
+  .actions {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun {
+    animation: set 2.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+    transition: translate 900ms var(--ease-out);
+  }
+
+  /* A little hope for the reader: the sun comes up again. */
+  .page:has(.actions a:is(:hover, :focus-visible)) .sun {
+    translate: 0 -0.16em;
+  }
+}
+
+@keyframes set {
+  from {
+    transform: translateY(-0.24em);
+  }
+}
+
+@media (forced-colors: active) {
+  .number {
+    color: CanvasText;
+  }
+}
