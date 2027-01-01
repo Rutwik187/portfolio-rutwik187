@@ -1,8 +1,8 @@
 /**
  * Tiny dependency-free confetti burst, drawn on a temporary full-screen canvas.
- * The colours are the Indian tricolour plus the page's saffron and marigold.
+ * The colours are the Indian tricolour and the sun of the page.
  */
-const COLORS = ["#ff9933", "#f4500f", "#ffb224", "#138808", "#fff4e6"]
+const COLORS = ["#ff9933", "#fd5403", "#fd5403", "#138808", "#f1eee8"]
 
 type Particle = {
   x: number

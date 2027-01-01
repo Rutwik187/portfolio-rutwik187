@@ -64,7 +64,7 @@ export function XRaySourceReader({ source }: { source: XRaySource }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex items-center justify-between gap-3 border-b-2 border-ink px-5 py-2">
+      <div className="flex items-center justify-between gap-3 border-b border-rule px-5 py-2">
         <p id={labelId} className="font-medium text-muted-ink">
           {source.file}, from line {source.startLine}
         </p>
@@ -72,7 +72,7 @@ export function XRaySourceReader({ source }: { source: XRaySource }) {
           type="button"
           aria-pressed={wrap}
           onClick={() => setWrap((value) => !value)}
-          className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink px-3.5 font-semibold text-foreground transition-colors hover:bg-ink hover:text-paper aria-pressed:bg-ink aria-pressed:text-paper"
+          className="flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-input px-3.5 font-medium text-foreground transition-colors hover:bg-ink hover:text-paper aria-pressed:bg-ink aria-pressed:text-paper"
         >
           <WrapTextIcon className="size-3.5" aria-hidden />
           Wrap lines

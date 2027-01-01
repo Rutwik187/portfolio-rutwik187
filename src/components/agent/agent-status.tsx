@@ -35,10 +35,9 @@ export function AgentStatusCard({
       exit={{ opacity: 0, y: 16, scale: 0.97 }}
       transition={SPRING}
       style={{ transformOrigin: "bottom right" }}
-      data-field="marigold"
       className={cn(
         DOCK_POSITION,
-        "z-60 border-2 border-ink px-5 py-4 sm:w-104"
+        "z-60 rounded-3xl border border-rule bg-card px-5 py-4 shadow-card sm:w-104"
       )}
     >
       <div className="flex items-center gap-2.5">
@@ -51,7 +50,7 @@ export function AgentStatusCard({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="truncate text-[1.0625rem] font-semibold"
+              className="truncate text-[1.0625rem] font-medium"
               aria-live="polite"
             >
               {step?.label}…
@@ -64,7 +63,7 @@ export function AgentStatusCard({
         <button
           type="button"
           onClick={onStop}
-          className="h-11 shrink-0 cursor-pointer rounded-full bg-ink px-4.5 font-semibold text-paper"
+          className="h-11 shrink-0 cursor-pointer rounded-full bg-ink px-4.5 font-medium text-paper"
         >
           Stop
         </button>
@@ -72,9 +71,12 @@ export function AgentStatusCard({
 
       <div className="mt-2.5 flex gap-1" aria-hidden>
         {reply.steps.map((item, itemIndex) => (
-          <span key={itemIndex} className="h-1.5 flex-1 bg-paper-3">
+          <span
+            key={itemIndex}
+            className="h-1 flex-1 overflow-hidden rounded-full bg-paper-3"
+          >
             <motion.span
-              className="block h-full bg-ink"
+              className="block h-full bg-brand"
               initial={false}
               animate={{
                 width:

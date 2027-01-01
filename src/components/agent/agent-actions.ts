@@ -15,7 +15,7 @@ export const AGENT_SECTIONS = {
   stack: "Skills and tools",
   github: "GitHub activity",
   education: "Education",
-  contact: "Let's work together",
+  contact: "Let’s talk",
 } as const
 
 type SectionId = keyof typeof AGENT_SECTIONS

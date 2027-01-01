@@ -253,12 +253,12 @@ export function XRayController() {
     <>
       <div
         ref={ringRef}
-        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border-3 border-(--marigold) opacity-0 outline-2 outline-(--oxblood) transition-opacity duration-200"
+        className="pointer-events-none fixed top-0 left-0 z-40 rounded-full border-2 border-brand opacity-0 transition-opacity duration-200"
         aria-hidden
       >
         <span
           ref={labelRef}
-          className="absolute top-full left-1/2 mt-3 -translate-x-1/2 bg-(--marigold) px-2 py-1.5 font-mono text-sm/none whitespace-nowrap text-(--oxblood) opacity-0 transition-opacity"
+          className="absolute top-full left-1/2 mt-3 -translate-x-1/2 rounded-full bg-brand px-3 py-1.5 font-mono text-sm/none whitespace-nowrap text-brand-foreground opacity-0 transition-opacity"
         />
       </div>
 
@@ -311,10 +311,10 @@ function XRayStatusBar({
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(--spacing(18)+env(safe-area-inset-bottom,0))] z-50 flex justify-center px-3 sm:bottom-6">
       <div
         role="status"
-        data-field="marigold"
-        className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full border-2 border-ink py-1.5 pr-1.5 pl-4.5 text-base"
+        data-field="night"
+        className="pointer-events-auto flex max-w-full items-center gap-3 rounded-full border border-rule-2 py-1.5 pr-1.5 pl-4.5 text-base shadow-card"
       >
-        <span className="flex shrink-0 items-center gap-2 font-semibold">
+        <span className="flex shrink-0 items-center gap-2 font-medium">
           <ScanEyeIcon className="size-4" aria-hidden />
           X-ray
         </span>
@@ -344,7 +344,7 @@ function XRayStatusBar({
         {loadError && !data && (
           <button
             type="button"
-            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 border-ink px-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-input px-3.5 font-medium transition-colors hover:bg-ink hover:text-paper"
             onClick={onRetry}
           >
             <RotateCwIcon className="size-3.5" aria-hidden />
@@ -355,7 +355,7 @@ function XRayStatusBar({
         {canUseLens && data && (
           <button
             type="button"
-            className="h-9 shrink-0 rounded-full border-2 border-ink px-3.5 font-semibold transition-colors hover:bg-ink hover:text-paper max-sm:hidden"
+            className="h-9 shrink-0 rounded-full border border-input px-3.5 font-medium transition-colors hover:bg-ink hover:text-paper max-sm:hidden"
             onClick={onToggleView}
           >
             {view === "lens" ? "Full view" : "Lens view"}

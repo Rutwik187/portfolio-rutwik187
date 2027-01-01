@@ -13,7 +13,6 @@ import { AnimatePresence, motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 import { CopyButton } from "@/components/copy-button"
-import { MarigoldDot } from "@/components/marigold"
 
 import { SPRING } from "./agent-mark"
 import { answerWords, formatMs, type AgentReply } from "./agent-state"
@@ -32,12 +31,12 @@ export const AgentReplyView = memo(function AgentReplyView({
 
   return (
     <div className="flex gap-2.5">
-      {/* The flower turns while the agent works. */}
-      <MarigoldDot
+      {/* The sun pulses while the agent works. */}
+      <span
+        aria-hidden
         className={cn(
-          "mt-0.5 size-5.5 shrink-0 text-brand",
-          isBusy &&
-            "motion-safe:animate-spin motion-safe:animation-duration-[3s]"
+          "mt-1.5 size-3 shrink-0 rounded-full bg-brand",
+          isBusy && "motion-safe:animate-pulse"
         )}
       />
       <div className="min-w-0 flex-1">
@@ -70,7 +69,7 @@ export const AgentReplyView = memo(function AgentReplyView({
                 <button
                   type="button"
                   onClick={() => onRevisit(source.target)}
-                  className="inline-flex min-h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-full border-2 border-ink px-3.5 py-1 text-left font-semibold wrap-anywhere hover:bg-ink hover:text-paper pointer-coarse:min-h-11"
+                  className="inline-flex min-h-10 max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-input px-3.5 py-1 text-left font-medium wrap-anywhere hover:bg-ink hover:text-paper pointer-coarse:min-h-11"
                 >
                   {source.label}
                   <ArrowUpRightIcon className="size-4 shrink-0" aria-hidden />
@@ -112,7 +111,7 @@ function Trace({ reply }: { reply: AgentReply }) {
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={() => setIsOpen((open) => !open)}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-left text-[0.9375rem] text-muted-ink hover:text-foreground pointer-coarse:min-h-11"
+          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 text-left text-seam text-muted-ink hover:text-foreground pointer-coarse:min-h-11"
         >
           {isWorking ? (
             <LoaderCircleIcon
@@ -157,7 +156,7 @@ function Trace({ reply }: { reply: AgentReply }) {
             transition={SPRING}
             className="overflow-hidden"
           >
-            <div className="mt-1 space-y-1.5 border-2 border-ink p-3 text-[0.9375rem]">
+            <div className="mt-1 space-y-1.5 rounded-xl border border-rule p-3 text-seam">
               <p className="flex gap-2 text-muted-foreground">
                 <span>Intent</span>
                 <span className="truncate text-foreground">{reply.intent}</span>

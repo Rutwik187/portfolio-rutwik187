@@ -268,7 +268,7 @@ function startBrief(): AgentPlan {
   return {
     intent: "start_brief()",
     steps: [
-      scrollTo("contact", "Let's work together"),
+      scrollTo("contact", "Let’s talk"),
       {
         kind: "focus",
         target: AGENT_TARGET.hire,

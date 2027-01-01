@@ -33,7 +33,7 @@ export function ScrollToTop({
       data-visible={visible}
       data-scroll-direction={scrollDirection}
       className={cn(
-        "fixed right-[max(0.375rem,calc((var(--gutter)-2.75rem)/2))] bottom-6 z-40 grid size-11 cursor-pointer place-items-center rounded-full border-2 border-ink bg-paper text-ink max-lg:hidden",
+        "fixed right-[max(0.375rem,calc((var(--gutter)-2.75rem)/2))] bottom-6 z-40 grid size-11 cursor-pointer place-items-center rounded-full border border-rule-2 bg-card text-ink max-lg:hidden",
         "transition-[translate,opacity,visibility] duration-300 ease-out hover:bg-ink hover:text-paper",
         "data-[scroll-direction=down]:invisible data-[scroll-direction=down]:translate-y-3 data-[scroll-direction=down]:opacity-0",
         "data-[visible=false]:invisible data-[visible=false]:translate-y-3 data-[visible=false]:opacity-0",

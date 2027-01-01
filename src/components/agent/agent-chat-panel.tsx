@@ -174,7 +174,7 @@ export function AgentChatPanel({
       }}
       className={cn(styles.panel, hasMessages && styles.thread)}
     >
-      <header className={styles.header} data-field="marigold">
+      <header className={styles.header}>
         {hasMessages && <AgentMark className="size-10" isBusy={isBusy} />}
         <h2>{USER.firstName}’s AI</h2>
         <div className="flex shrink-0">
@@ -235,7 +235,7 @@ export function AgentChatPanel({
                 >
                   {message.role === "user" ? (
                     <div className="flex justify-end pl-8">
-                      <p className="rounded-3xl rounded-br-none bg-ink px-4.5 py-2.5 text-[1.0625rem]/snug font-medium wrap-anywhere whitespace-pre-wrap text-paper">
+                      <p className="rounded-3xl rounded-br-none bg-ink px-4.5 py-2.5 text-[1.0625rem]/snug wrap-anywhere whitespace-pre-wrap text-paper">
                         {message.text}
                       </p>
                     </div>
@@ -248,7 +248,7 @@ export function AgentChatPanel({
             {latest?.status === "stopped" && lastQuestion && (
               <button
                 type="button"
-                className="ml-8 flex min-h-11 cursor-pointer items-center gap-2 font-semibold underline-offset-4 hover:underline"
+                className="ml-5.5 flex min-h-11 cursor-pointer items-center gap-2 font-medium underline-offset-4 hover:underline"
                 onClick={() => ask(lastQuestion.text)}
               >
                 <RotateCcwIcon className="size-4" aria-hidden /> Try again
@@ -257,14 +257,14 @@ export function AgentChatPanel({
             {followUps.length > 0 && (
               <ul
                 aria-label="Suggested questions"
-                className="mt-2 ml-8 border-t-2 border-ink pt-1"
+                className="mt-3 ml-5.5 border-t border-rule pt-1"
               >
                 {followUps.map((question) => (
                   <li key={question}>
                     <button
                       type="button"
                       onClick={() => ask(question)}
-                      className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left font-semibold wrap-anywhere hover:text-brand-strong"
+                      className="group flex min-h-11 w-full cursor-pointer items-center justify-between gap-2 py-1.5 text-left font-medium wrap-anywhere hover:text-brand-strong"
                     >
                       {question}
                       <ArrowUpRightIcon
@@ -284,7 +284,7 @@ export function AgentChatPanel({
         {scrolledBack && (
           <button
             type="button"
-            className="absolute bottom-full left-1/2 z-10 mb-2 flex min-h-10 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 font-semibold text-paper"
+            className="absolute bottom-full left-1/2 z-10 mb-2 flex min-h-10 -translate-x-1/2 cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 font-medium text-paper"
             onClick={() => {
               const list = listRef.current
               if (list) list.scrollTop = list.scrollHeight
@@ -316,8 +316,8 @@ export function AgentChatPanel({
 function Welcome({ onAsk }: { onAsk: (question: string) => void }) {
   return (
     <>
-      <div className={styles.intro} data-field="marigold">
-        <h3>
+      <div className={styles.intro}>
+        <h3 className="type-display">
           What can I
           <br />
           show you?

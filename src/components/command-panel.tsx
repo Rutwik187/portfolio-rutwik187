@@ -507,7 +507,7 @@ function CommandMenuFooter({
   selectedCommandKind: CommandKind | null
 }) {
   return (
-    <div className="flex h-13 items-center justify-between gap-2 border-t-2 border-ink px-6 font-semibold">
+    <div className="flex h-13 items-center justify-between gap-2 border-t border-rule px-6 font-medium">
       <RutwikMark className="size-6" />
 
       <div className="flex items-center gap-2 max-sm:hidden">

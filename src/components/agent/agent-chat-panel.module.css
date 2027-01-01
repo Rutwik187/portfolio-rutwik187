@@ -1,33 +1,37 @@
-/* A block in the corner of the page: marigold on top, plain stock below. */
+/* A card in the corner of the page, over every ground. */
 .panel {
   --pad: 1.5rem;
   --visible: min(100dvh, var(--viewport-height, 100dvh));
   position: fixed;
   z-index: 60;
-  right: 0;
-  bottom: var(--keyboard, 0px);
+  right: 1rem;
+  bottom: calc(var(--keyboard, 0px) + 1rem);
   display: flex;
   flex-direction: column;
   container-type: size;
   isolation: isolate;
-  width: min(29rem, 100%);
+  width: min(27rem, 100% - 2rem);
   height: 36rem;
-  max-height: calc(var(--visible) - var(--header-height) - 1rem);
+  max-height: calc(var(--visible) - var(--header-height) - 2rem);
   color: var(--ink);
-  background: var(--paper);
-  border: solid var(--ink);
-  border-width: 2px 0 0 2px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 .panel[data-expanded="true"] {
-  width: min(42rem, 100%);
+  width: min(42rem, 100% - 2rem);
   height: 50rem;
 }
 @media (width < 40rem) {
   .panel {
     --pad: var(--gutter);
+    right: 0;
+    bottom: var(--keyboard, 0px);
     width: 100%;
-    border-left: 0;
+    border-width: 1px 0 0;
+    border-radius: 1.5rem 1.5rem 0 0;
   }
   .panel[data-expanded="true"] {
     height: var(--visible);
@@ -45,8 +49,8 @@
 .header h2 {
   flex: 1;
   min-width: 0;
-  font-size: 1.1875rem;
-  font-weight: 650;
+  font-size: 1.125rem;
+  font-weight: 560;
 }
 .header button {
   display: grid;
@@ -71,25 +75,21 @@
   }
 }
 .thread .header {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 
-/* The puppy looks over the edge of the marigold block. */
+/* The puppy sits in the sun. */
 .intro {
   position: relative;
   display: flex;
   align-items: end;
   min-height: 9rem;
   padding: 0.5rem var(--pad) 1.4rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
 .intro h3 {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 12.5cqi, 3.75rem);
-  font-weight: 800;
-  font-stretch: 78%;
-  line-height: 0.88;
-  letter-spacing: -0.012em;
+  font-size: clamp(2rem, 9.4cqi, 2.625rem);
+  line-height: 1;
 }
 .sun {
   position: absolute;
@@ -107,7 +107,7 @@
   inset: 0.5rem 0.25rem auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--flame);
+  background: var(--sun);
 }
 .sun .puppy {
   position: absolute;
@@ -126,21 +126,20 @@
   min-height: 3.5rem;
   padding: 0.5rem var(--pad);
   text-align: left;
-  font-size: 1.125rem;
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 500;
   cursor: pointer;
 }
 .starters li + li {
-  border-top: 2px solid var(--rule);
+  border-top: 1px solid var(--rule);
 }
 .starters button svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.15rem;
+  height: 1.15rem;
   flex: none;
 }
 .starters button:hover {
-  color: var(--paper);
-  background: var(--ink);
+  background: var(--paper-2);
 }
 .starters button:focus-visible {
   outline-offset: -4px;
@@ -176,15 +175,15 @@
   padding: 1.25rem var(--pad);
 }
 
-/* One row to write on, like the search in the site menu. */
+/* One row to write on. */
 .composer {
   position: relative;
   flex: none;
   padding-bottom: calc(0.7rem + env(safe-area-inset-bottom, 0px));
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 .composer:focus-within {
-  box-shadow: inset 0 3px var(--saffron-ink);
+  box-shadow: inset 0 2px var(--sun);
 }
 .field {
   display: flex;
@@ -204,7 +203,7 @@
   overscroll-behavior: contain;
   line-height: 1.5rem;
   font-size: 1.125rem;
-  caret-color: var(--saffron-ink);
+  caret-color: var(--sun-ink);
   resize: none;
   outline: 0;
 }

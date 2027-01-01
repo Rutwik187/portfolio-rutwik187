@@ -36,7 +36,7 @@ export function XRaySourceDialog({ source }: { source: XRaySource }) {
         View source
       </DialogTrigger>
       <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-4xl">
-        <div className="flex items-start justify-between gap-4 border-b-2 border-ink px-5 py-4 pr-16">
+        <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 pr-16">
           <div className="min-w-0">
             <DialogTitle className="type-display text-3xl/none font-extrabold">
               {`<${source.component} />`}
