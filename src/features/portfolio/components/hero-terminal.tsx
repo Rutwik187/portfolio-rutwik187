@@ -659,10 +659,8 @@ export function HeroTerminal({ className }: { className?: string }) {
         inputRef.current?.focus({ preventScroll: true })
       }}
     >
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b-2 ink-rule px-(--gutter) py-4 lg:px-8">
-        <span className="font-sans text-[1.0625rem] font-semibold text-foreground">
-          Terminal
-        </span>
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-rule px-5 py-3 sm:px-7">
+        <span className="font-sans font-medium text-foreground">Terminal</span>
         <span
           className="flex gap-1.5 font-sans"
           role="group"
@@ -678,7 +676,7 @@ export function HeroTerminal({ className }: { className?: string }) {
                 runCommand(name)
                 setHistory((prev) => [...prev, name])
               }}
-              className="extend-touch-target h-9 rounded-full border-2 ink-rule px-4 text-[0.9375rem] font-semibold text-foreground transition-colors duration-150 hover:bg-ink hover:text-paper disabled:opacity-50"
+              className="extend-touch-target h-9 cursor-pointer rounded-full bg-paper-3 px-4 text-[0.9375rem] font-medium text-foreground transition-colors duration-150 hover:bg-brand hover:text-brand-foreground disabled:opacity-50"
             >
               {name}
             </button>
@@ -692,7 +690,7 @@ export function HeroTerminal({ className }: { className?: string }) {
         aria-live="polite"
         aria-label="Terminal output"
         tabIndex={0}
-        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain px-(--gutter) py-6 focus-visible:-outline-offset-2 lg:px-8"
+        className="no-scrollbar flex-1 overflow-y-auto overscroll-contain p-5 focus-visible:-outline-offset-2 sm:px-7"
       >
         {lines.map((line) =>
           line.kind === "input" ? (
@@ -712,7 +710,7 @@ export function HeroTerminal({ className }: { className?: string }) {
 
       <label
         className={cn(
-          "flex shrink-0 items-center gap-2 border-t-2 ink-rule px-(--gutter) py-5 transition-colors lg:px-8",
+          "flex shrink-0 items-center gap-2 border-t border-rule px-5 py-4 transition-colors sm:px-7",
           isFocused && "bg-paper-2"
         )}
       >

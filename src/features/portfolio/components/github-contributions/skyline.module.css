@@ -21,23 +21,37 @@
 .backdrop {
   position: absolute;
   inset: 0 0 var(--axis-space, 0);
-  isolation: isolate;
-  overflow: hidden;
+  container-type: size;
   pointer-events: none;
-  background: var(--paper);
+}
+/* The drawing is 3:1. On a narrow screen it keeps its height, and the part
+   with the sun stays in view. */
+.panorama {
+  --width: max(100cqw, 300cqh);
+  position: absolute;
+  bottom: 0;
+  left: calc(0.73 * (100cqw - var(--width)));
+  width: var(--width);
+  aspect-ratio: 3;
+}
+.sun {
+  position: absolute;
+  top: 8.5%;
+  left: 60.1%;
+  width: 20.5%;
 }
 .hills {
-  object-fit: cover;
-  object-position: 73% 100%;
-  mix-blend-mode: multiply;
-  /* The branch leaves the picture here, so its cut edge fades out. */
-  mask-image: linear-gradient(transparent, black 12%);
+  position: absolute;
+  top: 16.57%;
+  left: 0;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(#000 88%, transparent 97%);
 }
-/* The same drawing as a negative: light lines on the dark stock. Turning the
-   hue half way round brings the sun back to orange. */
+/* The same drawing as a negative: light lines on the night. Turning the hue
+   half way round brings the flag back to orange. */
 :global(.dark) .hills {
   filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
 }
 .city,
 .print {
@@ -66,9 +80,9 @@
   top: calc(100% + 0.7rem);
   left: 3%;
   right: 3%;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.9375rem;
   line-height: 1;
+  color: var(--muted-ink);
 }
 .axis span {
   position: absolute;
@@ -83,7 +97,7 @@
   background: var(--ink);
   color: var(--paper);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
 }

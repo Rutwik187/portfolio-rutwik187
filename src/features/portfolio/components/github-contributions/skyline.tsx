@@ -2,9 +2,10 @@
 
 import { useEffect, useEffectEvent, useMemo, useRef } from "react"
 import Image from "next/image"
-import pune from "@/assets/pune-skyline.webp"
+import hills from "@/assets/pune-hills.webp"
 import { format, parseISO } from "date-fns"
 
+import { Sun } from "@/components/daylight/sun"
 import {
   useContributionGraph,
   type Activity,
@@ -20,10 +21,14 @@ import {
 import type { SkylineScene } from "./skyline-scene"
 import styles from "./skyline.module.css"
 
+/** The hills of Pune, with the sun of the page going down behind them. */
 export function SkylineBackdrop() {
   return (
     <div className={styles.backdrop}>
-      <Image src={pune} alt="" fill unoptimized className={styles.hills} />
+      <div className={styles.panorama}>
+        <Sun className={styles.sun} />
+        <Image src={hills} alt="" unoptimized className={styles.hills} />
+      </div>
     </div>
   )
 }

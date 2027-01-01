@@ -154,7 +154,7 @@ export function ContributionOrbit({
                   textAnchor="middle"
                   dominantBaseline="central"
                   className={cn(
-                    "text-[0.8125rem] font-semibold",
+                    "text-[0.8125rem] font-medium",
                     selected >= start && selected <= end
                       ? "fill-brand-strong"
                       : "fill-foreground"
@@ -168,7 +168,7 @@ export function ContributionOrbit({
               textAnchor="middle"
               className="pointer-events-none fill-foreground"
             >
-              <text y="-38" className="fill-brand-strong text-sm font-semibold">
+              <text y="-38" className="fill-brand-strong text-sm font-medium">
                 {record?.title ?? format(date, "EEEE")}
               </text>
               <text
@@ -180,7 +180,7 @@ export function ContributionOrbit({
               >
                 {formatNumber(count)}
               </text>
-              <text y="30" className="text-sm font-semibold">
+              <text y="30" className="text-sm font-medium">
                 {unit}
                 {count === 1 ? "" : "s"}
               </text>
@@ -215,8 +215,10 @@ export function ContributionOrbit({
       </div>
       <div>
         <h4>
-          <span className="block type-poster">{formatNumber(totalCount)}</span>
-          <span className="mt-4 block text-xl font-semibold">
+          <span className="block type-display text-display">
+            {formatNumber(totalCount)}
+          </span>
+          <span className="mt-2 block type-name text-title">
             contributions in a year
           </span>
         </h4>
@@ -238,9 +240,7 @@ export function ContributionOrbit({
               >
                 <Icon aria-hidden className="size-6 shrink-0" />
                 <span className="flex-1">
-                  <span className="block text-lg/tight font-semibold">
-                    {title}
-                  </span>
+                  <span className="block type-name text-lg/tight">{title}</span>
                   <span className="block text-base text-muted-foreground">
                     {detail}
                   </span>

@@ -25,6 +25,7 @@ function Outline() {
             id="github-title"
             href="#github"
             title="GitHub activity"
+            className="text-tile"
           />
           <p className={styles.meta}>
             <a className={styles.profile} href={SOCIAL.github.href}>
@@ -79,12 +80,16 @@ export function DeferredGraph({
   const ref = useRef<HTMLDivElement>(null)
   const near = useInView(ref, { once: true, margin: "800px 0px" })
   return (
-    <div
+    <section
       id="github"
       ref={ref}
-      className={`scroll-mt-(--header-height) ${styles.github}`}
+      aria-label="GitHub activity"
+      data-scene
+      data-ground
+      data-field="day"
+      className={styles.github}
     >
       {near ? <Graph contributions={contributions} /> : <Outline />}
-    </div>
+    </section>
   )
 }

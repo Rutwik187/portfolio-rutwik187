@@ -53,6 +53,7 @@ export function GitHubContributionGraph({
               id={headingId}
               href="#github"
               title="GitHub activity"
+              className="text-tile"
             />
             <p className={styles.meta}>
               View my work on GitHub <ProfileLink />
@@ -114,7 +115,12 @@ export function GitHubContributionGraph({
     <figure aria-labelledby={headingId} className="min-w-0">
       <div className={styles.head}>
         <div>
-          <SectionHead id={headingId} href="#github" title="GitHub activity" />
+          <SectionHead
+            id={headingId}
+            href="#github"
+            title="GitHub activity"
+            className="text-tile"
+          />
           <p className={styles.meta}>
             <ProfileLink />
             <span>
@@ -134,7 +140,7 @@ export function GitHubContributionGraph({
         data={data}
         blockSize={20}
         blockMargin={4}
-        blockRadius={0}
+        blockRadius={4}
         aria-label="GitHub contributions"
       >
         {view === "orbit" ? (
@@ -279,7 +285,7 @@ function CompactCalendar({
           data={activities}
           blockSize={16}
           blockMargin={4}
-          blockRadius={0}
+          blockRadius={4}
           fontSize={20}
         >
           <ContributionGraphCalendar className="*:h-auto *:w-full **:data-[slot=month-labels]:text-muted-foreground sm:**:data-[slot=month-labels]:text-xs">

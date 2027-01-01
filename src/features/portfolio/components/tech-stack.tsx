@@ -4,17 +4,24 @@ import { HeroTerminal } from "./hero-terminal"
 import { SectionHead } from "./section-head"
 import styles from "./tech-stack.module.css"
 
+/** The tools in one ruled table, and a terminal to try. */
 export function TechStack() {
   return (
     <section
       id="stack"
       aria-labelledby="stack-title"
-      data-field="ink"
-      className={`scroll-mt-(--header-height) ${styles.stack}`}
+      data-ground
+      data-field="day"
+      className={`rail ${styles.stack}`}
     >
-      <div className={styles.wall}>
-        <SectionHead id="stack-title" href="#stack" title="Skills and tools" />
-        <dl className={styles.credits}>
+      <SectionHead
+        id="stack-title"
+        href="#stack"
+        title="Skills and tools"
+        className="rail-title"
+      />
+      <div>
+        <dl className={styles.rows}>
           {Object.entries(groupByCategory(TECH_STACK)).map(
             ([category, items]) => (
               <div key={category}>
@@ -40,9 +47,9 @@ export function TechStack() {
             )
           )}
         </dl>
-      </div>
-      <div data-field="marigold" className={styles.shell}>
-        <HeroTerminal />
+        <div data-field="night" className={styles.shell}>
+          <HeroTerminal />
+        </div>
       </div>
     </section>
   )
