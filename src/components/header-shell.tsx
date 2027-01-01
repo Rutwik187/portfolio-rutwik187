@@ -1,79 +1,106 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
-import { motion, useMotionValueEvent, useScroll } from "motion/react"
+import { useAtomValue } from "jotai"
 import { useTheme } from "next-themes"
 
 import { useMetaColor } from "@/hooks/use-meta-color"
 
-/** Whole blocks only: a tile inside one never recolours the bar. */
+import { groundAt, isSkyOpening, watchSky } from "./daylight/sky"
+import { xRayPhaseAtom } from "./x-ray/x-ray-state"
+
+/** Without a running sky, each of these stands on its own ground. */
 const BLOCKS = "main section[data-field], footer[data-field]"
 
+/** On phones the open menu is a sheet of night, and the bar joins it. */
+const OPEN_MENU = "[aria-label='Menu'][data-popup-open]"
+
 /**
- * The bar takes the colour of the section passing under it, so it always looks
- * printed on the page and its links keep their contrast.
+ * The bar has no colour of its own. Each part of it (`data-part`) is inked for
+ * the ground right under it, so a circle that opens the night can pass behind
+ * the links one by one. Text that scrolls up fades out under the bar.
  */
-export function HeaderShell({
-  openings,
-  children,
-}: {
-  /** The colour each page opens with, so the first paint already matches. */
-  openings: Record<string, string>
-  children: ReactNode
-}) {
+export function HeaderShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
-  const ref = useRef<HTMLElement>(null)
-  const [field, setField] = useState<string | undefined>(openings[pathname])
-  const { scrollY, scrollYProgress } = useScroll()
-
-  // Sections stream in after the header, so it asks for them each time.
-  const matchBlock = useCallback(() => {
-    const line = (ref.current?.offsetHeight ?? 80) / 2
-    const under = [...document.querySelectorAll<HTMLElement>(BLOCKS)].find(
-      (block) => {
-        const { top, bottom } = block.getBoundingClientRect()
-        return top <= line && bottom > line
-      }
-    )
-    setField(under?.dataset.field)
-  }, [])
-
-  useMotionValueEvent(scrollY, "change", matchBlock)
-
-  useEffect(() => {
-    const frame = requestAnimationFrame(matchBlock)
-    window.addEventListener("resize", matchBlock)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener("resize", matchBlock)
-    }
-  }, [pathname, matchBlock])
-
-  // The browser's own bar takes the same colour. It waits a frame, because the
-  // theme class reaches the page after this effect runs.
   const { resolvedTheme } = useTheme()
   const { setMetaColor } = useMetaColor()
+  const isXRay = useAtomValue(xRayPhaseAtom) !== "off"
+  const ref = useRef<HTMLElement>(null)
+
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      if (!ref.current) return
-      setMetaColor(getComputedStyle(ref.current).getPropertyValue("--paper"))
+    const header = ref.current
+    if (!header) return
+    let frame = 0
+    let browserBar = ""
+
+    function paint() {
+      frame = 0
+      if (!header) return
+      const middle = header.offsetHeight / 2
+      const isMenu = innerWidth < 640 && !!header.querySelector(OPEN_MENU)
+      const own = isMenu
+        ? "night"
+        : (groundAt(innerWidth / 2, 0) ?? blockAt(middle))
+      // The code of the X-ray mode hides the circle, so the bar keeps one ink.
+      const isOnePiece = isMenu || isXRay
+      const parts = [...header.querySelectorAll<HTMLElement>("[data-part]")]
+      const grounds = parts.map((part) => {
+        if (isOnePiece) return own
+        const box = part.getBoundingClientRect()
+        return groundAt(box.left + box.width / 2, box.top + box.height / 2)
+      })
+
+      parts.forEach((part, i) => setField(part, grounds[i] ?? own))
+      setField(header, own)
+      header.toggleAttribute("data-open", isSkyOpening() && !isOnePiece)
+      header.toggleAttribute("data-menu", isMenu)
+
+      const color = getComputedStyle(header).getPropertyValue("--paper")
+      if (color !== browserBar) setMetaColor((browserBar = color))
+    }
+    const schedule = () => {
+      frame ||= requestAnimationFrame(paint)
+    }
+
+    schedule()
+    const stop = watchSky(paint)
+    const menu = new MutationObserver(schedule)
+    menu.observe(header, {
+      subtree: true,
+      attributeFilter: ["data-popup-open"],
     })
-    return () => cancelAnimationFrame(frame)
-  }, [field, resolvedTheme, setMetaColor])
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      stop()
+      menu.disconnect()
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+    }
+  }, [pathname, resolvedTheme, setMetaColor, isXRay])
 
   return (
     <header
       ref={ref}
-      data-field={field}
-      className="sticky top-0 z-50 bg-paper text-ink motion-safe:transition-colors motion-safe:duration-200 forced-colors:bg-[Canvas]"
+      data-field="day"
+      className="sticky top-0 z-50 bg-transparent! text-ink before:pointer-events-none before:absolute before:inset-0 before:-bottom-7 before:-z-1 before:bg-linear-to-b before:from-paper before:from-55% before:to-transparent data-menu:bg-paper! data-menu:before:hidden forced-colors:bg-[Canvas]! data-open:before:hidden"
     >
       {children}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left bg-ink"
-        style={{ scaleX: scrollYProgress }}
-      />
     </header>
   )
+}
+
+function setField(element: HTMLElement, field: string) {
+  if (element.dataset.field !== field) element.dataset.field = field
+}
+
+/** The ground of the section that crosses this height of the screen. */
+function blockAt(y: number) {
+  for (const block of document.querySelectorAll<HTMLElement>(BLOCKS)) {
+    const { top, bottom } = block.getBoundingClientRect()
+    if (top <= y && bottom > y) return block.dataset.field ?? "day"
+  }
+  return "day"
 }
