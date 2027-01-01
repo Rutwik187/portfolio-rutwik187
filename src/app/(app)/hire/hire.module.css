@@ -1,46 +1,30 @@
-/* ---- The offer: a headline in four lines beside the portrait ---- */
+/* ---- The offer: the words on the left, and the portrait in the sun ---- */
 
 .offer {
-  --top: calc(var(--header-height) + clamp(1rem, 2.4vw, 3rem));
+  --disc: min(38vw, 66svh);
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.75rem;
-  /* Runs up under the header, so the bar takes this colour. */
-  margin-top: calc(var(--header-height) * -1);
-  min-height: min(100svh, 62vw);
-  padding: var(--top) var(--gutter) clamp(1.75rem, 3.4vw, 4rem);
-  overflow: clip;
+  display: grid;
+  align-content: center;
+  max-width: var(--container);
+  min-height: calc(min(100svh, 62vw) - var(--header-height));
+  margin-inline: auto;
+  padding: 1rem var(--gutter) clamp(3rem, 7vw, 7rem);
 }
 
 .offer h1 {
-  /* Four lines, and room for the words and buttons under them on a low laptop. */
-  --buttons: 6rem;
-  font-size: clamp(
-    4rem,
-    min(
-      11.2vw,
-      (100svh - var(--header-height) - 8.25rem - var(--buttons) - 7.4vw) / 3.44
-    ),
-    17rem
-  );
+  max-width: 10em;
+  margin-left: -0.05em;
+  font-size: clamp(2.75rem, 5.25vw, 7rem);
+  line-height: 0.98;
 }
 
-.offer h1 span {
-  display: block;
-}
-
-/* Ends before the sleeve at every width. */
 .pitch {
-  max-width: min(29rem, 36.5vw);
-}
-
-.pitch p {
-  font-size: clamp(1.125rem, 0.95rem + 0.42vw, 1.625rem);
-  font-weight: 500;
-  line-height: 1.36;
+  max-width: min(24em, 47vw);
+  margin-top: clamp(1.25rem, 2.2vw, 2.25rem);
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
@@ -48,285 +32,180 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.35rem;
-}
-
-@media (width >= 75rem) {
-  .offer h1 {
-    --buttons: 2.75rem;
-  }
-
-  /* One row: it may pass the words, because the sleeve is still clear here. */
-  .offer .actions {
-    flex-wrap: nowrap;
-  }
-
-  .offer .actions > * {
-    flex: none;
-  }
+  margin-top: clamp(1.5rem, 2.6vw, 2.5rem);
 }
 
 .portrait {
   position: absolute;
-  z-index: -1;
-  right: clamp(-6rem, -3.4vw, 0rem);
-  bottom: 0;
-  height: min(100% - var(--header-height) - 0.5rem, 60vw);
-  aspect-ratio: 1740 / 1600;
+  top: calc(50% - var(--disc) * 0.44);
+  right: calc(var(--gutter) + 2.5vw);
 }
 
-.portrait img {
-  width: 100%;
-  height: 100%;
-}
+/* ---- What I do ---- */
 
-/* The marigold on the lapel, as on the home page. */
-.pin {
-  position: absolute;
-  left: 60.1%;
-  top: 75.6%;
-  width: 7%;
-  margin: -3.5% 0 0 -3.5%;
+.services {
+  padding-block: clamp(2rem, 5vw, 5rem) clamp(4rem, 9vw, 9rem);
 }
-
-/* ---- One stripe of colour per service ---- */
 
 .service {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr);
-  gap: 0 clamp(1.5rem, 3vw, 4rem);
-  min-height: clamp(18rem, 27vw, 38rem);
-  padding: clamp(1.75rem, 2.9vw, 4rem) var(--gutter) 0;
-  overflow: clip;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 4vw, 5rem);
+  padding-block: clamp(1.75rem, 3vw, 3.5rem);
+  border-top: 1px solid var(--rule);
 }
 
-.service h2 {
-  padding-bottom: clamp(1.75rem, 2.9vw, 4rem);
-  font-size: clamp(3.25rem, 6.2vw, 8.5rem);
-  text-wrap: balance;
+.service:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-.service h2 a::after {
+.service h3 {
+  font-size: var(--text-display-s);
+  line-height: var(--text-display-s--line-height);
+}
+
+/* The whole row is the link. */
+.service h3 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.service h2 a {
+.service h3 a {
   outline: none;
 }
 
-.service:has(h2 a:focus-visible) {
-  outline: 4px solid var(--ring);
-  outline-offset: -4px;
+.service:has(h3 a:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 0.5rem;
 }
 
-.proof {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 0.3rem 0 clamp(1.75rem, 2.9vw, 4rem);
-  font-size: 1.1875rem;
-  line-height: 1.42;
+.service p {
+  margin-top: 0.9rem;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.more {
+.service .more {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-weight: 650;
-  line-height: 1.2;
-}
-
-.more span {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
+  gap: 0.4em;
+  color: var(--ink);
+  font-weight: 500;
 }
 
 .more svg {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1em;
+  height: 1em;
 }
 
-.service:hover .more span {
-  color: var(--paper);
-  background: var(--ink);
+.service:hover .more {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
-/* The screen runs off the foot and the side of its stripe. */
+/* Every picture takes the same box, a screen or the top of a phone. */
 .screen {
   position: relative;
-  margin-right: calc(var(--gutter) * -1);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: clamp(0.6rem, 1vw, 1.1rem);
+  background: var(--paper-2);
 }
 
 .screen img {
-  position: absolute;
-  left: 0;
-  max-width: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 
-.screen[data-device="desktop"] img {
-  top: 0;
-  width: auto;
-  height: 118%;
-  border-radius: 0.7rem 0 0;
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--rule);
+  border-radius: inherit;
 }
 
 .screen[data-device="phone"] img {
-  left: 14%;
-  width: 50%;
+  width: 40%;
   height: auto;
-  border: 0.4rem solid #170c0e;
-  border-radius: 1.6rem;
-  background: #170c0e;
+  margin: 9% auto 0;
+  border: 0.25rem solid #0e0e0e;
+  border-radius: 17% / 7.9%;
 }
 
 /* ---- The job ---- */
 
 .job {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
-  align-items: end;
-  gap: 2rem clamp(2rem, 4vw, 5rem);
-  padding: clamp(3.5rem, 6.6vw, 8.5rem) var(--gutter);
+  padding-bottom: clamp(5rem, 11vw, 11rem);
 }
 
-.job p {
-  font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.625rem);
-  line-height: 1.42;
-  text-wrap: pretty;
+.job .pitch {
+  max-width: 30em;
+  margin-top: 0;
 }
 
 @media (width < 64rem) {
-  .service {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .service h2 {
-    grid-column: 1 / -1;
-    padding-bottom: 1.25rem;
-  }
-
-  .job {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (width < 48rem) {
   .offer {
+    --disc: min(84vw, 60svh);
     display: block;
     min-height: 0;
-    padding: calc(var(--header-height) + 0.75rem) var(--gutter) 0;
-  }
-
-  .offer h1 {
-    font-size: min(24.5vw, 11rem);
+    padding-top: 1.5rem;
   }
 
   .pitch {
-    max-width: 32rem;
-    margin-top: 1.5rem;
+    max-width: 30em;
   }
 
   .portrait {
     position: relative;
+    top: auto;
     right: auto;
-    left: 50%;
-    width: min(112vw, 40rem);
-    height: auto;
-    margin-top: 1.5rem;
-    /* The head is a little left of the picture's centre. */
-    translate: -46.5% 0;
+    margin: calc(var(--disc) * 0.26) auto 0;
   }
+}
 
+@media (width < 48rem) {
   .service {
     grid-template-columns: minmax(0, 1fr);
-    padding-top: 1.75rem;
-  }
-
-  .service h2 {
-    font-size: clamp(2.75rem, 13.6vw, 6rem);
-  }
-
-  .proof {
-    padding-bottom: 1.75rem;
   }
 
   .screen {
-    height: 62vw;
-  }
-
-  .screen[data-device="phone"] img {
-    left: 0;
-    width: 46%;
-  }
-
-  .job {
-    padding-block: 3.25rem;
+    order: -1;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait {
-    animation: step-in 1000ms var(--ease-out) both;
-  }
-
-  .pin {
-    animation: bloom 800ms var(--ease-out) 600ms both;
-  }
-
-  .more span {
-    transition:
-      background-color 160ms,
-      color 160ms;
+  /* They come up out of the sun once. */
+  .portrait img {
+    animation: step-in 1100ms var(--ease-out) both;
   }
 
   @media (hover: hover) {
     .screen img {
-      transition: transform 500ms var(--ease-out);
+      transition: transform 600ms var(--ease-out);
     }
 
     .service:hover .screen img {
-      transform: translateY(-2.5%);
-    }
-  }
-
-  /* The words hold still while the screen climbs out of the foot. */
-  @supports (animation-timeline: view()) {
-    .service {
-      view-timeline: --stripe block;
+      transform: scale(1.025);
     }
 
-    .screen {
-      animation: climb linear both;
-      animation-timeline: --stripe;
-      animation-range: entry 15% entry 105%;
+    .service:hover .screen[data-device="phone"] img {
+      transform: translateY(-4%);
     }
   }
 }
 
 @keyframes step-in {
   from {
-    transform: translateY(9%);
-  }
-}
-
-@keyframes bloom {
-  from {
-    transform: rotate(-150deg) scale(0);
-  }
-}
-
-@keyframes climb {
-  from {
-    translate: 0 22%;
+    translate: 0 34%;
   }
 }

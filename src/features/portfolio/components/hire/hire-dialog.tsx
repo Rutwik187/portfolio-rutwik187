@@ -11,6 +11,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { Sun } from "@/components/daylight/sun"
 
 import { BriefForm, type BriefStatus } from "./brief-form"
 import { hireDialogOpenAtom } from "./hire-state"
@@ -35,13 +36,18 @@ export function HireDialog() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="block max-h-[calc(100dvh-1rem)] overflow-y-auto p-0 sm:max-w-xl">
-        <div data-field="poster" className="px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
-          <DialogTitle className="pr-8 type-poster text-tile font-extrabold">
-            {status.state === "sent"
-              ? `Sent. Thanks, ${status.name}`
-              : "Let’s talk"}
+        <div className="px-6 pt-7 sm:px-9 sm:pt-9">
+          <DialogTitle className="pr-8 type-display text-tile">
+            {status.state === "sent" ? (
+              `Sent. Thanks, ${status.name}`
+            ) : (
+              <>
+                Let’s talk
+                <Sun className="ml-[0.06em] inline-block w-[0.2em]" />
+              </>
+            )}
           </DialogTitle>
-          <DialogDescription className="mt-3 text-lg/snug font-medium text-pretty text-ink">
+          <DialogDescription className="mt-3 text-lg/snug text-pretty text-ink">
             {status.state === "sent"
               ? `Your brief is in my inbox. I will reply to ${status.email}.`
               : "Tell me about the role or what you’d like to build. I’ll reply by email."}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import portrait from "@/assets/portrait/poster.webp"
 import { ArrowRightIcon, ArrowUpRightIcon, FileTextIcon } from "lucide-react"
 import type { Service, WithContext } from "schema-dts"
 
@@ -10,7 +9,7 @@ import { SITE_INFO } from "@/config/site"
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld"
 import { absoluteUrl } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Marigold } from "@/components/marigold"
+import { SunPortrait } from "@/features/portfolio/components/sun-portrait"
 import { HIRING_INTRO, SERVICES } from "@/features/portfolio/data/hiring"
 import { SOCIAL } from "@/features/portfolio/data/social-links"
 import { USER } from "@/features/portfolio/data/user"
@@ -21,7 +20,7 @@ import styles from "./hire.module.css"
 const title = "Freelance full-stack developer in Pune"
 const description =
   "Hire Rutwik Shinde for web development, React Native apps or private AI search. See client projects, review his résumé or discuss a full-time role in Pune."
-const image = `/og/simple?${new URLSearchParams({ title, description })}`
+const image = `/og/simple?${new URLSearchParams({ title, description, portrait: "1" })}`
 
 export const metadata: Metadata = {
   title,
@@ -36,9 +35,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description, images: [image] },
 }
-
-/** The title again, broken where the poster sets a new line. */
-const HEADLINE = ["Freelance", "full-stack", "developer", "in Pune"]
 
 export default function HirePage() {
   const service: WithContext<Service> = {
@@ -59,131 +55,123 @@ export default function HirePage() {
           { name: "Hire me", href: "/hire" },
         ])}
       />
-      <section data-field="poster" className={styles.offer}>
-        <h1 className="type-poster" aria-label={title}>
-          {HEADLINE.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </h1>
-        <div className={styles.pitch}>
-          <p>{HIRING_INTRO}</p>
-          <div className={styles.actions}>
-            <Button
-              size="pill"
-              nativeButton={false}
-              render={
-                <Link href="/#contact">
-                  Discuss a project or role <ArrowRightIcon />
-                </Link>
-              }
-            />
-            <Button
-              size="pill"
-              variant="outline"
-              nativeButton={false}
-              render={
-                <a href="/rutwik-shinde-resume.pdf">
-                  View résumé (PDF) <FileTextIcon />
-                </a>
-              }
-            />
-          </div>
-        </div>
-        <div className={styles.portrait}>
-          <Image
-            src={portrait}
-            alt={`${USER.displayName}, smiling, in a dark suit and an open white shirt`}
-            // On phones a little under the true width: nobody can see it at 3x,
-            // and the file is a quarter of the size.
-            sizes="(width < 48rem) 90vw, 62vw"
-            loading="eager"
-            fetchPriority="high"
-          />
-          <Marigold className={styles.pin} />
-        </div>
-      </section>
-
-      {SERVICES.map(({ name, description, projectId }) => {
-        const project = WORK.find(({ id }) => id === projectId)
-        if (!project) throw new Error(`Missing case study: ${projectId}`)
-        const shot =
-          project.shots.find(({ src }) => src === project.cover?.src) ??
-          project.shots[0]
-        return (
-          <section
-            key={projectId}
-            data-field={project.field}
-            className={styles.service}
-          >
-            <h2 className="type-poster">
-              <Link href={`/work/${projectId}`}>{name}</Link>
-            </h2>
-            <div className={styles.proof}>
-              <p>{description}</p>
-              <p className={styles.more}>
-                <span aria-hidden>
-                  <ArrowUpRightIcon />
-                </span>
-                {project.title} case study
-              </p>
-            </div>
-            <div
-              className={styles.screen}
-              data-device={shot.device}
-              aria-hidden
-            >
-              <Image
-                src={shot.src}
-                alt=""
-                sizes={
-                  shot.device === "phone"
-                    ? "(width < 48rem) 45vw, 16vw"
-                    : "(width < 48rem) 110vw, 48vw"
+      <section data-scene data-ground data-field="day">
+        <div className={styles.offer}>
+          <div>
+            <h1 className="type-display">{title}</h1>
+            <p className={styles.pitch}>{HIRING_INTRO}</p>
+            <div className={styles.actions}>
+              <Button
+                size="pill"
+                nativeButton={false}
+                render={
+                  <Link href="/#contact">
+                    Discuss a project or role <ArrowRightIcon />
+                  </Link>
+                }
+              />
+              <Button
+                size="pill"
+                variant="outline"
+                nativeButton={false}
+                render={
+                  <a href="/rutwik-shinde-resume.pdf">
+                    View résumé (PDF) <FileTextIcon />
+                  </a>
                 }
               />
             </div>
-          </section>
-        )
-      })}
-
-      <section data-field="wine" className={styles.job}>
-        <h2 className="type-poster">Hiring for your team?</h2>
-        <div>
-          <p>
-            I lead 12 engineers as a {USER.jobs[0].title} at{" "}
-            {USER.jobs[0].company}. Since {USER.buildingSince}, I’ve built
-            software for {USER.clientCount} clients. Send me the role, the
-            team’s priorities and what you’d like me to build.
-          </p>
-          <div className={styles.actions}>
-            <Button
-              size="pill"
-              nativeButton={false}
-              render={
-                <Link href="/#contact">
-                  Contact Rutwik <ArrowRightIcon />
-                </Link>
-              }
-            />
-            <Button
-              size="pill"
-              variant="outline"
-              nativeButton={false}
-              render={<Link href="/#experience">Work experience</Link>}
-            />
-            <Button
-              size="pill"
-              variant="outline"
-              nativeButton={false}
-              render={
-                <a href={SOCIAL.linkedin.href}>
-                  Connect on LinkedIn <ArrowUpRightIcon />
-                </a>
-              }
-            />
           </div>
+          <SunPortrait
+            className={styles.portrait}
+            sizes="(width < 64rem) 110vw, 50vw"
+            isFirst
+          />
         </div>
       </section>
+
+      <div data-ground data-field="day">
+        <section className={`rail ${styles.services}`}>
+          <h2 className="rail-title">What I do</h2>
+          <ul>
+            {SERVICES.map(({ name, description, projectId }) => {
+              const project = WORK.find(({ id }) => id === projectId)
+              if (!project) throw new Error(`Missing case study: ${projectId}`)
+              const shot =
+                project.shots.find(({ src }) => src === project.cover?.src) ??
+                project.shots[0]
+              return (
+                <li key={projectId} className={styles.service}>
+                  <div>
+                    <h3 className="type-name">
+                      <Link href={`/work/${projectId}`}>{name}</Link>
+                    </h3>
+                    <p>{description}</p>
+                    <p className={styles.more}>
+                      {project.title} case study
+                      <ArrowRightIcon aria-hidden />
+                    </p>
+                  </div>
+                  <div
+                    className={styles.screen}
+                    data-device={shot.device}
+                    aria-hidden
+                  >
+                    <Image
+                      src={shot.src}
+                      alt=""
+                      sizes={
+                        shot.device === "phone"
+                          ? "(width < 48rem) 40vw, 14vw"
+                          : "(width < 48rem) 92vw, 32vw"
+                      }
+                    />
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+
+        <section className={`rail ${styles.job}`}>
+          <h2 className="rail-title">Hiring for your team?</h2>
+          <div>
+            <p className={styles.pitch}>
+              I lead 12 engineers as a {USER.jobs[0].title} at{" "}
+              {USER.jobs[0].company}. Since {USER.buildingSince}, I’ve built
+              software for {USER.clientCount} clients. Send me the role, the
+              team’s priorities and what you’d like me to build.
+            </p>
+            <div className={styles.actions}>
+              <Button
+                size="pill"
+                nativeButton={false}
+                render={
+                  <Link href="/#contact">
+                    Contact Rutwik <ArrowRightIcon />
+                  </Link>
+                }
+              />
+              <Button
+                size="pill"
+                variant="outline"
+                nativeButton={false}
+                render={<Link href="/#experience">Work experience</Link>}
+              />
+              <Button
+                size="pill"
+                variant="outline"
+                nativeButton={false}
+                render={
+                  <a href={SOCIAL.linkedin.href}>
+                    Connect on LinkedIn <ArrowUpRightIcon />
+                  </a>
+                }
+              />
+            </div>
+          </div>
+        </section>
+      </div>
     </article>
   )
 }
