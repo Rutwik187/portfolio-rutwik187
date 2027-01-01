@@ -265,19 +265,19 @@
     margin-top: 0.15rem;
   }
 
-  /* The old words go at once, and the new name rises line by line. */
+  /* The old words go first, and then the new name rises line by line. */
   .line > span {
     translate: 0 108%;
-    transition: translate 200ms var(--ease-in);
+    transition: translate 160ms var(--ease-in);
   }
 
   .item[data-active] .line > span {
     translate: none;
-    transition: translate 700ms var(--ease-out) 120ms;
+    transition: translate 650ms var(--ease-out) 160ms;
   }
 
   .item[data-active] .line + .line > span {
-    transition-delay: 190ms;
+    transition-delay: 220ms;
   }
 
   .item :is(.place, .summary, .links) {
