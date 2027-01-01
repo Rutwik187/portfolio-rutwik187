@@ -1,4 +1,4 @@
-/* The page of the game: a marigold side for the words, the board on ink. */
+/* The page of the game: the words on the left, the board on the night. */
 .game {
   display: grid;
   grid-template:
@@ -6,33 +6,39 @@
     "intro board" auto
     "desk board" 1fr
     / minmax(0, 5fr) minmax(0, 8fr);
+  column-gap: clamp(2rem, 4vw, 5rem);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(0.5rem, 1.6vw, 2rem) var(--gutter) clamp(3rem, 7vw, 7rem);
   container-type: inline-size;
-  /* Runs up under the header, so the bar takes this colour. */
-  margin-top: calc(var(--header-height) * -1);
-  padding-top: var(--header-height);
 }
 
-/* “Snake.exe” is 3.39em long, so it fills its column. */
+/* “Snake exe” is 4.5em long with its sun, so it fills its column. */
 .title {
-  --column: calc(100cqi * 5 / 13);
   grid-area: title;
-  padding: clamp(1.75rem, 2.9vw, 4rem) 0 0 var(--gutter);
-  font-size: calc(
-    (var(--column) - var(--gutter) - clamp(1.75rem, 3vw, 4rem)) / 3.42
-  );
+  margin-left: -0.04em;
+  font-size: calc((100cqi - clamp(2rem, 4vw, 5rem)) * 5 / 13 / 4.66);
+  line-height: 1;
   white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.19em;
+  margin-inline: 0.05em 0.07em;
 }
 
 .intro {
   grid-area: intro;
-  max-width: 34rem;
-  padding: 1.25rem clamp(1.75rem, 3vw, 4rem) 0 var(--gutter);
-  font-size: 1.25rem;
-  line-height: 1.4;
+  max-width: 32rem;
+  padding-top: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.4375rem);
+  line-height: 1.45;
 }
 
 .intro p + p {
   margin-top: 0.75rem;
+  color: var(--muted-ink);
   font-size: 1.0625rem;
 }
 
@@ -43,44 +49,37 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 2rem clamp(1.75rem, 3vw, 4rem) clamp(1.75rem, 2.9vw, 4rem)
-    var(--gutter);
+  padding-top: 2rem;
 }
 
 .status {
-  font-size: 1.0625rem;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .scores {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin-top: 0.75rem;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule);
 }
 
 .scores > div {
   display: flex;
   flex-direction: column-reverse;
-  padding-top: 0.75rem;
-}
-
-.scores > div + div {
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--ink);
+  padding-top: 1rem;
 }
 
 .scores dt {
-  font-weight: 600;
+  color: var(--muted-ink);
 }
 
 .scores dd {
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 6.2vw, 8rem);
-  font-weight: 800;
-  font-stretch: 78%;
+  font-size: clamp(3rem, 5.6vw, 7rem);
+  font-weight: 560;
   font-variant-numeric: tabular-nums;
-  line-height: 0.86;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
 }
 
 .pad {
@@ -108,21 +107,27 @@
   grid-area: board;
   display: grid;
   place-items: center;
-  padding: clamp(1.75rem, 2.9vw, 4rem);
+  padding: clamp(0.75rem, 1.8vw, 2rem);
+  border-radius: clamp(1rem, 1.6vw, 1.75rem);
+}
+
+/* By night the board needs an edge on the night around it. */
+:global(.dark) .board {
+  box-shadow: inset 0 0 0 1px var(--rule);
 }
 
 .field {
   position: relative;
   width: 100%;
   /* The whole board stays on screen, even on a low laptop. */
-  max-width: calc((100svh - var(--header-height) - 5rem) * 1.4);
+  max-width: calc((100svh - var(--header-height) - 6rem) * 1.4);
   outline: none;
   touch-action: none;
 }
 
 .field:focus-visible {
-  outline: 3px solid var(--marigold);
-  outline-offset: 0.6rem;
+  outline: 2px solid var(--sun);
+  outline-offset: 0.4rem;
 }
 
 .field canvas {
@@ -154,7 +159,8 @@
 }
 
 .over {
-  font-size: clamp(3.25rem, 9vw, 11rem);
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  line-height: 1;
   text-align: center;
 }
 
@@ -169,13 +175,8 @@
   }
 
   .title {
-    --column: 100cqi;
-    padding-block: 0.75rem 1.25rem;
-    font-size: min(calc((100cqi - 2 * var(--gutter)) / 3.42), 12rem);
-  }
-
-  .board {
-    padding: 1rem var(--gutter);
+    padding-block: 0.25rem 1.25rem;
+    font-size: min(100cqi / 4.66, 9rem);
   }
 
   .field {
@@ -183,15 +184,15 @@
   }
 
   .desk {
-    padding: 1.25rem var(--gutter) 0;
+    padding-top: 1.5rem;
   }
 
   .scores dd {
-    font-size: 3.5rem;
+    font-size: 3rem;
   }
 
   .intro {
     max-width: none;
-    padding: 2rem var(--gutter) 3rem;
+    padding-top: 2.5rem;
   }
 }

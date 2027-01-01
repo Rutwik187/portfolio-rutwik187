@@ -19,7 +19,6 @@ import {
 
 import { trackEvent } from "@/lib/events"
 import { Button } from "@/components/ui/button"
-import { MARIGOLD_DOT } from "@/components/marigold"
 
 import styles from "./snake-game.module.css"
 
@@ -114,8 +113,8 @@ function subscribeBestScore(onChange: () => void) {
 }
 
 /**
- * Snake on a contribution graph: every bite turns that square a little more
- * saffron, so a long game paints a busy year of commits. It renders the board
+ * Snake on a contribution graph: every sun it eats leaves its colour on that
+ * square, so a long game paints a busy year of commits. It renders the board
  * and the scores as two cells of the page's grid.
  */
 export function SnakeGame() {
@@ -166,7 +165,15 @@ export function SnakeGame() {
     const square = (x: number, y: number, fill: string, alpha = 1) => {
       ctx.globalAlpha = alpha
       ctx.fillStyle = fill
-      ctx.fillRect(x * cell + gap / 2, y * cell + gap / 2, size, size)
+      ctx.beginPath()
+      ctx.roundRect(
+        x * cell + gap / 2,
+        y * cell + gap / 2,
+        size,
+        size,
+        size * 0.18
+      )
+      ctx.fill()
       ctx.globalAlpha = 1
     }
 
@@ -186,12 +193,10 @@ export function SnakeGame() {
     })
 
     const food = foodRef.current
-    ctx.save()
-    ctx.translate(food.x * cell, food.y * cell)
-    ctx.scale(cell / 100, cell / 100)
-    ctx.fillStyle = color("--marigold")
-    ctx.fill(new Path2D(MARIGOLD_DOT), "evenodd")
-    ctx.restore()
+    ctx.fillStyle = brand
+    ctx.beginPath()
+    ctx.arc((food.x + 0.5) * cell, (food.y + 0.5) * cell, cell * 0.46, 0, 7)
+    ctx.fill()
 
     snakeRef.current.forEach((part) => square(part.x, part.y, foreground))
 
@@ -369,11 +374,11 @@ export function SnakeGame() {
         ? "Paused. Chai break?"
         : status === "over"
           ? message
-          : "Eat the marigolds."
+          : "Eat the suns."
 
   return (
     <>
-      <div data-field="ink" className={styles.board}>
+      <div data-field="night" className={styles.board}>
         <div
           ref={containerRef}
           tabIndex={0}
@@ -389,7 +394,7 @@ export function SnakeGame() {
           {status !== "running" && (
             <div className={styles.cover} data-status={status}>
               {status === "over" && (
-                <p className={`type-poster ${styles.over}`}>Game over</p>
+                <p className={`type-display ${styles.over}`}>Game over</p>
               )}
               <Button
                 size="lg"
