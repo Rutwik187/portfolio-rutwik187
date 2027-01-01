@@ -355,8 +355,25 @@
   translate: calc(((1 - var(--in)) * 2.1 - var(--t) * 0.1 + 0.05) * var(--d)) 0;
 }
 
-.bicycle img {
+.ride {
+  display: block;
   scale: -1 1;
+}
+
+.ride img {
+  position: relative;
+}
+
+.wheel {
+  position: absolute;
+  top: 78.55%;
+  width: 29.6%;
+  aspect-ratio: 1;
+  margin: -14.8%;
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in srgb, var(--brand) 68%, #0e0e0e);
+  stroke-width: 0.55;
 }
 
 .issue {
@@ -564,8 +581,12 @@
     animation: hop 7s infinite;
   }
 
-  [data-playing] .bicycle img {
+  [data-playing] .ride {
     animation: bump 0.42s ease-in-out infinite alternate;
+  }
+
+  [data-playing] .wheel {
+    animation: turn 1.6s linear infinite;
   }
 
   [data-playing] .road {
@@ -778,6 +799,12 @@
   }
   to {
     translate: 0 -0.5%;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
   }
 }
 
