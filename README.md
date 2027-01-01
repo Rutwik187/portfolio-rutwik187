@@ -4,12 +4,13 @@ Personal portfolio of Rutwik Shinde, a Full Stack AI Developer from Pune, India.
 
 ## What is on the site
 
+- **One day in Pune.** The page turns from day to night and back while you scroll, and one sun travels through it. It rises over the desk, glows behind the projects as the moon, and sets at the end of the page.
 - **Interactive terminal.** The skills section has a working terminal. Type `help` to see the commands, `work` to open a project, or `hire`. There are a few hidden ones too.
-- **Selected work.** Client products, each one a poster in its own colour. Switch to the list to see one line per project. Open one for screenshots, highlights, the stack and, for the Knowledge Hub, how its RAG pipeline works.
+- **Selected work.** Seven client products share one stage, and each picture opens out of the moon behind it. Open one for screenshots, highlights, the stack and, for the Knowledge Hub, how its RAG pipeline works.
 - **Let's talk.** A short letter to fill in, in a dialog and in the contact section. It goes straight to the inbox.
 - **Profile.** About, experience, stack, more projects, and education, all driven by data files.
 - **GitHub contributions graph.** Live data, drawn as a skyline of Pune, a calendar or an orbit.
-- **Snake.** `/play` is a Snake game played on a contribution graph. The snake eats marigolds.
+- **Snake.** `/play` is a Snake game played on a contribution graph. The snake eats suns.
 - **Easter eggs.** Try the Konami code, or open the command menu (`⌘K` or `/`) and brew a chai.
 - **Light and dark themes**, an installable web app manifest, a downloadable vCard, and a generated Open Graph image.
 - **AI-readable.** `/llms.txt` and the `.md` routes give agents a plain-text version of the profile.
@@ -19,7 +20,7 @@ Personal portfolio of Rutwik Shinde, a Full Stack AI Developer from Pune, India.
 - Next.js 16 (App Router)
 - React 19 and TypeScript
 - Tailwind CSS v4 and shadcn/ui on Base UI
-- Motion for animation
+- Motion for animation, and Lenis for an even mouse wheel
 
 ## Edit your details
 

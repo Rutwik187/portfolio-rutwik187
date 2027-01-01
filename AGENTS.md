@@ -10,13 +10,14 @@ Next.js 16 (App Router) personal portfolio for Rutwik Shinde.
 | -------------------------------------- | ------------------------------------------------------------ |
 | `src/app/`                             | App Router pages, layouts, OG image, llms.txt and .md routes |
 | `src/components/`                      | Shared UI: header, footer, command menu, snake game          |
+| `src/components/daylight/`             | The travelling sun and the turns between day and night       |
 | `src/components/ui/`                   | shadcn/ui primitives                                         |
 | `src/components/kit/`                  | Larger reusable pieces (contribution graph, text flip, …)    |
 | `src/features/portfolio/`              | Home page sections, their data, and their types              |
 | `src/config/`                          | Site config (`site.ts`) and JSON-LD                          |
 | `src/hooks/`, `src/lib/`, `src/utils/` | Hooks, libraries, utilities                                  |
 
-**Key files**: `src/features/portfolio/data/` (all personal content, including `work.ts` for the selected work), `src/assets/work/` (project screenshots), `src/features/portfolio/components/hero-terminal.tsx` (terminal commands), `src/styles/globals.css` (theme tokens and the colour blocks)
+**Key files**: `src/features/portfolio/data/` (all personal content, including `work.ts` for the selected work), `src/assets/work/` (project screenshots), `src/features/portfolio/components/hero-terminal.tsx` (terminal commands), `src/styles/globals.css` (theme tokens), `src/styles/daylight.css` (the two grounds and the turns)
 
 ## Coding guidelines
 
@@ -29,14 +30,20 @@ Next.js 16 (App Router) personal portfolio for Rutwik Shinde.
 
 ## Design
 
-Every page is a stack of **posters**: full-bleed blocks of one flat colour, a headline in `type-poster`, 2px ink lines, square blocks and round-ended controls. The marigold is the one ornament. The monospace face belongs to the terminal and to code. Text starts at `0.9375rem`.
+**One day, one sun.** A page is one ground that turns from day to night and back behind its sections, and one sun that travels over it. Orange means the sun. Everything else is ink on that ground.
 
-- **Blocks**: `data-field="wine"` (all names are in `globals.css`) re-inks the base tokens for everything inside it, by day and by night, and fields nest. Style with `bg-paper`, `text-ink` and `border-ink`, and a component works on every block.
-- **Openings**: the first block of a page runs up under the header, and the header and the browser bar take its colour. Give a new page its field in `OPENINGS` in `src/components/site-header.tsx`.
-- **Share cards**: the image renderer has no CSS variables, so `CARD_COLORS` in `src/app/og/params.ts` repeats the day colours of `globals.css`. Change both together.
-- **Portrait**: one cut-out on a clear ground, in three files in `src/assets/portrait/`: `poster.webp` (home and hire), `poster-tall.webp` (home on phones) and `poster-og.png` (share cards). A new photo replaces all three at the same proportions.
+- **Ground**: `data-field="day"` or `"night"` re-inks the tokens for everything inside it, and the dark theme makes every ground night. With `data-ground`, a section lies on the shared sky and has no edge. Style with `bg-paper`, `text-ink`, `text-muted-ink` and `border-rule`, and a component works on both grounds.
+- **Sun**: every section (`data-scene`) gives one `<Sun>` a job: a full stop, the disc behind a portrait, the marker on a time line. The engine flies it from place to place, along the margin and clear of the text. Keep one sun on a screen.
+- **Turn**: the ground changes on a pinned screen (`data-turn` around `data-stage`), where a circle opens out of the sun. `data-before` and `data-after` hold the same content on the old and the new ground, line for line.
+- **Calm version**: with less motion or without script, nothing is pinned. Each section paints its own ground, and `data-rest` names the layer that shows. Look at every change in this version too.
+- **Real heights**: a phone browser shows about 180px less than its screen, so test at 390×664 and 375×553, and a small laptop at 1366×625. On a pinned screen, size with `svh` and keep the text in the flow, because the stage grows with it.
+- **Header**: it has no colour of its own. Wrap a new control in `data-part`, and it takes the ink for the ground under it.
+- **Type**: Mona Sans everywhere, with `type-display` for headlines. The monospace face belongs to the terminal and to code. Text starts at `0.9375rem`. The sun has a contrast of 2.8:1 on the day, so orange text uses `text-brand-strong`.
+- **Drawings**: `desk/day.webp` and `desk/night.webp` are one drawing in two lights, and the circle passes between them, so they change together and keep 1681 × 936 proportions. Night drawings stand on exactly `--ground-night`.
+- **Share cards**: the image renderer has no CSS variables. `CARD_COLORS` in `src/app/og/params.ts` repeats the day colours of `globals.css`, and `src/assets/og/` repeats the desk and the portrait.
+- **Portrait**: one cut-out on a clear ground, `src/assets/portrait/sun.webp`. Its head rises out of the disc. A new photo also replaces `src/assets/og/portrait.png`.
 - **Focus**: one `:focus-visible` ring in `globals.css` serves every control. In Tailwind 4 `outline-none` also cancels `focus-visible:outline-*`, so keep it for places where another mark shows the focus.
-- **Late content**: a part that loads later holds its final height from the start, as `Outline` does in `github-contributions/deferred-graph.tsx`. Otherwise a jump from the header stops short.
+- **Late content**: a part that loads later holds its final height from the start, as `Outline` does in `github-contributions/deferred-graph.tsx`. Give `dynamic()` a `loading: () => null`. Without it, React hides the whole section while the part loads, and the page jumps.
 
 ## Commands
 

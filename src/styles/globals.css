@@ -449,7 +449,7 @@
 
   /*
    * Under the desk lamp a see-through marker turns brown, so the stroke
-   * sinks to a low underline and the text itself takes the saffron.
+   * sinks to a low underline and the text itself takes the orange.
    */
   &:where(.dark *) {
     background-image: linear-gradient(
