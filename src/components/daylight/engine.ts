@@ -12,6 +12,10 @@ type Turn = {
   turn: HTMLElement
   before: HTMLElement
   after: HTMLElement
+  top: number
+  bottom: number
+  /** How far the page scrolls while the stage stands still. */
+  travel: number
   progress: number
   to: Ground
   layer: DOMRect
@@ -41,6 +45,9 @@ export function startDaylight(flier: HTMLElement) {
   const root = document.documentElement
   const moon = flier.querySelector<HTMLElement>("[data-moon]")
   let frame = 0
+  let wasDark = root.classList.contains("dark")
+  /** The last turn that has begun, as it stood in the last frame. */
+  let begun: Turn | undefined
 
   function readTurns(isDark: boolean): Turn[] {
     return [...document.querySelectorAll<HTMLElement>("[data-turn]")].flatMap(
@@ -49,12 +56,15 @@ export function startDaylight(flier: HTMLElement) {
         const before = stage?.querySelector<HTMLElement>("[data-before]")
         const after = stage?.querySelector<HTMLElement>("[data-after]")
         if (!stage || !before || !after) return []
-        const { top, height } = turn.getBoundingClientRect()
+        const { top, bottom, height } = turn.getBoundingClientRect()
         const travel = height - stage.offsetHeight
         return {
           turn,
           before,
           after,
+          top,
+          bottom,
+          travel,
           progress: travel > 1 ? clamp(-top / travel) : Number(top <= 0),
           to: isDark ? "night" : (turn.dataset.turn as Ground),
           layer: after.getBoundingClientRect(),
@@ -93,8 +103,13 @@ export function startDaylight(flier: HTMLElement) {
 
     for (const { turn, before, after, progress, to, layer, sun } of turns) {
       turn.style.setProperty("--progress", progress.toFixed(4))
-      // One of the two layers is not on the page in this theme.
-      if (layer.width === 0) continue
+      // The next ground is not on the page in this theme. The old one may still
+      // be hidden from the theme before.
+      if (layer.width === 0) {
+        before.style.opacity = ""
+        after.removeAttribute("data-done")
+        continue
+      }
 
       // Nothing opens when the page is on that ground already.
       const open = ground === to ? 1 : ease(clamp((progress - 0.04) / 0.78))
@@ -195,12 +210,38 @@ export function startDaylight(flier: HTMLElement) {
     // Read every box first and write after that, so the layout runs only once.
     const turns = readTurns(isDark)
     const scenes = readScenes()
+    begun = turns.findLast(({ top }) => top <= 0)
     openTurns(turns, height, isDark)
     carrySun(scenes, width, height)
   }
 
   function schedule() {
     frame ||= requestAnimationFrame(update)
+  }
+
+  /**
+   * By night the turns are short or gone, so a change of theme moves all that
+   * follows them. This takes the page back to the same moment of the turn, or
+   * to the same distance behind it.
+   */
+  function keepPlace() {
+    const isDark = root.classList.contains("dark")
+    if (isDark === wasDark) return
+    wasDark = isDark
+    const old = begun
+    const now = readTurns(isDark).find(({ turn }) => turn === old?.turn)
+    if (!old || !now) return
+    // A screen that could not turn before starts at the beginning of its turn.
+    const isNew =
+      old.travel <= 1 && now.travel > 1 && old.bottom > window.innerHeight / 2
+    const progress = isNew ? 0 : old.progress
+    window.scrollBy({
+      top:
+        progress < 1
+          ? now.top + progress * now.travel
+          : now.bottom - old.bottom,
+      behavior: "instant",
+    })
   }
 
   /** Brings the layer of a focused control on screen, for the keyboard. */
@@ -253,7 +294,10 @@ export function startDaylight(flier: HTMLElement) {
   // Later sections stream in and change the height, and the theme swaps both.
   const size = new ResizeObserver(schedule)
   size.observe(document.body)
-  const theme = new MutationObserver(schedule)
+  const theme = new MutationObserver(() => {
+    keepPlace()
+    schedule()
+  })
   theme.observe(root, { attributeFilter: ["class"] })
 
   return () => {
