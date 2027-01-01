@@ -270,7 +270,7 @@ function WorkDetails({
         </>
       )}
 
-      <div className="grid gap-x-12 gap-y-9 px-5 pt-8 pb-9 sm:grid-cols-[minmax(0,1fr)_16rem] sm:px-9">
+      <div className="grid gap-x-12 gap-y-9 px-5 pt-8 pb-9 sm:px-9 md:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="space-y-7">
           <DialogDescription className="text-xl/snug font-medium text-pretty text-ink">
             {work.description}
@@ -334,7 +334,7 @@ function Process({ process }: { process: NonNullable<Work["process"]> }) {
   return (
     <section
       aria-labelledby={titleId}
-      className="space-y-6 border-t border-rule pt-9 sm:col-span-2"
+      className="space-y-6 border-t border-rule pt-9 md:col-span-2"
     >
       <h3 id={titleId} className="type-display text-tile">
         {process.title}

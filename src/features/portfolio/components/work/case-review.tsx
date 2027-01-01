@@ -24,7 +24,7 @@ export function CaseReview({
     return (
       <div
         key={edit.before}
-        className="grid min-w-0 grid-cols-2 items-center gap-2"
+        className="grid min-w-0 grid-cols-[minmax(0,1fr)_max(50%,8.5rem)] items-center gap-2"
       >
         <span
           className={cn(

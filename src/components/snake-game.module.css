@@ -118,6 +118,7 @@
 
 .field {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   /* The whole board stays on screen, even on a low laptop. */
   max-width: calc((100svh - var(--header-height) - 6rem) * 1.4);
@@ -152,7 +153,7 @@
 }
 
 /* On a small board the button would sit on the snake. */
-@media (width < 36rem), (height < 30rem) {
+@container (width < 26rem) {
   .cover[data-status="idle"] {
     padding-top: 36%;
   }
@@ -180,7 +181,10 @@
   }
 
   .field {
-    max-width: min(100%, (100svh - var(--header-height) - 22rem) * 1.4);
+    max-width: min(
+      100%,
+      max(18rem, (100svh - var(--header-height) - 22rem) * 1.4)
+    );
   }
 
   .desk {
@@ -198,7 +202,8 @@
 }
 
 /* A phone. The board, the score and the buttons share one screen, so nobody
-   has to scroll in the middle of a game. */
+   has to scroll in the middle of a game. On a very low screen they share it
+   once the title is scrolled away. */
 @media (width < 40rem), (height < 30rem) and (width < 64rem) {
   .title {
     padding-block: 0 1rem;
@@ -206,7 +211,10 @@
   }
 
   .field {
-    max-width: min(100%, (84svh - var(--header-height) - 14.25rem) * 1.4);
+    max-width: min(
+      100%,
+      max(12rem, (84svh - var(--header-height) - 14.25rem) * 1.4)
+    );
   }
 
   .desk {
