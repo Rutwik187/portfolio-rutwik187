@@ -1,87 +1,122 @@
-/* The desk stands on the foot of the block, and the words stand beside it. */
+/* About me. The sun is the one large shape, and the portrait stands in it. */
 .about {
-  display: grid;
-  overflow: clip;
-  padding-top: clamp(3.5rem, 6.6vw, 8.5rem);
+  --disc: min(64svh, 39vw);
+  --travel: 120svh;
+}
+
+/* A jump from the header lands in the morning, not in the night before it. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .about {
+    scroll-margin-top: calc(-1 * var(--travel));
+  }
+}
+
+:global(.dark) .about {
+  --travel: 70svh;
 }
 
 .words {
-  position: relative;
-  z-index: 1;
-  padding-inline: var(--gutter);
+  position: absolute;
+  top: calc(50% + var(--header-height) / 2);
+  right: var(--gutter);
+  left: 53vw;
+  max-width: 46rem;
+  translate: 0 -50%;
 }
 
-.story {
-  margin-top: clamp(1.75rem, 2.6vw, 3rem);
-  color: var(--ink-2);
+.intro {
+  margin-top: clamp(1.25rem, 2.4vw, 2.25rem);
+  font-size: var(--text-lead);
+  font-weight: 450;
+  line-height: var(--text-lead--line-height);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 
-.story ul {
-  display: grid;
-  gap: 1rem;
-}
-
-.story li {
-  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.375rem);
-  line-height: 1.5;
-}
-
-.story li:first-child {
-  font-size: clamp(1.25rem, 1rem + 0.68vw, 1.875rem);
-  font-weight: 550;
-  line-height: 1.32;
-  color: var(--ink);
-}
-
-.story a {
+.about a {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-.story a:hover {
-  color: var(--saffron-ink);
+.about h2 a {
+  text-decoration: none;
 }
 
-.desk {
-  align-self: end;
+.about p a:hover {
+  color: var(--sun-ink);
 }
 
-@media (width >= 64rem) {
+.portrait {
+  position: absolute;
+  top: calc(54% + var(--header-height) / 4 - var(--disc) / 2);
+  left: calc(27vw - var(--disc) / 2);
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .portrait img {
+    --t: clamp(0, var(--progress, 1) / 0.56, 1);
+    translate: 0 calc((1 - var(--t) * var(--t) * (3 - 2 * var(--t))) * 100%);
+  }
+}
+
+.below {
+  display: none;
+}
+
+/* ---- Three facts under it ---- */
+
+.facts {
+  display: grid;
+  gap: 1.75rem clamp(2rem, 4vw, 5rem);
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 3rem) var(--gutter) clamp(4rem, 9vw, 9rem);
+}
+
+.facts li {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(1.0625rem, 0.95rem + 0.3vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (width >= 48rem) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* One column: the title, the sun, then the words below the stage. */
+@media (width < 64rem) {
   .about {
-    grid-template-columns: minmax(0, 13fr) minmax(0, 20fr);
-    min-height: min(58vw, 72rem);
+    --disc: min(82vw, 60svh);
   }
 
   .words {
-    padding-right: 0;
-    /* Clears the desk line, which runs under the words. */
-    padding-bottom: clamp(5rem, 7.4vw, 9.5rem);
+    top: calc(var(--header-height) + 1.25rem);
+    left: var(--gutter);
+    translate: none;
   }
 
-  /* The headline is wider than its column and runs out over the desk. */
-  .words h2 {
-    width: max-content;
+  [data-stage] .intro {
+    display: none;
   }
 
-  .desk {
-    margin-left: -2%;
-  }
-}
-
-@media (width < 64rem) {
-  .desk {
-    width: 112%;
-    margin: 1.5rem -6% 0;
-  }
-}
-
-@media (width < 48rem) {
-  .about {
-    padding-top: 3.25rem;
+  .below {
+    display: block;
+    padding: 0.5rem var(--gutter) 3rem;
   }
 
-  .desk {
-    margin-top: 0.75rem;
+  .below .intro {
+    max-width: 34rem;
+    margin: 0;
+  }
+
+  .portrait {
+    top: auto;
+    bottom: clamp(1.5rem, 7svh, 5rem);
+    left: calc(50% - var(--disc) / 2);
   }
 }
