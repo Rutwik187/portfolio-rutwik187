@@ -7,6 +7,7 @@ import moon from "@/assets/night/moon.webp"
 import { useMediaQuery } from "@/hooks/use-media-query"
 
 import { startDaylight } from "./engine"
+import { loadPicturesAhead } from "./pictures"
 import { MOON_SIZES } from "./sun"
 
 /** The flying sun of every page. Readers who ask for less motion never see it. */
@@ -17,6 +18,8 @@ export function Daylight() {
   useEffect(() => {
     if (allowMotion && flier.current) return startDaylight(flier.current)
   }, [allowMotion])
+
+  useEffect(loadPicturesAhead, [])
 
   return (
     <div ref={flier} data-flier aria-hidden>
