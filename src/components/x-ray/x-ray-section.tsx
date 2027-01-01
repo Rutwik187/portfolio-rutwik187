@@ -61,7 +61,7 @@ export function XRaySection({
           </div>
 
           <span
-            className="pointer-events-none absolute top-4.5 right-(--gutter) z-32 bg-ink px-2 py-1.5 font-mono text-sm/none text-paper max-sm:hidden"
+            className="pointer-events-none absolute top-[calc(var(--x-ray-top,0px)+1.125rem)] right-(--gutter) z-32 bg-ink px-2 py-1.5 font-mono text-sm/none text-paper max-sm:hidden"
             aria-hidden
           >
             {`<${source.component} />`}

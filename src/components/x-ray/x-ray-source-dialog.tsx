@@ -28,7 +28,7 @@ export function XRaySourceDialog({ source }: { source: XRaySource }) {
           <Button
             variant="outline"
             size="sm"
-            className="absolute top-3 left-(--gutter) z-32 bg-background"
+            className="absolute top-[calc(var(--x-ray-top,0px)+0.75rem)] left-(--gutter) z-32 bg-background"
           />
         }
       >

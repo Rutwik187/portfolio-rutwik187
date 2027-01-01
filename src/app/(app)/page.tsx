@@ -37,7 +37,8 @@ export default function HomePage() {
       <AgentChat catalog={getAgentCatalog()} />
 
       <div className="relative">
-        <XRaySection id="hero">
+        {/* It starts under the header, so its source button moves down. */}
+        <XRaySection id="hero" className="[--x-ray-top:var(--header-height)]">
           <ProfileHeader />
         </XRaySection>
 
