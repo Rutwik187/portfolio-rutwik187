@@ -207,17 +207,41 @@ export function startDaylight(flier: HTMLElement) {
   function showFocused({ target }: FocusEvent) {
     if (!(target instanceof Element) || !target.matches(":focus-visible"))
       return
-    const layer = target.closest("[data-before], [data-after]")
-    const turn = layer?.closest("[data-turn]")
-    if (!layer || !turn) return
+    const layer = target.closest<HTMLElement>("[data-before], [data-after]")
+    const turn = layer?.closest<HTMLElement>("[data-turn]")
+    const stage = layer?.parentElement
+    if (!layer || !turn || !stage) return
     const isAfter = layer.hasAttribute("data-after")
     const isDone = Boolean(turn.querySelector("[data-after][data-done]"))
     if (isAfter === isDone) return
-    const { top, height } = turn.getBoundingClientRect()
+    const travel = turn.offsetHeight - stage.offsetHeight
     window.scrollTo({
-      top: window.scrollY + top + (isAfter ? height - window.innerHeight : 0),
+      top:
+        window.scrollY +
+        turn.getBoundingClientRect().top +
+        (isAfter ? travel : 0),
       behavior: "instant",
     })
+    // On a small screen the stage can be longer than the window.
+    target.scrollIntoView({ block: "nearest", behavior: "instant" })
+  }
+
+  /** Puts every layer and sun back as the style sheet has them. */
+  function restore() {
+    for (const turn of document.querySelectorAll<HTMLElement>("[data-turn]"))
+      turn.style.removeProperty("--progress")
+    for (const layer of document.querySelectorAll<HTMLElement>(
+      "[data-turn] :is([data-before], [data-after])"
+    )) {
+      layer.style.removeProperty("clip-path")
+      layer.style.removeProperty("opacity")
+      layer.removeAttribute("data-done")
+    }
+    for (const sun of document.querySelectorAll("[data-sun]"))
+      sun.removeAttribute("data-away")
+    flier.style.removeProperty("visibility")
+    delete root.dataset.sky
+    setSky(undefined)
   }
 
   update()
@@ -239,7 +263,6 @@ export function startDaylight(flier: HTMLElement) {
     document.removeEventListener("focusin", showFocused)
     size.disconnect()
     theme.disconnect()
-    delete root.dataset.sky
-    setSky(undefined)
+    restore()
   }
 }

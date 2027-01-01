@@ -12,11 +12,11 @@ import { MOON_SIZES } from "./sun"
 /** The flying sun of every page. Readers who ask for less motion never see it. */
 export function Daylight() {
   const flier = useRef<HTMLDivElement>(null)
-  const calm = useMediaQuery("(prefers-reduced-motion: reduce)")
+  const allowMotion = useMediaQuery("(prefers-reduced-motion: no-preference)")
 
   useEffect(() => {
-    if (!calm && flier.current) return startDaylight(flier.current)
-  }, [calm])
+    if (allowMotion && flier.current) return startDaylight(flier.current)
+  }, [allowMotion])
 
   return (
     <div ref={flier} data-flier aria-hidden>
