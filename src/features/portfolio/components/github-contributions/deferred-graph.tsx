@@ -50,6 +50,7 @@ function Outline() {
           <div className={styles.step}>
             <button type="button" />
             <p />
+            <button type="button" />
           </div>
           <SkylineHint />
         </div>

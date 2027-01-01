@@ -88,6 +88,13 @@
   pointer-events: none;
 }
 
+/* The size is set here, so that the outline is as tall as the loaded graph. */
+.day,
+.year {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
 .day {
   display: flex;
   flex-wrap: wrap;
