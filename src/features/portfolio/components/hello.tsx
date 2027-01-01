@@ -78,5 +78,5 @@ export function Hello() {
 
 /** The copy on the night is for the eye only, so its links are plain text. */
 function PlainLink({ children }: React.ComponentProps<"a">) {
-  return <span className="underline">{children}</span>
+  return <span className={styles.link}>{children}</span>
 }

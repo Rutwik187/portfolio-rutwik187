@@ -57,6 +57,7 @@
 
 .name p {
   color: var(--muted-ink);
+  white-space: nowrap;
 }
 
 .title {
